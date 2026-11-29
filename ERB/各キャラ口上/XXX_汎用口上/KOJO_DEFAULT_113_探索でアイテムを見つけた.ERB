@@ -1,0 +1,233 @@
+﻿
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1         道具ID
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; ストック上限、もう持てない
+	IF ITEM:(ARG:1) == GET_ITEM_MAX(ARG:1)
+        CALL ADD_RAND_MESSAGE, @"「这个已经够了吧、有很多了」"
+        CALL ADD_RAND_MESSAGE, @"「同样的东西拿太多也没用呢」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「再怎么有用、同样的东西也不能拿太多呢」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「一定只有同样的东西掉下来的家伙呢」"
+            CALL ADD_RAND_MESSAGE, @"「掉落的东西也想要点变化呢」"
+		ENDSELECT
+
+	; まだ持てる
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「哎呀、有什么掉下来了」"
+        CALL ADD_RAND_MESSAGE, @"「是谁掉的呢」"
+        CALL ADD_RAND_MESSAGE, @"「为什么这种东西会掉下来呢」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_爱管闲事
+            CALL ADD_RAND_MESSAGE, @"「散得好乱呢　哎呀、这个也许能用」"
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「捡到好东西了—♪」"
+            CALL ADD_RAND_MESSAGE, @"「太好了！　发现好东西了！」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「好像能用呢」"
+		CASE 性格_老成
+            CALL ADD_RAND_MESSAGE, @"「掉落的东西周围没有陷阱吧……」"
+		CASE 性格_幸运
+            CALL ADD_RAND_MESSAGE, @"「有能用的东西掉下来、平时行善的回报呢」"
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「藏在阴影处有什么掉下来……」"
+            CALL ADD_RAND_MESSAGE, @"「这个能帮上什么忙吗」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「在这种地方把重要的道具、居然能掉下来」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「会珍惜使用的……　掉的人、对不起……」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1   10    道具ID 10:木棍
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113_10(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「好像不太有用……」"
+    CALL ADD_RAND_MESSAGE, @"「嘛、比空手好」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「哦—、不错嘛这个—！　接招接招—！」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「比没有好……这样吧」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1   26    道具ID 26:咲夜的钟表
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113_26(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; important属性付与
+	; 一度しか拾えない固定イベント道具なので必ず専用口上を呼び出す
+	CALL SET_IMPORTANT_FLAG
+
+    CALL ADD_RAND_MESSAGE, @"「不可思议的时钟呢、好像能让周围的时间稍微停止」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1   39    道具ID 39:媚药
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113_39(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「这、这个药……　莫非……」"
+    CALL ADD_RAND_MESSAGE, @"「这是……色色的东西……？」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「这是什么？　饮料……不是吧」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「这个药是……　这里生物的体液浓缩的东西呢……」"
+	CASE 性格_老成
+        CALL ADD_RAND_MESSAGE, @"「为什么尽是这种东西被发现呢……」"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「哎呀哎呀哎呀♪　这种东西♪」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1   52    道具ID 52:日本酒
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113_52(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「有酒掉下来、可疑呢……」"
+    CALL ADD_RAND_MESSAGE, @"「这种地方有酒……没问题吗这个？」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「掉下来的酒就是让我们喝的意思吧、嗯」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「可能混了什么奇怪的东西、喝之前要好好检查」"
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「啊、幸运。好喝就好了」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「稍微尝一下、吧。……嗯、好喝」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「有酒掉下来真大方呢」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「这种地方有酒、是谁放的呢」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1   54    道具ID 54:替换的衣物
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113_54(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 着替えのストック十分、もう持てない
+	IF ITEM:(73) == GET_ITEM_MAX(73)
+        CALL ADD_RAND_MESSAGE, @"「果然衣服已经够了吧、又不是去旅行」"
+        CALL ADD_RAND_MESSAGE, @"「嗯～这种地方没有打扮的余裕……」"
+
+
+	; まだ持てる
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「衣服吗、在这里是贵重物品呢……」"
+        CALL ADD_RAND_MESSAGE, @"「换的衣服要好好珍惜呢」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_幸运
+            CALL ADD_RAND_MESSAGE, @"「啊、这件衣服好可爱—」"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「啊、这件内衣……呼呼呼」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「太好了……　有备用衣服让人安心呢」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1   60    道具ID 60:大人的玩具
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113_60(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; important属性付与
+	; 一度しか拾えない固定イベント道具なので必ず専用口上を呼び出す
+	CALL SET_IMPORTANT_FLAG
+
+    CALL ADD_RAND_MESSAGE, @"「为、为什么这种东西……！？」"
+    CALL ADD_RAND_MESSAGE, @"「等等……！　为什么这种东西会掉下来……」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「呜哇、这是什么？　奇怪的形状还在震动」"
+	CASE 性格_老成
+        CALL ADD_RAND_MESSAGE, @"（被侵犯不如自己做吧……）"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「被侵犯不如自己做吗？」"
+	ENDSELECT
+
+		; 自慰中毒LVで分岐
+	SELECTCASE ABL:10
+
+	; 自慰中毒LV1
+	CASE 1
+        CALL ADD_RAND_MESSAGE, @"（不、不会吧……这是♥）"
+        CALL ADD_RAND_MESSAGE, @"（用……可以的吧……♥）"
+
+
+	; 自慰中毒LV2
+	CASE 2
+        CALL ADD_RAND_MESSAGE, @"（不、不要……♥　想象着用的样子……♥）"
+        CALL ADD_RAND_MESSAGE, @"（这种……♥　现在就想用了……♥）"
+
+	; 自慰中毒LV3
+	CASE 3
+        CALL ADD_RAND_MESSAGE, @"（啊♥　不会吧♥　只是想象♥　就要高潮了♥　好♥♥）"
+        CALL ADD_RAND_MESSAGE, @"（快点……♥♥　快点想用♥　哪里……哪里……没人看见的地方……♥♥）"
+	ENDSELECT
+
+	; 发情中 追加口上
+	IF CFLAG:28
+    CALL ADD_RAND_MESSAGE, @"「可、可以用的吧……♥」"
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"（用这个的话疼痛可能会平息……　但是……）"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"（知道怎么用的自己真可恨……）"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「身体发烫的时候这种东西掉下来、太方便了吧♥」"
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「被发情之后、发现这种东西……　只感觉到恶意……」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  113    探索で道具を見つけた
+; / ARG:1   65    道具ID 65:蝴蝶梦丸
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_113_65(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; important属性付与
+	; 一度しか拾えない固定イベント道具なので必ず専用口上を呼び出す
+	CALL SET_IMPORTANT_FLAG
+
+    CALL ADD_RAND_MESSAGE, @"「只是安眠药……但有种讨厌的感觉……」"
+    CALL ADD_RAND_MESSAGE, @"「这个……用了没问题吧……？」"
+RETURN 1
+

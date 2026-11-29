@@ -1,0 +1,102 @@
+﻿;固定イベント
+;RETURN	0:失敗した　1:成功した　2:以後のイベントスキップ
+@CHECK_FIXED_EVENT_S_148
+#DIM ANYONE_RAPED
+;LOCAL
+;0	LOOP
+;1	目標値
+;2	達成値
+;3	戻り値
+;4	被害者あり
+;5	ダメージ基準値
+
+LOCAL:3 = 0
+
+;目標値（イベント难易度）決定
+LOCAL:1 = LIMIT(RAND:100, 50, 100) + RAND:150
+
+
+;達成値決定
+CALL GET_SEARCH_RATE
+LOCAL:2 = RESULT
+
+
+IF LOCAL:2 >= LOCAL:1
+	CALL ADD_ABL_EXP_PT(0, LOCAL:1 * 10)
+	PRINTFORML %CALLNAME:1%%TACHI()%发现了淫虫的巢穴！
+	PRINTFORMW 大量的淫虫袭向%CALLNAME:1%%TACHI()%！
+	PRINTFORML
+
+	VARSET ANYONE_RAPED
+
+	;设置によって扶他化がONOFFあるので主人公は別処理
+	CALL REACTION_TRAP(1)
+	IF BASE:1:0 < 0 || RESULT == 1
+		TFLAG:63 = 2
+		CALL PRINT_MESSAGE(1, 200, 148, CALLNAME:1, "", 1)
+		LOCAL:5 = CALC_SENSITIVITY(1, TFLAG:63, LOCAL:1)
+		CALL DAMAGE_COMMON(1, 2, LOCAL:5 * 7 * (TALENT:1:103 + 2) * (TALENT:1:77 + 1), 500)
+
+		IF RAND:3 == 0 && GET_PENIS(1) == 0 && ( FLAG:520 == 1 || FLAG:520 == 2 )
+			PRINTFORML 淫虫の一部が%CALLNAME:1%の阴核に吸い付くと、一体化して寄生し始めた……
+			PRINTFORML %CALLNAME:1%变成了【扶他】！
+			CALL PRINT_MESSAGE(1, 200, 148, CALLNAME:1, "", 3)
+			CFLAG:1:42 = 1 + RAND:4 + RAND:3 + RAND:2
+		ENDIF
+
+		IF RAND:4 == 0 && TALENT:1:103 <= 2
+			PRINTFORMW %CALLNAME:1%身体的样子很奇怪。看来、由于淫虫的体液、体质被改变了…
+			PRINTFORMW %CALLNAME:1%の\@ GET_PENIS(1) ? 阴茎 # 阴核 \@变得有些敏感
+			TALENT:1:103 += 1
+		ENDIF
+		ANYONE_RAPED++
+	ELSE
+		PRINTFORML %CALLNAME:1%强行打倒接近的淫虫！
+	ENDIF
+
+	;扶他化フラグの都合で主人公以外を一括処理
+	FOR LOCAL:0, 2, CHARANUM
+		;現在位置が被っているかチェック
+		IF CFLAG:1:4 == CFLAG:(LOCAL:0):4 && CFLAG:(LOCAL:0):2 == 0 && CFLAG:(LOCAL:0):3 == 0 && CFLAG:(LOCAL:0):21 == 0
+			CALL REACTION_TRAP(LOCAL:0)
+			IF BASE:(LOCAL:0):0 < 0 || RESULT == 1
+				TFLAG:63 = 2
+				CALL PRINT_MESSAGE((LOCAL:0), 200, 148, CALLNAME:(LOCAL:0), "")
+				LOCAL:5 = CALC_SENSITIVITY((LOCAL:0), TFLAG:63, LOCAL:1)
+				;◆发情追加のため、ダメージ軽減
+				CALL DAMAGE_COMMON((LOCAL:0), 2, LOCAL:5 * 7 * (TALENT:(LOCAL:0):103 + 2) * (TALENT:(LOCAL:0):77 + 1), 500);◆
+				IF RAND:3 == 0 && GET_PENIS(LOCAL:0) == 0 && ( FLAG:520 == 1 || FLAG:520 == 3 )
+						PRINTFORML 淫虫的一部分吸在%CALLNAME:1%的阴核上、开始一体化寄生……
+						PRINTFORML %CALLNAME:(LOCAL:0)%变成了【扶他】！
+						CALL PRINT_MESSAGE((LOCAL:0), 200, 148, CALLNAME:1, "", 3)
+						CFLAG:(LOCAL:0):42 = 1 + RAND:4 + RAND:3 + RAND:2
+					ENDIF
+				IF RAND:4 == 0 && TALENT:(LOCAL:0):103 <= 2
+					PRINTFORMW %CALLNAME:(LOCAL:0)%身体的样子很奇怪。看来、由于淫虫的体液、体质被改变了…
+					PRINTFORMW %CALLNAME:(LOCAL:0)%的\@ GET_PENIS(LOCAL:0) ? 阴茎 # 阴核 \@变得有些敏感
+					TALENT:(LOCAL:0):103 += 1
+				ENDIF
+				ANYONE_RAPED++
+			ELSE
+				PRINTFORML %CALLNAME:(LOCAL:0)%强行打倒接近的淫虫！
+			ENDIF
+		ENDIF
+	NEXT
+	IF ANYONE_RAPED
+		PRINTFORMW 侵犯完%CALLNAME:1%%TACHI()%的淫虫们大摇大摆的离开了…
+	ELSE
+		PRINTFORMW 偷袭被避开的淫虫们钻入肉色的地面中、逃跑了…
+	ENDIF
+	TFLAG:63 = 0
+
+	WAIT
+
+	;別の場所に再配置
+	FLAG:148 = RAND:30 + 1
+	LOCAL:3 = 1
+ELSE
+	;見つからなかった場合（通常は何もしない）
+ENDIF
+
+RETURN LOCAL:3
+

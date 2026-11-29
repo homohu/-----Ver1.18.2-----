@@ -1,0 +1,110 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 46 强制自慰
+; ------------------------------------------------------------------------------
+
+; 强制自慰コマンド確定時は、まだどの部位で自慰を行うかわからない
+; 部位別の口上が書きたいなら118 自慰信息で
+@KOJO_27_0_SYSTEM_MESSAGE_1_46(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中 & 战斗中なら地の文書き換え
+	IF KOJO_27_0_IS_HYPNO() && TFLAG:13
+
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+			; 地の文書き換え
+            CALL KOJO_27_0_ADD_MESSAGE , @"\m\g%CALLNAME:TARGET%的身体被操控，被迫在大家面前展示自慰！\g\n"
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 地の文書き換え
+            CALL KOJO_27_0_ADD_MESSAGE , @"\m\g催眠状态的%CALLNAME:TARGET%以空洞的表情自慰着…\g\n"
+		ENDSELECT
+
+	; 丝灵に拘束されているなら地の文書き換え
+	ELSEIF CFLAG:20 && DA:(CFLAG:20):0 == 37
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\g%CALLNAME:TARGET%的身体被操控，被迫在大家面前展示自慰！\g\n"
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 拘束・丸呑中
+			IF CFLAG:20 || CFLAG:21
+                CALL KOJO_27_0_ADD_MESSAGE , @"（能让我舒服的地方，必须展示出来……）\n"
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 先发攻击成功 & MP低下中
+	IF KOJO_27_0_GET_PREV_ARG(0) == 60 && KOJO_27_0_GET_PREV_ARG(2) == 1 && BASE:MP <= (MAXBASE:MP / 4)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「快看快看♪　这里有只正在自慰的兔子哦♪」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好不容易没被注意到……　现在必须……逃走的……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（会被发现的！　做这种事会被发现的！　明明想逃，手却停不下来！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊！？　明明是逃跑的机会……！？\n　必须逃走……会被做……的……！？」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（生命危机时性欲会高涨，现在可能就是那样♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊……♥　啊……♥　啊♥啊♥啊啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（啊咧？我好像……　算了，自慰更重要♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　突然……♥　疼起来了……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「谁来……让我舒服……♥　我在自慰等着呢……♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈……♥　哈……♥　嗯……♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不……行……　已经，忍不住了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（想要自慰！　想要自慰！　不行，必须想别的事……！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好热……　好热啊……　身体好热啊……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜……　哈……　呜……嗯……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这种疼痛，碍事！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这种时候自慰……　战术性自慰……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「为了改善状况，也没办法……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这种时候，身体疼痛……！）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「稍微……不……冷静下来，没法战斗……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈……　哈……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要……　手自己在……　停不下来……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「为……什么……　突然，这样……！？」\n"
+	ENDSELECT
+
+	; 拘束・丸呑中 追加口上
+	IF CFLAG:20 || CFLAG:21
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然是危机……♥　但舒服地高潮更重要♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「生命危机时想造孩子原来是真的♥　比平时更厉害……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「身体难动……自慰也好难……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（被抓住了，也做不了别的……　可以吧……）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（必须逃走，会被做更过分的事……明明知道的……\n　为什么脑子里，只想自慰的事……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（总觉得……　脑袋晕乎乎的……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「集、集中不了……　只要一次，高潮……　然后……逃走……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「必须逃走……　明明必须逃走的……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

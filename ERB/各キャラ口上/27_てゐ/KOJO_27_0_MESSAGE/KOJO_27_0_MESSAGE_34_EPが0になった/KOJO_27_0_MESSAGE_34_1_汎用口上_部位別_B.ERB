@@ -1,0 +1,143 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 34 EPが0になった - 1 汎用口上 部位別 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_34_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_34_DESCRIPTION_BEFORE")
+
+	; 睡眠 or 丧失時は喋らずに帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; B絶頂中なら専用口上記述、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+	IF GETBIT(CFLAG:35, 2) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 1)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸部还在高潮♥　又要去了♥♥　又要去了啊啊啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳头高潮连续来了♥　正在高潮的时候，下一个乳头高潮又来了♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸部还在高潮呢哦！　又要去了呜呜，胸部要融化了！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊！　胸部还在高潮呢！！　要坏了，要坏掉了！！」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 通常時
+	; 寸止め回数によって分岐
+	; 1回目の寸止めは自慰誘発でも使っているので、絶頂寸止め以外の表現が必要
+	SELECTCASE CFLAG:820
+	CASE 0 TO 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+			; B感觉 + 素質[淫乱] + 素質[淫乳] で分岐
+			SELECTCASE (ABL:7 + TALENT:74 + TALENT:76)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　胸部♥　尖端麻了♥♥　好舒服♥♥」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥　啊哈哈♥　色色乳头想要高潮♥　一抽一抽的♥♥」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥♥　好舒服的感觉来了♥♥　淫荡乳头要坏了♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿♥♥　去了♥♥　受虐胸部去了呜呜♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要来了♥　要来了♥　乳房要高潮了♥　嗯啊啊啊啊♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥♥　胸……♥♥　胸部去了♥♥　胸部去了呜呜♥♥♥」\n"
+			ENDSELECT
+
+		CASE "发情"
+			; B感觉 + 素質[淫乱] + 素質[淫乳] で分岐
+			SELECTCASE (ABL:7 + TALENT:74 + TALENT:76)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「什么……！？　胸部，酥酥麻麻的……！？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……啊……　胸部……　胸部好奇怪……」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不行！！　胸部……！！　胸部要去了！！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好烫！！　胸部好烫！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥　已经不行了♥　胸部好烫♥♥　好烫♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「对不起♥　用色色的胸部对不起♥　请原谅我高潮吧♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　要去了……啊♥　胸部去了♥　胸部去了呜呜♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「去了♥　去了♥　去了呜呜呜♥♥　原谅我♥♥　原谅色色的胸部♥♥♥」\n"
+			ENDSELECT
+
+		CASE "強気"
+			; B感觉 + 素質[淫乱] + 素質[淫乳] で分岐
+			SELECTCASE (ABL:7 + TALENT:74 + TALENT:76)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「为什么……！？　用胸部这么……！？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜……！？　胸部酥酥麻麻的……！？」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「可恶……！　用胸部变得舒服……什么的……！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「胸……♥　胸部……♥　要融化了……呜呜♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「没有感觉♥　用胸部有感觉什么的……才不舒服♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这个不行……♥　停不下来了……♥　胸部舒服的感觉停不下来♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呼♥　呼♥　胸部……♥　胸部……♥♥」\n"
+			ENDSELECT
+
+		CASEELSE
+			; B感觉 + 素質[淫乱] + 素質[淫乳] で分岐
+			SELECTCASE (ABL:7 + TALENT:74 + TALENT:76)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「骗、骗人的吧……！？　用胸部，这么有感觉——！？」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊……！！　胸部又要变奇怪了！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥　胸部……♥　越来越色情了……♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要去了……！！　胸部舒服的感觉停不下来！！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　胸部又有舒服的感觉来了呜呜♥♥」\n"
+			ENDSELECT
+		ENDSELECT
+
+	CASE 2 TO 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸部……麻了……只是变得舒服……了……♥　被寸止要变成笨蛋了呜呜呜～♥♥」\n"
+		ENDSELECT
+
+	CASE 4 TO 5
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经忍不住了♥♥　想高潮♥♥　想用胸部高潮♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（想用胸部高潮♥　想用胸部高潮♥♥　胸部……高潮……想♥♥♥）\n"
+		ENDSELECT
+
+	CASE 6 TO 8
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用淫荡乳头……要、要丢脸地高潮了……所以……啊♥♥　不要再寸止了♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈哈♥♥　又是胸部寸止♥♥♥　脑子要变奇怪了♥♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻咿咿♥♥　让我高潮吧♥♥　再多欺负色色的胸部♥♥」\n"
+		ENDSELECT
+
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服♥♥　好舒服好舒服♥♥\n　淫荡乳头……♥♥　马上就要去了♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「让我高潮♥　让我高潮吧……♥♥\n只要能高潮，胸部被弄坏……也没关系……♥♥」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

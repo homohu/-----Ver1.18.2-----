@@ -1,0 +1,2341 @@
+﻿;こっちも9をキャラのNoに置き換えること。777は口上のキャラと絡ませたいキャラのNoを入れる
+;扶他の管理。趣味じゃない人は9と777を置き換えたら後は放置でおk        YYはとりあえず777に置き換えて放置しています。そのうち分岐作りたい
+;ちなみにデフォルトだと扶他系は战意丧失時は458を除いて来ない
+@FUTANARI_9_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+SELECTCASE ARG:0
+	;射精　CFLAG:805 == 3で自慰の判別可能　ARG:1はHP減少量
+	CASE 451
+		;射精中毒３
+		IF ABL:12 >= 3
+			IF RAND:2 == 0
+				IF FLAG:AUTOMODE
+PRINTFORML 「不，不行♪又要下流地去了♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「不，不行♪又要下流地去了♪」
+				ENDIF
+				IF FLAG:AUTOMODE
+PRINTFORML 「噗噜地从鸡鸡里射出精子！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「噗噜地从鸡鸡里射出精子！」
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+PRINTFORML 「啊，要去！要去！啊，啊啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「啊，要去！要去！啊，啊啊啊！」
+				ENDIF
+			ENDIF
+		;射精中毒２
+		ELSEIF ABL:12 == 2
+			IF FLAG:AUTOMODE
+PRINTFORML 「又，舒服的感觉！明明不行的！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「又，舒服的感觉！明明不行的！」
+			ENDIF
+		;射精中毒１以下
+		ELSE
+			IF FLAG:AUTOMODE
+PRINTFORML 「又，这种奇怪的感觉…停下！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「又，这种奇怪的感觉…停下！」
+			ENDIF
+		ENDIF
+		;HP0にいかない時はここで自慰フラグ洗浄、6/10版はここに欠陥があった
+		SIF (BASE:HP <= 0 || BASE:HP > ARG:1) && CFLAG:805 == 3
+			CFLAG:805 = 0
+
+	;扶他終了
+	CASE 452
+		;射精中毒２以上
+		IF ABL:12 > 1
+			IF FLAG:AUTOMODE
+PRINTFORML 「啊，终于拿掉了……太好了」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「啊，终于拿掉了……太好了」
+			ENDIF
+			IF FLAG:AUTOMODE
+PRINTFORML （虽然拿掉了很好，但有点寂寞。不要啊我，在说什么）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW （虽然拿掉了很好，但有点寂寞。不要啊我，在说什么）
+			ENDIF
+		ELSE
+			IF FLAG:AUTOMODE
+PRINTFORML 「啊，终于拿掉了呢。太好了」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「啊，终于拿掉了呢。太好了」
+			ENDIF
+		ENDIF
+	;扶他時、战斗中に发情　发情確率は射精中毒×５％
+	CASE 453
+		IF ABL:12 >= 3 ;射精中毒
+			IF RAND:2 == 0
+				IF FLAG:AUTOMODE
+PRINTFORML 「啊啊，难受！已经战斗什么的都无所谓了，让谁内射我吧！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「啊啊，难受！已经战斗什么的都无所谓了，让谁内射我吧！」
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+PRINTFORML 「因为是这种地方所以一直保持理智才是不讲理呢♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「因为是这种地方所以一直保持理智才是不讲理呢♪」
+				ENDIF
+				IF FLAG:AUTOMODE
+PRINTFORML 「所以我输给这个鸡鸡的欲望也是理所当然的呢♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「所以我输给这个鸡鸡的欲望也是理所当然的呢♪」
+				ENDIF
+			ENDIF
+		ELSEIF ABL:12 == 2
+			IF FLAG:AUTOMODE
+PRINTFORML 「不行…，明明不行的…，会背叛大家的期待…。这样下去不行的！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「不行…，明明不行的…，会背叛大家的期待…。这样下去不行的！」
+			ENDIF
+		ELSEIF ABL:12 == 1
+			IF FLAG:AUTOMODE
+PRINTFORML 「这种兴奋到底是什么…！？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「这种兴奋到底是什么…！？」
+			ENDIF
+		ELSE
+		ENDIF
+	;扶他永久化　必ず射精中毒３
+	CASE 454
+		IF FLAG:AUTOMODE
+PRINTFORML 「哎呀，看来变成了我身体的一部分呢」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「哎呀，看来变成了我身体的一部分呢」
+		ENDIF
+		IF FLAG:AUTOMODE
+PRINTFORML 「正好呢♪正想要这种程度的鸡鸡呢」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「正好呢♪正想要这种程度的鸡鸡呢」
+		ENDIF
+		IF FLAG:AUTOMODE
+PRINTFORML 「想到能用这个让大小姐高兴………哎呀，变大了呢♪」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「想到能用这个让大小姐高兴………哎呀，变大了呢♪」
+		ENDIF
+		CALL GET_PT_CHAR_NO_9_0(10)
+		IF RESULT > 0
+			IF FLAG:AUTOMODE
+PRINTFORML 「正好呢，大小姐。请放松力量，我会好好对待您的♪」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「正好呢，大小姐。请放松力量，我会好好对待您的♪」
+			ENDIF
+		ELSE
+			IF FLAG:AUTOMODE
+PRINTFORML 「必须快点找到大小姐♪」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「必须快点找到大小姐♪」
+			ENDIF
+		ENDIF
+	;性欲発散（最初に襲った）
+	CASE 455
+		IF ABL:12 >= 3 ;射精中毒
+			SELECTCASE NO:(ARG:3)
+				;蕾米莉亚を襲う
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪大小姐♪大小姐的这个软软小穴为什么这么湿呢？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪大小姐♪大小姐的这个软软小穴为什么这么湿呢？」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「这么期待我的鸡鸡的话必须回应期待呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「这么期待我的鸡鸡的话必须回应期待呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「龟头，入口，那么，可以进去了哦♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「龟头，入口，那么，可以进去了哦♪」
+							ENDIF
+						;胸で
+						CASE 5, 6
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的这个光滑肌肤，真的很漂亮呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的这个光滑肌肤，真的很漂亮呢」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「想到这个肌肤被精液弄得粘稠的话，光是想想鸡鸡就变大了呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「想到这个肌肤被精液弄得粘稠的话，光是想想鸡鸡就变大了呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「呐，请保持不动」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呐，请保持不动」
+							ENDIF
+						;巨乳で
+						CASE 7, 8
+							IF FLAG:AUTOMODE
+PRINTFORML 「完全变大了呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「完全变大了呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「被这里的魔物疼爱，被很多精液弄脏…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「被这里的魔物疼爱，被很多精液弄脏…」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「但是我不只是弄脏还会让您舒服的♪请安心。」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「但是我不只是弄脏还会让您舒服的♪请安心。」
+							ENDIF
+							IF RAND:2 == 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「那么，请用双手抬起来♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「那么，请用双手抬起来♪」
+								ENDIF
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「呼呼呼…♪大小姐的后穴很色呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呼呼呼…♪大小姐的后穴很色呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「我这样用鸡鸡涂抹边缘的话会啪嗒啪嗒地开口呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「我这样用鸡鸡涂抹边缘的话会啪嗒啪嗒地开口呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「那么喜欢用屁股做色色的事情的话从今以后一直用这边吧？前面放个玩具吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那么喜欢用屁股做色色的事情的话从今以后一直用这边吧？前面放个玩具吧」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「好的大小姐，嘴巴张开哦♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「好的大小姐，嘴巴张开哦♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的热乎乎粘稠的嘴巴已经和小穴一样是名器了呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的热乎乎粘稠的嘴巴已经和小穴一样是名器了呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「为了不碰到牙齿噗嗤噗嗤的紧张感也受不了呢～♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「为了不碰到牙齿噗嗤噗嗤的紧张感也受不了呢～♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊，请安心♪会直接往喉咙深处注入浓稠精液的♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊，请安心♪会直接往喉咙深处注入浓稠精液的♪」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「变得这么粘稠的话，被侵犯了也不能抱怨呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「变得这么粘稠的话，被侵犯了也不能抱怨呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「会让您舒服的，请舒服吧♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「会让您舒服的，请舒服吧♪」
+							ENDIF
+						;巨乳で
+						CASE 7, 8
+							IF FLAG:AUTOMODE
+PRINTFORML 「噗嗤噗嗤的胸部，一直想试试呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「噗嗤噗嗤的胸部，一直想试试呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「这样挤在一起…，啊♪真的胸部变得像小穴一样了呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「这样挤在一起…，啊♪真的胸部变得像小穴一样了呢♪」
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「我用这个鸡鸡来开发您的屁股♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「我用这个鸡鸡来开发您的屁股♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「没关系的哦马上就能变得舒服的♪最后一击当然是内射♪直到上瘾为止不会放开您的」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「没关系的哦马上就能变得舒服的♪最后一击当然是内射♪直到上瘾为止不会放开您的」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「好的，请张开嘴。」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「好的，请张开嘴。」
+							ENDIF
+					ENDSELECT
+				ENDSELECT
+		ELSEIF ABL:12 == 2
+			SELECTCASE NO:(ARG:3)
+				;蕾米莉亚を襲う
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐，那个，对不起…。咲夜没能战胜鸡鸡的诱惑…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐，那个，对不起…。咲夜没能战胜鸡鸡的诱惑…」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「看着大小姐的那里无论如何，都想把这个放进去」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「看着大小姐的那里无论如何，都想把这个放进去」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「只有小穴内不会射的！射精的时候会好好拔出来的！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「只有小穴内不会射的！射精的时候会好好拔出来的！」
+							ENDIF
+						;胸で
+						CASE 5, 6
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的胸部…薄薄的很可爱…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的胸部…薄薄的很可爱…」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「有时会想如果能弄脏这个的话该多幸福啊」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「有时会想如果能弄脏这个的话该多幸福啊」
+							ENDIF
+						;巨乳で
+						CASE 7, 8
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的胸部这么膨胀像气球一样……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的胸部这么膨胀像气球一样……」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「有点嫉妒了。所以是的，这是惩罚，是惩罚哦」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「有点嫉妒了。所以是的，这是惩罚，是惩罚哦」
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐…，这次请让我使用屁股的洞！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐…，这次请让我使用屁股的洞！」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「想把大小姐的小小肚子用我的精液弄得满满的，会这样想呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「想把大小姐的小小肚子用我的精液弄得满满的，会这样想呢」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的嘴巴，请让我使用呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的嘴巴，请让我使用呢」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「最近总是想象用我的鸡鸡撬开小嘴巴让您含住呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「最近总是想象用我的鸡鸡撬开小嘴巴让您含住呢」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「这么淫荡的身体的话没办法呢，是没办法的事情…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「这么淫荡的身体的话没办法呢，是没办法的事情…」
+							ENDIF
+						;巨乳で
+						CASE 7, 8
+							IF FLAG:AUTOMODE
+PRINTFORML 「什么啊，这个摇摇晃晃的胸部！不可原谅，这样的胸部我要当成我的自慰器弄得粘稠！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「什么啊，这个摇摇晃晃的胸部！不可原谅，这样的胸部我要当成我的自慰器弄得粘稠！」
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊，我，可能对插入屁股上瘾了…。」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊，我，可能对插入屁股上瘾了…。」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「这样摩擦在里面噗嗤地射可能已经停不下来了♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「这样摩擦在里面噗嗤地射可能已经停不下来了♪」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「那个，让我用一下哦。这么名器的嘴巴不好呢…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那个，让我用一下哦。这么名器的嘴巴不好呢…」
+							ENDIF
+					ENDSELECT
+				ENDSELECT
+		ELSE
+		ENDIF
+	;性欲発散（便乗して襲いかかった）
+	CASE 456
+		IF ABL:12 == 3
+			SELECTCASE NO:(ARG:3)
+				;蕾米莉亚を襲う
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的小穴，已经湿漉漉♪但是咲夜会支持任何大小姐♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的小穴，已经湿漉漉♪但是咲夜会支持任何大小姐♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪粘稠物滑溜溜的！比平时更棒♪啊，大小姐？舒服吗？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪粘稠物滑溜溜的！比平时更棒♪啊，大小姐？舒服吗？」
+							ENDIF
+						;胸で
+						CASE 5, 6,7,8
+							IF FLAG:AUTOMODE
+PRINTFORML 「色色的味道很厉害呢大小姐」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「色色的味道很厉害呢大小姐」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「这样的话现在稍微增加一点也不会改变呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「这样的话现在稍微增加一点也不会改变呢♪」
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「呼呼♪大小姐的后穴滴滴答答地漏出精液，简直像尾巴呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呼呼♪大小姐的后穴滴滴答答地漏出精液，简直像尾巴呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「那个精液尾巴，会让它变得更粗哦♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那个精液尾巴，会让它变得更粗哦♪」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪美妙♪大小姐♪大小姐的嘴巴无论何时都是第一的名器呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪美妙♪大小姐♪大小姐的嘴巴无论何时都是第一的名器呢♪」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「打开小穴的话刚才的精液会漏出来呢♪这个精液是谁的？还是触手的？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「打开小穴的话刚才的精液会漏出来呢♪这个精液是谁的？还是触手的？」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「看到凌乱的你我忍不住了，请负起责任呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「看到凌乱的你我忍不住了，请负起责任呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊哈♪果然被精液弄湿的小穴的滑腻感是最棒的呢♪会更多地插的♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊哈♪果然被精液弄湿的小穴的滑腻感是最棒的呢♪会更多地插的♪」
+							ENDIF
+						;胸で
+						CASE 5, 6
+							IF FLAG:AUTOMODE
+PRINTFORML 「呼呼，不只是胸部会把全身染白呢♪身体的里面和外面都♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呼呼，不只是胸部会把全身染白呢♪身体的里面和外面都♪」
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「最近不定期侵犯谁的屁股的话好像会不行呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「最近不定期侵犯谁的屁股的话好像会不行呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「正好有合适的精液屁穴所以让我用一下呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「正好有合适的精液屁穴所以让我用一下呢♪」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「能再张大一点吗？不然的话不能捅到喉咙深处♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「能再张大一点吗？不然的话不能捅到喉咙深处♪」
+							ENDIF
+					ENDSELECT
+				ENDSELECT
+		ELSEIF ABL:12 == 2
+			SELECTCASE NO:(ARG:3)
+				;777のキャラを襲う
+				CASE 777
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐…我也可以一起吗？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐…我也可以一起吗？」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「………可以呢♪好的，那么不客气了♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「………可以呢♪好的，那么不客气了♪」
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「被看到这种东西只有我被排除在外不行呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「被看到这种东西只有我被排除在外不行呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「好像已经被内射了很多了所以也让我在里面射精呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「好像已经被内射了很多了所以也让我在里面射精呢♪」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「龟头的鳃据说是为了刮出精液而存在的呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「龟头的鳃据说是为了刮出精液而存在的呢」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「会把大小姐被精液弄脏的嘴巴弄干净的。好的，啊～」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「会把大小姐被精液弄脏的嘴巴弄干净的。好的，啊～」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0, 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「那个，我也…让我用一下哦。这么污秽的话…稍微污秽一下…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那个，我也…让我用一下哦。这么污秽的话…稍微污秽一下…」
+							ENDIF
+						;胸で
+						CASE 5, 6
+							IF FLAG:AUTOMODE
+PRINTFORML 「那个，我也…让我用一下哦。这么污秽的话…稍微污秽一下…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那个，我也…让我用一下哦。这么污秽的话…稍微污秽一下…」
+							ENDIF
+						;尻で
+						CASE 10, 11
+							IF FLAG:AUTOMODE
+PRINTFORML 「好像对侵犯屁股上瘾了。请让我用一下呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「好像对侵犯屁股上瘾了。请让我用一下呢」
+							ENDIF
+						;口で
+						CASE 15, 16
+							IF FLAG:AUTOMODE
+PRINTFORML 「能再张大一点吗？不然的话不能捅到喉咙深处♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「能再张大一点吗？不然的话不能捅到喉咙深处♪」
+							ENDIF
+					ENDSELECT
+				ENDSELECT
+		ELSE
+		ENDIF
+	;性欲発散（相手が催眠状态）
+	CASE 457
+		IF ABL:12 >= 3 ;射精中毒
+			SELECTCASE NO:(ARG:3)
+				;蕾米莉亚を襲う
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「咕…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「咕…」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML （现在的话大小姐随便吃……什么样的变态play都可以…）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW （现在的话大小姐随便吃……什么样的变态play都可以…）
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐，请让我把您的身体弄干净呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐，请让我把您的身体弄干净呢」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML （把大小姐的软软小穴弄得满满的用浓稠精液弄得像子宫气球一样！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW （把大小姐的软软小穴弄得满满的用浓稠精液弄得像子宫气球一样！）
+							ENDIF
+						;胸で
+						CASE 5
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的胸部不愧是吸血鬼的胸部呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的胸部不愧是吸血鬼的胸部呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「无论用精液弄脏多少好像还不够脏呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「无论用精液弄脏多少好像还不够脏呢」
+							ENDIF
+						;尻で
+						CASE 10
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐！大小姐！腰，已经停不下来了！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐！大小姐！腰，已经停不下来了！」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊！要去了♪真是的，啊，啊！大小姐的！后穴，变成精液罐了～～！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊！要去了♪真是的，啊，啊！大小姐的！后穴，变成精液罐了～～！！」
+							ENDIF
+						;口で
+						CASE 15
+							IF FLAG:AUTOMODE
+PRINTFORML 「推到根部的话尖端会完全进入喉咙里呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「推到根部的话尖端会完全进入喉咙里呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「龟头被喉咙磨擦♪真是的，撑不了…久了♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「龟头被喉咙磨擦♪真是的，撑不了…久了♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「用连续射精把大小姐肚子里的全部换成我的精液」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「用连续射精把大小姐肚子里的全部换成我的精液」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「呼呼…♪在这种环境下暴露无防备才不对呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呼呼…♪在这种环境下暴露无防备才不对呢」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「你的小穴是我的，一发两发可不会结束的♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「你的小穴是我的，一发两发可不会结束的♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「是啊，直到你的肚子噗嗤噗嗤地膨胀为止呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「是啊，直到你的肚子噗嗤噗嗤地膨胀为止呢」
+							ENDIF
+						;胸で
+						CASE 5
+							IF FLAG:AUTOMODE
+PRINTFORML 「被胸部噗嗤噗嗤地使用着还能看到我吗～？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「被胸部噗嗤噗嗤地使用着还能看到我吗～？」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「看不到呢♪正好♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「看不到呢♪正好♪」
+							ENDIF
+						;尻で
+						CASE 10
+							IF FLAG:AUTOMODE
+PRINTFORML 「真是的♪这么有魅力的屁股，想侵犯是理所当然的吧♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「真是的♪这么有魅力的屁股，想侵犯是理所当然的吧♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「看真是的！我的腰也！自己，停不下来！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「看真是的！我的腰也！自己，停不下来！」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「真是的！要射了，要射了！后穴内射～～！！嗯嗯啊！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「真是的！要射了，要射了！后穴内射～～！！嗯嗯啊！」
+							ENDIF
+						;口で
+						CASE 15
+							IF FLAG:AUTOMODE
+PRINTFORML 「看再张大一点，这样的话…我会舒服所以♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「看再张大一点，这样的话…我会舒服所以♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「注意到的时候自己的嘴巴被做成了小穴级别的名器什么的♪多么…美妙♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「注意到的时候自己的嘴巴被做成了小穴级别的名器什么的♪多么…美妙♪」
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+		ELSEIF ABL:12 == 2
+			SELECTCASE NO:(ARG:3)
+				;蕾米莉亚のキャラを襲う
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐…啊啊，已经忍不住了！要插入了哦」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐…啊啊，已经忍不住了！要插入了哦」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪大小姐的小小小穴紧紧吸住我的鸡鸡♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪大小姐的小小小穴紧紧吸住我的鸡鸡♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐？其实醒着吧？………是吗，保持装睡比较好」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐？其实醒着吧？………是吗，保持装睡比较好」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「那么对这个撒娇的小穴满满地，在最深处让我内射呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那么对这个撒娇的小穴满满地，在最深处让我内射呢」
+							ENDIF
+						;胸で
+						CASE 5
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的漂亮肌肤……啊啊，不行！想弄脏！涂满我的精液，变成只属于我的东西……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的漂亮肌肤……啊啊，不行！想弄脏！涂满我的精液，变成只属于我的东西……」
+							ENDIF
+						;尻で
+						CASE 10
+							IF FLAG:AUTOMODE
+PRINTFORML 「大，大小姐…。前面会克制的，至少请让我用后面」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大，大小姐…。前面会克制的，至少请让我用后面」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪大小姐的后穴每次活塞都会抽搐♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪大小姐的后穴每次活塞都会抽搐♪」
+							ENDIF
+						;口で
+						CASE 15
+							IF FLAG:AUTOMODE
+PRINTFORML 「那个，只是亲吻已经不够了。请让我，使用呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那个，只是亲吻已经不够了。请让我，使用呢♪」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「真是的，在这种地方睡觉不对呢。乖乖地，被使用吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「真是的，在这种地方睡觉不对呢。乖乖地，被使用吧」
+							ENDIF
+						;胸で
+						CASE 5
+							IF FLAG:AUTOMODE
+PRINTFORML （大胸部的家伙都弄脏，小胸部的家伙迟早也会变大所以还是弄脏）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW （大胸部的家伙都弄脏，小胸部的家伙迟早也会变大所以还是弄脏）
+							ENDIF
+						;尻で
+						CASE 10
+							IF FLAG:AUTOMODE
+PRINTFORML 「那个，让我用一下哦…。无防备地睡觉不对呢，我这边也有忍耐这种东西……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那个，让我用一下哦…。无防备地睡觉不对呢，我这边也有忍耐这种东西……」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪果然很棒♪后穴生插！就这样射了哦♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪果然很棒♪后穴生插！就这样射了哦♪」
+							ENDIF
+						;口で
+						CASE 15
+							IF FLAG:AUTOMODE
+PRINTFORML 「果然最想变温暖的时候是这里呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「果然最想变温暖的时候是这里呢♪」
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+		ELSE
+		ENDIF
+	;性欲発散される　全員からされ終わった時に一言だけ
+	CASE 458
+		;この角色主人公＝性欲発散しているのは队友
+		;このIF構文は省略しないように
+		IF TARGET == 1
+			IF ABL:12 >= 3 ;射精中毒
+				SELECTCASE NO:(FLAG:10)
+					;蕾米莉亚に襲われた
+					CASE 10
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊…♪大小姐的精液这么满满地…♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊…♪大小姐的精液这么满满地…♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的♪说是胸部不如说全身粘稠♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的♪说是胸部不如说全身粘稠♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想用的时候随时说哦♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想用的时候随时说哦♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕噗…………噗噜♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕噗…………噗噜♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「噗哈，大小姐，满意了吗？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「噗哈，大小姐，满意了吗？」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊哈♪飞到脸上连头发都沾到了呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊哈♪飞到脸上连头发都沾到了呢♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+								ENDIF
+						ENDSELECT
+					;それ以外のキャラ
+					CASEELSE
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪明明说了不行♪明明说了里面不行♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪明明说了不行♪明明说了里面不行♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「被这样内射的话，身体会高兴♪变成不内射就不行的身体♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「被这样内射的话，身体会高兴♪变成不内射就不行的身体♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的！弄得这么粘稠！希望也考虑一下清理的一方呢」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的！弄得这么粘稠！希望也考虑一下清理的一方呢」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「现在在这里让你生插生内射的话就原谅你♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「现在在这里让你生插生内射的话就原谅你♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「屁股里面满是精液♪不啾地收紧屁眼的话会漏下来♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「屁股里面满是精液♪不啾地收紧屁眼的话会漏下来♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕…」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕…」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「…………这个喉咙感觉，热度，穿过鼻腔的香味……合格呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「…………这个喉咙感觉，热度，穿过鼻腔的香味……合格呢♪」
+								ENDIF
+						ENDSELECT
+				ENDSELECT
+			ELSEIF ABL:12 == 2
+				SELECTCASE NO:(FLAG:10)
+					;蕾米莉亚に襲われた
+					CASE 777
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊…♪大小姐的精液这么满满地…♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊…♪大小姐的精液这么满满地…♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「溢出来了♪大小姐，溢出的部分…请再内射吧♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「溢出来了♪大小姐，溢出的部分…请再内射吧♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的♪说是胸部不如说全身粘稠♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的♪说是胸部不如说全身粘稠♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想用的时候随时说哦♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想用的时候随时说哦♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕噗…………噗噜♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕噗…………噗噜♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「噗哈，大小姐，满意了吗？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「噗哈，大小姐，满意了吗？」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊哈♪飞到脸上连头发都沾到了呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊哈♪飞到脸上连头发都沾到了呢♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+								ENDIF
+						ENDSELECT
+					;それ以外のキャラ
+					CASEELSE
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「明明说了里面不行……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「明明说了里面不行……」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「如果发生什么的话怎么办」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「如果发生什么的话怎么办」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「这种连淋浴都没有的地方做什么啊」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「这种连淋浴都没有的地方做什么啊」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「那样，我的屁股…我的…过分」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「那样，我的屁股…我的…过分」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咳，咳，难喝的味道」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咳，咳，难喝的味道」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「好的，这样满意？下次自己做吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「好的，这样满意？下次自己做吧」
+								ENDIF
+						ENDSELECT
+				ENDSELECT
+			ELSE
+				SELECTCASE NO:(FLAG:10)
+					;蕾米莉亚に襲われた
+					CASE 777
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊…♪大小姐的精液这么满满地…♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊…♪大小姐的精液这么满满地…♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的♪说是胸部不如说全身粘稠♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的♪说是胸部不如说全身粘稠♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想用的时候随时说哦♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想用的时候随时说哦♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕噗…………噗噜♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕噗…………噗噜♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「噗哈，大小姐，满意了吗？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「噗哈，大小姐，满意了吗？」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊哈♪飞到脸上连头发都沾到了呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊哈♪飞到脸上连头发都沾到了呢♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+								ENDIF
+						ENDSELECT
+					;それ以外のキャラ
+					CASEELSE
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「如果能停止时间的话……这样的屈辱……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「如果能停止时间的话……这样的屈辱……」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「我的这个身体全部是为了大小姐的！请不要弄脏！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「我的这个身体全部是为了大小姐的！请不要弄脏！」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「那样……你和这里的触手们不是一样吗！屁股上，在想什么啊！！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「那样……你和这里的触手们不是一样吗！屁股上，在想什么啊！！」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的，气消了吗？请放开我」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的，气消了吗？请放开我」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「呼，哎呀哎呀呢」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「呼，哎呀哎呀呢」
+								ENDIF
+						ENDSELECT
+				ENDSELECT
+			ENDIF
+		;この角色主人公ではない＝性欲発散しているのは主人公（とその队友）
+		;条件の関係上分けているだけなので上と同じ内容にしても問題ない　→そうしてある
+		ELSE
+			IF ABL:12 >= 3 ;射精中毒
+				SELECTCASE NO:(FLAG:10)
+					;蕾米莉亚に襲われた
+					CASE 10
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊…♪大小姐的精液这么满满地…♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊…♪大小姐的精液这么满满地…♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的♪说是胸部不如说全身粘稠♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的♪说是胸部不如说全身粘稠♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想用的时候随时说哦♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想用的时候随时说哦♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕噗…………噗噜♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕噗…………噗噜♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「噗哈，大小姐，满意了吗？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「噗哈，大小姐，满意了吗？」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊哈♪飞到脸上连头发都沾到了呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊哈♪飞到脸上连头发都沾到了呢♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+								ENDIF
+						ENDSELECT
+					;それ以外のキャラ
+					CASEELSE
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪明明说了不行♪明明说了里面不行♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪明明说了不行♪明明说了里面不行♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「被这样内射的话，身体会高兴♪变成不内射就不行的身体♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「被这样内射的话，身体会高兴♪变成不内射就不行的身体♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的！弄得这么粘稠！希望也考虑一下清理的一方呢」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的！弄得这么粘稠！希望也考虑一下清理的一方呢」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「现在在这里让你生插生内射的话就原谅你♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「现在在这里让你生插生内射的话就原谅你♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「屁股里面满是精液♪不啾地收紧屁眼的话会漏下来♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「屁股里面满是精液♪不啾地收紧屁眼的话会漏下来♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕…」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕…」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「…………这个喉咙感觉，热度，穿过鼻腔的香味……合格呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「…………这个喉咙感觉，热度，穿过鼻腔的香味……合格呢♪」
+								ENDIF
+						ENDSELECT
+				ENDSELECT
+			ELSEIF ABL:12 == 2
+				SELECTCASE NO:(FLAG:10)
+					;蕾米莉亚に襲われた
+					CASE 777
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊…♪大小姐的精液这么满满地…♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊…♪大小姐的精液这么满满地…♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「真是的♪说是胸部不如说全身粘稠♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「真是的♪说是胸部不如说全身粘稠♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想用的时候随时说哦♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想用的时候随时说哦♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕噗…………噗噜♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕噗…………噗噜♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「噗哈，大小姐，满意了吗？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「噗哈，大小姐，满意了吗？」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊哈♪飞到脸上连头发都沾到了呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊哈♪飞到脸上连头发都沾到了呢♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+								ENDIF
+						ENDSELECT
+					;それ以外のキャラ
+					CASEELSE
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「明明说了里面不行……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「明明说了里面不行……」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「如果发生什么的话怎么办」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「如果发生什么的话怎么办」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「这种连淋浴都没有的地方做什么啊」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「这种连淋浴都没有的地方做什么啊」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「那样，我的屁股…我的…过分」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「那样，我的屁股…我的…过分」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咳，咳，难喝的味道」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咳，咳，难喝的味道」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「好的，这样满意？下次自己做吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「好的，这样满意？下次自己做吧」
+								ENDIF
+						ENDSELECT
+				ENDSELECT
+			ELSE
+				SELECTCASE NO:(FLAG:10)
+					;蕾米莉亚に襲われた
+					CASE 777
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊…♪大小姐的精液这么满满地…♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊…♪大小姐的精液这么满满地…♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「溢出来了♪大小姐溢出的部分，请再内射吧♪」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「已经♪说是胸部不如说全身粘稠♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「已经♪说是胸部不如说全身粘稠♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想用的时候随时说哦♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想用的时候随时说哦♪」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊啊♪肚子里咕噜咕噜地响♪好像被大小姐的精液侵略了我的身体里面♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到这个肚子的沉重感全部是大小姐内射给我的精液的重量，光是想想就要去了♪」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「咕噗…………噗噜♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「咕噗…………噗噜♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「噗哈，大小姐，满意了吗？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「噗哈，大小姐，满意了吗？」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「啊哈♪飞到脸上连头发都沾到了呢♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「啊哈♪飞到脸上连头发都沾到了呢♪」
+								ENDIF
+								IF FLAG:AUTOMODE
+PRINTFORML 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「想到被大小姐的精液弄得干巴巴的♪呼呼♪」
+								ENDIF
+						ENDSELECT
+					;それ以外のキャラ
+					CASEELSE
+						;面倒な人は分岐を削ってまとめましょう
+						SELECTCASE ARG:1
+							;膣で
+							CASE 0
+								IF FLAG:AUTOMODE
+PRINTFORML 「如果能停止时间的话……这样的屈辱……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「如果能停止时间的话……这样的屈辱……」
+								ENDIF
+							;胸で
+							CASE 1
+								IF FLAG:AUTOMODE
+PRINTFORML 「我的这个身体全部是为了大小姐的！请不要弄脏！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「我的这个身体全部是为了大小姐的！请不要弄脏！」
+								ENDIF
+							;尻で
+							CASE 2
+								IF FLAG:AUTOMODE
+PRINTFORML 「那样……你和这里的触手们不是一样吗！屁股上，在想什么啊！！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「那样……你和这里的触手们不是一样吗！屁股上，在想什么啊！！」
+								ENDIF
+							;口で
+							CASE 3
+								IF FLAG:AUTOMODE
+PRINTFORML 「已经，气消了吗？请放开我」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「已经，气消了吗？请放开我」
+								ENDIF
+							;手で
+							CASE 4
+								IF FLAG:AUTOMODE
+PRINTFORML 「呼，哎呀哎呀呢」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW 「呼，哎呀哎呀呢」
+								ENDIF
+						ENDSELECT
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;扶他治疗される
+	CASE 459
+		IF ABL:12 >= 3
+			SELECTCASE NO:1
+				;蕾米莉亚に治疗される
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐♪舒服吗♪我也要往上顶吗♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐♪舒服吗♪我也要往上顶吗♪」
+							ENDIF
+						;胸で
+						CASE 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「能被大小姐用胸部对待简直像做梦一样」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「能被大小姐用胸部对待简直像做梦一样」
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪已经，忍不住了！就这样！请让我在大小姐的后穴内射！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪已经，忍不住了！就这样！请让我在大小姐的后穴内射！」
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐……被这样吸住的话……已经♪要去了♪啊啊……已经，要射了♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐……被这样吸住的话……已经♪要去了♪啊啊……已经，要射了♪」
+							ENDIF
+						;手で
+						CASE 4
+							IF FLAG:AUTOMODE
+PRINTFORML 「哈♪哈♪啊啊♪大小姐的手好温暖呢，简直像被小穴包住一样♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「哈♪哈♪啊啊♪大小姐的手好温暖呢，简直像被小穴包住一样♪」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪收缩感最棒♪呐，下次能一边收缩一边活塞吗？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊啊♪收缩感最棒♪呐，下次能一边收缩一边活塞吗？」
+							ENDIF
+						;胸で
+						CASE 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「呼呼，大鸡鸡进进出出♪你的胸部软软地像小穴呢。光是看着就想侵犯也一样」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呼呼，大鸡鸡进进出出♪你的胸部软软地像小穴呢。光是看着就想侵犯也一样」
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORML 「可以哦…♪就这样在里面射精把肚子弄得噗嗤噗嗤♪请更激烈一点♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「可以哦…♪就这样在里面射精把肚子弄得噗嗤噗嗤♪请更激烈一点♪」
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORML 「是啊……按住头的话简直像把你当成飞机杯呢。有点刺激呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「是啊……按住头的话简直像把你当成飞机杯呢。有点刺激呢♪」
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+		ELSE
+			SELECTCASE NO:1
+				;蕾米莉亚に治疗される
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐！为了我这种东西让大小姐负担……啊啊♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐！为了我这种东西让大小姐负担……啊啊♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「舒服得♪忍不住了♪不行！拔出来！请拔出来！不然的话大小姐的……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「舒服得♪忍不住了♪不行！拔出来！请拔出来！不然的话大小姐的……」
+							ENDIF
+							IF ABL:12 == 2
+								IF FLAG:AUTOMODE
+PRINTFORML （内射！想在大小姐里面内射！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+PRINTFORMW （内射！想在大小姐里面内射！）
+								ENDIF
+							ENDIF
+						;胸で
+						CASE 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐，不行哦。大小姐不会被插到底的」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐，不行哦。大小姐不会被插到底的」
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐！在哪里学会这种事的…嗯！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐！在哪里学会这种事的…嗯！」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「总之已经停下…嗯！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「总之已经停下…嗯！」
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐，脸会弄脏的。这种事情让门卫做就可以了大小姐不用做」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐，脸会弄脏的。这种事情让门卫做就可以了大小姐不用做」
+							ENDIF
+						;手で
+						CASE 4
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐，手会弄脏的。这种事情让门卫做就可以了大小姐不用做」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐，手会弄脏的。这种事情让门卫做就可以了大小姐不用做」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「呀，不行！有点奇怪！啊啊！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呀，不行！有点奇怪！啊啊！」
+							ENDIF
+						;胸で
+						CASE 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「呀，不行！有点奇怪！啊啊！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呀，不行！有点奇怪！啊啊！」
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORML 「呀，不行！屁股什么的！啊啊！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呀，不行！屁股什么的！啊啊！」
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORML 「呀，不行！有点奇怪！啊啊！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呀，不行！有点奇怪！啊啊！」
+							ENDIF
+						;手で
+						CASE 4
+							IF FLAG:AUTOMODE
+PRINTFORML 「呀，不行！有点奇怪！啊啊！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呀，不行！有点奇怪！啊啊！」
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+		ENDIF
+	;扶他で触手モンスターをおしおきする
+	CASE 460
+		IF ABL:12 >= 3
+			SELECTCASE ARG:1
+				;スルー
+				CASE 0
+					IF FLAG:AUTOMODE
+PRINTFORM L
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORM W
+					ENDIF
+				;逃がさない
+				CASE -1
+					IF FLAG:AUTOMODE
+PRINTFORML 「对不起呢♪我不想做过分的事情但是这个孩子无论如何都要♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「对不起呢♪我不想做过分的事情但是这个孩子无论如何都要♪」
+					ENDIF
+				;膣で
+				CASE 1
+					IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪找到了好肉穴♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「啊啊♪找到了好肉穴♪」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「呐，你在宅邸工作吧。我死的时候会叫你的所以那时候你无论何时都要张开大腿♪很棒吧」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「呐，你在宅邸工作吧。我死的时候会叫你的所以那时候你无论何时都要张开大腿♪很棒吧」
+					ENDIF
+				;胸で
+				CASE 2
+					IF FLAG:AUTOMODE
+PRINTFORML 「呼呼♪明明是魔物却非常下流呢♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「呼呼♪明明是魔物却非常下流呢♪」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「之前也有这样被使用过吗？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「之前也有这样被使用过吗？」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「无法抵抗任人摆布，像飞机杯一样被对待过吗？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「无法抵抗任人摆布，像飞机杯一样被对待过吗？」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「从现在开始会变成那样哦♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「从现在开始会变成那样哦♪」
+					ENDIF
+				;尻
+				CASE 3
+					IF FLAG:AUTOMODE
+PRINTFORML 「啊啊♪不需要任何顾虑真是太好了♪可以随便侵犯呢♪这个迷宫说不定意外地不错呢♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「啊啊♪不需要任何顾虑真是太好了♪可以随便侵犯呢♪这个迷宫说不定意外地不错呢♪」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「要带领魔物建个后宫吗」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「要带领魔物建个后宫吗」
+					ENDIF
+				;口で
+				CASE 4
+					IF FLAG:AUTOMODE
+PRINTFORML 「好的，不能咬哦。对……好感觉♪用喉咙♪更收紧一点吸住♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「好的，不能咬哦。对……好感觉♪用喉咙♪更收紧一点吸住♪」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「看不要讨厌！你输了哦♪乖乖地任人摆布吧♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「看不要讨厌！你输了哦♪乖乖地任人摆布吧♪」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「现在的你的价值只有这个嘴巴穴的程度而已」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「现在的你的价值只有这个嘴巴穴的程度而已」
+					ENDIF
+				;触手で
+				CASE 5
+					IF FLAG:AUTOMODE
+PRINTFORML 「看着♪我的粗大的要进去了哦♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「看着♪我的粗大的要进去了哦♪」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「明白吗？这样噗嗤噗嗤的话你也很舒服吧？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「明白吗？这样噗嗤噗嗤的话你也很舒服吧？」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORML 「把至今对人做过的事情也对你做♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「把至今对人做过的事情也对你做♪」
+					ENDIF
+			ENDSELECT
+		ELSE
+			SELECTCASE ARG:1
+				;スルー
+				CASE 0
+					IF FLAG:AUTOMODE
+PRINTFORML 「来，下一个，下一个」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「来，下一个，下一个」
+					ENDIF
+				;逃がさない
+				CASE -1
+					IF FLAG:AUTOMODE
+PRINTFORML 「唔，是我的一部分吧，为什么…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「唔，是我的一部分吧，为什么…」
+					ENDIF
+				;膣で
+				CASE 1
+;					PRINTFORMW
+				;胸で
+				CASE 2
+;					PRINTFORMW
+				;尻で
+				CASE 3
+;					PRINTFORMW
+				;口で
+				CASE 4
+;					PRINTFORMW
+				;触手で
+				CASE 5
+;					PRINTFORMW
+
+			ENDSELECT
+		ENDIF
+
+	;扶他治疗する
+	CASE 461
+		IF ABL:12 >= 3
+			SELECTCASE NO:(ARG:2)
+				;蕾米莉亚を治疗
+				CASE 10
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊♪大小姐的鸡鸡，在颤抖♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊♪大小姐的鸡鸡，在颤抖♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「因为我而感觉吗？很光荣」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「因为我而感觉吗？很光荣」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「如果允许我奢侈的话就这样在我里面全部吐出精液的话我觉得我会变得最幸福」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「如果允许我奢侈的话就这样在我里面全部吐出精液的话我觉得我会变得最幸福」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「呼呼，热热的粗大的噗噜，噗噜噜地♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呼呼，热热的粗大的噗噜，噗噜噜地♪」
+							ENDIF
+						;胸で
+						CASE 1
+							IF FLAG:AUTOMODE
+PRINTFORML 「怎么样？好好地让你舒服了吗？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「怎么样？好好地让你舒服了吗？」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「有点不安但是掉到这个迷宫后我的胸部好像也正常发育了呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「有点不安但是掉到这个迷宫后我的胸部好像也正常发育了呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「如果能让你舒服的话就没话说了」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「如果能让你舒服的话就没话说了」
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORML 「好的♪这样的话也不会怀孕所以可以做多少次都可以哦♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「好的♪这样的话也不会怀孕所以可以做多少次都可以哦♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「大小姐的那个♪请在我的屁股里射精直到里面空空如也♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「大小姐的那个♪请在我的屁股里射精直到里面空空如也♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「我会接住的，多少都可以」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「我会接住的，多少都可以」
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORML 「呼诶诶呼……啾噗」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「呼诶诶呼……啾噗」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「我，不吸这个的话好像会不行了♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「我，不吸这个的话好像会不行了♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「请再让我继续一会儿♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「请再让我继续一会儿♪」
+							ENDIF
+						;手で
+						CASE 4
+							IF FLAG:AUTOMODE
+PRINTFORML 「当然用手也可以，但是如果能用里面或者屁股……还有更多地方呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「当然用手也可以，但是如果能用里面或者屁股……还有更多地方呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「如果希望那些的话随时说哦♪我在等着呢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「如果希望那些的话随时说哦♪我在等着呢」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「不太使用我的话……说不定我会袭击你……什么的♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「不太使用我的话……说不定我会袭击你……什么的♪」
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORML 「看不要忍耐♪你的这里也发出这么下流的声音我的小穴进进出出♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「看不要忍耐♪你的这里也发出这么下流的声音我的小穴进进出出♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「啊♪颤抖起来了♪要射了？要射了吗？可以哦，就这样全部榨出来♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「啊♪颤抖起来了♪要射了？要射了吗？可以哦，就这样全部榨出来♪」
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORML 「想被后穴榨吗？喜欢呢♪我也喜欢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「想被后穴榨吗？喜欢呢♪我也喜欢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「这样让屁股抽搐的话……咦？什么已经去了？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「这样让屁股抽搐的话……咦？什么已经去了？」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「要去了的话不说要去了的话，明明想全力榨出来的」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「要去了的话不说要去了的话，明明想全力榨出来的」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「那♪再来一次♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「那♪再来一次♪」
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORML 「勃起的鸡鸡♪这个看起来很有嚼头呢♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「勃起的鸡鸡♪这个看起来很有嚼头呢♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「这样只含住尖端部分……用舌头刮刮～♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「这样只含住尖端部分……用舌头刮刮～♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「哎呀？发出像坏掉一样的悲鸣♪可以哦，就这样坏掉吧♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「哎呀？发出像坏掉一样的悲鸣♪可以哦，就这样坏掉吧♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「精液和爱液全部喝掉♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「精液和爱液全部喝掉♪」
+							ENDIF
+						;手で
+						CASE 4
+							IF FLAG:AUTOMODE
+PRINTFORML 「看♪噗嗤噗嗤，噗嗤噗嗤♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「看♪噗嗤噗嗤，噗嗤噗嗤♪」
+							ENDIF
+							IF FLAG:AUTOMODE
+PRINTFORML 「想去的时候随时都可以哦」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORMW 「想去的时候随时都可以哦」
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+		ELSE
+			SELECTCASE NO:(ARG:2)
+				;777のキャラを治疗
+				CASE 777
+					;面倒な人は分岐を削ってまとめましょう
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;胸で
+						CASE 1
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;手で
+						CASE 4
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+					ENDSELECT
+				CASEELSE
+					SELECTCASE ARG:1
+						;膣で
+						CASE 0
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;胸で
+						CASE 1
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;尻で
+						CASE 2
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;口で
+						CASE 3
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+						;手で
+						CASE 4
+							IF FLAG:AUTOMODE
+PRINTFORM L
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+PRINTFORM W
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+		ENDIF
+ENDSELECT
+
+RETURN

@@ -1,0 +1,63 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0770 パツィルーイ 本気亲吻
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_770(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯～♥ 嗯嗯嗯嗯～～♥♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好舒服♥ 被强迫的亲吻好舒服♥♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（要变奇怪了！ 我的嘴巴要变奇怪了！）\n"
+	ENDSELECT
+
+	; 亲吻魔所持なら追加口上
+	IF TALENT:79
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（只用亲吻脑袋里就要爆炸了♥♥ 这个亲吻好厉害♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（学会这种亲吻的话、就再也不能普通亲吻了♥♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（为什么！？ 为什么能做到这种亲吻♥♥）\n"
+		ENDSELECT
+	ENDIF
+
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

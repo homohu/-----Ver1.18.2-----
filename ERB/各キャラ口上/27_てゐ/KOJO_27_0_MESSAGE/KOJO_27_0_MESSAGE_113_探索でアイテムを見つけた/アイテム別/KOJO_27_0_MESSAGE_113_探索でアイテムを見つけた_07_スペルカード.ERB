@@ -1,0 +1,59 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 07 符卡
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_113_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	; 出来るだけ専用信息を見せたいので、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 初発見
+	IF KOJO_27_0_GET_ITEMGET_COUNT(ARG:1) == 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「符卡呢……　这里的家伙好像不会遵守规则……」\n"
+		ENDSELECT
+
+	; 2つめ以降
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又是符卡？\n　掉了这么多，说明被打倒的有不少人呢……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又是符卡？\n　这么频繁地掉落，说明这里也有玩弹幕对决的家伙吧？」\n"
+		ENDSELECT
+	ENDIF
+
+	; キャラクター対応 追加口上
+	FOR LCOUNT, 1, CHARANUM
+		; 自分と娘は除外
+		IF !(NO:LCOUNT == NO:(TARGET) || CFLAG:LCOUNT:104 != 0)
+
+			; PTに居る
+			IF IN_PT(NO:LCOUNT)
+
+				SELECTCASE NO:LCOUNT
+				; 灵梦
+				CASE 1
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「符卡规则，对巫女小姐没起作用呢……」\n"
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「不觉得这里的家伙会遵守规则，作为博丽的巫女你怎么看？」\n"
+					ENDIF
+				ENDSELECT
+
+			; PTに居ない
+			ELSE
+
+			ENDIF
+		ENDIF
+	NEXT
+RETURN 1

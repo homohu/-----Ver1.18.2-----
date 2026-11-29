@@ -1,0 +1,208 @@
+﻿
+; ////////////////////////////
+; / ARG:0   12    敵の通常攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2         HPダメージ
+; / ARG:3         CPダメージ
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_12(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+
+	; 丧失中
+	IF CFLAG:29
+        CALL ADD_RAND_MESSAGE, @"「呜啊……」"
+        CALL ADD_RAND_MESSAGE, @"「啊咕……呜……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「可恶……，被玩弄了吗……」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「好痛呀……　好痛呀……」"
+            CALL ADD_RAND_MESSAGE, @"「对不起……　对不起……　对不起……」"
+            CALL ADD_RAND_MESSAGE, @"「嘻……！？　住手……呜！？」"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+    CALL ADD_RAND_MESSAGE, @"「真是的，好痛啊！」"
+    CALL ADD_RAND_MESSAGE, @"「咕啊……呜！」"
+    CALL ADD_RAND_MESSAGE, @"「咕呜……呜！」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「好痛……　要是留下淤青怎么办」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「真是的……　要是留下淤青怎么办呀」"
+        CALL ADD_RAND_MESSAGE, @"「好痛……　手下留情呀」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「呜呜……　好痛呀……」"
+        CALL ADD_RAND_MESSAGE, @"「不、不要打呀……」"
+        CALL ADD_RAND_MESSAGE, @"「啊呜……！」"
+	ENDSELECT
+
+	; 選択コマンドによる追加口上
+	SELECTCASE CFLAG:50
+	; 防御
+	CASE 1
+        CALL ADD_RAND_MESSAGE, @"「保护好自己真是正确的选择」"
+        CALL ADD_RAND_MESSAGE, @"「好，撑住了！」"
+	ENDSELECT
+
+	;通常攻击の属性による追加口上
+	SELECTCASE TFLAG:89
+	; 鞭
+	CASE 0
+        CALL ADD_RAND_MESSAGE, @"「嗯叽……」"
+        CALL ADD_RAND_MESSAGE, @"「嘻……」"
+	;吸收
+	CASE 1
+        CALL ADD_RAND_MESSAGE, @"「被、被吸了……」"
+        CALL ADD_RAND_MESSAGE, @"「不、不会吧……在做什么呀……」"
+	;毒
+	CASE 2
+        CALL ADD_RAND_MESSAGE, @"「什么……毒……？」"
+        CALL ADD_RAND_MESSAGE, @"「难道……是毒……！？」"
+	;関節技
+	CASE 3
+        CALL ADD_RAND_MESSAGE, @"「等、等、要断了要断了」"
+        CALL ADD_RAND_MESSAGE, @"「好、好痛！　很痛呀！」"
+	;首絞め
+	CASE 4
+        CALL ADD_RAND_MESSAGE, @"「呼……吸……」"
+        CALL ADD_RAND_MESSAGE, @"「好、好难受……」"
+	;電撃
+	CASE 5
+        CALL ADD_RAND_MESSAGE, @"「酥酥麻麻的……」"
+        CALL ADD_RAND_MESSAGE, @"「不会留下痕迹吧……？」"
+	;打撃
+	CASE 6
+        CALL ADD_RAND_MESSAGE, @"「咳哈……」"
+        CALL ADD_RAND_MESSAGE, @"「好……痛……」"
+	;斬撃
+	CASE 7
+        CALL ADD_RAND_MESSAGE, @"「呜呜……血……」"
+        CALL ADD_RAND_MESSAGE, @"「等一下……这也太过分了……」"
+	;疲労
+	CASE 8
+        CALL ADD_RAND_MESSAGE, @"「好恶心……」"
+        CALL ADD_RAND_MESSAGE, @"「呜呜……」"
+	ENDSELECT
+
+
+
+	; ダメージ計算後 残HPによる追加口上
+	SELECTCASE (BASE:0 - ARG:2)
+	; 75%以上
+	CASE IS >= (MAXBASE:0 / 4 * 3)
+        CALL ADD_RAND_MESSAGE, @"「那种攻击没用的」"
+        CALL ADD_RAND_MESSAGE, @"「咦？　就这点程度？」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「那是什么攻击？　有认真吗？」"
+            CALL ADD_RAND_MESSAGE, @"「就像被蚊子叮了一下的伤害呢」"
+		ENDSELECT
+
+	; 50%以上
+	CASE IS >= (MAXBASE:0 / 4 * 2)
+
+	; 25%以上
+	CASE IS >= (MAXBASE:0 / 4 * 1)
+
+	; それ未満
+	CASEELSE
+        CALL ADD_RAND_MESSAGE, @"「咕……　啊……」"
+        CALL ADD_RAND_MESSAGE, @"「咳……哈……」"
+        CALL ADD_RAND_MESSAGE, @"「已经……　住手吧……」"
+	ENDSELECT
+RETURN 1
+
+
+
+
+;以下特定の攻击に対応する専用口上
+
+
+
+
+; ////////////////////////////
+; / ARG:0   12    敵の通常攻击(命中)
+; / ARG:1   40    コマンドID 幻惑の光
+; / ARG:2         HPダメージ
+; / ARG:3         CPダメージ
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_12_40(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+
+
+	; important属性付与
+	CALL SET_IMPORTANT_FLAG
+
+    CALL ADD_RAND_MESSAGE, @"（为什么——！？　视线无法移开——！？）"
+    CALL ADD_RAND_MESSAGE, @"（不能看……！　得闭上眼睛……！）"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   12    敵の通常攻击(命中)
+; / ARG:1  167    コマンドID 凝胶射手 通常
+; / ARG:2         HPダメージ
+; / ARG:3         CPダメージ
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_12_167(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+
+
+
+
+	; 丧失中
+	SIF CFLAG:29
+		RETURN 0
+
+    CALL ADD_RAND_MESSAGE, @"「弹幕太多了！　躲不开！」"
+    CALL ADD_RAND_MESSAGE, @"「等、等、等……一下这也太勉强了！」"
+RETURN 1
+
+
+
+
+
+
+

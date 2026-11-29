@@ -1,0 +1,69 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 48 ターン終了時自慰発生
+; ------------------------------------------------------------------------------
+
+; 詳細な描写は実際に自慰を行う側で
+; ここではフレーバー程度の文を追加する
+@KOJO_27_0_SYSTEM_MESSAGE_48(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 連続自慰フラグONの場合、このターン2度目以降のオナニー
+	IF GETBIT(CFLAG:900, 3)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈ぁ……♥　下次的自慰，要在哪里舒服起来呢……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿♥　诶嘿嘿ぇ……♥　连续自慰，最ー棒了ぉぉ♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊……♥　哈啊啊ぁ……♥♥　兴奋，停不下来了哟ぉ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊啊啊ぁぁ♥　再来一次♥　再来一次自慰ぅ……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（再来一次，就一次的话……♥　绝对会平静下来的……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「只顾着自慰的话……♥　会变笨的、绝对会变笨的ぅぅ……♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊啊…………　再来一次……　就再来一次…………」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明刚做、过……！　完全不够ぃ……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（快点……！　不快点让兴奋平静下来的话ぉ……！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（痒痒的……！　还在痒痒的ぅ……！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（人家的脑袋，变笨了！　想做自慰！　还想做自慰！）\n"
+		ENDSELECT
+
+	; このターン既に絶頂している
+	ELSEIF CFLAG:35
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊啊……♥　人家变成自慰狂了ぅ……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「更多ぉ……♥　更多想要高潮哟ぉ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「舒服的感觉，不够哟ぉ♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊ぁぁ……♥　想做、还想做自慰哟ぉ……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不行……　才刚刚高潮过……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（为什么还在发疼呢……　明明才刚刚高潮过……的）\n"
+		ENDSELECT
+
+	; 通常のオナニー
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊ん♥　忍不住了♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜……　好丢脸、好丢脸！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（在战斗中，竟然会主动做这种事）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜……　身体、太疼了…………）\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

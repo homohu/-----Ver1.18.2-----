@@ -1,0 +1,62 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 517 媚药炸弹
+; ------------------------------------------------------------------------------
+
+; □ 0 炸弹発動
+@KOJO_27_0_SYSTEM_MESSAGE_517_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥　诶♥　啊啊啊啊啊……啊♥♥♥」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「……！？　……♥　……♥♥　……♥♥♥」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「哦！？　嘻……！？　嗯咿咿咿咿………！？　嘻咿咿咿咿♥♥」\n"
+
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d全身喷出异常大量汗水的%CALLNAME:TARGET%，连继续站立都做不到当场瘫倒在地…\d"
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d从身体深处被暴露在令人发疯的性感中，%CALLNAME:TARGET%的身体开始自行绝顶！\d"
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d被急剧感觉侵袭的%CALLNAME:TARGET%的身体大幅痉挛，快感开始灼烧大脑！\d"
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%伸出舌头，说着意义不明的话语喷溅着唾液！\d"
+
+	; 最後の一文で改行制御する為、行頭に改行を用意する(もしくはWAIT)
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\n「有什么♥　有什么厉害的东西来了…啊♥♥\n　要发疯了♥♥　要高潮发狂了啊啊♥♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\n（什么！？　我的身体，发生了什么！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\n（不要啊♥　这是什么啊啊♥♥　脑袋里面一直在高潮啊啊啊♥♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 1 発動終了
+@KOJO_27_0_SYSTEM_MESSAGE_517_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 発動終了口上呼び出し前に发情状态のバッドステータスが付与されるので、ここでは发情以上の口上しか呼び出されない
+	; 普通、強気口上の表記は不要
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊……啊♥　哈啊…啊♥　哈啊…啊♥♥」\n\d%CALLNAME:TARGET%从全身喷出汗水，流着口水和爱液呆立不动…\d\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_27_0_MIND_SET()
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「还…♥　脑袋里面还在闪烁…啊，好像一直在高潮…一样♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「突然…啊♥　什么…东西…哦♥\n　呜啊啊♥　还…啊，好热哦…♥♥　好热哦…啊♥♥」\n"
+	ENDSELECT
+RETURN 1

@@ -1,0 +1,62 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0318 生物工厂 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_318(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 全裸時は地の文が変化する為、合わせる形で口上も変化
+	; 全裸時
+	IF BASE:CP <= 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被揉着♥ 被捏着♥ 被拉着、被舔着♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「太多了……♥ 从舒服的感觉中、逃不掉♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（嘻——♥ 舒服的感觉聚集到胸部♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯咿——♥ 嗯嘻——♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（哦哦哦哦！？ 胸部、要融化了！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要缠上来！ 不要揉来揉去！ 呜啊、前端也！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊啊！ 这么乱来的责罚方式……！」\n"
+		ENDSELECT
+
+	; 着衣時
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥ 疼痛和舒服极限边缘的感觉♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这么粗暴、为什么……！？）\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

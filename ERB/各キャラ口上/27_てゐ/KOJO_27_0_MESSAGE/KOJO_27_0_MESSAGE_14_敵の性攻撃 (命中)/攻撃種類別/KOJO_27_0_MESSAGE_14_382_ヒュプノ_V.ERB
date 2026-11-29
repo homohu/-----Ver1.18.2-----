@@ -1,0 +1,55 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0382 催眠兽 V
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_382(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠设置によって変化
+	SELECTCASE FLAG:526
+
+	; 拘束・肉体操作系
+	CASE 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（声音出不来♥ 现在的我变成了性处理用的人偶♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀……♥ 我的腰、自己在动♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要……！？ 腰自己在、动……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「身体自由的话…… 给我记住！」\n"
+		ENDSELECT
+
+	; 发情・感情操作系
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（小穴被挖弄的话♥ 全部、都变得无所谓了♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小兔子的♥ 小穴、怎么样♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊♥ 那样做的话……、小穴…会开心的……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥ 进来…了♥♥ 我、被侵犯了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（小穴、被挖弄挖弄…… 好舒服啊……）\n"
+		ENDSELECT
+
+	; 無意識・認識操作系
+	CASE 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「性交宠物的……小穴…… 怎么样……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（对了…… 我是雌兔子…… 必须多多交尾……）\n"
+		ENDSELECT
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

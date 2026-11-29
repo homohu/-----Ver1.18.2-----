@@ -1,0 +1,625 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 16 敵の寄生攻击 (命中)
+; ------------------------------------------------------------------------------
+
+; □ 追加地の文(前)
+@KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIMS PARTS
+
+	; 防御部位名称 保持
+	SELECTCASE CFLAG:50
+	CASE 50
+		PARTS = 尻
+	CASE 51
+		PARTS = 胸
+	CASE 52
+		PARTS = \@GET_PENIS(TARGET) ? 阴茎 # 阴核\@
+	CASE 53
+		PARTS = 膣
+	ENDSELECT
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; メイン性属性によって分岐
+	; 妊娠攻击が発生するのはVのみ
+	SELECTCASE TFLAG:63
+	; A
+	CASE 0
+		; 行動コマンドによって分岐
+		SELECTCASE CFLAG:50
+		; 防御 or 尻を守る
+		CASE 1, 50
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d无视拼命护身的%CALLNAME:TARGET%，%ARGS:1%蹂躏着后穴…\d\n"
+
+		; 見当違いの所を防御
+		CASE 51, 52, 53
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那边不行…！！」\n"
+			ENDSELECT
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d斜眼望着守护%PARTS%的%CALLNAME:TARGET%，%ARGS:1%蹂躏着毫无防备的后穴…\d\n"
+		ENDSELECT
+
+	; B
+	CASE 1
+		; 行動コマンドによって分岐
+		SELECTCASE CFLAG:50
+		; 防御 or 胸を守る
+		CASE 1, 51
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d无视拼命护身的%CALLNAME:TARGET%，%ARGS:1%蹂躏着胸部…\d\n"
+
+		; 見当違いの所を防御
+		CASE 50, 52, 53
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那边不行…！！」\n"
+			ENDSELECT
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d斜眼望着守护%PARTS%的%CALLNAME:TARGET%，%ARGS:1%蹂躏着毫无防备的胸部…\d\n"
+		ENDSELECT
+
+	; C
+	CASE 2
+		; C寄生は阴茎所持時のみ発生するが
+		; 将来的にクリ寄生とか出てくる可能性は残っているので一応両対応とする
+
+		; 行動コマンドによって分岐
+		SELECTCASE CFLAG:50
+		; 防御 or クリ・阴茎を守る
+		CASE 1, 52
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d无视拼命护身的%CALLNAME:TARGET%，%ARGS:1%蹂躏着\@GET_PENIS(TARGET) ? 阴茎 # 阴核\@…\d\n"
+
+		; 見当違いの所を防御
+		CASE 50, 51, 53
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那边不行…！！」\n"
+			ENDSELECT
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d斜眼望着守护%PARTS%的%CALLNAME:TARGET%，%ARGS:1%蹂躏着毫无防备的\@GET_PENIS(TARGET) ? 阴茎 # 阴核\@…\d\n"
+		ENDSELECT
+
+	; V
+	CASE 3
+		; 行動コマンドによって分岐
+		SELECTCASE CFLAG:50
+		; 防御 or 性交を防ぐ
+		CASE 1, 53
+			; 寄生攻击
+			IF ARG:2 == 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d无视拼命护身的%CALLNAME:TARGET%，%ARGS:1%蹂躏着膣内…\d\n"
+			; 妊娠攻击
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d无视拼命护身的%CALLNAME:TARGET%，%ARGS:1%反复在膣内射精…\d\n"
+			ENDIF
+
+		; 見当違いの所を防御
+		CASE 50, 51, 52
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那边不行…！！」\n"
+			ENDSELECT
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+			; 寄生攻击
+			IF ARG:2 == 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d斜眼望着守护%PARTS%的%CALLNAME:TARGET%，%ARGS:1%蹂躏着毫无防备的膣…\d\n"
+			; 妊娠攻击
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d斜眼望着守护%PARTS%的%CALLNAME:TARGET%，%ARGS:1%持续对毫无防备的膣射精…\d\n"
+			ENDIF
+		ENDSELECT
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+RETURN 1
+
+; □ 汎用口上
+; ◆ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_16(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; ARG分岐が出来ないので汎用口上から分岐口上を呼び出す
+	; 寄生攻击
+	IF !ARG:2
+		CALL KOJO_27_0_SYSTEM_MESSAGE_16_NORMAL_PARASITE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 妊娠攻击
+	ELSE
+		CALL KOJO_27_0_SYSTEM_MESSAGE_16_NORMAL_PREGNANCY(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠
+	IF CFLAG:25
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘶——…… 嘶——……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯…… 哈啊……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊…… 啊呜…嗯……。」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 追加地の文
+		; 寄生
+		IF !ARG:2
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d尽管膣内被注入了异物，%CALLNAME:TARGET%依然沉沉地睡着…\d\n"
+		; 妊娠
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d尽管被执拗地膣内射精，%CALLNAME:TARGET%依然沉沉地睡着…\d\n"
+		ENDIF
+		RETURN 1
+	ENDIF
+
+	; 丧失
+	IF CFLAG:29
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好温暖……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯……咕…呜呜……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊…！ 呜呜…呜！」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 放弃た
+	IF TFLAG:16 == 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我呀…… 要生下这种家伙的宝宝呢……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿♥ 肚子里呀，满满的呢♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈…♥ 我的肚子，原来是这样用的呀……♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「怪物的孩子……什么的…… 不要呀……」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小鸡鸡……哦 插到最深处…… 让、让我……插进去……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「里面…… 好多……」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊呜呜♥ 好厉害……♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「肚子里呀 被弄得满满当当的……♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（咕嘟咕嘟地…… 深处被注入了好多……♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我的里面呀……太小了 要溢出来了哟……♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「咿咿……呜！ 骗人……哦呜！？ 里面……呜！？ 不要呀♥ 不要啊啊♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「你、你在做什么……！？ 放开我！！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是的，放开我！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这个黏糊糊的东西，难道……！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜，最差劲了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呀啊啊！ 好恶心！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜……骗人！？ 有什么……出来了！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「已经原谅我吧！ 会坏掉的！ 要坏掉了哟！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好热……呜！ 肚子里…… 好热呀……！！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 汎用口上
+; ◆ 寄生口上
+@KOJO_27_0_SYSTEM_MESSAGE_16_NORMAL_PARASITE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃時
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要是可爱的宝宝的话…… 就好了呢……」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 寄生時はV攻击とは限らないので注意
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「产卵什么的倒无所谓，再让我舒服一点嘛」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呀啊啊！？ 有什么、有什么出来了！？ 拔出来！ 拔出来啊啊啊！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在我的肚子里做什么呀！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在里面！？ 在里面有什么出来了！！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 汎用口上
+; ◆ 妊娠口上
+@KOJO_27_0_SYSTEM_MESSAGE_16_NORMAL_PREGNANCY(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃時
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「……我的小穴是…… 精液厕所……所以…… 多多地膣内射精……的话…… 我会很开心的……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「能怀上触手大人的孩子…… 我是幸福的人呢……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用我的雌穴…… 多多地…… 处理性欲吧……」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呀嗯♥ 小穴呀，变得滑溜溜的了♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「更多♥ 更多地侵犯我的子宫呀♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被射了这么多呀，会怀上宝宝的哟♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「看呀♥ 我会咕嘟咕嘟地喝下去的♥ 就这样射在里面吧♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好棒哦♥ 更多……一边射精，一边搅得乱七八糟……♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不要呀……呜…… 被撑开了…… 出来了呜！？ 被射精了呜！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「子……宫……都……到了…… 脑袋……里面……一片……空白……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不行呀…… 明明不行的……！ 被射在里面…… 却变得……舒服了……！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「里面……呀…… 不要磨…… 呀……♪ 哈啊……呀……♪ 呜啊……♪ 不要射……呀……♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「自……己…… 腰在……动……呜♪ 停下来……♪ 停下来呀……♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「射精不要呀♥ 射精不要啊啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……呜♥ 不要♥ 不要啊啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在出来着……呜…… 一边射精……一边……噗嗤噗嗤……做着……呜……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要……呜…… 明明不想……造孩子的……呜……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要射了呜，不要再射了呀…… 我、要变得奇怪了呀……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被射在里面，我的身体……在喜悦着…… 为什么会变成这样呀……）\n"
+		; 妊娠していない(寄生含む)なら追加口上
+		IF !(CFLAG:22 || CFLAG:36)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不……呜♥ 不行……呜♥ 怀孕、会怀孕的呜♥」\n"
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d每次被膣内射精，发情至极的%CALLNAME:TARGET%的声音都变得甜美荡漾…\d\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d每次精液被注入子宫，雌性的本能都在侵蚀着%CALLNAME:TARGET%的思考…\d\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d发情的%CALLNAME:TARGET%的身体擅自追求快乐，将子宫口抵在吐出精液的男性器上…\d\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d每次精液被注入子宫，%CALLNAME:TARGET%的口中都漏出淫荡的娇声…\d\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%的下半身败给了动物的本能，牢牢含住注入精液的男性器…\d\n"
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在里面……一跳一跳的…… 在射精…… 被射精了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「膣内！？ 膣内不行呀！ 拔出来！ 拔出来啊啊！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好厉害……精液的量……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「骗人的吧！？ 这么浓的……在我的里面……！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜咕……呜…… 太多了，这个笨蛋触手！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……呀…… 已经……不要再射了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要…… 怀孕……不要呀……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「已经…… 不要再……射在膣内了……」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 真の处女なら追加口上
+	IF TALENT:0 == 1
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（明明是处女♥ 我还是处女呀♥ 被射精后肚子深处，好疼……呜♥♥）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「住手……哦呜！ 不要射精……呀！ 保持处女的话，会怀上宝宝的吧……呜！！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这家伙，想让我怀孕……！？ 保持处女，却要被当妈妈……呜！？）\n"
+		ENDSELECT
+	ENDIF
+
+	; 経産婦ならちょこっと追加
+	IF EXP:22 > 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽说兔子是多产的象征，但也不是喜欢才怀孕的吧？\n　但我是喜欢才怀孕的♥ 所以看呀，更多地射在里面吧♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥ 又要♥ 又要怀孕了呜♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊啊！！ 不要怀孕啊啊！！ 已经不想再生了呀！！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 宠物関連 追加口上
+	; 宠物に身体を捧げている
+	IF TEMP_FLAG:1
+		; 宠物系素質所持時
+		IF TALENT:140
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊……♥ 主人的精液，渗透进来了……♥♥」\n"
+		ENDIF
+
+		; [宠物]所持時
+		IF TALENT:140 == 1
+
+		; [花嫁]所持時
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「怀上夫君的孩子，是妻子的职责呢♥♥」\n"
+
+		; [奴隶化]所持時
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果是主人的精液，随时都欢迎哟♥♥」\n"
+		ENDIF
+
+	; 宠物以外に身体を弄られている
+	ELSE
+		; 宠物系素質所持時
+		IF TALENT:140
+            CALL KOJO_27_0_ADD_MESSAGE , @"「能和我交配的只有主人而已……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要…… %PETNAME%大人以外的精液，在我的里面……」\n"
+		ENDIF
+
+		; [宠物]所持時
+		IF TALENT:140 == 1
+
+		; [花嫁]所持時
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我已经结婚了……呀…… 能射在里面的，只有夫君哟……」\n"
+
+		; [奴隶化]所持時
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要射在我里面的话，先取得主人的许可呀……」\n"
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+
+	; 精液量100%以上なら追加口上
+	IF (CFLAG:60 + CFLAG:401) >= 100
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「宝宝的房间♥ 变成精液袋了♥」\n"
+			; 妊娠中(寄生含む)なら追加口上
+			IF CFLAG:22 || CFLAG:36
+                CALL KOJO_27_0_ADD_MESSAGE , @"「已经有宝宝了♥ 却被一直弄成怀孕状态♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那样做的话♥ 肚子里的孩子会变成精液中毒的哟♥♥」\n"
+			ENDIF
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（子宫♥ 精液浸泡♥ 擅自兴奋起来了哟♥♥）\n"
+			; 妊娠していない(寄生含む)なら追加口上
+			IF !(CFLAG:22 || CFLAG:36)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「怀孕♥ 这样绝对会怀孕的哟♥♥」\n"
+			ENDIF
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d超过极限的膣内射精让理性崩溃，%CALLNAME:TARGET%沉醉在被播种的雌性的幸福中…\d\n"
+
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「肚子鼓鼓的…… 难、受……恶……心……」\n"
+			; 妊娠していない(寄生含む)なら追加口上
+			IF !(CFLAG:22 || CFLAG:36)
+                CALL KOJO_27_0_ADD_MESSAGE , @"（可恶……！ 不管怎样都想让我怀孕啊……！）\n"
+			ENDIF
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d超过容许量的膣内射精，%CALLNAME:TARGET%用屈辱的表情瞪着不雅地膨胀的腹部…\d\n"
+
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要射到什么时候呀！ 都溢出来了看不见吗！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经装不下了……呀…… 不要……射了……呜……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已……呜……射……精……不要……呀……破……！裂……要裂开了……呜……」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d超过容许量的膣内射精，%CALLNAME:TARGET%用绝望的表情望着不雅地膨胀的腹部…\d\n"
+
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+
+; □ 攻击種類別
+; ◆ 0837 幻影怪 特殊妊娠
+@KOJO_27_0_SYSTEM_MESSAGE_16_837(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 攻击角色自分の娘
+	; 現在攻击を行っている敵を把握する為の情報はないので敵の名前で判別する
+	; "CALLNAME:TARGET + の娘" なら自分の娘として扱う
+	; 他のキャラに同名の名前を付けられると判別が不可能になるけれど、そうそう無い可能性なので考えない
+	IF ARGS:1 == CALLNAME:TARGET + "の娘"
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「妈妈的小穴很舒服吧♥ 喜欢就尽情射吧♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被自己的……孩子……播种了♥♥」\n"
+		CASEELSE
+		ENDSELECT
+
+	; 攻击角色自分以外の娘
+	ELSE
+	ENDIF
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0838 幻影怪 特殊妊娠 低威力大量射精
+@KOJO_27_0_SYSTEM_MESSAGE_16_838(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 攻击角色自分の娘
+	; 現在攻击を行っている敵を把握する為の情報はないので敵の名前で判別する
+	; "CALLNAME:TARGET + の娘" なら自分の娘として扱う
+	; 他のキャラに同名の名前を付けられると判別が不可能になるけれど、そうそう無い可能性なので考えない
+	IF ARGS:1 == CALLNAME:TARGET + "の娘"
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那……样……、装不下的哟……哦♥♥ 妈妈的小穴……要坏掉了……呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被射了……这么多……呜♥ 用自己的孩子……♥ 要变成妈妈了……♥♥」\n"
+		CASEELSE
+		ENDSELECT
+
+	; 攻击角色自分以外の娘
+	ELSE
+	ENDIF
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0842 送子鸟 妊娠
+@KOJO_27_0_SYSTEM_MESSAGE_16_842(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♪ 这个……精液……呜♪ 渗透进来了呜♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「明明是鸟却像植物一样交配呢♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜、骗人的吧！？ 这雾，是那家伙的精液！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不要啊啊！？ 这雾，渗透进来了……呜！？）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种的，要怎么避开嘛……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「总觉得有种讨厌的感觉……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0855 男傀儡 妊娠
+@KOJO_27_0_SYSTEM_MESSAGE_16_855(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（喜欢小鸡鸡♥ 喜欢小鸡鸡♥ 喜欢小鸡鸡♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥哦♥哦♥ 这精液♥ 脑浆，都要融化了呜♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这精液不要啊啊♥ 变得舒服了呜♥ 明明讨厌却变得舒服了呜♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜、骗人！？ 还要出来吗！？）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「肚、肚子……呜！ 要破了呜！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「射太多了！ 射太多了哟！！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0856 男傀儡 三段妊娠
+@KOJO_27_0_SYSTEM_MESSAGE_16_856(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 敵の寄生攻击(命中) 0855 男傀儡 妊娠 におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_16_855(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0859 黑毛猪 高威力三段妊娠
+@KOJO_27_0_SYSTEM_MESSAGE_16_859(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_16_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「积攒的精液♥ 一口气到我的里面……呜♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜、骗人！？ 还要出来吗！？）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「射太多了！ 射太多了哟！！」\n"
+	ENDSELECT
+
+	; 宠物関連 追加口上
+	; 宠物に身体を捧げている
+	IF TEMP_FLAG:1
+		; 宠物系素質所持時
+		IF TALENT:140
+            CALL KOJO_27_0_ADD_MESSAGE , @"（猪和兔的认真交配♥ 主人的认真射精♥♥）\n"
+		ENDIF
+
+		; [宠物]所持時
+		IF TALENT:140 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我……呜♥ 是猪的宠物♥ 猪鸡鸡的宠物……呜♥♥」\n"
+
+		; [花嫁]所持時
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥啊♥啊♥……♥♥ 你……啊啊♥♥ 射精好厉害……呜♥♥\n　精液浸泡，脑袋都要融化了……♥♥♥ 更多……♥♥♥」\n"
+
+		; [奴隶化]所持時
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我……是……呜♥ 主人的精液袋……呜♥♥\n　直到主人满足为止，让小穴被使用……呜♥♥）\n"
+		ENDIF
+
+	; 宠物以外に身体を弄られている
+	ELSE
+		; 宠物系素質所持時
+		IF TALENT:140
+            CALL KOJO_27_0_ADD_MESSAGE , @"「主人……呜！ %PETNAME%大人啊啊！\n　救命！ 猪的精液，在我的里面……！？」\n"
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+RETURN 1

@@ -1,0 +1,215 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 135 探索開始
+; ------------------------------------------------------------------------------
+
+; □ ROOT
+@KOJO_27_0_SYSTEM_MESSAGE_135(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM FUNCTION_COUNT
+
+	; 丧失中なら何も喋らずに返回
+	SIF CFLAG:29
+		RETURN 0
+
+	; 探索開始口上を一括で読み込み
+	VARSET FUNCTION_COUNT
+	WHILE (1)
+		CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_135_SEARCH_{FUNCTION_COUNT}")
+		IF RESULT:1
+			FUNCTION_COUNT++
+			CALL KOJO_27_0_FIX_MESSAGE
+		ELSE
+			; 呼び出し先関数無し、全部の信息は読み込んだ
+			BREAK
+		ENDIF
+
+		; 読み込み中に優先口上があったら抜ける
+		SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+			RETURN 1
+	WEND
+RETURN 1
+
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_135_SEARCH_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「看起来什么都没有的地方才有陷阱♪ 色色的那种♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有没有能让脑袋变得幸福的东西呢～♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有没有好东西掉下来呢♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「如果能靠我的力量得到点好东西……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「希望不会被突然袭击……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「应、应该没有陷阱吧……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「就算发现了什么，掉在这种地方的东西安全吗……？」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「靠我的幸运之力，应该能找到什么好东西！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有用的东西，大抵都能在附近找到」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种奇怪的地方，东西掉得特别多呢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有没有派得上用场的东西呢——」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「寻宝我很擅长哦」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「比起宝藏，能找到出口就好了」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有没有胡萝卜掉下来呢，退而求其次胡萝卜田也行」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有没有——什么东西掉下来呢——」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 房间の污染度
+@KOJO_27_0_SYSTEM_MESSAGE_135_SEARCH_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 清浄
+	IF FLAG:(50 + FLAG:5) < 10
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个房间特别干净，说不定有驱邪的道具」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「干净的房间虽好，但这种地方大抵都被搜刮干净了～」\n"
+		ENDSELECT
+
+	; 通常
+	ELSEIF FLAG:(50 + FLAG:5) < 40
+
+
+	; 軽度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 70
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「适度脏乱的地方，最适合藏东西了」\n"
+		ENDSELECT
+
+	; 中度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 100
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这么脏的话，陷阱什么的也分不清了～」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「与其说是探索，更像是捡破烂的心情 从垃圾里找能用的东西」\n"
+		ENDSELECT
+
+	; 重度污染
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊……♥ 这个房间，好浓的雄性气味……♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要是掉着怪物的蛋什么的就讨厌了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜恶…… 确实感觉埋着什么，但太脏了不想碰……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 道具系
+@KOJO_27_0_SYSTEM_MESSAGE_135_SEARCH_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+#DIM WEAPON_COUNT
+
+	; 武器系道具ストックなし + 装備なし
+	VARSET WEAPON_COUNT
+	FOR LCOUNT, 1, 20
+		WEAPON_COUNT += ITEM:LCOUNT
+	NEXT
+	IF WEAPON_COUNT == 0 && !INRANGE(CFLAG:7, 1, 19) && !INRANGE(CFLAG:8, 1, 19)
+        CALL KOJO_27_0_ADD_MESSAGE , @"「至少掉点能当武器用的东西就好了」\n"
+
+		; ソロで行動中なら追加口上
+		IF GET_MEMBER_SUM() == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"「柔弱的兔子一只，手里连件武器都没有……确实够呛」\n"
+		ENDIF
+	ENDIF
+
+	; お札のストックなし + PTに灵梦は居ない
+	IF ITEM:6 == 0 && !(NO:1 == 1 || NO:(FLAG:10) == 1 || NO:(FLAG:11) == 1)
+        CALL KOJO_27_0_ADD_MESSAGE , @"「红白巫女拿着的符咒好像很有效 有没有掉在哪呢」\n"
+	ENDIF
+
+	; 媚药のストックなし + 队伍成员ーが媚药を装備していない
+	IF ITEM:39 == 0 && !(CFLAG:1:7 == 39 || CFLAG:1:8 == 39) && !(CFLAG:(FLAG:10):7 == 39 || CFLAG:(FLAG:10):8 == 39) && !(CFLAG:(FLAG:11):7 == 39 || CFLAG:(FLAG:11):8 == 39)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「毕竟是这种地方，应该掉着让人变色的药吧——♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「反正掉在这种地方的都是让人发情的药什么的……」\n"
+		ENDSELECT
+	ENDIF
+
+	; 服のストックなし + 绷带のストックなし + CP25%以下
+	IF ITEM:54 == 0 && ITEM:67 == 0 && BASE:3 <= (MAXBASE:3 / 4)
+        CALL KOJO_27_0_ADD_MESSAGE , @"「衣服！ 有没有衣服掉在哪！\n　总之现在需要衣服！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……，能遮身子的东西破布也行啊」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想要能正常穿的东西……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「破破烂烂的衣服虽然不冷，但也不是说这种话的地方，需要衣服」\n"
+	ENDIF
+
+	; 苏醒药のストックなし + PTの誰かが丧失
+	IF ITEM:58 == 0 && (CFLAG:1:29 || (FLAG:10 && CFLAG:(FLAG:10):29) || (FLAG:11 && CFLAG:(FLAG:11):29))
+        CALL KOJO_27_0_ADD_MESSAGE , @"「苏醒药在永远亭明明到处都是\n　偏偏需要的时候找不到……」\n"
+	ENDIF
+
+	; 大人的玩具のストックなし
+	IF ITEM:60 == 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要是掉着成人玩具就好了♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（得自己想办法……所以……\n　色色的玩具…… 有没有，掉在哪……）\n"
+		CASEELSE
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 队伍人数
+@KOJO_27_0_SYSTEM_MESSAGE_135_SEARCH_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; ソロで行動中
+	IF GET_MEMBER_SUM() == 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「反正没人看，有色色的道具掉下来的话就能随便用了♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果有同伴，先让他舒服了再让他找东西」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「寻宝还是人多效率高」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没有同伴，至少有点好道具」\n"
+		ENDSELECT
+
+	; 複数人数で行動中
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「找东西的时候人多效率高呢～」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「人多到处跑效率高，但危险也增加呢～」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 同室に敵
+@KOJO_27_0_SYSTEM_MESSAGE_135_SEARCH_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+#DIM ENEMY_COUNT
+
+	; 同室に敵がいるかチェック
+	VARSET ENEMY_COUNT
+	FOR LCOUNT, 0, FLAG:1
+		SIF FLAG:5 == DA:LCOUNT:4 && (DA:LCOUNT:0 != 18 || DA:LCOUNT:45 == 1)
+			ENEMY_COUNT++
+	NEXT
+
+	; 同室に敵は居ない
+	SIF ENEMY_COUNT == 0
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（附近有危险的敌人，色色的兔子毫无防备地找东西♪ 怎么看都是在引诱♪）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（附近有敌人，露出破绽的话可能被袭击♥）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（找东西的时候，从后面被袭击……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（找东西的时候不要被附近的敌人发现……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（找东西的话，想在更安全的地方）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不让附近的敌人发现……）\n"
+	ENDSELECT
+RETURN 1
+

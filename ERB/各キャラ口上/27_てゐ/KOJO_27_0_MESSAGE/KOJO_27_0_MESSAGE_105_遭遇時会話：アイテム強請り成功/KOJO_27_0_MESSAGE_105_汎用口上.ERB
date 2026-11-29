@@ -1,0 +1,40 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 105 遭遇時会話：道具強請り成功 - 汎用口上
+; ------------------------------------------------------------------------------
+
+; □ 0 通常交渉
+@KOJO_27_0_SYSTEM_MESSAGE_105_X_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊、谢谢……　真的帮大忙了……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「谢谢啦，帮大忙了」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（说说看嘛，没想到真的能拿到）\n"
+	ENDSELECT
+
+	; 非睡眠 & 非发情 & 非丧失 & 裸 の条件が揃うと地の文が変化する
+	; 対応追加口上
+	IF !CFLAG:25 && !CFLAG:28 && !CFLAG:29 && BASE:CP <= 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（视、视线让人在意……）\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 1 丧失キャラから強奪
+@KOJO_27_0_SYSTEM_MESSAGE_105_X_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「下次见面的时候，我会用舒服的事来报答你哦♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这种状态派不上用场吧……　那样的话……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「对不起……　我现在没有余力……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「稍微借一下哦」\n"
+	ENDSELECT
+RETURN 1

@@ -1,0 +1,143 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 1 汎用口上 部位別 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_120_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「胸部，高潮了……　不要……，嘴巴自己……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呜……　胸部，高潮了……　高潮了……」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来了……　胸部……舒服的东西……来了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯……　胸……部……　高潮了……」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯……♥　高潮了……♥♥　胸部高潮了……♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「胸……部……♥　谢谢……让我……高潮……♥♥」\n"
+			ENDSELECT
+
+			; 乳首勃起時 追加口上
+			IF GET_ERECTION_STATE_B(TARGET)
+				SELECTCASE CFLAG:43
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「勃起乳头……高潮了……　呜啊啊！不要看！不要看！！」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「胸部……高潮了……　勃起乳头……变得硬邦邦的……」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「胸部……高潮了……♥　勃起乳头高潮的样子……请看着……♥♥」\n"
+				ENDSELECT
+			ENDIF
+
+			; 追加地の文
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d催眠状态的%CALLNAME:TARGET%，被强制报告了高潮\d\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d催眠状态的%CALLNAME:TARGET%，红着脸事务性地报告了高潮\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d催眠状态的%CALLNAME:TARGET%，突出着痉挛的乳房报告了高潮\d\n"
+			ENDSELECT
+
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「停不下♥　胸部抽搐着，停不下♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「胸部♥　胸部要变笨了♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊嘿……♥　嘻……♥　胸部高潮……喜欢……♥♥」\n"
+
+		; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+		IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的脑子♥　被胸部高潮变得只能感受幸福了♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥　哦哦♥　胸部高潮，脑子要融化了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦哦嘿♥♥　改造胸部高潮最棒了♥♥」\n"
+		ENDIF
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要！？　为什么，为什么用胸部！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「胸部，要坏了……啊……」\n"
+
+		; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+		IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦嘿嘿♥♥　胸部高潮，不行♥♥　哦……哦哦……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「停下！　胸部舒服的感觉停下！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种高潮方式好奇怪♥　不要……♥　胸部，坏掉了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻……好！？　这样的胸部，不要！！」\n"
+		ENDIF
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 連続絶頂時 追加口上
+	IF GETBIT(ARG:3, 2)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈……♥　更多，挤压胸部……♥\n　乳头……在，抽搐着，好舒服……的……♥」\n"
+
+			; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+			IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「更多♥　更多做♥♥　想用变态胸部高潮个够……♥♥」\n"
+			ENDIF
+
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d为了稍微延长快感，%CALLNAME:TARGET%在刚刚高潮的乳头处揉搓着…\d\n"
+
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「高潮中的胸部♥　又要高潮了♥♥　要坏掉了♥♥」\n"
+			; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+			IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊！！　不行！！　又要用胸部飞起来了♥♥♥」\n"
+			ENDIF
+
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻……！　胸……部，被持续高潮着……！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……！　敏感的地方，被责备……！！」\n"
+
+			; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+			IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+                CALL KOJO_27_0_ADD_MESSAGE , @"（啊！！♥♥　胸部高潮太多要变笨了♥♥♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（胸部高潮停不下来♥♥　脑子要融化了♥♥♥）\n"
+			ENDIF
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 多重絶頂時 追加口上
+	IF ARG:3 && !GETBIT(ARG:3, 2)
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「其他也在高潮♥　连胸部也高潮了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸部♥　胸部也要高潮♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（其他也在高潮，连胸部也！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥　不要再让我舒服了♥　胸部……也♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行！　胸部也要高潮！　要高潮了！！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+RETURN 1

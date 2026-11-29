@@ -1,0 +1,55 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 12 敵の通常攻击 (命中) - 攻击種類別 0111 活藤蔓 通常
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_12_111(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時・丧失時・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時 状況によって地の文が変化
+	; 拘束中(非丸呑)
+	IF CFLAG:20 && CFLAG:21 == 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕呜… 简直像拷问呢……」\n"
+		ENDSELECT
+
+	; HP0又は全裸
+	ELSEIF BASE:0 <= 0 || BASE:3 <= 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要是留下淤青了你要怎么赔我……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再温柔一点啊… 兔子可不像杂草那么皮实……」\n"
+		ENDSELECT
+
+	; 其他状況
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明是植物却对女孩子的裸体感兴趣？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「住手啊！ 要破了啊！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

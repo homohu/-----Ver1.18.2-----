@@ -1,0 +1,85 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 500 精液ダメージ
+; ------------------------------------------------------------------------------
+
+; 精液中毒LV2以上で発生するのでLV2, LV3以上で分岐
+@KOJO_27_0_SYSTEM_MESSAGE_500(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	IF CFLAG:25
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯♥　啊♥　啊……呜呜ん♥　呜呜……ん♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%明明在睡觉，却像要把精液涂抹到整个子宫一样扭动着腰…\d\n"
+		RETURN 1
+	ENDIF
+
+	; 丧失中
+	IF CFLAG:29
+        CALL KOJO_27_0_ADD_MESSAGE , @"「小…穴…♥　小…♥　小穴……♥　融化了…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ひ…ぃ♥　哈ひ♥　哈ひい…ぃぃ♥♥」\n"
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 精液中毒LV2
+	IF ABL:14 == 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这么biuーbiuー地射出来ぇ…　人家的小穴，是要被当成触手小鸡鸡的厕所吗ぃ♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（被内射了…ぇ、小穴在高兴哟ぉ…♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好哟ぉ♥　就这样…、把小穴变成精液便所吧ぇぇ♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿♥　被当成小穴便所好幸福ぇ♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜啊啊ぁぁ……♥　为什么ぇ……♥　变得更想要了ぅ……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好狡猾哟ぉ…♥　用这种东西让人舒服起来太狡猾了ぉぉ♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（人家的子宫，被内射了高兴起来了ぅ♥　骗人♥　骗人的ぉぉ♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要…！？　人家、被内射了有感觉了…！？）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么会被这种东西有感觉！？　这怎么回事！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（什么嘛ぉ…　这种感觉ぅ…！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（明明不要！？　身体却在渴求！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好热哟ぉ…！？　肚子里面好热ぉぉ！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「里面ぁ！？　从里面传来酥酥麻麻的感觉ぁ！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「人家…　子宫…　被精液填得满满当当…　有感觉了…」\n"
+		ENDSELECT
+
+	; 精液中毒LV3以上
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（人家的小穴，已经完全变成精液便所了……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（被内射了…ぇ、小穴在高兴哟ぉ…♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好厉害ィィ♥　人家的子宫…被精液塞得满满的了ぁ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呐看得见吗？　人家的小穴ぉ、高兴得一抽一抽的呢ぉ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「射精ぇ♥　更多更多地射出来ぇ♥♥　人家的子宫…被精液涂满吧ぇぇ♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（内射♥　内射不行ぇぇ♥　绝对无法违抗精液ぁ……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个ぇ♥　这个好舒舒…♥　人家ぃ、被精液弄得舒服起来了ぅ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被这种东西有感觉的话就要输了…♥　明明很舒服却要输了哟ぉ…♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「内射♥　被内射了…、有感觉了ぅ…♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（明明应该讨厌的♥　人家的小穴，已经完全变成精液便所了……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不舒服♥　不舒服ぁ♥　不要再射了ぁぁぁ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊♥　不要再射了ぁ♥　笨蛋ぁぁ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「ひィ……♥　おぉ……♥　んおぉ……ぉぉ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕、太深了ィ！？　不要压过来ぇ！？　不要一边压着一边射精ぇぇ♥♥」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

@@ -1,0 +1,53 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0316 守护者 非接触(睨まれた)
+; ------------------------------------------------------------------------------
+
+; メイン性属性(TFLAG:63)はABCVランダム
+@KOJO_27_0_SYSTEM_MESSAGE_14_316(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没有被碰… 却… 好厉害… 好舒服…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「从身体里面… 舒服的感觉… 好奇怪…」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那、那样太狡猾了♥ 好好碰我让我舒服♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈…♥ 什么这个…♥ 肚子里发麻♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（…！？ 等等、只是被看了而已！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（没有被碰…却！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（那个眼神不要…！ 只是被看、就酥酥麻麻…的！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「深…处… 深处…发麻…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊… 不行… 不要看…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊！？ 好烫！？ 好烫——！？」\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

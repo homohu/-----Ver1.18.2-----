@@ -1,0 +1,232 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 23 敵の衣服攻击 (回避)
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_23(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 服:大破
+	IF BASE:CP <= 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「都已经裸体了还瞄准衣服？　唔～，在耍我吗？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经没有可脱的东西了吧！」\n"
+		ENDSELECT
+
+	; 服:新品
+	ELSEIF (BASE:CP * 100 / MAXBASE:CP) >= 100
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀好险！\n　……刚才瞄准的不是我，是我的衣服吧！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好不容易穿着像样的衣服，怎么能被撕破呢！」\n"
+		ENDSELECT
+
+	; 服:通常
+	ELSEIF (BASE:CP * 100 / MAXBASE:CP) > 66
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好险啊，在这种地方衣服也是很珍贵的」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有干劲的话别瞄准衣服瞄准本体啊～？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那种攻击，连伤都不会受哦」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要瞄准的话，好好瞄准啊」\n"
+		ENDSELECT
+
+	; 服:損傷
+	ELSEIF (BASE:CP * 100 / MAXBASE:CP) > 33
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不能再被撕破了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊～咧～！　……开玩笑的余裕，差不多没了呢」\n"
+		ENDSELECT
+
+	; 服:中破
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「瞄准这种破布，是真心想脱掉吗……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「住手啊！　本来就很想要像样的衣服了！\n　看看这衣服，衣服不如说是布！　……不…还是别看！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 攻击種類別
+; ◆ 0211 活藤蔓BV
+@KOJO_27_0_SYSTEM_MESSAGE_23_211(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時
+	IF CFLAG:25
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+		; CPの状态で地の文が変化
+		IF BASE:CP <= 0
+			IF ARG:2 == 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「明明是植物，却想要胸部什么的不是笨蛋吗!?」\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「你们植物把种子撒在地上就好！　别碰女孩子重要的地方！」\n"
+			ENDIF
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被树勾破衣服什么的，会很扫兴的别这样！」\n"
+		ENDIF
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0213 猩红藤蔓 BV
+@KOJO_27_0_SYSTEM_MESSAGE_23_213(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 0211 猩红藤蔓 BV におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_23_211(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 攻击種類別
+; ◆ 0228 史莱姆 全体AB
+@KOJO_27_0_SYSTEM_MESSAGE_23_228(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時
+	IF CFLAG:25
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「别扔奇怪的东西过来！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0237 幻影怪 RAND
+@KOJO_27_0_SYSTEM_MESSAGE_23_237(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時
+	IF CFLAG:25
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 文本表現 HARD以上で変化
+	IF FLAG:507 >= 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好险！　伤到皮肤怎么办！」\n"
+		ENDSELECT
+
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「比起脱掉，撕破这种强迫的方式更色情呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「以为从后面靠近就不会被发现？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「可惜，没那么容易被脱掉哦！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; 攻击種類別
+; ◆ 0255 水晶元素 RAND
+@KOJO_27_0_SYSTEM_MESSAGE_23_255(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時
+	IF CFLAG:25
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 地の文では光に包まれるだけで、衣服攻击とは判別出来ない
+	; 衣服攻击回避の口上では違和感があるので優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（看着就让人不安的光，但好像没什么特别坏的影响呢）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那光，有什么效果吗？」\n"
+	ENDSELECT
+RETURN 1

@@ -1,0 +1,127 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 151 捕食中描画
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_151(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM CSV_MAX_HP
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 残り生命力(最大HP)で分岐
+	CSVBASE 27,0
+	CSV_MAX_HP = RESULT
+	; 残り生命力66%以上
+	IF MAXBASE:0 > (CSV_MAX_HP / 100 * 66)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（开始被侵犯…… 过了、多久呢……♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的里面……雄性的气味…… 渗透进来了……♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要射多少次…… 才会满足呢……♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（一直被侵犯着♥ 这家伙的鸡鸡…… 被铭记着……♥）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我 在这里 会死吗……啊……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要做到什么程度才会满足！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（必须想办法、逃走……才行……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（必须忍耐…… 必须绷紧神经……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（………恶心……但是……舒服……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（渐渐…… 力气…… 流失……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我…… 被融化了……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（脑袋…… 无法运转…… 了……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（还、还要继续吗？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好温暖……）\n"
+		ENDSELECT
+
+	; 残り生命力33%以上
+	ELSEIF MAXBASE:0 > (CSV_MAX_HP / 100 * 33)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（除了舒服的感觉、几乎什么都不剩了♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ♥ 交尾、谢谢……您ﾞ♥ 性……交……♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要ﾞ高ﾞ潮ﾞ了ﾞ……♥ 又要ﾞ高ﾞ潮ﾞ了ﾞ……♥ 啊ﾞ——♥ 啊ﾞ——♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（弱小的雌兽…… 只是洞……呢♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不行……♥ 脑髓全部…… 只被♥ 变成舒服……了♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不要了……♥ 造孩子、不要……啊啊……♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「阴部……♥ 痒痒的……停不下来……♥ 停下……来……♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经……、不要再挖弄……了♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（救命…… 谁来…… 谁来……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（已经不要了…… 已经不要了…… 已经不要了……）\n"
+		ENDSELECT
+
+	; 残り生命力0%以上
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要、要去了、要去了！ 进来了！ 好烫的大量出来了！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「到极限了……小穴要变奇怪了！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻——！！ 嘻—— 嘻—— 嘻——！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊—— 嘻—— 嘻—— 嘻——♥ 嘻—— 嘻——♥\n　脑髓要变奇怪了——♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又要—— 高潮——♥ 啊啊啊啊——……♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「雌小鬼小穴已经—— 请原谅—— 要死了——♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻——！！——♥♥ ……！！！\n　又要——♥♥♥ 嘻—— 嘻——♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「脑袋要变奇怪了！ 嗯哦哦哦哦……到极限了——♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要——高潮——了——！！！\n　啊—— 嘻——♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻—— 嘻—— 又要——高潮——♥……！！\n　啊啊啊啊——♥♥♥ 嗯啊——♥……！！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小——穴——！ 想要小穴！ 啊啊啊啊♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ﾞ……♥ 嗯ﾞ咿……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ……♥♥ 哦ﾞ哦ﾞ～～♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（交尾♥ 交尾♥ 交尾♥ 交尾♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好舒服……♥ 好舒服……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「对不起……♥ 对不起……♥♥」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 敵種族別
+; ◆ 052 猎犬
+; ※KOJO_27_0_RAND_MESSAGE以外の表示命令は禁止
+@KOJO_27_0_SYSTEM_MESSAGE_151_52(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱", "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（我的小穴…… 要被狗鸡鸡征服了♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（和狗交尾♥ 和狗交尾好舒服♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（狗鸡鸡♥ 狗鸡鸡好舒服♥♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（我…明明是兔子…… 为什么被狗侵犯呢……）\n"
+	ENDSELECT
+RETURN 1

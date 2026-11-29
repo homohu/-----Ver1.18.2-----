@@ -1,0 +1,152 @@
+﻿;スキル名を返す
+;使用者IDが引き渡された場合
+;使用者のパラメータに対応してコマンド名が変化する場合がある
+;使用者IDを省略した場合は、標準指定のコマンド名を返す
+;ARG:0 スキルNO
+;ARG:1 使用者ID
+@SKILLNAME(ARG:0, ARG:1 = -1)
+#FUNCTIONS
+#DIM SKILL_NO
+#DIM CHARA_ID
+
+SKILL_NO = ARG:0 % 100
+
+IF ARG:1 > 0 && ARG:1 < CHARANUM
+	CHARA_ID = ARG:1
+ELSE
+	CHARA_ID = -1
+ENDIF
+
+SELECTCASE SKILL_NO
+	CASE -1
+		RETURNF " "
+	CASE 0
+		RETURNF "取消"
+	CASE 1
+		RETURNF "防御"
+	CASE 2
+		RETURNF "道具"
+	CASE 3
+		RETURNF "拉近距离"
+	CASE 4
+		RETURNF "恢复原状"
+	CASE 5
+		RETURNF "逃跑"
+	CASE 8
+		RETURNF "紧急净化"
+	CASE 10
+		RETURNF "弱弹幕"
+	CASE 11
+		RETURNF "中弹幕"
+	CASE 12
+		RETURNF "强弹幕"
+	CASE 13
+		RETURNF "蓄力攻击"
+	CASE 14
+		RETURNF "散射弹"
+	CASE 15
+		RETURNF "貫通弹"
+	CASE 19
+		RETURNF "灵击"
+	CASE 20
+		RETURNF "弱攻击"
+	CASE 21
+		RETURNF "中攻击"
+	CASE 22
+		RETURNF "强攻击"
+	CASE 23
+		RETURNF "节约攻击"
+	CASE 24
+		RETURNF "全弹发射"
+	CASE 25
+		RETURNF "集中射击"
+	CASE 30
+		RETURNF "弱攻击"
+	CASE 31
+		RETURNF "中攻击"
+	CASE 32
+		RETURNF "强攻击"
+	CASE 33
+		RETURNF "击打下盘"
+	CASE 34
+		RETURNF "狙击要害"
+	CASE 35
+		RETURNF "反击"
+	CASE 42
+		RETURNF "尝试逃脱"
+	CASE 43
+		RETURNF "蓄力攻击"
+	CASE 44
+		RETURNF "放弃"
+	CASE 45
+		RETURNF " "
+	CASE 46
+		RETURNF " "
+	CASE 47
+		RETURNF " "
+	CASE 50
+		RETURNF "保护屁股"
+	CASE 51
+		RETURNF "保护胸部"
+	CASE 52
+		IF GET_PENIS(CHARA_ID)
+			RETURNF "保护阴茎"
+		ELSE
+			RETURNF "保护阴蒂"
+		ENDIF
+	CASE 53
+		RETURNF "阻止性交"
+	CASE 54
+		RETURNF "求歡"
+	CASE 55
+		RETURNF "求歡"
+	CASE 56
+		RETURNF "求歡"
+	CASE 57
+		RETURNF "求歡"
+	CASE 58
+		RETURNF "求歡"
+	CASE 60
+		RETURNF "使用"
+	CASE 61
+		RETURNF "使用"
+	;催眠中コマンド
+	CASE 71
+		RETURNF "平常行动"
+	CASE 72
+		RETURNF "自慰"
+	CASE 73
+		RETURNF "袭击同伴"
+	CASE 74
+		RETURNF "换衣服"
+	CASE 75
+		RETURNF "逃跑"
+	CASE 76
+		RETURNF "睡觉"
+	CASE 77
+		RETURNF "打起精神"
+
+	CASE 80
+		RETURNF "踩踏"
+	CASE 81
+		RETURNF "甩巴掌"
+	CASE 82
+		RETURNF "折断"
+	CASE 83
+		RETURNF "親吻"
+	CASE 84
+		RETURNF "手淫"
+	CASE 85
+		RETURNF "口交"
+	CASE 86
+		RETURNF "乳交"
+	CASE 95
+		RETURNF "发情抱住"
+	CASE 96
+		RETURNF "发情被抱住"
+
+	CASEELSE
+		RETURNF "输入了错误的ID"
+ENDSELECT
+
+

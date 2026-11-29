@@ -1,0 +1,1579 @@
+﻿;着せ替え導入型　辉夜口上
+;SBの辉夜口上と同じ方向性
+
+
+;使用CFLAG
+;800	連続絶頂識別用
+;801	連続絶頂識別用その２
+;802	連続自慰識別用
+;803	意思力
+
+;口上選択時のタイトル
+@KOJO_TITLE_30_1
+RESULTS = 着せ替え込辉夜口上
+
+
+;口上選択時の詳細説明
+;フリーフォーマットです。ご自由にどうぞ
+@KOJO_DETAIL_30_1
+PRINTFORML 辉夜口上(和エロ辉夜口上是不同的人)
+PRINTFORML 着せ替えに特化……如果能做的话会做
+PRINTFORML 听说触手宮是以被做为主概念
+PRINTFORM 
+PRINTFORML ・一部分衣服有固有台词(女仆服特别多)
+
+
+;文字色設定
+;他のキャラの口上と被るとよくないので、先人の辉夜口上より引用
+;以下一行。元口上でのコメント
+;＞ただのピンクじゃなくて、石竹色
+@KOJO_DEFAULT_COLOR_30_1
+RETURN RGBCOLOR(229,152,197)
+
+;口上本体
+@KOJO_30_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;連続自慰識別用処理
+;都合上フラグの解除は先頭で
+CALL GET_EQUIP_BONUS(TARGET, 39)
+IF (RESULT == 1 || CFLAG:28 == 0) && ARG:0 == 118
+	;媚药装備か、发情していない状态で自慰口上呼び出しが来たらフラグを下げる
+	;手動で連続自慰した場合があるので、このチェックは口上の先頭に無いと正しく動かない
+	CFLAG:802 = 0
+ELSEIF  ARG:0 != 33 && ARG:0 != 118 && ARG:0 != 119 && ARG:0 != 120 && ARG:0 != 121 && ARG:0 != 122 && ARG:0 != 136
+	;関係ない口上が来てもフラグを下げる
+	;このチェックは別に最後の方でやっても構わないけど、↑と一緒にここでやっておく
+	CFLAG:802 = 0
+ENDIF
+
+
+;口上側で地の文の制御もするつもりなら、地の文制御と口上本体は分けた方が無難です
+CALL KOJO_30_1_SYSTEM(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;そのキャラの口上の文字色を反映します
+SETCOLOR CFLAG:700
+
+;淫乱の場合、意思力が無条件で0に(MPが0の時も)
+;蠕动~での意思力処理が死に処理になるが気にしない
+IF TALENT:淫乱
+	CFLAG:803 = 0
+ENDIF
+
+
+;↓↓↓　　ここから口上のメイン処理　　↓↓↓
+
+;ARG:0 や ARG:1 の内容で分岐をかけます
+;それぞれの値の意味は「資料とか\PRINT_MESSAGE(口上)フラグ一覧.txt」を参照してください
+SELECTCASE ARG:0
+	CASE 1
+		;味方の攻击（発動時）
+		;ARG:1にコマンドID
+		SELECTCASE ARG:1
+			; *----弾幕----*
+			CASE 10, 11, 12
+				IF !RAND:2
+                    PRINTFORML 「希望被子弹打中……」
+                    PRINTFORML 「偶然被打中，不太喜欢呢……」
+				ELSE
+                    PRINTFORML 「哇，漂亮的烟花……」
+;					PRINTFORML 「……って、自分の弾幕に酔いしれてどうするのよ」
+				ENDIF
+			;おねだり
+			;動作は確認してません
+
+			;Aおねだり
+			CASE 54
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「嗯……啊呜……」
+                        PRINTFORML 「屁、屁股……在发痒……拜托……」
+					CASE 1
+                        PRINTFORML 「哈啊……嗯……啊哈……」
+                        PRINTFORML 「屁股……好痒……快点……平息……」
+					CASE 2
+                        PRINTFORML 「呜呀……拜托……屁股的洞……玩弄……」
+                        PRINTFORML 「嗯……已经……忍不住了……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「啊呼……屁股……好痒……」
+				ENDSELECT
+			;Bおねだり
+			CASE 55
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「哈啊……咕……」
+                        PRINTFORML 「胸……呜……但是……嗯……」
+					CASE 1
+                        PRINTFORML 「呐……哈啊……胸……玩弄……」
+                        PRINTFORML 「哈啊……哈……发痒……停不下来……」
+					CASE 2
+                        PRINTFORML 「啊呼……嗯……呀哈……%UNICODE(0x2661)%」
+                        PRINTFORML 「胸……请玩弄……%UNICODE(0x2661)%」
+                        PRINTFORML 「发痒……没办法……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「嗯呜……胸……好痒……」
+				ENDSELECT
+			;Cおねだり
+			CASE 56
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「啊呼……嗯……」
+                        PRINTFORML 「不行……又……发痒了……」
+					CASE 1
+                        PRINTFORML 「呜呜……虽然屈辱……但是……」
+                        PRINTFORML 「太痒了……什么都想不了……嗯」
+					CASE 2
+                        PRINTFORML 「胸……请玩弄……」
+                        PRINTFORML 「呜呀……自己玩弄……也不满足……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「呜啊……嗯……这里……好痒……」
+				ENDSELECT
+			;Vおねだり
+			CASE 57
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「哈啊……哈……嗯……」
+                        PRINTFORML 「呐……一次……到里面……嗯……试试看……」
+					CASE 1
+                        PRINTFORML 「嗯……哈啊……嗯……」
+                        PRINTFORML 「呀呼……眼睛模糊……嗯……」
+                        PRINTFORML 「哈啊……哈……那个，一次到里面……」
+					CASE 2
+                        PRINTFORML 「嗯……啊呼……哈啊……」
+                        PRINTFORML 「拜托……我的那里……侵犯……」
+                        PRINTFORML 「啊呼……身体……想要……宝宝……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「嗯……啊呼……放进去……」
+				ENDSELECT
+			;力抜いておねだり
+			CASE 58
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「哈啊……嗯……」
+                        PRINTFORML 「已经……抵抗……不了……」
+					CASE 1
+                        PRINTFORML 「嗯……哈啊……」
+                        PRINTFORML 「抵抗，的，方法……啊……想不了……」
+					CASE 2
+                        PRINTFORML 「诶……嘿嘿……%UNICODE(0x2661)%」
+                        PRINTFORML 「我……现在……无力……%UNICODE(0x2661)%」
+                        PRINTFORML 「随你……侵犯……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「哈啊……哈啊……嗯……」
+				ENDSELECT
+		ENDSELECT
+	;敵の通常攻击（命中）
+	;ARG:1にコマンドID　ARG:2にHPダメージ　ARG:3にCPダメージ
+	CASE 12
+		SELECTCASE K30_WILL()
+			CASE 0
+                PRINTFORML 「咕……对我有怨恨吗？」
+                PRINTFORML 「如果不是这种地方还想做料理给你吃呢……」
+			CASE 1
+                PRINTFORML 「呜……嗯……」
+                PRINTFORML 「不要……不想被太多攻击……」
+			CASE 2
+                PRINTFORML 「呀……啊呼……%UNICODE(0x2661)%」
+                PRINTFORML 「诶嘿嘿……难得的话，更舒服攻击比较好……%UNICODE(0x2661)%」
+			CASE 3
+                PRINTFORML 「啊……呜……」
+		ENDSELECT
+	;敵の衣服攻击
+	CASE 13
+		SELECTCASE K30_WILL()
+			CASE 0
+                PRINTFORML 「嗯……？　瞄准衣服……哪里有温泉吗？」
+			CASE 1
+                PRINTFORML 「果然，这个迷宫只有野兽……」
+			CASE 2
+                PRINTFORML 「哈啊……又露出肌肤了……」
+			CASE 3
+                PRINTFORML 「呜……啊……」
+		ENDSELECT
+	;敵の性攻击
+	;送子鸟の需要が非常に高いと聞いたので、送子鸟だけ独自口上を実装
+	CASE 14
+		SELECTCASE ARG:1
+			;送子鸟　全体Ｖ
+			;一物を見せられて子宮が刺激を受ける攻击
+			CASE 387
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「啊啊……嗯……咕……」
+                        PRINTFORML 「里面……隐隐作痛……咕……」
+					CASE 1
+                        PRINTFORML 「哈啊……哈……宝宝吗……」
+                        PRINTFORML 「……哈，我究竟在……！」
+					CASE 2
+                        PRINTFORML 「啊……嗯……」
+                        PRINTFORML 「诶嘿嘿……宝宝，想生……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「呀呼……咕……」
+				ENDSELECT
+			;それ以外
+			;攻击の種類によって区分があるので、それに対応させる
+			CASEELSE
+				;600～799　性攻击(強)
+				IF INRANGE(ARG:1, 600, 799)
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「咕啊……呜……不、不要……」
+                            PRINTFORML 「这以上……哈啊……意识又……」
+						CASE 1
+                            PRINTFORML 「呜呀……嗯……啊……」
+                            PRINTFORML 「啊……啊……啊……」
+						CASE 2
+                            PRINTFORML 「呜呀……嗯！　舒、服……%UNICODE(0x2661)%」
+                            PRINTFORML 「那里……更多……啊、啊、呜啊……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「呀哈……嗯……」
+					ENDSELECT
+				;性攻击
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「嗯……咕……！　做、做什么呢……」
+						CASE 1
+                            PRINTFORML 「啊、哈啊……嗯……！　不要，不要再这样了……」
+						CASE 2
+                            PRINTFORML 「呜呀……嗯……%UNICODE(0x2661)%　拜托……更多，让我舒服……」
+						CASE 3
+                            PRINTFORML 「呜呀……嗯……」
+					ENDSELECT
+				ENDIF
+		ENDSELECT
+	;敵の拘束攻击
+	;送子鸟の需要が非常に高いと聞いたので、送子鸟だけ独自口上を実装
+	CASE 15
+		SELECTCASE ARG:1
+			;送子鸟　拘束
+			;掴んで自身の羽毛で巣を作って性交の準備をする
+			CASE 546
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「呀！　等，放开我！」
+                        PRINTFORML 「咕呜……这个姿势，简直就像我，接下来……」
+					CASE 1
+                        PRINTFORML 「呀！　不要！」
+                        PRINTFORML 「呜嗯……把我仰面扔下，想做什么……」
+					CASE 2
+                        PRINTFORML 「呜……咕……」
+                        PRINTFORML 「嗯……接下来，生宝宝吗……？」
+					CASE 3
+                        PRINTFORML 「呜……哈啊……」
+				ENDSELECT
+			CASEELSE
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「诶……等……放开我……」
+					CASE 1
+                        PRINTFORML 「咕……嗯……又……要被做了吗……？」
+					CASE 2
+                        PRINTFORML 「嗯……啊……%UNICODE(0x2661)%　接下来，要被侵犯了……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「哈啊……不要……」
+				ENDSELECT
+		ENDSELECT
+	;敵の寄生攻击
+	CASE 16
+		SELECTCASE ARG:1
+			;送子鸟　全体Ｖ寄生
+			;精液の霧を放つ
+			CASE 842
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「什……在做什么……」
+                        PRINTFORML 「是预演吗……好臭！」
+                        PRINTFORML 「里面都有奇怪的触感……不要……」
+					CASE 1
+                        PRINTFORML 「奇怪的行为呢……哈……没有受害的话就算了……」
+                        PRINTFORML 「……诶……精液的味道太浓……」
+                        PRINTFORML 「嗯……简直，像被全身泼了……」
+					CASE 2
+                        PRINTFORML 「嗯……咕……哈啊嗯……」
+                        PRINTFORML 「啊哈……敌、间接地交合……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「呜……精液……在里面……」
+				ENDSELECT
+			;送子鸟
+			;处女：膣口に管を宛がって射精　非处女：挿入して射精
+			;精液が漏れ出る
+			CASE 843
+				;处女
+				IF TALENT:0 && !LOST_VIRGIN_CHECK(TARGET)
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「啊……不要……不要出来……」
+                            PRINTFORML 「不要……间接地被射了……啊啊……」
+                            PRINTFORML 「已、已经装不下了……停下啊……」
+						CASE 1
+                            PRINTFORML 「好烫……不要，不要把那种东西贴上来……」
+                            PRINTFORML 「啊啊……咕……啊哈啊啊啊……」
+                            PRINTFORML 「这、这以上装不下了……嗯呜……」
+						CASE 2
+                            PRINTFORML 「啊……哈啊……没被插入，却非常……哈啊……烫……」
+                            PRINTFORML 「哈啊……哈……啊哈……被注入好多……」
+                            PRINTFORML 「已经……装不下了……嗯……%UNICODE(0x2661)%　好多，流出来了……」
+						CASE 3
+                            PRINTFORML 「啊……嗯……已经……装不下了……」
+					ENDSELECT
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呀……嗯……咕啊……嗯……！」
+                            PRINTFORML 「已……装不下了……啊哈啊啊……」
+                            PRINTFORML 「……呜啊，又，被射了……嗯……！」
+						CASE 1
+                            PRINTFORML 「啊呼……咕……不……啊嗯……」
+                            PRINTFORML 「嗯……啊……已经，不要射了……嗯啊啊啊……」
+                            PRINTFORML 「里面，溢出来了……还……呀啊啊啊……」
+						CASE 2
+                            PRINTFORML 「啊……嗯……哈啊……嗯……%UNICODE(0x2661)%」
+                            PRINTFORML 「哈啊……哈啊……呜呀……非常，舒服……%UNICODE(0x2661)%」
+                            PRINTFORML 「嗯……%UNICODE(0x2661)%　从我的里面……精液流出来了……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊……嗯……啊嗯……」
+					ENDSELECT
+				ENDIF
+			;精液が数センチ程房间に溜まる
+			CASE 844
+				;处女
+				IF TALENT:0 && !LOST_VIRGIN_CHECK(TARGET)
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呼……咕……总、总算解决了……」
+                            PRINTFORML 「诶，明明离开了却很烫……！？」
+                            PRINTFORML 「呜……里面好烫……溢出来了……」
+						CASE 1
+                            PRINTFORML 「哈啊……哈啊……总算躲开了……」
+                            PRINTFORML 「……诶，这、这家伙……在做什么……！？」
+                            PRINTFORML 「哈啊……哈啊……咕……里面溢出来了……流下来了……」
+						CASE 2
+                            PRINTFORML 「哈啊……嗯……%UNICODE(0x2661)%」
+                            PRINTFORML 「啊呼……间接地被注入精液……%UNICODE(0x2661)%」
+                            PRINTFORML 「嗯嗯……精液流出来了……%UNICODE(0x2661)%　嗯……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊……嗯……呜啊……」
+					ENDSELECT
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呀……嗯……呜……咕……嗯……」
+                            PRINTFORML 「不要……嗯……！　再这样，把我弄坏……呜啊……」
+                            PRINTFORML 「啊哈……里面好烫……黏糊糊的，流出来了……」
+						CASE 1
+                            PRINTFORML 「啊……嗯……哈啊……嗯……！」
+                            PRINTFORML 「哈啊……已经……撑不住了……不要射……呀啊啊……」
+                            PRINTFORML 「嗯……咕……不管多少……都会溢出来……」
+						CASE 2
+                            PRINTFORML 「呀呼……嗯……啊啊……嗯……%UNICODE(0x2661)%」
+                            PRINTFORML 「更多……呜呀……射进来……想射到里面……」
+                            PRINTFORML 「……啊%UNICODE(0x2661)%　来了，好多射到里面了……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「嗯……嗯……呜啊……」
+					ENDSELECT
+				ENDIF
+			;大量射精して子宮が精液で満たされる
+			CASE 845, 846
+				;处女
+				IF TALENT:0 && !LOST_VIRGIN_CHECK(TARGET)
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呜……污秽的东西膨胀起来了……」」
+                            PRINTFORML 「不要……不要射出来……」
+                            PRINTFORML 「被射这么多，里面都要被填满了……」
+						CASE 1
+                            PRINTFORML 「哈啊……嗯咕……嗯……」
+                            PRINTFORML 「没、没被插入……里面却好烫……」
+                            PRINTFORML 「怎么回事……啊……哈啊……」
+						CASE 2
+                            PRINTFORML 「啊……呼……咕呜……%UNICODE(0x2661)%」
+                            PRINTFORML 「我的，里面……在宝宝的源头满满的了……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊呼……咕……呜……」
+					ENDSELECT
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「啊……嗯……！　咕啊……啊嗯……」
+                            PRINTFORML 「呀呼……！　咕……那里，变热了……不行……！　不要射……」
+                            PRINTFORML 「呜啊啊……哈啊……哈啊……里面……满满的了……」
+						CASE 1
+                            PRINTFORML 「啊……咕……啊呼……」
+                            PRINTFORML 「不行……已经，不要了……呀，啊啊啊啊……」
+                            PRINTFORML 「啊哈……我的里面，变热了……」
+						CASE 2
+                            PRINTFORML 「呜呀……咕……啊……嗯……%UNICODE(0x2661)%」
+                            PRINTFORML 「啊呼……好舒服……%UNICODE(0x2661)%　满满地，射到里面吧……%UNICODE(0x2661)%」
+                            PRINTFORML 「呜啊啊……好多射到里面了……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊呼……咕呜……啊嗯……」
+					ENDSELECT
+				ENDIF
+			;溺れそうになる　非处女：何度も出される
+			CASE 847
+				;处女
+				IF TALENT:0 && !LOST_VIRGIN_CHECK(TARGET)
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呼……咕……总、总算解决了……」
+                            PRINTFORML 「诶，明明离开了却很烫……！？」
+                            PRINTFORML 「呜……咳咳……明明没被直接射……呼吸困难……」
+						CASE 1
+                            PRINTFORML 「咕……哈啊……没被插入……却好烫……！」
+                            PRINTFORML 「呼啊……咳咳……咳……什、什么……嗯……！」
+                            PRINTFORML 「咳咳……不能呼吸……咳……」
+						CASE 2
+                            PRINTFORML 「呼啊啊……被那怪物……注入了……%UNICODE(0x2661)%」
+                            PRINTFORML 「诶嘿嘿……啊，好大的好烫……呼啊啊啊啊……」
+                            PRINTFORML 「咳……呼吸……不能……全身……像被泼了……一样……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊……哈啊……呜……」
+					ENDSELECT
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呼啊……嗯……嗯……！」
+                            PRINTFORML 「哈啊……哈啊……里面好烫……呜呀……又要，射了……」
+                            PRINTFORML 「啊……嗯……哈啊……嗯……已经，不要了……」
+						CASE 1
+                            PRINTFORML 「呜呀……嗯……啊呼……哈啊……嗯……！」
+                            PRINTFORML 「呜呀……嗯……已经，不要射了……」
+                            PRINTFORML 「呜啊啊……又被射了……太烫了……」
+						CASE 2
+                            PRINTFORML 「呜呀……啊……嗯……」
+                            PRINTFORML 「啊呼……更多……注入吧……啊啊……%UNICODE(0x2661)%」
+                            PRINTFORML 「我的里面……精液满满的了……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「哈啊……哈啊……哈啊……嗯……！」
+					ENDSELECT
+				ENDIF
+			CASEELSE
+				;处女
+				IF TALENT:0 && !LOST_VIRGIN_CHECK(TARGET)
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呼……总算躲开了……」
+                            PRINTFORML 「诶……这家伙，想间接地射吗……！？」
+						CASE 1
+                            PRINTFORML 「呜……呜……」
+                            PRINTFORML 「怎么……为什么这些家伙，想留下孩子……！？」
+						CASE 2
+                            PRINTFORML 「呜啊啊……间接地被射了……%UNICODE(0x2661)%」
+                            PRINTFORML 「啊呼……宝宝，要怀上了……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「嗯……哈啊……嗯……」
+					ENDSELECT
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呜呀……嗯……不要……孩子，会怀上的……」
+                            PRINTFORML 「啊啊……嗯……哈啊……真的……不要啊……」
+						CASE 1
+                            PRINTFORML 「哈啊……哈啊……嗯……！」
+                            PRINTFORML 「啊……哈啊……拜托，不要射……」
+                            PRINTFORML 「哈啊啊……不要，又，种子，进来了……」
+						CASE 2
+                            PRINTFORML 「啊呼……嗯……%UNICODE(0x2661)%」
+                            PRINTFORML 「呜呀……孩子，要做了吗……？」
+                            PRINTFORML 「嗯……%UNICODE(0x2661)%　多多，注入吧……啊啊%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊……啊……啊……嗯……」
+					ENDSELECT
+				ENDIF
+		ENDSELECT
+	CASE 33
+		;MPが0（战意丧失）になった
+		SELECTCASE K30_WILL()
+			CASE 0
+                PRINTFORML 「呜……已经……不行了……」
+			CASE 1
+                PRINTFORML 「啊……呜……」
+                PRINTFORML 「哈啊……嗯……已经不行了……」
+			CASE 2,3
+                PRINTFORML 「啊……哈啊……嗯……%UNICODE(0x2661)%」
+                PRINTFORML 「我……被触手侵犯了……%UNICODE(0x2661)%」
+		ENDSELECT
+	CASE 35
+		;CPが減少した
+		;ARG:1に破れ強度　（ARG:1が　0：全裸になった　1：半裸になった　2：破れ始めた）
+		SELECTCASE ARG:1
+			CASE 0
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「咕……啊……好、好羞耻……」
+					CASE 1
+                        PRINTFORML 「啊……我的衣服……」
+                        PRINTFORML 「这样打扮，又要被袭击……呜……」
+					CASE 2
+                        PRINTFORML 「诶……嘿嘿……%UNICODE(0x2661)%」
+                        PRINTFORML 「我……变成裸体了……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「啊……衣服啊……」
+				ENDSELECT
+			CASE 1
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「呀！　胸和大腿……呜……」
+					CASE 1
+                        PRINTFORML 「咕……我的衣服少了……」
+                        PRINTFORML 「这样下去，迟早会全裸……呜……」
+					CASE 2
+                        PRINTFORML 「啊哈……嗯……%UNICODE(0x2661)%」
+                        PRINTFORML 「破成这样……呐……更多地撕破吧……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「啊呼……胸啊……」
+				ENDSELECT
+			CASE 2
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「咕……撕破我的衣服什么的……」
+					CASE 1
+                        PRINTFORML 「撕破衣服什么的，什么家伙啊……」
+                        PRINTFORML 「怎么办，快点，得想办法……」
+					CASE 2
+                        PRINTFORML 「呀呼……我的素肌……%UNICODE(0x2661)%」
+                        PRINTFORML 「呵呵……在这种地方，变成淫荡的姿态……%UNICODE(0x2661)%」
+					CASE 3
+                        PRINTFORML 「哈啊……嗯……变成裸体……」
+				ENDSELECT
+		ENDSELECT
+	;道具を使用
+	CASE 36
+		;使った道具によって分岐
+		SELECTCASE ARG:1
+			;替换的衣物
+			CASE 54
+				;CFLAG:501に着用している衣服の種類が入っている(ようだ)
+				SELECTCASE CFLAG:501
+					;いつもの服
+					CASE 0
+                        PRINTFORML 「呼……虽然恶心，但不穿衣服也不行呢……」
+                        PRINTFORML 「这件衣服果然可爱又安心，就这样睡……」
+                        PRINTFORML 「……不行，差点被肉块埋住」
+					;普通の服
+					CASE 1
+                        PRINTFORML 「嘿，看到里之姑娘穿着呢」
+                        PRINTFORML 「但是这个……大腿全露出来了……」
+					;体操着
+					CASE 2
+                        PRINTFORML 「嗯……没见过的衣服呢……」
+                        PRINTFORML 「下摆太小布料太薄，瞄准什么呢……」
+					;メイド服
+					CASE 3
+						SELECTCASE K30_WILL()
+							CASE 0
+                                PRINTFORML 「哇……非常可爱……」
+                                PRINTFORML 「但是有点被虐的感觉呢……没其他衣服的话没办法」
+							CASE 1
+                                PRINTFORML 「这、这个……有褶边很可爱……」
+                                PRINTFORML 「不知为何，给人想被袭击的印象呢……」
+							CASE 2
+                                PRINTFORML 「哈啊……嗯……」
+                                PRINTFORML 「我……变成这些怪物的……玩物了……%UNICODE(0x2661)%」
+						ENDSELECT
+					;パジャマ
+					CASE 4
+                        PRINTFORML 「嗯……？　睡衣，平时的衣服或和服不行吗……？」
+                        PRINTFORML 「话说回来，这衣服行动不便呢……」
+					;巫女服
+					CASE 5
+                        PRINTFORML 「那个硬闯的巫女穿的衣服呢。太好了，腋下没露」
+                        PRINTFORML 「……胸口凉飕飕的」
+					;スクール水着
+					CASE 6
+                        PRINTFORML 「……？　呐，这个……衣服……吗？」
+                        PRINTFORML 「嗯……月之都好像有，又好像没有……」
+					;舞クロビキニ
+					CASE 7
+                        PRINTFORML 「这不是绳子吗……胸和屁股几乎全露……嗯……明白用途了」
+                        PRINTFORML 「是送到邻国，诱惑国王的衣服呢！」
+					;ボディスーツ
+					CASE 8
+                        PRINTFORML 「呜……我的身体……」
+                        PRINTFORML 「这么，纤细……？」
+					;セーラー服
+					CASE 9
+                        PRINTFORML 「这个……记得是学生服……？」
+                        PRINTFORML 「不，我在的时候月之都更接近和服……兔娘……嗯……」
+					;半ズボン
+					CASE 10
+                        PRINTFORML 「诶……大腿露太多了」
+                        PRINTFORML 「妹红更适合吧？」
+					;妊婦服
+					CASE 11
+                        PRINTFORML 「永琳说"不知道的事也有好处"」
+                        PRINTFORML 「……这是，那类衣服呢。话说回来，卷起来胸就全露了……」
+					;ランジェリードレス
+					CASE 12
+                        PRINTFORML 「诶……衬裙加褶边变薄的连衣裙……吧」
+                        PRINTFORML 「这就是和洋折衷吗……但是，不想在这种地方穿呢」
+					;セーター
+					CASE 13
+                        PRINTFORML 「暖暖和和，好温暖」
+                        PRINTFORML 「……但是，布料太软了呢。胸……」
+					;チャイナドレス
+					CASE 14
+                        PRINTFORML 「在永琳给我看的书里见过」
+                        PRINTFORML 「……大腿露太多，而且胸口开太大……」
+					;貞操帯
+					CASE 15
+                        PRINTFORML 「武器和防具，不装备的话，没有效果哦！」
+                        PRINTFORML 「……我在说什么呢。话说回来，这个很可靠呢」
+					;ポイントアーマー
+					CASE 16
+                        PRINTFORML 「问小町要不要穿这个她说不要」
+                        PRINTFORML 「理由是难以召唤神……」
+                        PRINTFORML 「话说回来，有点难弯腰了呢」
+					;園児服
+					CASE 17
+                        PRINTFORML 「……？　幼儿？　小孩子也去寺子屋吗？」
+                        PRINTFORML 「而且，再怎么适合这个的，也只到兔娘那么小吧……」
+					;エプロン
+					CASE 18
+                        PRINTFORML 「诶……割烹着变可爱的东西……吧……」
+                        PRINTFORML 「连我的衣服都有，非常感谢」
+					;ローブ
+					CASE 19
+                        PRINTFORML 「和我平时穿的衣服设计有点像呢」
+                        PRINTFORML 「嗯……？　感觉涌出了一些力量……」
+					;ウェディングドレス
+					CASE 20
+                        PRINTFORML 「哇……好多褶边……」
+                        PRINTFORML 「而且这布料，触感非常细腻……」
+					;ふんどし
+					CASE 21
+                        PRINTFORML 「兜裆布见过，但这是男性用的吧……？」
+                        PRINTFORML 「嘛，穿在里面还好吧」
+					;触手服
+					CASE 22
+                        PRINTFORML 「我的衣服。……已经，不追究为什么会在这里了，但意外地厚呢……」
+                        PRINTFORML 「嘛，也许被吸进来的是冬装……穿穿看……呀……」
+                        PRINTFORML 「不要……衣服里面，嗯……好恶心……啊……」
+					;スリングショット
+					CASE 23
+                        PRINTFORML 「什么，这个Y字布……投掷武器用的？」
+                        PRINTFORML 「诶……难道代替内衣……！？」
+					;绷带のみ
+					CASE 100
+                        PRINTFORML 「不是绷带……嘛，没其他的话只能缠了……」
+                        PRINTFORML 「嗯……几乎和全裸没区别……」
+					;靴下のみ
+					CASE 101
+                        PRINTFORML 「不只是袜子……不是衣服吧？」
+					;魔法少女の服
+					CASE 102
+                        PRINTFORML 「啊啦，可爱」
+                        PRINTFORML 「这样我也能使用魔法了呢……诶，本来就能用类似魔法的东西？」
+				ENDSELECT
+		ENDSELECT
+	CASE 55
+		;敵から逃げた
+		;v0.05.3から種類を分けました
+		SELECTCASE K30_WILL()
+			CASE 0
+                PRINTFORML 「呼……差点死了」
+			CASE 1
+                PRINTFORML 「呜……总算逃出来了……」
+			CASE 2
+                PRINTFORML 「哈啊……哈啊……嗯……%UNICODE(0x2661)%」
+                PRINTFORML 「虽……虽然终于逃出来了，身体却……发痒……%UNICODE(0x2661)%」
+		ENDSELECT
+	;战斗敗北時
+	CASE 56
+		SELECTCASE K30_WILL()
+			CASE 0
+                PRINTFORML 「啊……呜……」
+                PRINTFORML (就这样，变成迷宫的一部分吗……)
+			CASE 1
+                PRINTFORML 「呜……嗯……」
+                PRINTFORML (被敌人袭击……又要暴露痴态了……)
+			CASE 2
+				SELECTCASE CFLAG:501
+					;メイド服
+					CASE 3
+                        PRINTFORML 「哈啊……哈啊……嗯……」
+                        PRINTFORML 「主人大人……我的……身体……玩弄吧……%UNICODE(0x2661)%」
+					;巫女服
+					CASE 6
+                        PRINTFORML 「哈……啊啊……」
+                        PRINTFORML 「穿着这么纯洁的衣服，却输了……我……我……%UNICODE(0x2661)%」
+					;ドレス
+					CASE 20
+                        PRINTFORML 「啊哈……嗯呜……」
+                        PRINTFORML 「我……和怪物……结婚了……%UNICODE(0x2661)%」
+					CASEELSE
+                        PRINTFORML 「诶嘿嘿……用我的身体，请享受……%UNICODE(0x2661)%」
+                        PRINTFORML 「更多，想变得更舒服……%UNICODE(0x2661)%」
+				ENDSELECT
+		ENDSELECT
+	;战斗に勝利
+	CASE 57
+		SELECTCASE K30_WILL()
+			CASE 2,3
+
+			CASEELSE
+                PRINTFORML 「呵呵……至少会读一首俳句再来吧」
+		ENDSELECT
+	CASE 62
+		SELECTCASE K30_WILL()
+			CASE 2,3
+
+			CASEELSE
+				;队友を見捨てて逃げた
+				IF NO:(ARG:2) == 31 || NO:(ARG:3) == 31
+					;妹红を見捨てた場合
+                    PRINTFORML （……妹、妹红的话那种家伙能踢散吧）
+                    PRINTFORML （……呐，是吧……？）
+				ELSE
+                    PRINTFORML （就算不死身也会留下创伤的……！）
+				ENDIF
+		ENDSELECT
+	CASE 63
+		;队友に見捨てられた
+		IF NO:(ARG:2) == 31 || NO:(ARG:3) == 31
+			;妹红に見捨てられた場合
+			SELECTCASE K30_WILL()
+				CASE 3
+                    PRINTFORML 「哈啊……嗯……」
+				CASEELSE
+                    PRINTFORML 「不要丢下我……妹红……」
+                    PRINTFORML 「在听吗？　没有我的话你早就腐朽了……？」
+			ENDSELECT
+		ELSE
+			SELECTCASE K30_WILL()
+				CASE 0
+                    PRINTFORML 「诶……骗人的吧……？」
+                    PRINTFORML 「为什么，丢下我……」
+                    PRINTFORML 「不要……我还不想死……」
+				CASE 1
+                    PRINTFORML 「呜……已经，我……不行了……」
+				CASE 2
+					SELECTCASE CFLAG:501
+						;メイド服
+						CASE 3
+                            PRINTFORML 「主人大人……我……变成一个人了……%UNICODE(0x2661)%」
+                            PRINTFORML 「今后，尽情……身体……玩弄吧……%UNICODE(0x2661)%」
+						CASEELSE
+                            PRINTFORML 「诶嘿……我太……色情了……已经不行了……%UNICODE(0x2661)%」
+                            PRINTFORML 「所以……被大家……抛弃了……嗯……啊哈……%UNICODE(0x2661)%」
+					ENDSELECT
+				CASE 3
+                    PRINTFORML 「啊哈……那样……」
+			ENDSELECT
+		ENDIF
+	CASE 59
+		;战斗中に敵に捕食されている
+		IF NO:1 == 31 || NO:(FLAG:10) == 31 || NO:(FLAG:11) == 31
+			;PTに妹红が居る
+			SELECTCASE K30_WILL()
+				CASE 0
+                    PRINTFORML 「咕……被你这种家伙，救、不救都……！」
+				CASE 1
+                    PRINTFORML 「呵呵……想办法……逃给你看……」
+                    PRINTFORML 「你……在那里……看着……」
+				CASE 2
+                    PRINTFORML 「妹红……我……要变坏了……%UNICODE(0x2661)%」
+                    PRINTFORML 「已经……从这里……逃不出去了……%UNICODE(0x2661)%」
+				CASE 3
+                    PRINTFORML 「嗯……嗯……」
+			ENDSELECT
+		ELSE
+			SELECTCASE K30_WILL()
+				CASE 0
+                    PRINTFORML 「咕……吃我什么的……咕……好胆量呢……」
+                    PRINTFORML 「被解放的话要踢散你们……」
+				CASE 1
+                    PRINTFORML 「呜……咕……快点，从这里逃出去……」
+                    PRINTFORML 「被怪物，什么都溶化了……」
+				CASE 2
+                    PRINTFORML 「诶嘿嘿……被怪物……吃掉了……%UNICODE(0x2661)%」
+                    PRINTFORML 「哈啊……哈啊……我的全部……品尝吧……%UNICODE(0x2661)%」
+				CASE 3
+                    PRINTFORML 「嗯……嗯……」
+			ENDSELECT
+		ENDIF
+	CASE 61
+			SELECTCASE K30_WILL()
+				CASE 2,3
+                    PRINTFORML 「哈啊……嗯……」
+				CASEELSE
+					;敵と初遭遇
+					IF ARG:1 == 1
+                        PRINTFORML 「哦……可怕……」
+                        PRINTFORML 「连永琳给我看的书，都没见过这种怪物……」
+					ELSEIF ARG:1 == 18 && SAVESTR:(TFLAG:1) == CALLNAME:(GET_ID_FROM_NO(31))
+						;初遭遇幻影怪が妹红に化けていた
+                        PRINTFORML 「啊、妹红！　你也迷路到这个迷宫了？」
+                        PRINTFORML 「哪里看都是蠕动的墙壁，不知道靠哪里好」
+                        PRINTFORML 「……话说回来，那手，简直像触手一样，哪里弄到的？」
+					ELSE
+                        PRINTFORML 「和这种怪物遭遇，只在童话中就好了……」
+					ENDIF
+			ENDSELECT
+	CASE 110
+		;队伍成员ーと別れる
+		IF TARGET == 1
+			SELECTCASE K30_WILL()
+				CASE 2,3
+
+				CASEELSE
+					;主人公として表示する場合、ARG:1のキャラを見送る
+					;騙して別れてます
+                    PRINTFORML 「……有点话想说，可以吗？」
+                    PRINTFORML 「那边看过了，看到不可思议的箱子」
+                    PRINTFORML 「那似乎有怪物不靠近的效果。值得一看」
+                    PRINTFORML 「我们已经享受过了，一个人去享受吧」
+			ENDSELECT
+		ELSE
+			;それ以外の場合、自分が抜ける
+			SELECTCASE K30_WILL()
+				CASE 0
+                    PRINTFORML 「想让我离开？」
+                    PRINTFORML 「嗯……那很遗憾呢……对了」
+                    PRINTFORML 「如果找到兔娘请给我」
+				CASE 1
+                    PRINTFORML 「诶……在这里，分开吗……」
+                    PRINTFORML 「……呐，从这里出去的话，给你竹笋，再让我待一会儿……」
+                    PRINTFORML 「我、我也让你抱兔娘……拜托……」
+				CASE 2
+					SELECTCASE CFLAG:501
+						;メイド服
+						CASE 3
+                            PRINTFORML 「是……吗？　那我……把身体献给主人大人……」
+                            PRINTFORML 「诶嘿嘿……脑袋里面，要变奇怪了……%UNICODE(0x2661)%」
+						CASEELSE
+                            PRINTFORML 「是……我……和怪物玩……」
+                            PRINTFORML 「那么，再见……%UNICODE(0x2661)%」
+					ENDSELECT
+			ENDSELECT
+		ENDIF
+	;探索で道具入手
+	CASE 113
+			SELECTCASE K30_WILL()
+				CASE 2,3
+
+				CASEELSE
+					SELECTCASE ARG:1
+						;使魔
+						CASE 22
+                            PRINTFORML 「哇哇，在这种地方找到这个……」
+                            PRINTFORML 「……雪球？　不对，这是兔娘呢。看」
+						;替换的衣物
+						CASE 54
+                            PRINTFORML 「为什么这种地方有衣服……」
+                            PRINTFORML 「嘛，不管什么原因都是值得感谢的……」
+					ENDSELECT
+			ENDSELECT
+	CASE 118
+		;自慰開始
+		IF CFLAG:802
+			SELECTCASE K30_WILL()
+				CASE 3
+                    PRINTFORML 「啊呼……嗯……呜……嗯……！」
+				CASEELSE
+                    PRINTFORML 「嗯……哈啊……不行……」
+                    PRINTFORML 「手停不下来……呜呀……身体发热了……」
+			ENDSELECT
+		ELSE
+			SELECTCASE K30_WILL()
+				CASE 0
+                    PRINTFORML 「哈啊……哈啊……嗯……」
+                    PRINTFORML 「呜……股间湿润……嗯……」
+				CASE 1
+                    PRINTFORML 「哈啊……嗯……！」
+                    PRINTFORML 「不行……嗯……！　身体擅自……
+				CASE 2
+                    PRINTFORML 「啊嗯……啊……嗯嗯……%UNICODE(0x2661)%」
+                    PRINTFORML 「自慰……最棒了……我……变得色情了……%UNICODE(0x2661)%」
+				CASE 3
+                    PRINTFORML 「啊呼……嗯……呜……」
+			ENDSELECT
+		ENDIF
+	CASE 120
+		;絶頂
+		IF TFLAG:13
+			;战斗中の場合
+			IF CFLAG:35
+				;既に絶頂中＝連続絶頂
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「呜啊……不行……诶……」
+                        PRINTFORML 「又……要高潮了……嗯……！」
+					CASE 1
+                        PRINTFORML 「啊……嗯……哈啊……嗯呜……」
+                        PRINTFORML 「不行……脑袋里面，变空白了……」
+					CASE 2
+						SELECTCASE CFLAG:501
+							;メイド服
+							CASE 3
+                                PRINTFORML 「呜……嗯……哈啊……%UNICODE(0x2661)%」
+                                PRINTFORML 「主人大人……又……要去了……嗯……啊哈啊啊啊啊……%UNICODE(0x2661)%」
+							CASEELSE
+                                PRINTFORML 「……啊……呜……哈啊……%UNICODE(0x2661)%」
+                                PRINTFORML 「更……更多……我……弄坏吧……%UNICODE(0x2661)%」
+						ENDSELECT
+					CASE 3
+                        PRINTFORML 「啊……哈啊……嗯……！」
+				ENDSELECT
+			ELSEIF FLAG:97
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「嗯……哈……哈啊……」
+                        PRINTFORML 「我……在敌人面前……自慰……去了……嗯啊啊啊……」
+					CASE 1
+                        PRINTFORML 「嗯……啊……不行……」
+                        PRINTFORML 「只是被袭击……手……停不下来了……」
+					CASE 2
+						SELECTCASE CFLAG:501
+							;メイド服
+							CASE 3
+                                PRINTFORML 「呜呀……嗯……%UNICODE(0x2661)%　哈啊……哈啊……嗯……%UNICODE(0x2661)%」
+                                PRINTFORML 「主人大人……我……自慰着……去了……呜啊啊啊啊嗯……%UNICODE(0x2661)%」
+							CASEELSE
+                                PRINTFORML 「嗯……嗯……哈啊……%UNICODE(0x2661)%」
+                                PRINTFORML 「啊呼……嗯……我高潮的样子……想看……%UNICODE(0x2661)%」
+						ENDSELECT
+					CASE 3
+                        PRINTFORML 「啊……哈啊……嗯……！」
+				ENDSELECT
+			ELSE
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「啊……哈啊……嗯……%UNICODE(0x2661)%」
+                        PRINTFORML 「不行……敌人的样子……模糊了……%UNICODE(0x2661)%」
+					CASE 1
+                        PRINTFORML 「嗯……哈啊……啊……呜……」
+                        PRINTFORML 「嗯……啊……去了……敌人明明在眼前……%UNICODE(0x2661)%」
+					CASE 2
+						SELECTCASE CFLAG:501
+							;メイド服
+							CASE 3
+                                PRINTFORML 「哈啊……哈啊……哈啊……嗯……！」
+                                PRINTFORML 「主人大人……我……要去了……呜啊啊啊啊……%UNICODE(0x2661)%」
+							CASEELSE
+                                PRINTFORML 「呀呼……咕……哈啊……%UNICODE(0x2661)%」
+                                PRINTFORML 「已经……要去了……%UNICODE(0x2661)%　呼啊啊啊啊……%UNICODE(0x2661)%」
+						ENDSELECT
+					CASE 3
+                        PRINTFORML 「啊……哈啊……嗯……！　……哈啊……」
+				ENDSELECT
+			ENDIF
+		ELSE
+			;非战斗中の場合
+			IF CFLAG:800
+				;フラグが立った状态で発生した＝連続絶頂
+				;CFLAG:801のように毎回+1するような形にすれば何回目の連続絶頂か？なども見れます
+				;メモ　連続絶頂の最後だけ変更するのは不可(ソース元　口上テンプレート作者)
+
+				;8回以上
+				IF CFLAG:801 >= 8
+                    PRINTFORML 「啊……哈……」
+                    PRINTFORML 「已……不行……呼吸……啊……咕啊啊啊……」
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呼呀……啊嗯……」
+                            PRINTFORML 「又……要高潮了……呼啊啊啊啊嗯……」
+						CASE 1
+                            PRINTFORML 「啊啊……不行……眼前……又……变白了……」
+                            PRINTFORML 「啊啊……嗯……呜啊啊啊……%UNICODE(0x2661)%」
+						CASE 2
+                            PRINTFORML 「我……又……变得色情了……%UNICODE(0x2661)%」
+                            PRINTFORML 「啊……嗯……呜，咕，哈啊啊啊……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊……哈啊……嗯……！　……哈啊……」
+					ENDSELECT
+				ENDIF
+			;自慰
+			ELSEIF FLAG:97
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「嗯……啊……啊……呜……」
+                        PRINTFORML 「手停不下来了……去了……呜啊啊啊啊啊……」
+					CASE 1
+                        PRINTFORML 「呜呀……嗯……啊……」
+                        PRINTFORML 「用自己的手……去了……呜啊啊啊啊啊嗯……%UNICODE(0x2661)%」
+					CASE 2
+						SELECTCASE CFLAG:501
+							;メイド服
+							CASE 3
+                                PRINTFORML 「啊哈……嗯……啊……啊嗯……%UNICODE(0x2661)%」
+                                PRINTFORML 「在主人大人……面前……自慰着……呜啊啊啊……%UNICODE(0x2661)%」
+							;巫女服
+							CASE 6
+                                PRINTFORML 「嗯……啊……哈啊……%UNICODE(0x2661)%」
+                                PRINTFORML 「怪物，不打倒不行……手……擅自……%UNICODE(0x2661)%」
+							;ドレス
+							CASE 20
+                                PRINTFORML 「啊嗯……哈啊……呜嗯……%UNICODE(0x2661)%」
+                                PRINTFORML 「诶嘿嘿……结婚……着呢……却自慰着……%UNICODE(0x2661)%」
+							CASEELSE
+                                PRINTFORML 「啊哈……我的，身体……非常敏感……%UNICODE(0x2661)%」
+                                PRINTFORML 「啊……嗯……要去了……呜啊啊啊啊啊嗯……%UNICODE(0x2661)%」
+						ENDSELECT
+					CASE 3
+                        PRINTFORML 「啊……哈啊……嗯……！　……哈啊……」
+				ENDSELECT
+			ELSE
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「哈啊……哈啊……嗯……！」
+                        PRINTFORML 「已经不行……我……嗯啊啊啊啊……」
+					CASE 1
+                        PRINTFORML 「啊……呼……咕……嗯呜……」
+                        PRINTFORML 「已经……要去了……呜啊啊嗯……%UNICODE(0x2661)%」
+					CASE 2
+                        PRINTFORML 「诶嘿嘿……眼前……变白了……%UNICODE(0x2661)%」
+                        PRINTFORML 「我……已经……忍不住了……%UNICODE(0x2661)%　呜啊啊啊啊嗯……」
+					CASE 3
+                        PRINTFORML 「啊……哈啊……嗯……！　……哈啊……」
+				ENDSELECT
+			ENDIF
+		ENDIF
+	CASE 132
+		;房间を移動（突撃）
+		IF TARGET == 1
+			SELECTCASE K30_WILL()
+				CASE 0
+                    PRINTFORML 「有敌人再说」
+				CASE 1
+                    PRINTFORML 「嗯……有敌人，怎么办呢……」
+				CASE 2
+                    PRINTFORML 「哈啊……哈啊……」
+                    PRINTFORML 「下次，会被什么样的敌人侵犯呢，我……%UNICODE(0x2661)%」
+			ENDSELECT
+		ENDIF
+	CASE 133
+		;房间を移動（慎重）
+		IF TARGET == 1
+			SELECTCASE K30_WILL()
+				CASE 0
+                    PRINTFORML 「慎重地去吧。……从墙上撕下肉块扔就行了吗？」
+				CASE 1
+                    PRINTFORML 「这、这以上，不想被袭击了……」
+				CASE 2
+                    PRINTFORML 「有什么样的敌人，偷偷……」
+                    PRINTFORML 「嗯……嗯呜……%UNICODE(0x2661)%　只是想象，眼睛就湿润了……」
+			ENDSELECT
+		ENDIF
+	CASE 134
+		;房间を移動（埋伏）
+		IF TARGET == 1
+			SELECTCASE K30_WILL()
+				CASE 2,3
+
+				CASEELSE
+                    PRINTFORML 「比起攻击，我是等待派……」
+			ENDSELECT
+		ENDIF
+	CASE 135
+		;房间を移動（探索）
+		IF TARGET == 1
+			SELECTCASE K30_WILL()
+				CASE 2,3
+
+				CASEELSE
+                    PRINTFORML 「有什么能用的东西吗……」
+			ENDSELECT
+		ENDIF
+	CASE 136
+		;处女丧失
+		IF ARG:3 == 0
+			SELECTCASE K30_WILL()
+				CASE 3
+                    PRINTFORML 「呜……嗯……咕……」
+				CASEELSE
+                    PRINTFORML 「诶……那种……诶……？」
+                    PRINTFORML 「不要啊……我的乐趣之一……！」
+			ENDSELECT
+		ENDIF
+	CASE 159
+		;ゲーム開始時
+		;他のバリアントで言う处女モードの設定など、お好きにどうぞ
+
+		;初期意志力を設定
+		CFLAG:803 = 100
+
+        PRINTFORML 辉夜的初期服要换成女仆服吗？
+        PRINTFORML (除了辉夜的服装，设置设定也会更改)
+        PRINTFORML (具体来说，会让女仆服出现)
+		CALL ASK_YN
+
+		IF RESULT == 0
+			IF FLAG:AUTOMODE
+                PRINTFORML 醒来时被穿上了女仆服
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 醒来时被穿上了女仆服
+			ENDIF
+			CFLAG:501 = 3
+			SETBIT FLAG:523, 12
+		ENDIF
+	;各種イベント
+	CASE 200
+		SELECTCASE ARG:1
+			;蠕动~
+			CASE 142
+				;身体を奉げた場合
+				IF ARG:2 == 2
+					SELECTCASE K30_WILL()
+						CASE 2
+                            PRINTFORML 「啊，呼呜……被触手缠住了……%UNICODE(0x2661)%」
+                            PRINTFORML 「呜……哈啊……啊，咕呜……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「啊，咕，呜……」
+                            PRINTFORML 「啊，啊，啊，啊……」
+						CASEELSE
+                            PRINTFORML 「诶……！？　突然……！？」
+                            PRINTFORML 「等……那种事，没听说……啊，哈啊……呜啊啊……！」
+                            PRINTFORML 「哈啊……哈啊……啊嗯嗯……！」
+					ENDSELECT
+				;襲われた後
+				ELSEIF ARG:2 == 3
+					SELECTCASE K30_WILL()
+						CASE 2
+                            PRINTFORML 「哈啊……哈啊……呜啊……%UNICODE(0x2661)%」
+                            PRINTFORML 「舒服……好舒服……%UNICODE(0x2661)%　嗯哈……再来，压上来……%UNICODE(0x2661)%」
+						CASE 3
+                            PRINTFORML 「哈啊……哈啊……」
+						CASEELSE
+                            PRINTFORML 「嗯……哈啊……嗯嗯……」
+                            PRINTFORML 「已经，不想被袭击了……不要，真的……」
+					ENDSELECT
+				ENDIF
+		ENDSELECT
+	;触手服
+	CASE 441
+		SELECTCASE ARG:1
+			;睡眠中責め立て時
+			;丧失中は代わりに10が呼び出される
+			CASE 0
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「嗯呜……咕……」
+					CASE 1
+                        PRINTFORML 「啊……嗯……哈啊……哈啊……嗯……！」
+					CASE 2
+                        PRINTFORML 「呀哈……咕呜……嗯……%UNICODE(0x2661)%」
+				ENDSELECT
+			;通常責め
+			CASE 1
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「嗯……啊……！　衣、衣服里面在骚动……！」
+                        PRINTFORML 「啊，呼，咕呜……不、不要……还，不想沉下去……」
+					CASE 1
+                        PRINTFORML 「呀，啊……！　不要，嗯嗯……」
+                        PRINTFORML 「被这样对待……视界，湿润了……」
+					CASE 2
+                        PRINTFORML 「哈啊……哈啊……啊呼呼……%UNICODE(0x2661)%」
+                        PRINTFORML 「衣服里面，痒痒的……舒服，嗯……%UNICODE(0x2661)%　好啊……%UNICODE(0x2661)%」
+				ENDSELECT
+			;胸責め
+			CASE 3
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「呼呜……哈啊……啊嗯……！」
+                        PRINTFORML 「不要，胸被揉不要……嗯嗯……！」
+					CASE 1
+                        PRINTFORML 「哈啊……哈啊……呜啊……！」
+                        PRINTFORML 「啊呼……哈啊……不要……胸，不要欺负……！」
+					CASE 2
+                        PRINTFORML 「哈啊……嗯呜……啊呼……呜呀……！」
+                        PRINTFORML 「啊呼，胸，刺激来了……呜呀……！」
+				ENDSELECT
+			;V寄生攻击
+			CASE 7
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「呜……嗯……！　难道，想插进来吗……」
+                        PRINTFORML 「不要，这种状态……嗯呜……！　不要交合……！」
+                        PRINTFORML 「啊，嗯……哈啊，嗯呜，不要……嗯……！」
+					CASE 1
+                        PRINTFORML 「嗯……嗯嗯……啊……」
+                        PRINTFORML 「啊呼……触手，进到里面了……呜啊……！」
+                        PRINTFORML 「啊，呼，嗯呜……不行，身体，擅自……%UNICODE(0x2661)%」
+					CASE 2
+                        PRINTFORML 「啊……哈啊……嗯……%UNICODE(0x2661)%」
+                        PRINTFORML 「诶嘿嘿……我，现在和触手交合……%UNICODE(0x2661)%」
+                        PRINTFORML 「嗯，啊，咕，呜呀……%UNICODE(0x2661)%　啊……呼……非常舒服……%UNICODE(0x2661)%」
+				ENDSELECT
+			;丧失時
+			CASE 10
+                PRINTFORML 「嗯……啊……咕呜……」
+			;尻穴弄り
+			CASE 13
+				SELECTCASE K30_WILL()
+					CASE 0
+                        PRINTFORML 「啊呼……咕呜……屁股，好痒……」
+					CASE 1
+                        PRINTFORML 「嗯……！　呜……屁股，不要玩弄……」
+					CASE 2
+                        PRINTFORML 「啊，哈啊……屁股的洞，酥酥麻麻的……%UNICODE(0x2661)%」
+				ENDSELECT
+		ENDSELECT
+	;宠物レイプ
+	CASE 514
+		SELECTCASE ARG:1
+			;唐突に襲われる
+			CASE 0
+				;屈服度によって分岐
+
+				;屈服度30以上
+				IF CFLAG:400 >= 30
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「啊呼……呀，嗯……啊呼……突然，不要袭击……」
+						CASE 1
+                            PRINTFORML 「呜……嗯……不、要……嗯，啊……在这里被袭击的话，我……」
+						CASE 2
+                            PRINTFORML 「呜呀……要袭击我吗……？　好啊，多多袭击……%UNICODE(0x2661)%」
+					ENDSELECT
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「呀！　等！　在做什么啊！」
+						CASE 1
+                            PRINTFORML 「啊……呜……不要……袭击我也……呜嗯……」
+						CASE 2
+                            PRINTFORML 「呜呀……哈啊，咕……呜……我……现在要被袭击了……%UNICODE(0x2661)%」
+					ENDSELECT
+				ENDIF
+			;身体を奉げる
+			CASE 1
+				;屈服度によって分岐
+
+				;屈服度30以上
+				IF CFLAG:400 >= 30
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「哈啊……嗯……把身体，献给宠物……」
+                            PRINTFORML 「诶嘿嘿……肚子满满……活跃吧……」
+						CASE 1
+                            PRINTFORML 「哈啊……哈啊嗯……嗯……」
+                            PRINTFORML 「想到被袭击……身体就发热……」
+                            PRINTFORML 「我的身体……每个角落都品尝吧……」
+						CASE 2
+                            PRINTFORML 「啊呼……嗯……哈啊嗯……」
+                            PRINTFORML 「我……现在，要被宠物吃了……%UNICODE(0x2661)%」
+                            PRINTFORML 「呀呼……嗯……还，还早呢……嗯……%UNICODE(0x2661)%」
+					ENDSELECT
+				ELSE
+					SELECTCASE K30_WILL()
+						CASE 0
+                            PRINTFORML 「……把身体献给宠物……简直是自投罗网……」
+                            PRINTFORML 「但是，能成为同伴的话没办法呢……」
+						CASE 1
+                            PRINTFORML 「嗯……如果成为我的同伴，让你肚子饱饱的……」
+                            PRINTFORML 「但是……要相应工作哦……？」
+						CASE 2
+                            PRINTFORML 「诶嘿嘿……现在要被宠物侵犯了……%UNICODE(0x2661)%」
+                            PRINTFORML 「呜啊……嗯……啊嗯……身体，兴奋起来了……%UNICODE(0x2661)%」
+					ENDSELECT
+				ENDIF
+		ENDSELECT
+
+;		PRINTFORML スーパー半灵モードになりますか？（全能力が強化されます）
+;		CALL ASK_YN
+;		IF RESULT == 0
+;			FOR LOCAL:0, 0, 4
+;				MAXBASE:(LOCAL:0) *= 3
+;				BASE:(LOCAL:0) = MAXBASE:(LOCAL:0)
+;			NEXT
+;			FOR LOCAL:0, 0, 6
+;				ABL:(LOCAL:0) = 3
+;			NEXT
+;		ENDIF
+;	CASE 202
+;		;遗物（道具的には替换的衣物）を見つけた
+;		IF NO:(ARG:1) == 31
+;			;妹红の遗物
+;			PRINTFORML （人間部分の服が落ちてる…）
+;		ELSE
+;			PRINTFORML （誰かの服が落ちてる…　ボロボロだけど、まだ着られそうかな…）
+;		ENDIF
+	CASEELSE
+		;ここでは別に何もしなくてもOKです
+ENDSELECT
+
+;↑↑↑　　ここまで口上のメイン処理　　↑↑↑
+
+;意思力
+;触手宮の能力変化は少し大雑把な組まれ方になってるので、口上側で制御する
+;このアイデアは帝口上の方の堕落度を参考にさせていただきました。ありがとうございます
+
+;基本的には口上を呼び出す時に判定を行い、呼び出した口上によって上下降が決まる
+;他の関数に、いわゆる「快楽攻击」を纏めました
+
+IF K30_KAIRAKU(ARG:0, ARG:1, ARG:2) == 2
+	CFLAG:803 = MAX(CFLAG:803-8, 0)
+ELSEIF K30_KAIRAKU(ARG:0, ARG:1, ARG:2) == 1
+	CFLAG:803 = MAX(CFLAG:803-4, 0)
+ELSE
+	;想定以上に口上を呼び出す機会が多かったのでボツに
+	;CFLAG:803 = MIN(CFLAG:803+1, 100)
+ENDIF
+
+;↓调试用
+;PRINTFORML 意思力:{CFLAG:803}
+
+
+
+
+
+
+;連続絶頂識別用処理
+IF ARG:0 == 120 && TFLAG:13 == 0
+	;非战斗中に絶頂口上が来たら、フラグを立てておく
+	CFLAG:800 = 1
+
+	;こんな感じで毎回+1するようにしておけば、何回目かも分かります
+	CFLAG:801 += 1
+ELSEIF ARG:0 != 34 && ARG:0 != 120 && ARG:0 != 121 && ARG:0 != 122 && ARG:0 != 136
+	;連続絶頂中に関係ない口上呼び出しが来たら、フラグを下げておく
+	;口上作者追記　ARG:0 == 34の場合も除外しないと機能しない(EP0でも口上を呼び出すから)
+	CFLAG:800 = 0
+	CFLAG:801 = 0
+ENDIF
+
+;連続自慰識別用処理
+CALL GET_EQUIP_BONUS(TARGET, 39)
+IF RESULT == 0 && ARG:0 == 118 && CFLAG:28
+	;媚药无装备で发情中の場合、連続自慰フラグを立てておく
+	CFLAG:802 = 1
+ENDIF
+
+RESETCOLOR
+
+;今の所汎用口上の概念が無いので、RETURN 0 が必要になる事は無いと思います
+RETURN 1
+
+
+
+;地の文制御(関数の名前は適当です　他のキャラと被らなければ何でも良いでしょう)
+@KOJO_30_1_SYSTEM(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM PERCENT, 1
+
+
+LOCAL = 0
+SELECTCASE ARG:0
+;	CASE 4
+;		;例：半灵を狙った性攻击は全部地の文を書き換える
+;		;敵のコマンドなので一旦赤文字に
+;		SETCOLOR 0xEE1010
+;		PRINTFORML %ARGS:1%は%ARGS:0%の表面を触手で磨き始めた！
+;		RESETCOLOR
+;	CASE 6
+		;例：处女の状态で、处女を守れるような寄生攻击を受けた場合、文章を書き換える
+;		IF TALENT:0 && LOST_VIRGIN_CHECK(TARGET) == 0
+;			;敵のコマンドなので一旦赤文字に
+;			SETCOLOR 0xEE1010
+;			PRINTFORML %ARGS:1%は%ARGS:0%に挿入し、子種を注ぎ込もうとした！
+;			RESETCOLOR
+;		ELSE
+;			CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+;		ENDIF
+;	CASE 14
+		;例：半灵を狙った性攻击（命中時）は全部地の文を書き換える
+		;性攻击命中の場合、EPダメージで絶頂→处女丧失の可能性があるので、引数にEPダメージも渡しておく
+;		IF ARG:2 == 3 && TALENT:0 && LOST_VIRGIN_CHECK(TARGET, ARG:3)
+;			;この攻击で处女丧失する場合
+;			PRINTFORML %ARGS:1%の触手は勢い余って%ARGS:0%のナカに入り込んでしまった！
+;		ELSE
+;			PRINTFORML %ARGS:0%は気持ち良さそうにしている！
+;		ENDIF
+	CASEELSE
+		;通常はデフォルトの地の文を表示
+		LOCAL = 1
+ENDSELECT
+
+;本来の地の文を表示する場合、服装によって文章を変える
+IF LOCAL && BASE:3 >= 1 && ARG:0 == 4
+	;百分率で計算
+	IF BASE:CP >= 1
+		PERCENT = BASE:CP * 100 / MAXBASE:CP
+        PRINTFORM %ARGS:1%は%ARGS:0%が纏っている
+		;半裸
+		IF PERCENT <= 33
+			CALLFORM CLOTH_DATA_{CFLAG:501}(12, TARGET)
+		;損耗時
+		ELSEIF PERCENT <= 66
+			CALLFORM CLOTH_DATA_{CFLAG:501}(11, TARGET)
+		;通常
+		ELSE
+			CALLFORM CLOTH_DATA_{CFLAG:501}(10, TARGET)
+		ENDIF
+        PRINTFORML %RESULTS%をねっとりと見つめ、狙いを定めて攻击を行った！
+	ENDIF
+ENDIF
+CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;----------------------------------------------
+;快楽攻击カテゴリー
+;式中関数
+;ARG　　判定するARG:0
+;ARG:1　ARG:1
+;ARG:2　ARG:2
+;----------------------------------------------
+@K30_KAIRAKU, ARG, ARG:1, ARG:2
+#FUNCTION
+
+;快楽攻击に該当するイベントの引数である場合、1を返す
+;イベント内のARG:1が多すぎるので、該当しない物はラベルで飛ばす
+IF ARG != 200
+	GOTO JUMP_EVENT_K30
+ENDIF
+
+SELECTCASE ARG:1
+	;发情泉水
+	CASE 131
+		;飲んだ場合のみ該当
+		IF !ARG:2
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;发情泉水
+	CASE 134
+		;发情と寄生のみ該当
+		IF ARG:2 == 2 || ARG:2 == 4
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;史莱姆
+	CASE 136
+		;回避しきれなかった場合のみ該当
+		IF ARG:2 == 1
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;壁触手
+	CASE 137
+		;回避しきれなかった場合のみ該当
+		IF ARG:2 == 1
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;落穴
+	CASE 138
+		;回避しきれなかった場合のみ該当
+		IF ARG:2 == 1
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;桃色气体
+	CASE 139
+		;回避しきれなかった場合のみ該当
+		IF ARG:2 == 1
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;蠕动~
+	CASE 142
+		;身体を奉げた場合のみ該当
+		IF ARG:2 == 2 || ARG:2 == 3
+			LOCAL = 2
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;不可思议的气体
+	CASE 143
+		;发情と自慰のみ該当
+		IF ARG:2 == 2 || ARG:2 == 3
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;柔软的墙壁
+	CASE 144
+		;呑み込まれた場合のみ該当
+		IF ARG:2 == 2
+			LOCAL = 1
+		ELSE
+			LOCAL = 0
+		ENDIF
+	;淫虫A
+	CASE 146
+		LOCAL = 1
+	;淫虫B
+	CASE 147
+		LOCAL = 1
+	;淫虫C
+	CASE 148
+		LOCAL = 1
+	;淫虫V
+	CASE 149
+		LOCAL = 1
+	;C寄生淫虫
+	CASE 152
+		LOCAL = 1
+	;淫虫肌
+	CASE 153
+		LOCAL = 1
+	;淫虫M
+	CASE 154
+		LOCAL = 1
+	;それ以外の場合、0を返す
+	CASEELSE
+		LOCAL = 0
+ENDSELECT
+
+$JUMP_EVENT_K30
+SELECTCASE ARG
+	;性攻击
+	CASE 14
+		LOCAL = 1
+	;拘束攻击
+	CASE 15
+		LOCAL = 1
+	;寄生攻击
+	CASE 16
+		LOCAL = 1
+	;絶頂
+	CASE 120
+		LOCAL = 2
+	;战意丧失中に絶頂
+	CASE 122
+		LOCAL = 2
+	;寄生
+	CASE 127
+		LOCAL = 2
+	;妊娠
+	CASE 129
+		LOCAL = 2
+	CASEELSE
+		LOCAL = 0
+ENDSELECT
+
+RETURNF LOCAL
+
+
+;----------------------------------------------
+;意志力判定
+;式中関数
+;0：　通常
+;1：　少し危ない
+;2：　放弃
+;----------------------------------------------
+@K30_WILL
+#FUNCTION
+
+;丧失状态
+IF BASE:MP <= 0 && CFLAG:803 >= 16
+	LOCAL = 3
+ELSEIF CFLAG:803 <= 15
+	LOCAL = 2
+ELSEIF CFLAG:803 <= 50
+	LOCAL = 1
+ELSE
+	LOCAL = 0
+ENDIF
+
+RETURNF LOCAL
+

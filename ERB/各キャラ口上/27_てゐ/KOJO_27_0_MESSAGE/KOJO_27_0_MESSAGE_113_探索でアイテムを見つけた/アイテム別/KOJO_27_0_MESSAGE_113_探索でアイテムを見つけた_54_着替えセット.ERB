@@ -1,0 +1,50 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 54 替换的衣物
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_113_54(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	; 出来るだけ専用信息を見せたいので、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 服のストックなし
+	IF ITEM:54 == 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没有备用的衣服真是得救了~」\n"
+		ENDSELECT
+
+		; 自身のCPも低いなら追加口上
+		IF BASE:CP <= (MAXBASE:CP / 100 * 25)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「正在找新衣服呢\n　想快点换上，都破破烂烂了……」\n"
+		ENDIF
+
+	; 服のストックあり
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然很感激，但为什么新衣服会掉在这里？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「很快就会弄坏，衣服多少都不嫌多呢~」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「平时无所谓，但在这里应该是贵重物品吧」\n"
+		ENDSELECT
+
+		IF BASE:CP <= (MAXBASE:CP / 100 * 25)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦，新衣服\n　还有几件替换的，不想穿破破烂烂的衣服想换呢~」\n"
+		ENDIF
+	ENDIF
+
+	; 触装中 追加口上
+	IF CFLAG:40
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「新衣服虽好，但现在穿的舒服的衣服才是最棒的呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果能脱掉现在这身讨厌的衣服，真想马上换掉呢」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

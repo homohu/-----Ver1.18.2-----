@@ -1,0 +1,51 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 5 逃走
+; ------------------------------------------------------------------------------
+
+; □ 0 失敗
+@KOJO_27_0_SYSTEM_MESSAGE_1_5_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　要被侵犯了♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d逃跑失败的%CALLNAME:TARGET%，用期待的眼神注视着触手…\d\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「求你了……放过我吧…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜……逃不掉……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「连我的脚都逃不掉……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「还以为逃跑是我的强项呢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀！　好缠人！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要跟过来啊！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「抓我吃掉也不好吃，不好吃的哦！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「………！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 1 成功
+@KOJO_27_0_SYSTEM_MESSAGE_1_5_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「下次再一起玩吧♪」\n"
+
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一边庇护着被甜蜜疼痛支配的身体，一边用摇晃的脚勉强逃走了…\d\n"
+	CASEELSE
+		IF BASE:MP >= (MAXBASE:MP / 4)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「让你见识兔子的逃跑速度」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「逃跑就是胜利～」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「三十六计走为上计……呢」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%%TACHI()%如字面意思像脱兔一样逃走了！\d\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种状态战斗是不可能的……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现在状态不好……让我逃走吧…」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%%TACHI()%用摇晃的脚勉强逃走了\d\n"
+		ENDIF
+	ENDSELECT
+RETURN 1

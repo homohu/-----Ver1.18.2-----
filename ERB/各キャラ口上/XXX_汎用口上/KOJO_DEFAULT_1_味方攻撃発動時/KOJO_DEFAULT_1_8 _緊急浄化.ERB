@@ -1,0 +1,44 @@
+﻿; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1    8    コマンドID(緊急浄化)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_8(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「得在稍微有利的地方战斗」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「应该会好一点」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「欲速则不达呢」"
+        CALL ADD_RAND_MESSAGE, @"「干净的地方不擅长吧？」"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「周围这样没法集中应对吧？」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「周围的杂鱼碍事」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「嘛，就这样吧」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「绕弯子的方法不太喜欢呢」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「这样多少……」"
+	ENDSELECT
+
+	; 房间の污染度別 追加口上
+	; 口上呼び出しは浄化前に発生する為、污染度は浄化前を考慮
+	SELECTCASE BATTLE_POLUTION()
+	; 敵が苦しむ程度
+	CASE 0, 1
+        CALL ADD_RAND_MESSAGE, @"「差不多该集中战斗了吧」"
+	; 敵が回復する程度
+	CASE 3, 4
+        CALL ADD_RAND_MESSAGE, @"「真是，好脏」"
+        CALL ADD_RAND_MESSAGE, @"「再战斗容易一点」"
+	; 污染度MAX
+	CASE 5
+        CALL ADD_RAND_MESSAGE, @"「这种地方没法战斗」"
+	ENDSELECT
+RETURN 1
+
+

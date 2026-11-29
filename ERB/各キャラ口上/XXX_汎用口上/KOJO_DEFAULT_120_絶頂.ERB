@@ -1,0 +1,486 @@
+﻿
+; ////////////////////////////
+; / ARG:0  120    絶頂の瞬間
+; / ARG:1         部位
+; / ARG:2         MPダメージ
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_120(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+
+
+IF FLAG:600 == 1
+	LOCAL:0 = (ABL:6 + ABL:7 + ABL:8 + ABL:9 + ABL:15) / 4
+	LOCAL:1 = (ABL:6 + ABL:7 + ABL:8 + ABL:9 + ABL:15) / 4
+ELSE
+	LOCAL:0 = (ABL:6 + ABL:7 + ABL:8 + ABL:9 + ABL:15) / 4
+	LOCAL:1 = (ABL:6 + ABL:7 + ABL:8 + ABL:9 + ABL:15) / 3
+ENDIF
+
+	; 丧失中
+	IF CFLAG:29
+		; 汎用口上では性感度平均で分岐を行う
+	; ◆◆◆りばーすにM感度なくない？　+　全感度MAXって結構高い◆◆◆
+	; ◆◆◆全身性感帯みたいな口上でなく、汎用絶頂って感じで口上書いてるし緩和していいかな、と思ったので式を/ 5から/ 3に、触手宮にあわせるなら/ 4がいいかもです
+	;	SELECTCASE (ABL:6 + ABL:7 + ABL:8 + ABL:9 + ABL:15) / 4
+		SELECTCASE LOCAL:0
+		; LV0
+		CASE 0
+			;发情してたらLV+1の口上コピペ
+			IF CFLAG:28
+                CALL ADD_RAND_MESSAGE, @"「啊呜……唔……　咿、嘻……唔……」"
+                CALL ADD_RAND_MESSAGE, @"「哈呜……嗯……呜……」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「呜啊啊……　啊……」"
+                CALL ADD_RAND_MESSAGE, @"「啊呜…嗯…　」"
+			ENDIF
+		; LV1
+		CASE 1
+			;发情してたらLV+1の口上コピペ
+			IF CFLAG:28
+                CALL ADD_RAND_MESSAGE, @"「哈嘻……咿……♥　嘻咿……咿♥」"
+                CALL ADD_RAND_MESSAGE, @"「嗯♥　啊啊♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「啊呜……唔……　咿、嘻……唔……」"
+                CALL ADD_RAND_MESSAGE, @"「哈呜……嗯……呜……」"
+			ENDIF
+		; LV2
+		CASE 2
+			;发情してたらLV+1の口上コピペ
+			IF CFLAG:28
+                CALL ADD_RAND_MESSAGE, @"「哦ﾞ♥　嘻♥　嗯咿咿咿咿♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊♥　啊♥　啊～♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「哈啊……咿……♥　嘻咿……咿♥」"
+                CALL ADD_RAND_MESSAGE, @"「嗯♥　啊♥」"
+
+			ENDIF
+		; LV3以上
+		CASEELSE
+			;发情してたら限界突破
+			IF CFLAG:28
+                CALL ADD_RAND_MESSAGE, @"「啊嘻♥♥　嗯♥♥　啊♥啊♥啊♥♥♥　哦ﾞ哦ﾞ♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「嗯ﾞ♥　要ﾞ去了♥♥　哦ﾞ♥　哦♥♥　嘻啊……啊♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「哦ﾞ♥　嘻♥　嗯咿咿咿咿♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊♥　啊♥　啊～♥」"
+			ENDIF
+
+		ENDSELECT
+
+		;●ここ
+		RETURN 1
+	ENDIF
+
+
+; ////////////////////////////
+	; 汎用口上では性感度平均で分岐を行う
+	; ◆◆◆りばーすにM感度なくない？　+　全感度MAXって結構高い◆◆◆
+	; ◆全身性感帯みたいな口上でなく、汎用絶頂って感じで口上書いてるし緩和していいかな、と思ったので式を/ 5から/ 3に、触手宮にあわせるなら/ 4がいいかもです
+	;SELECTCASE (ABL:6 + ABL:7 + ABL:8 + ABL:9 + ABL:15) / 3
+	SELECTCASE LOCAL:1
+	; LV0
+
+	CASE 0
+		;发情してたらLV+1の口上コピペ
+		IF CFLAG:28
+            CALL ADD_RAND_MESSAGE, @"「要去了……呜……」"
+            CALL ADD_RAND_MESSAGE, @"「啊……呜……」"
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「呜……呜……　适可而止吧……」"
+            CALL ADD_RAND_MESSAGE, @"「咕呜……　这种事只会让人觉得恶心……」"
+            CALL ADD_RAND_MESSAGE, @"「这种事……　怎么可能舒服嘛……」"
+
+		; 性格別追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_一般
+            CALL ADD_RAND_MESSAGE, @"「呜呜……被这样对待……」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「竟然被这种家伙弄到舒服……」"
+            CALL ADD_RAND_MESSAGE, @"「咕呜……呜……　不该是这样的……」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"（脑海中，轻飘飘的……）"
+            CALL ADD_RAND_MESSAGE, @"「什……什么呀这是……」"
+		ENDSELECT
+		ENDIF
+	; LV1
+	CASE 1
+		;发情してたらLV+1の口上コピペ　といいながらちょっと改変
+		IF CFLAG:28
+            CALL ADD_RAND_MESSAGE, @"「比平时更敏感了……♥　啊……呜……♥」"
+            CALL ADD_RAND_MESSAGE, @"「要去了♥　呜……♥」"
+            CALL ADD_RAND_MESSAGE, @"「哈啊♥　去了♥　要去了呜……♥」"
+            CALL ADD_RAND_MESSAGE, @"「身体发烫……♥　不、不行……要去了♥」"
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「要去了……呜……」"
+            CALL ADD_RAND_MESSAGE, @"「啊……呜……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「啊……咕呜……！　我才没高潮……！　这种事怎么可能让我……！」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「这、这种……　只是生理现象而已……」"
+            CALL ADD_RAND_MESSAGE, @"「不过是让我高潮了一次而已，别得意忘形……」"
+		ENDSELECT
+		ENDIF
+	; LV2
+	CASE 2
+		;发情してたらLV+1の口上コピペ　といいながらちょっと改変
+		IF CFLAG:28
+			; 絶頂中
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「好、好舒♥　服♥　去了♥♥　欸♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「呜啊……呜♥　高潮……停不下来♥　停不下来呀……呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「不、不行，要去了♥♥　去了♥　停不下来♥♥　啊♥　要去了嘻♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「为什么♥　这么♥　舒……服……♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「身体♥　自己♥　去了♥♥　啊♥　啊♥　呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「来了♥　舒服的感觉来了♥♥　啊♥啊♥　要去了呜♥♥」"
+			ENDIF
+
+		; 絶頂中
+		ELSEIF CFLAG:35
+            CALL ADD_RAND_MESSAGE, @"「又、又要去了♥　要……去了呜♥♥♥」"
+            CALL ADD_RAND_MESSAGE, @"「明明刚高潮过♥　却又♥　咿♥」"
+
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「啊……♥　啊……呜……♥」"
+            CALL ADD_RAND_MESSAGE, @"「要去了♥　呜……♥」"
+            CALL ADD_RAND_MESSAGE, @"「哈啊♥　去了♥　要去了呜……♥」"
+            CALL ADD_RAND_MESSAGE, @"「不、不行……要去了♥　要去了♥」"
+		ENDIF
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「这……这种事……♥　只是生理现象♥　生理现象而已……呜♥♥」"
+            CALL ADD_RAND_MESSAGE, @"「脑袋发麻……呜……♥　要冷静、下来才行……呜♥♥」"
+		ENDSELECT
+
+	; LV3以上
+	CASEELSE
+		; 发情してた限界突破
+		IF CFLAG:28
+			; 絶頂中
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「好、好舒♥♥　服♥　去了♥♥　欸♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「去了♥♥　去了♥♥　一直♥　去了♥　这样♥♥　回不去了♥　回不来了♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「不、不行，要去了♥♥　去了♥　停不下来♥♥　啊♥　要去了嘻♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「哈♥♥　哈嘻♥　脑袋♥　变得奇怪了♥♥　啊♥　不行♥♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「好舒♥　好舒♥　好舒服的感觉来了♥♥　来♥　啊♥　呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「要去了♥　要去了♥　去了♥♥　啊♥啊♥啊♥　呜♥♥♥」"
+			ENDIF
+		ELSE
+			; 絶頂中
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「又♥　又来了♥♥　舒服的感觉又来了♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「要去了♥　高潮♥　停不下♥　来♥　啊……♥　又……去了♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「呜啊♥　啊……呜♥　高潮……停不下来♥　停不下来呀……呜♥♥」"
+
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「来了……呜♥♥　好舒……服……♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「要去了♥　去了♥♥　啊♥　啊♥　呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「来了♥　舒服的感觉来了♥♥　啊♥啊♥　要去了呜♥♥」"
+			ENDIF
+		ENDIF
+	ENDSELECT
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  120    絶頂の瞬間
+; / ARG:1    0    部位 0:A
+; / ARG:2         MPダメージ
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_120_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+	; A感觉LVで分岐
+	SELECTCASE ABL:6
+	; LV0
+	CASE 0
+        CALL ADD_RAND_MESSAGE, @"「讨厌啊啊！？　为什么会在屁股那里！？」"
+
+	; LV1
+	CASE 1
+        CALL ADD_RAND_MESSAGE, @"「不行！　不想在那里有感觉！！　呜啊啊！？　屁股啊啊啊啊！？」"
+
+	; LV2
+	CASE 2
+        CALL ADD_RAND_MESSAGE, @"「不要再让屁股更舒服了……　讨厌呀……」"
+        CALL ADD_RAND_MESSAGE, @"「已经……　不要再从那里让我高潮了……」"
+
+	; LV3以上
+	CASEELSE
+        CALL ADD_RAND_MESSAGE, @"「屁股要去了♥　屁股要去了呜……呜♥」"
+        CALL ADD_RAND_MESSAGE, @"「呜啊……呜♥　屁股的穴，被玩弄着……呜♥」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  120    絶頂の瞬間
+; / ARG:1    1    部位 1:B
+; / ARG:2         MPダメージ
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_120_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+	; B感觉LVで分岐
+	SELECTCASE ABL:7
+	; LV0
+	CASE 0
+        CALL ADD_RAND_MESSAGE, @"「呜啊……呜！？　为什么会在胸部，怎么会！？」"
+
+	; LV1
+	CASE 1
+        CALL ADD_RAND_MESSAGE, @"「不要啊啊啊啊！？　胸部！？　胸部啊啊啊啊！？」"
+
+	; LV2
+	CASE 2
+        CALL ADD_RAND_MESSAGE, @"「又……♥　胸部，被弄到高潮了……啊……♥」"
+
+	; LV3以上
+	CASEELSE
+		;母乳体质
+		IF TALENT:130
+            CALL ADD_RAND_MESSAGE, @"「嘻♥　乳汁♥　乳汁♥　溢出来停不下来了♥♥」"
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「胸部要去了♥　胸部要去了呜……呜♥」"
+            CALL ADD_RAND_MESSAGE, @"「嘻啊……呜♥　胸部，酥酥麻麻的……呜♥」"
+		ENDIF
+
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  120    絶頂の瞬間
+; / ARG:1    2    部位 2:C
+; / ARG:2         MPダメージ
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_120_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+	; C感觉LVで分岐
+	SELECTCASE ABL:8
+	; LV0
+	CASE 0
+		;发情してたらLV+1の口上コピペ
+		IF CFLAG:28
+            CALL ADD_RAND_MESSAGE, @"「啊　小豆…要去了……」"
+            CALL ADD_RAND_MESSAGE, @"「要去了呜……啊……阴蒂……变大了……」"
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「用阴蒂……高……潮了……」"
+            CALL ADD_RAND_MESSAGE, @"「阴核……酥酥麻麻的……」"
+		ENDIF
+	; LV1
+	CASE 1
+		;发情してたらLV+1の口上コピペ　といいながらちょっと改変
+		IF CFLAG:28
+            CALL ADD_RAND_MESSAGE, @"「啊♥　敏感度上升了……阴蒂♥　好舒服呀♥」"
+            CALL ADD_RAND_MESSAGE, @"「小豆……发麻……啊♥」"
+            CALL ADD_RAND_MESSAGE, @"「阴蒂♥　阴蒂……喜欢♥」"
+
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「啊　小豆…要去了……」"
+            CALL ADD_RAND_MESSAGE, @"「要去了呜……啊……阴蒂……变大了……」"
+		ENDIF
+	; LV2
+	CASE 2
+		;发情してたらLV+1の口上コピペ　といいながらちょっと改変
+		IF CFLAG:28
+			; 絶頂中
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「阴蒂♥♥　一直♥　被玩弄着♥♥　要去了♥♥去了♥　哦♥啊♥啊～♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊♥　又要去了嘻♥♥　阴蒂高潮♥　停不下来♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「比平时♥♥　阴蒂♥　更厉害♥♥　去了♥♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「那里♥　那里♥　好舒服♥♥　阴蒂♥　要去了♥♥　去了♥♥　去了♥♥」"
+			ENDIF
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「啊♥　阴蒂好舒服♥　好舒服呀♥」"
+            CALL ADD_RAND_MESSAGE, @"「小豆……发麻……啊♥」"
+            CALL ADD_RAND_MESSAGE, @"「阴蒂♥　阴蒂……喜欢♥」"
+		ENDIF
+	; LV3以上
+	CASEELSE
+		;发情してたら限界突破
+		IF CFLAG:28
+			; 絶頂中
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「阴蒂♥♥　一直♥　被玩弄着♥♥　要去了♥♥去了♥　哦♥啊♥啊～♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊嘻♥　又要去了嘻♥♥　阴蒂♥去了♥　停不下来♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「喜欢♥　那里喜欢♥♥　好色的小豆♥　要♥　要去了♥♥　呜♥♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「那里♥　那里♥　好舒服♥♥　阴蒂♥　要去了♥♥　去了♥♥　去了♥♥」"
+			ENDIF
+		ELSE
+		; 連続絶頂
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「已、已经♥　去了……却♥♥　阴蒂♥　又♥　啊♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊♥　又要去了♥♥　阴蒂高潮♥　停不下来了♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「阴核♥　被揉弄着♥　要去了♥要去了呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「要去了♥　好色的小豆要去了♥♥呜♥♥」"
+			ENDIF
+		ENDIF
+
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  120    絶頂の瞬間
+; / ARG:1   3     部位 3:V
+; / ARG:2         MPダメージ
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_120_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+;●バリアント分岐
+IF FLAG:600 == 1
+
+	IF ABL:11 > ABL:15
+
+		LOCAL:0 = ABL:11
+	ELSE
+
+		LOCAL:0 = ABL:15
+	ENDIF
+
+	IF ABL:9 > 2
+
+		LOCAL:0 += 1
+
+	ENDIF
+
+	IF LOCAL:0 < 1 && ABL:9 == 2
+		LOCAL:0 = 1
+	ENDIF
+
+
+ELSE
+
+	LOCAL:0 = ABL:9
+
+ENDIF
+
+
+
+
+	; V感觉LVで分岐
+	SELECTCASE LOCAL:0
+	; LV0
+	CASE 0
+		;发情してたらLV+1の口上コピペ　といいながらちょっと改変
+		IF CFLAG:28
+            CALL ADD_RAND_MESSAGE, @"「咕……为什么……？　肚子里深处变得好热……」"
+            CALL ADD_RAND_MESSAGE, @"「为什么……会被这种家伙弄得舒服……！」"
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「骗人的……高潮了吗……？」"
+            CALL ADD_RAND_MESSAGE, @"「不要这么粗暴……！」"
+		ENDIF
+
+	; LV1
+	CASE 1
+		;发情してたらLV+1の口上コピペ　といいながらちょっと改変
+		IF CFLAG:28
+            CALL ADD_RAND_MESSAGE, @"（啊♥　小穴内高潮了……♥）"
+            CALL ADD_RAND_MESSAGE, @"「要去了♥　小穴要去了呜♥」"
+            CALL ADD_RAND_MESSAGE, @"（子宫♥　降下来了♥）"
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"「咕……为什么……？　肚子里深处变得好热……」"
+            CALL ADD_RAND_MESSAGE, @"「为什么……会被这种家伙弄得舒服……！」"
+		ENDIF
+
+
+	; LV2
+	CASE 2
+		;发情してたらLV+1の口上コピペ
+		IF CFLAG:28
+            CALL ADD_RAND_MESSAGE, @"「那样♥　被粗暴对待的话♥　要去了♥　要去了呜♥♥」"
+            CALL ADD_RAND_MESSAGE, @"「啊♥　要去了♥　子宫一缩一缩的♥♥　高潮了♥♥」"
+
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"（啊♥　小穴内高潮了……♥）"
+            CALL ADD_RAND_MESSAGE, @"「要去了♥　小穴要去了呜♥」"
+            CALL ADD_RAND_MESSAGE, @"（子宫♥　降下来了♥）"
+		ENDIF
+
+	; LV3以上
+	CASEELSE
+		; 发情
+		IF CFLAG:28
+			; 絶頂中
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「已经去了♥♥　明明已经去了♥♥　停♥　停不下♥　来♥　去♥♥♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「又♥♥　要去了♥♥　一缩一缩♥♥　一缩一缩停不下来♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「内高潮♥♥　喜欢内高潮♥　一缩一缩的好喜欢♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊♥　啊♥　受精♥　发情的小穴说想要受精♥♥　不肯放开我♥♥」"
+			ENDIF
+		ELSE
+			; 絶頂中
+			IF CFLAG:35
+                CALL ADD_RAND_MESSAGE, @"「这样♥　去了的话♥♥　就回不去了呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「又要去了♥　淫乱小穴♥♥　又要去了呜♥♥」"
+			ELSE
+                CALL ADD_RAND_MESSAGE, @"「那样♥　被粗暴对待的话♥　要去了♥　要去了呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊♥　要去了♥　子宫一缩一缩的♥♥　高潮了♥♥」"
+			ENDIF
+		ENDIF
+	ENDSELECT
+
+RETURN 1
+
+

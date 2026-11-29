@@ -1,0 +1,2688 @@
+﻿;系统信息
+;かなりの地の文がここに纏められることになるのでかなり長い
+;!!!　いずれ「表現の难易度」を実装して分岐かける予定
+;
+;大抵の地の文はこっちに持ってきて、その気になれば書き換え可能としたい
+;ダメージ表記とかを勝手に書き換えられるとプレイヤーの混乱の元になるので
+;その辺は固定かなぁ……
+
+
+
+;12/11/03 長くなるので分離の部分は全削除　一番下のCASEELSEで別ファイルのものに飛ぶ処理をしている
+;逆に言うとここに無い信息を追加する場合他のファイルを参考に新規ファイルを用意すればOK　ここを弄る必要はなし
+
+@SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+;LOCAL
+;0	LOOP
+;1	色のバックアップ
+
+GETCOLOR
+LOCAL:1 = RESULT
+
+;系统信息表示中はデフォルトカラーに戻す
+RESETCOLOR
+
+SELECTCASE ARG:0
+	CASE 0
+		;何も表示しない
+	CASE 9
+		;今の所何もなし
+	CASE 11
+		;今の所何もなし
+	CASE 21
+		PRINTFORML %ARGS:1%避开了攻击！
+	CASE 22
+		PRINTFORML %ARGS:0%避开了攻击！
+	CASE 23
+		PRINTFORML %ARGS:0%避开了攻击！
+	CASE 24
+		PRINTFORML %ARGS:0%避开了攻击！
+	CASE 26
+		PRINTFORML %ARGS:0%避开了攻击！
+	CASE 31
+		PRINTFORML %ARGS:1%倒下了！
+	CASE 32
+		SETCOLOR 0xEEEE10
+		PRINTFORML %ARGS:0%的体力耗尽了！！
+		RESETCOLOR
+	CASE 33
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%眼中的光芒消失了…
+				TWAIT FLAG:AUTOMODE * 600, 0
+			ELSE
+				PRINTFORMW %ARGS:0%眼中的光芒消失了…
+			ENDIF
+		ELSE
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%的不屈不挠的决心、在极恶的绝顶冲击前被彻底粉碎、蹂躏殆尽！
+				PRINTFORML %ARGS:0%眼中的光芒消失了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORML %ARGS:0%的不屈不挠的决心、在极恶的绝顶冲击前被彻底粉碎、蹂躏殆尽！
+				PRINTFORMW
+			ENDIF
+		ENDIF
+
+	CASE 34
+		;絶頂の寸前みたいな感じ
+		;系统信息は多分不要
+	CASE 35
+		IF ARG:1 == 0
+			SETCOLOR 0xF05080
+			PRINTFORML %ARGS:0%被扒光了！！
+			RESETCOLOR
+		ELSEIF ARG:1 == 1
+			SETCOLOR 0xF09000
+			PRINTFORML %ARGS:0%的衣服没剩多少了！！
+			RESETCOLOR
+		ELSE
+			SETCOLOR 0xEEEE10
+			PRINTFORML %ARGS:0%的衣服开始破洞了！！
+			RESETCOLOR
+		ENDIF
+	CASE 37
+		PRINTFORML 被%ARGS:1%吞下的%ARGS:0%伸出了手！
+	CASE 38
+		;何もなし
+	CASE 39
+		PRINTFORML %ARGS:0%承受着激烈的攻击！
+	CASE 40
+		IF TFLAG:63 == 0
+			PRINTFORML %ARGS:0%被%ARGS:1%产下了卵！
+		ELSE
+			PRINTFORML %ARGS:0%被%ARGS:1%的幼体寄生了！
+		ENDIF
+	CASE 41
+		PRINTFORML %ARGS:0%睁开了眼镜！
+		CALL MSG_WAIT(1)
+	CASE 42
+		PRINTFORML %ARGS:0%被%ARGS:1%放开了！
+	CASE 43
+		PRINTFORML %ARGS:0%睁开了眼镜！
+		CALL MSG_WAIT(1)
+	CASE 44
+		PRINTFORML %ARGS:0%跑出了烟幕！
+		CALL MSG_WAIT(1)
+	CASE 45
+		PRINTFORML %ARGS:0%周围的沙尘落下了！
+		CALL MSG_WAIT(1)
+	CASE 46
+		IF ARG:1 == 0
+			;脸皮薄は何もなし
+		ELSEIF ARG:1 == 1
+			IF BASE:TARGET:3 > 0
+				PRINTFORM 衣服被体液染透的%ARGS:0%
+			ELSE
+				PRINTFORM 完全赤裸的%ARGS:0%
+			ENDIF
+			PRINTFORM 十分害羞… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 2
+			IF BASE:TARGET:3 > 0
+				PRINTFORM 衣服被体液染透的%ARGS:0%
+			ELSE
+				PRINTFORM 完全赤裸的%ARGS:0%
+			ENDIF
+			PRINTFORM 的脸红扑扑的… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 3
+			;脸皮薄は何もなし
+		ELSEIF ARG:1 == 4
+			IF BASE:TARGET:3 > 0
+				PRINTFORM 衣服被体液染透的%ARGS:0%的姿态
+			ELSE
+				PRINTFORM 完全赤裸的%ARGS:0%的姿态
+			ENDIF
+			PRINTFORM 被观察者记录了下来… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 5
+			IF BASE:TARGET:3 > 0
+				PRINTFORM 衣服被体液染透的%ARGS:0%
+			ELSE
+				PRINTFORM 完全赤裸的%ARGS:0%
+			ENDIF
+			PRINTFORM 满脸通红的样子被观察者记录了下来… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 6
+			;脸皮薄は何もなし
+		ELSEIF ARG:1 == 7
+			IF BASE:TARGET:3 > 0
+				PRINTFORM 为了洗澡而脱衣服的%ARGS:0%的样子
+			ELSE
+				PRINTFORM 无防备地洗澡%ARGS:0%的样子
+			ENDIF
+			PRINTFORM 被观察者记录了下来… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 8
+			IF BASE:TARGET:3 > 0
+				PRINTFORM %ARGS:0%从浴室中出来、
+			ELSE
+				PRINTFORM %ARGS:0%毫无防备地洗着身体、
+			ENDIF
+			PRINTFORM 满脸通红的样子被观察者记录了下来… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 9
+			;脸皮薄は何もなし
+		ELSEIF ARG:1 == 10
+			PRINTFORM %ARGS:0%自慰的样子
+			PRINTFORM 被观察者记录了下来… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 11
+			PRINTFORM %ARGS:0%自慰的样子
+			PRINTFORM 满脸通红的样子被观察者记录了下来… (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM -{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 12
+			IF BASE:TARGET:3 > 0
+				PRINTFORM 衣服被体液染透的%ARGS:0%
+			ELSE
+				PRINTFORM 完全赤裸的%ARGS:0%
+			ENDIF
+			PRINTFORM 脸红扑扑的、看起来很舒服 (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM +{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 13
+			IF BASE:TARGET:3 > 0
+				PRINTFORM %ARGS:0%从浴室中出来
+			ELSE
+				PRINTFORM %ARGS:0%毫无防备地洗着身体
+			ENDIF
+			PRINTFORM 满脸通红的样子被观察者记录了下来、看起来很高兴  (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM +{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ELSEIF ARG:1 == 14
+			PRINTFORM %ARGS:0%自慰的样子
+			PRINTFORM 满脸通红的样子被观察者记录了下来、看起来很高兴 (MP
+			SETCOLOR 0x70FF70
+			PRINTFORM +{ARG:2}
+			RESETCOLOR
+			PRINTFORML )
+		ENDIF
+	CASE 47
+		SETCOLOR 0xEE1010
+		IF !CFLAG:TARGET:35
+			PRINTFORML 房间里蠢动的小触手责弄着%ARGS:0%！
+		ELSE
+			PRINTFORML 房间里蠢动的小触手玩弄着刚刚绝顶的%ARGS:0%！
+		ENDIF
+		RESETCOLOR
+	CASE 48
+		;睡眠中
+		IF CFLAG:TARGET:25
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 尽管睡着了、%ARGS:0%手无意识地向自己敏感的地方走去…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 尽管睡着了、%ARGS:0%手无意识地向自己敏感的地方走去…
+			ENDIF
+		;催眠中
+		ELSEIF CFLAG:TARGET:43
+			;催眠強度で分岐 強度3以上は小型催眠兽の減衰あり催眠も兼ねる
+			SELECTCASE CFLAG:TARGET:43
+			CASE 1
+				SELECTCASE FLAG:526
+				CASE 0
+					PRINTFORML 被催眠的%ARGS:0%的手、被操纵着向敏感的地方伸去…
+				CASE 1
+					PRINTFORML 被催眠的%ARGS:0%刺激着被快感充满的身体、开始发出荡漾的声音…
+				CASE 2
+					PRINTFORML 眼看就要绝顶的%ARGS:0%、带着空洞的眼睛刺激敏感的地方…
+				ENDSELECT
+			CASE 2
+				SELECTCASE FLAG:526
+				CASE 0
+					PRINTFORML 被催眠的%ARGS:0%的手、毫不留情地刺激着即将绝顶的部位…
+				CASE 1
+					PRINTFORML 被催眠的力量俘虏了性欲的%ARGS:0%无法忍受发情的身体的疼痛、开始自慰！
+				CASE 2
+					PRINTFORML 快要绝顶的%ARGS:0%的身体无意识地开始自慰！
+					PRINTFORML 与空洞的表情相反、手的动作越来越激烈！
+				ENDSELECT
+			CASEELSE
+				SELECTCASE FLAG:526
+				CASE 0
+					PRINTFORML 被催眠的力量操纵身体的%ARGS:0%刺激着快要绝顶的身体、开始了激烈的自慰！
+				CASE 1
+					PRINTFORML 催眠的力量使%ARGS:0%无法忍耐身体的淫痛…
+					PRINTFORML 被淫乱的思考支配的%ARGS:0%、出神地埋头自慰！
+				CASE 2
+					PRINTFORML %ARGS:0%他把手伸向濒临绝顶的身体、一脸茫然地开始了激烈的自慰！
+				ENDSELECT
+			ENDSELECT
+		;通常時
+		ELSE
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 快要绝顶的%ARGS:0%的手自然地向着自己敏感的地方伸去…
+				TWAIT FLAG:AUTOMODE * 200, 0
+			ELSE
+				PRINTFORMW 快要绝顶的%ARGS:0%的手自然地向着自己敏感的地方伸去…
+			ENDIF
+		ENDIF
+	CASE 49
+		SETCOLOR 0x10EEEE
+		PRINTFORML %ARGS:0%睡着了！
+		RESETCOLOR
+		CALL MSG_WAIT(1)
+	CASE 50
+		SETCOLOR 0x10EEEE
+		PRINTFORML %ARGS:0%窥见了反击的机会！
+		RESETCOLOR
+		CALL MSG_WAIT(1)
+	CASE 51
+		SETCOLOR 0x10EEEE
+		PRINTFORML %ARGS:0%的回合！
+		RESETCOLOR
+	CASE 52
+		IF ARG:2
+			PRINTFORML %ARGS:0%在%ARGS:1%体内越陷越深！
+			IF ARG:1 > 4
+				PRINTFORML 激烈蠕动的肉壁困住了%ARGS:0%！
+			ENDIF
+		ELSE
+			PRINTFORML %ARGS:0%被触手缠住了全身！
+			IF ARG:1 > 4
+				PRINTFORML %ARGS:0%被触手缠住动弹不得！
+			ENDIF
+		ENDIF
+	CASE 53
+		IF ARG:2
+			PRINTFORML %ARGS:0%被完全吞了进去…
+		ELSE
+			PRINTFORML %ARGS:0%被触手五花大绑了起来！
+		ENDIF
+	CASE 54
+		;今の所何もなし
+	CASE 55
+		;今の所何もなし
+	CASE 56
+		;今の所何もなし
+	CASE 57
+		;今の所何もなし
+	CASE 58
+		PRINTFORML 是控制不住猎物了吗、%ARGS:0%被%ARGS:1%放开了！
+	CASE 59
+		PRINTFORML %ARGS:1%衔住的%ARGS:0%的身心正逐渐融化…
+	CASE 60
+		;今の所何もなし
+	CASE 62
+		;今の所何もなし
+	CASE 63
+		;今の所何もなし
+	CASE 64
+
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%用强韧的精神力忍耐住了！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%用强韧的精神力忍耐住了！
+			ENDIF
+	CASE 70
+		PRINTFORML %ARGS:0%的心中似乎有什么破碎了！
+		PRINTFORML %ARGS:0%获得了屈服刻印：%MARKNAME:(ARG:1)%！
+
+	CASE 101
+		IF ARG:2
+			PRINTFORML %ARGS:1%躺在地上、浑浊的眼睛放空着、不住地喘息…
+		ELSEIF CFLAG:1:25 == 0 && CFLAG:1:28 == 0 && CFLAG:1:29 == 0 && BASE:1:3 <= 0
+			;全裸だと資質で反応が少しだけ変わるように
+			IF CFLAG:(ARG:1):5 < 0
+				PRINTFORML %ARGS:1%用冰冷的眼神看着%ARGS:0%%TACHI()%赤裸的身体…
+			ELSEIF CFLAG:(ARG:1):5 < 50
+				PRINTFORML %ARGS:1%皱着眉头端详着的%ARGS:0%%TACHI()%的身姿…
+			ELSEIF CFLAG:(ARG:1):5 >= 200
+				PRINTFORM %ARGS:1%端详着%ARGS:0%%TACHI()%、
+				IF TALENT:(ARG:1):21 == 1 || TALENT:(ARG:1):22 == 1
+					PRINTFORM 静静地
+				ELSEIF TALENT:(ARG:1):23 == 1 || TALENT:(ARG:1):25 == 1 || TALENT:(ARG:1):63 == 1
+					PRINTFORM 惊讶地
+				ELSEIF TALENT:(ARG:1):24 == 1 || TALENT:(ARG:1):30 == 1 || TALENT:(ARG:1):32 == 1 || TALENT:(ARG:1):34 == 1 || TALENT:(ARG:1):35 == 1 || TALENT:(ARG:1):71 == 1
+					PRINTFORM 满脸通红
+				ELSEIF TALENT:(ARG:1):31 == 1 || TALENT:(ARG:1):33 == 1 || TALENT:(ARG:1):36 == 1 || TALENT:(ARG:1):70 == 1 || TALENT:(ARG:1):72 == 1
+					PRINTFORM 笑着
+				ELSE
+					PRINTFORM 有些害怕的
+				ENDIF
+			PRINTFORML 靠近了…
+			ENDIF
+		ELSE
+			IF CFLAG:(ARG:1):5 < 0
+				PRINTFORML %ARGS:1%冷冷的盯着…
+			ELSEIF CFLAG:(ARG:1):5 < 50
+				PRINTFORML %ARGS:1%警戒着…
+			ELSEIF CFLAG:(ARG:1):5 >= 200
+				PRINTFORML %ARGS:1%注意到这里、笑着靠近了…
+			ENDIF
+		ENDIF
+	CASE 102
+		IF ARG:2
+
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%%TACHI()%留下%ARGS:1%、离开了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%%TACHI()%留下%ARGS:1%、离开了…
+			ENDIF
+		ELSE
+
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%%TACHI()%在轻轻地打完招呼后、就与%ARGS:1%分别了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%%TACHI()%在轻轻地打完招呼后、就与%ARGS:1%分别了
+			ENDIF
+		ENDIF
+	CASE 103
+		SIF BASE:1:5 >= 100
+			PRINTFORML 呼吸着从%ARGS:0%飘来的雌性的味道、%ARGS:1%的脸颊渐渐染上红晕…
+		IF CFLAG:1:22 && (CFLAG:1:36 == 0 || CFLAG:1:36 >= 3)
+			PRINTFORML %ARGS:0%为了尽可能地忘记肚子里有着可怕的生命的事情、聊得天花乱坠…
+		ELSE
+			PRINTFORML %ARGS:0%他们像是恢复了日常生活一样、聊得天花乱坠…
+		ENDIF
+		IF ARG:2
+			PRINTFORML %ARGS:0%%TACHI()%的MP少量恢复了！
+		ENDIF
+	CASE 104
+			PRINTFORML %ARGS:0%们交换了关于迷宫的信息…
+		SIF BASE:1:5 >= 100
+			PRINTFORML 呼吸着从%ARGS:0%飘来的雌性的味道、%ARGS:1%的脸颊渐渐染上红晕…
+	CASE 105
+		IF ARG:3
+
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%%TACHI()%从%ARGS:1%的物品袋中拔出了一个%ITEMNAME:(ARG:2)%！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%%TACHI()%从%ARGS:1%的物品袋中拔出了一个%ITEMNAME:(ARG:2)%！
+			ENDIF
+		ELSE
+			PRINTFORM %ARGS:1%
+			IF CFLAG:1:25 == 0 && CFLAG:1:28 == 0 && CFLAG:1:29 == 0 && BASE:1:3 <= 0
+				PRINTFORM 像估价一样从上到下打量着着%ARGS:0%的肢体
+			ENDIF
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 稍稍考虑后、给出了一个%ITEMNAME:(ARG:2)%！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 稍稍考虑后、给出了一个%ITEMNAME:(ARG:2)%！
+			ENDIF
+		ENDIF
+	CASE 106
+		IF ARG:2
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 但是%ARGS:1%似乎并没有持有什么东西…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 但是%ARGS:1%似乎并没有持有什么东西…
+			ENDIF
+		ELSE
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 但是什么都没得到…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 但是什么都没得到…
+			ENDIF
+		ENDIF
+	CASE 107
+		IF ARG:2
+
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%%TACHI()%抱起%ARGS:1%、决定一起行动…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%%TACHI()%抱起%ARGS:1%、决定一起行动…
+			ENDIF
+		ELSE
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 听到%ARGS:0%%TACHI()%的邀请、%ARGS:1%高兴的加入了队伍
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 听到%ARGS:0%%TACHI()%的邀请、%ARGS:1%高兴的加入了队伍
+			ENDIF
+		ENDIF
+	CASE 108
+		IF FLAG:10
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 试着邀请了一下%ARGS:1%、但是因为很多人容易被敌人发现、所以被拒绝了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 试着邀请了一下%ARGS:1%、但是因为很多人容易被敌人发现、所以被拒绝了…
+			ENDIF
+		ELSE
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 对%ARGS:1%的邀请被很干脆的拒绝了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 对%ARGS:1%的邀请被很干脆的拒绝了…
+			ENDIF
+		ENDIF
+	CASE 109
+		;何もなし
+	CASE 110
+		IF ARG:2 == 0
+			IF CFLAG:TARGET:29
+				PRINTFORML 不能靠自己的力量行动%ARGS:0%可能很快就会被敌人抓住
+			ELSEIF CFLAG:TARGET:5 < 200
+			ELSE
+				PRINTFORML %ARGS:0%不愿意离开%CALLNAME:1%
+			ENDIF
+		ELSEIF TARGET != 1
+			IF CFLAG:TARGET:29
+
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%躺在房间的角落、%CALLNAME:1%%TACHI()%们离开了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%躺在房间的角落、%CALLNAME:1%%TACHI()%们离开了…
+				ENDIF
+			ELSEIF CFLAG:TARGET:5 < 200
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%决定分开行动
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%决定分开行动
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%带着悲伤的表情离开了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%带着悲伤的表情离开了…
+				ENDIF
+			ENDIF
+		ENDIF
+	CASE 111
+
+		IF FLAG:AUTOMODE
+			PRINTFORML %ITEMNAME:(ARG:2)%被夺走了一个…
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW %ITEMNAME:(ARG:2)%被夺走了一个…
+		ENDIF
+	CASE 112
+
+		IF FLAG:AUTOMODE
+			PRINTFORML %ARGS:0%%TACHI()%は%ARGS:1%に攻击されて、ダメージを負ってしまった…
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW %ARGS:0%%TACHI()%は%ARGS:1%に攻击されて、ダメージを負ってしまった…
+		ENDIF
+	CASE 113
+		;特に何も表示しない
+	CASE 114
+		IF TARGET == -1
+			IF ARG:1 == 0
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%%TACHI()%躲在迷宫的角落里睡着了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%%TACHI()%躲在迷宫的角落里睡着了…
+				ENDIF
+			ELSEIF ARG:1 == 1
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%%TACHI()%轮流站岗睡着了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%%TACHI()%轮流站岗睡着了…
+				ENDIF
+			ELSEIF ARG:1 == 2
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%%TACHI()%请求%ARGS:1%有敌人的话就叫醒她、睡去了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%%TACHI()%请求%ARGS:1%有敌人的话就叫醒她、睡去了…
+				ENDIF
+			ENDIF
+		ENDIF
+	CASE 115
+		PRINTFORML 房间中蠕动的小触手玩弄着%ARGS:0%的身体！
+	CASE 116
+		;特に何も表示しない
+	CASE 117
+		IF FLAG:10
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 欲求不满睡不着%ARGS:0%为了不让其他的伙伴注意到、一边压着声音、一边开始自慰…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 欲求不满睡不着%ARGS:0%为了不让其他的伙伴注意到、一边压着声音、一边开始自慰…
+			ENDIF
+		ELSE
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 欲求不满睡不着%ARGS:0%一边发出淫荡的声音、一边开始自慰…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 欲求不满睡不着%ARGS:0%一边发出淫荡的声音、一边开始自慰…
+			ENDIF
+		ENDIF
+	CASE 119
+
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%好像没能高潮…虽然很苦闷、但%ARGS:0%中断了自慰
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%好像没能高潮…虽然很苦闷、但%ARGS:0%中断了自慰
+			ENDIF
+	CASE 121
+		IF CFLAG:TARGET:28 >= 1
+			PRINTFORML %ARGS:0%的发情少量缓解了一些！
+		ELSE
+			PRINTFORML %ARGS:0%的发情完全被治好了！
+		ENDIF
+		CALL MSG_WAIT(1)
+	CASE 122
+		PRINTFORML %ARGS:0%睁着空虚的眼睛、全身发抖…
+	CASE 123
+		PRINTFORML %ARGS:1%更加激烈的吮吸着%ARGS:0%的乳头、恢复了体力！
+	CASE 125
+		IF ARG:1 >= 12
+			PRINTFORML 寄生在%ARGS:0%子宫中的幼体生长似乎还需要一段时间…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0%觉得身体有点不协调。寄生在子宫里的幼体似乎开始慢慢长大了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0%有时喘不过气来。寄生在子宫里的幼体好像长大了很多…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0%露出了痛苦的表情。寄生在子宫里的幼体快要出生了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0%的样子很奇怪。已经刻不容缓了…
+			CALL MSG_WAIT(1)
+		ENDIF
+	CASE 126
+		IF ARG:1 >= 11
+			PRINTFORML %ARGS:0%的身体不太舒服…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 9
+			PRINTFORML %ARGS:0%的脸色不太好…似乎身体很难受
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 8
+			IF CFLAG:TARGET:36 == 1
+				PRINTFORML %ARGS:0%的身体好像恢复了
+			ELSE
+				PRINTFORML %ARGS:0%的肚子膨大起来
+				PRINTFORML 看来是以前射精的时候怀孕了…
+			ENDIF
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 5
+			PRINTFORML %ARGS:0%的肚子变得更大了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 3
+			PRINTFORML %ARGS:0%肚子已经大得可以清楚地知道了
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 1
+			IF TALENT:130
+				PRINTFORML %ARGS:0%苦于阵痛…
+				CALL MSG_WAIT(1)
+			ELSE
+				PRINTFORML 苦于阵痛%ARGS:0%的胸部开始渗出母乳…
+
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%获得了【%TALENTNAME:130%】
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%获得了【%TALENTNAME:130%】
+				ENDIF
+			ENDIF
+		ENDIF
+	CASE 127
+		IF ARG:1 == 0
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+				TWAIT FLAG:AUTOMODE * 400, 0
+				PRINTFORML 定睛看去、寄生在%ARGS:0%体内的幼体正缓缓从其体内向外爬出…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+				PRINTFORMW 定睛看去、寄生在%ARGS:0%体内的幼体正缓缓从其体内向外爬出…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+
+			IF FLAG:AUTOMODE
+				PRINTFORML ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW ………
+			ENDIF
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+				PRINTFORML %ARGS:0% 在产下幼体后精疲力尽、正喘着粗气…
+				TWAIT 500, 0
+				PRINTFORM 在那里、、
+			ENDIF
+			PRINTFORML 从%ARGS:0%体内诞生的幼体本能地紧紧吮吸在%ARGS:0%的胸口
+			IF TALENT:130 == 0
+
+				IF FLAG:AUTOMODE
+					PRINTFORML 疑似经过分娩后、%ARGS:0%分泌出了母乳…
+					TWAIT FLAG:AUTOMODE * 400, 0
+					PRINTFORML %ARGS:0%获得了【%TALENTNAME:130%】
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW 疑似经过分娩后、%ARGS:0%分泌出了母乳…
+					PRINTFORMW %ARGS:0%获得了【%TALENTNAME:130%】
+				ENDIF
+				PRINTFORML
+			ENDIF
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 幼体咬着%ARGS:0%的乳头、像是要把%ARGS:0%的生命力给吸光一样
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 幼体咬着%ARGS:0%的乳头、像是要把%ARGS:0%的生命力给吸光一样
+			ENDIF
+		ELSEIF ARG:1 == 2
+
+			IF FLAG:AUTOMODE
+				PRINTFORML 不久就满足了吧、幼体留下涂满白浊液的%ARGS:0%、消失在某处
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 不久就满足了吧、幼体留下涂满白浊液的%ARGS:0%、消失在某处
+			ENDIF
+		ELSEIF ARG:1 == 3
+			PRINTFORML 房间的触手开始袭击在分娩中不能动的%ARGS:0%！
+		ELSEIF ARG:1 == 4
+			PRINTFORML
+			PRINTFORML 虚空中映出了%ARGS:0%的样子！
+		ELSEIF ARG:1 == 5
+			;母乳すすってた幼体に頭突っ込まれてNFされた
+			PRINTFORM 吸吮在乳头上的幼体突然把头伸进%ARGS:0%的松弛的乳腺、轻咬着内部葡萄一样甜甜地乳腺、开始直接吸食母乳！　
+			IF FLAG:AUTOMODE
+				PRINTFORML 湿漉漉的%ARGS:0%的乳分泌腺在乳房中爆发般起伏、粘稠的母乳从乳孔和幼体的头缝中溢出…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 湿漉漉的%ARGS:0%的乳分泌腺在乳房中爆发般起伏、粘稠的母乳从乳孔和幼体的头缝中溢出…
+			ENDIF
+		ENDIF
+	CASE 129
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+				PRINTFORML 突然%ARGS:0%伴随着呻吟声弯了进去、羊水流到了脚下…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 突然%ARGS:0%伴随着呻吟声弯了进去、羊水流到了脚下…
+			ENDIF
+			IF TALENT:130 == 0
+				;残り時間がスキップされた場合への対策
+				IF FLAG:AUTOMODE
+					PRINTFORML 受阵痛折磨的%ARGS:0%的胸部开始渗出母乳…
+					PRINTFORML %ARGS:0%获得了【%TALENTNAME:130%】
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW 受阵痛折磨的%ARGS:0%的胸部开始渗出母乳…
+					PRINTFORMW %ARGS:0%获得了【%TALENTNAME:130%】
+				ENDIF
+			ENDIF
+			IF FLAG:AUTOMODE
+				PRINTFORML 呼吸急促的%ARGS:0%的下体中、怀孕的孩子正在一点一点地爬出来…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 呼吸急促的%ARGS:0%的下体中、怀孕的孩子正在一点一点地爬出来…
+			ENDIF
+		ELSEIF ARG:1 == 1
+			PRINTFORML ………
+			TWAIT 500, 0
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+				PRINTFORM 拼命地捂着肚子、
+			ENDIF
+			IF ARG:2 == 0
+				IF FLAG:AUTOMODE
+					PRINTFORML %ENEMY_NAME(CFLAG:TARGET:22)%的孩子正从%ARGS:0%的下体中钻出
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ENEMY_NAME(CFLAG:TARGET:22)%的孩子正从%ARGS:0%的下体中钻出
+					PRINTFORMW 被生下来的孩子贴在精疲力尽的%ARGS:0%的胸前、脐带还连着、就那样吸着母乳…
+				ENDIF
+			ELSE
+				;母親が人間＝半人半妖　　母親が妖怪＝半妖半触手　みたいな
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%生下了一个半妖的女孩
+					PRINTFORML 被生下来的孩子贴在精疲力尽的%ARGS:0%的胸前、脐带还连着、就那样吸着母乳…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%生下了一个半妖的女孩
+					PRINTFORMW 被生下来的孩子贴在精疲力尽的%ARGS:0%的胸前、脐带还连着、就那样吸着母乳…
+				ENDIF
+			ENDIF
+		ELSEIF ARG:1 == 2
+			;史莱姆とかの足は気にしてはいけない
+			IF FLAG:AUTOMODE
+				PRINTFORML ……过了一会儿、离开%ARGS:0%的孩子、早早地用自己的脚站起来、消失在某个地方
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW ……过了一会儿、离开%ARGS:0%的孩子、早早地用自己的脚站起来、消失在某个地方
+			ENDIF
+		ELSEIF ARG:1 == 3
+			PRINTFORML 房间的触手开始袭击在分娩中不能动的%ARGS:0%！
+		ELSEIF ARG:1 == 4
+			;母乳すすってた幼体に頭突っ込まれてNFされた
+			PRINTFORM 吸吮在乳头上的幼体突然把头伸进%ARGS:0%的松弛的乳腺、轻咬着内部葡萄一样甜甜地乳腺、开始直接吸食母乳！　
+			IF FLAG:AUTOMODE
+				PRINTFORML 湿漉漉的%ARGS:0%的乳分泌腺在乳房中爆发般起伏、粘稠的母乳从乳孔和幼体的头缝中溢出…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 湿漉漉的%ARGS:0%的乳分泌腺在乳房中爆发般起伏、粘稠的母乳从乳孔和幼体的头缝中溢出…
+			ENDIF
+		ENDIF
+	CASE 130
+		IF TARGET == -1
+			IF FLAG:AUTOMODE
+				PRINTFORML 房间被完全净化了！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW 房间被完全净化了！
+			ENDIF
+		ENDIF
+	CASE 131
+		IF TARGET == -1
+			IF FLAG:7 == 3
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%%TACHI()%有点困了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%%TACHI()%有点困了…
+				ENDIF
+			ELSEIF FLAG:7 == 7
+				SETCOLOR 0xEEEE10
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%%TACHI()%缺乏睡眠…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%%TACHI()%缺乏睡眠…
+				ENDIF
+			ELSEIF FLAG:7 == 11
+				SETCOLOR 0xEE1010
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:0%%TACHI()%因缺乏睡眠而意识朦胧…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:0%%TACHI()%因缺乏睡眠而意识朦胧…
+				ENDIF
+			ENDIF
+			RESETCOLOR
+		ENDIF
+	CASE 132
+		;特に何も表示しない
+	CASE 133
+		;特に何も表示しない
+	CASE 134
+		;特に何も表示しない
+	CASE 135
+		;特に何も表示しない
+	CASE 136
+		IF ARG:3 == 0
+			IF CFLAG:TARGET:50 >= 54 && CFLAG:TARGET:50 <= 58
+				SETCOLOR 0xEE1010
+				PRINTFORM %ARGS:0%献上了自己的【处女】…
+				RESETCOLOR
+				PRINTFORM (MP
+				SETCOLOR 0x70FF70
+				PRINTFORM -{ARG:2}
+				RESETCOLOR
+				PRINTFORML )
+			ELSE
+				SETCOLOR 0xEE1010
+				PRINTFORM %ARGS:0%失去了自己的【处女】…
+				RESETCOLOR
+				PRINTFORM (MP
+				SETCOLOR 0x70FF70
+				PRINTFORM -{ARG:2}
+				RESETCOLOR
+				PRINTFORML )
+			ENDIF
+		ELSEIF ARG:3 == 2
+			SELECTCASE RAND:8
+				CASE 0
+					PRINTFORML %ARGS:0%虽然被浅浅地插入了触手、但总算保住了处女！
+				CASE 1
+					PRINTFORML %ARGS:0%微微地转过身子、总算保住了处女！
+				CASE 2
+					PRINTFORML %ARGS:0%通过净化结界、总算保住了处女！
+				CASE 3
+					PRINTFORML %ARGS:0%在隐藏在秘部的护符作用下、总算保住了处女！
+				CASE 4
+					PRINTFORML %ARGS:0%因少女的固执、总算保住了处女！
+				CASE 5
+					PRINTFORML %ARGS:0%因少女的执念、总算保住了处女！
+				CASE 6
+					PRINTFORML %ARGS:0%因少女的直觉、总算保住了处女！
+				CASE 7
+					PRINTFORML %ARGS:0%是少女的幸运、总算保住了处女！
+			ENDSELECT
+		ELSEIF ARG:3 == 3
+			PRINTFORML %ARGS:0%被比自己明显弱的杂鱼夺走处女、目瞪口呆…
+		ELSEIF ARG:3 == 4
+			PRINTFORML %ARGS:0%为了不让杂鱼夺走处女而拼命抵抗！
+		ELSE
+			IF CFLAG:TARGET:24 || CFLAG:TARGET:25 || CFLAG:TARGET:29
+				PRINTFORML %ARGS:0%在完全无法抵抗的情况下、很容易就被破坏了纯洁！
+				CALL MSG_WAIT(1)
+			ELSEIF CFLAG:TARGET:50 >= 54 && CFLAG:TARGET:50 <= 58
+				PRINTFORML %ARGS:0%完全不抵抗、接受了触手的插入！
+			ELSEIF (CFLAG:TARGET:50 == 53 || CFLAG:TARGET:20 == 0) && CFLAG:TARGET:35
+				PRINTFORML %ARGS:0%虽然想保护处女、但在绝顶无力的间隙一口气被贯穿了！
+				CALL MSG_WAIT(1)
+			ELSEIF CFLAG:TARGET:28 || CFLAG:TARGET:35
+				PRINTFORML %ARGS:0%的小穴花蜜四溢、虽然是处女、却很爽快地接受了触手！
+				CALL MSG_WAIT(1)
+			ELSE
+				PRINTFORML %ARGS:0%的脸因痛苦而扭曲、小穴慢慢地被触手穿入！
+				CALL MSG_WAIT(1)
+			ENDIF
+		ENDIF
+	CASE 138
+		IF ARG:2 == 0
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%%TACHI()%试着拜托了%ARGS:1%能不能给点什么…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%%TACHI()%试着拜托了%ARGS:1%能不能给点什么…
+			ENDIF
+		ENDIF
+	CASE 139
+		;特に何も表示しない
+	CASE 140
+		;特に何も表示しない
+	CASE 141
+		IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:1%尝试对话、但%ARGS:0%%TACHI()%突然朝%ARGS:1%袭击过来！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:1%尝试对话、但%ARGS:0%%TACHI()%突然朝%ARGS:1%袭击过来！
+			ENDIF
+	CASE 142
+		;特に何も表示しない
+	CASE 143
+		IF ARG:2 == 0
+			IF FLAG:AUTOMODE
+				PRINTFORML %ARGS:0%%TACHI()%让%ARGS:1%喝下了%ITEMNAME:58%…
+				PRINTFORML 眼看着%ARGS:1%恢复了生机、恢复到站起来为止！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW %ARGS:0%%TACHI()%让%ARGS:1%喝下了%ITEMNAME:58%…
+				PRINTFORMW 眼看着%ARGS:1%恢复了生机、恢复到站起来为止！
+			ENDIF
+
+		ENDIF
+	CASE 144
+		IF ARG:1 == 0
+			IF CFLAG:TARGET:504 == 0
+				IF FLAG:AUTOMODE
+					PRINTFORML %ARGS:1%朝%ARGS:0%%TACHI()%道谢后、径直离开了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW %ARGS:1%朝%ARGS:0%%TACHI()%道谢后、径直离开了…
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+					PRINTFORML 但是%ARGS:1%因拘束器具而动弹不得……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+					PRINTFORMW 但是%ARGS:1%因拘束器具而动弹不得……
+				ENDIF
+			ENDIF
+		ELSEIF ARG:1 == 1
+			PRINTFORML
+			PRINTFORML %ARGS:1%说想要帮助帮助%ARGS:0%%TACHI()%
+			PRINTFORML 同意加入队伍吗
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%加入了队伍！！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%加入了队伍！！
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%看起来有点遗憾、%ARGS:0%%TACHI()%再次致谢、离开了…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%看起来有点遗憾、%ARGS:0%%TACHI()%再次致谢、离开了…
+			ENDIF
+
+
+;追加でお酒を渡す+母乳飲み
+		ELSEIF ARG:1 == 4
+			PRINTFORML
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%看起来很高兴、和%ARGS:0%%TACHI()%一起喝起酒来。
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%看起来很高兴、和%ARGS:0%%TACHI()%一起喝起酒来。
+			ENDIF
+
+		ELSEIF ARG:1 == 5
+			PRINTFORML
+			PRINTFORML 日本酒的容器突然伸出触手绑住%ARGS:1%的双手、
+			PRINTFORML 粗粗的触手伸向%ARGS:1%的嘴唇。
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%一边低着头一边摇头、泪眼婆娑的看着这边
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%一边低着头一边摇头、泪眼婆娑的看着这边
+			ENDIF
+
+			PRINTFORML
+			PRINTFORML ………
+			IF FLAG:AUTOMODE
+			    PRINTFORML 就这样、直到触手枯萎为止、都在强行将体液灌入%ARGS:1%喉咙深处。
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  就这样、直到触手枯萎为止、都在强行将体液灌入%ARGS:1%喉咙深处。
+			ENDIF
+
+			PRINTFORML
+		ELSEIF ARG:1 == 6
+			IF RAND:4 == 0
+				PRINTFORML 可能是有种不好的预感、%ARGS:1%尝试着逃走
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%%TACHI()%轻轻地用摆动着手、开始玩弄胸部、%ARGS:1%因为强烈的刺激而颤抖。
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%%TACHI()%轻轻地用摆动着手、开始玩弄胸部、%ARGS:1%因为强烈的刺激而颤抖。
+				ENDIF
+
+				PRINTFORML 不能动的%ARGS:1%被挤着双丘吮吸着乳汁。
+			ELSE
+				PRINTFORML 虽然受到了微弱的抵抗。
+				PRINTFORML %ARGS:0%%TACHI()%吸在%ARGS:1%的胸上、时不时的刺激、喝着溢出的母乳。
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:1%的身体因刺激而震颤着。
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:1%的身体因刺激而震颤着。
+				ENDIF
+
+			ENDIF
+		ELSEIF ARG:1 == 7
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:1%的脸蛋渐渐染成了红色、害羞的点了点头。
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:1%的脸蛋渐渐染成了红色、害羞的点了点头。
+				ENDIF
+
+			PRINTFORML %ARGS:0%%TACHI()%吸在%ARGS:1%的胸上、时不时的刺激、喝着溢出的母乳。
+		ELSEIF ARG:1 == 8
+			PRINTFORML %ARGS:1%用轻蔑的眼光看了看这边。
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 9
+			PRINTFORML %ARGS:0%%TACHI()%用脚刺激着%ARGS:1%的肉棒、肉棒耸立起来。
+			PRINTFORML %ARGS:0%%TACHI()%皱着眉头、把脚抬到肚脐附近、用尽全力踩下去！
+			IF FLAG:AUTOMODE
+			    PRINTFORML 有什么柔软的东西折断、撕碎的声音静静地回响着・・・
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  有什么柔软的东西折断、撕碎的声音静静地回响着・・・
+			ENDIF
+
+			PRINTFORML 寄生的触手受到猛烈的攻击、噗噜一声冒出白色的液体收缩了。
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			ENDIF
+
+			;キャン玉が付いている場合、折れた後に鸡鸡怪出現フラグが立つ
+			IF TALENT:180 > 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 这　这家伙　在开什么玩笑？！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  这　这家伙　在开什么玩笑？！
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 被折断、脱落的%ARGS:1%的阴茎、像还活着一样移动着！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  被折断、脱落的%ARGS:1%的阴茎、像还活着一样移动着！
+			ENDIF
+
+				PRINTFORML 在因惊讶而失去语言能力的%ARGS:0%%TACHI()%的面前
+				PRINTFORML 那根阴茎匍匐着、消失在迷宫的深处！
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			ENDIF
+
+			ENDIF
+		ELSEIF ARG:1 == 10
+			PRINTFORML %ARGS:0%%TACHI()%用看脏东西的眼神看着隆起的拟态阴茎。
+			IF FLAG:AUTOMODE
+			    PRINTFORML 即使本人不能动、寄生的触手也会扑通扑通地颤动着。
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  即使本人不能动、寄生的触手也会扑通扑通地颤动着。
+			ENDIF
+
+			PRINTFORML 似乎想起了什么一般、开始用脚玩弄敏感的部分！
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%不顾身体的颤抖、用脚底柔软的皮肤包裹起来、一次又一次地吐息着。
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%不顾身体的颤抖、用脚底柔软的皮肤包裹起来、一次又一次地吐息着。
+			ENDIF
+
+		ELSEIF ARG:1 == 11
+			PRINTFORML 舒舒爽爽的吐出大量白色浊液的%ARGS:0%%TACHI()%似乎厌倦了%ARGS:1%、走了起来。
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 12
+			PRINTFORML %ARGS:0%%TACHI()%恢复了。
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 13
+			PRINTFORML 看来输出的电击功率很低、%ARGS:1%好像能稍微恢复一下。
+			PRINTFORML 即使被敌人袭击、也要等到恢复为止。
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 14
+			PRINTFORML %ARGS:0%枕着%ARGS:1%的膝盖、梳着头、擦掉脸上的污垢。
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ENDIF
+	CASE 145
+		;特に何も表示しない
+	CASE 146
+		;特に何も表示しない
+	CASE 147
+		;特に何も表示しない
+	CASE 148
+		;特に何も表示しない
+	CASE 149
+			IF CFLAG:TARGET:29
+				PRINTFORML %ARGS:0%洗澡把脏东西洗掉了！
+			ELSE
+				PRINTFORML %ARGS:0%洗完澡把脏东西洗掉了！
+			ENDIF
+
+
+
+	CASE 154
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%已经休息过了一次……
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%已经休息过了一次……
+		ENDIF
+
+	CASE 155
+		;今は表示なし
+
+	CASE 158
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 被救出的%ARGS:0%的瞳孔中、亮起了微弱的光芒…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  被救出的%ARGS:0%的瞳孔中、亮起了微弱的光芒…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML 从触手解放出来的%ARGS:0%的瞳孔中、亮起了微弱的光芒…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  从触手解放出来的%ARGS:0%的瞳孔中、亮起了微弱的光芒…
+			ENDIF
+
+		ENDIF
+	CASE 159
+		;表示なし
+	CASE 160
+		;表示なし
+	CASE 161
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%的样子怪怪的…
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%的样子怪怪的…
+		ENDIF
+
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%表示不愿再与%CALLNAME:1%共同行动、脱离了队伍…
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%表示不愿再与%CALLNAME:1%共同行动、脱离了队伍…
+		ENDIF
+
+	CASE 162
+		;表示なし
+	CASE 163
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%%TACHI()%朝%ARGS:1%递去了%ITEMNAME:(ARG:2)%！
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%%TACHI()%朝%ARGS:1%递去了%ITEMNAME:(ARG:2)%！
+		ENDIF
+
+	CASE 164
+		; 好感度で分岐
+		; 冷めた目でこちらを見ている…
+		IF CFLAG:5 < 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%从%CALLNAME:1%手中夺取了道具！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%从%CALLNAME:1%手中夺取了道具！
+			ENDIF
+
+
+		; こちら显露出戒备姿态…
+		ELSEIF CFLAG:5 < 50
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%一边警戒一边接受了物品
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%一边警戒一边接受了物品
+			ENDIF
+
+
+		; ふつう
+		ELSEIF CFLAG:5 < 200
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%高兴地接了过来…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%高兴地接了过来…
+			ENDIF
+
+
+		; 笑顔で近づいてきた…
+		ELSE
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:1%高兴地接了过来
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:1%高兴地接了过来
+			ENDIF
+
+		ENDIF
+	CASE 165
+		;特に何も表示しない
+	CASE 168
+		IF ARG:2 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%对%ARGS:1%产生了某种不适感……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%对%ARGS:1%产生了某种不适感……
+			ENDIF
+
+		ELSEIF ARG:2 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%对%ARGS:1%产生了某种不自然感……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%对%ARGS:1%产生了某种不自然感……
+			ENDIF
+
+		ELSEIF ARG:2 == 2
+			PRINTFORML …………？
+			IF FLAG:AUTOMODE
+			    PRINTFORML %CALLNAME:(FLAG:10)%对%ARGS:1%显露出戒备姿态。
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %CALLNAME:(FLAG:10)%对%ARGS:1%显露出戒备姿态。
+			ENDIF
+
+		ELSEIF ARG:2 == 3
+			PRINTFORML …………？
+			IF FLAG:AUTOMODE
+			    PRINTFORML %CALLNAME:(FLAG:10)%对%ARGS:1%显露出戒备姿态。
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %CALLNAME:(FLAG:10)%对%ARGS:1%显露出戒备姿态。
+			ENDIF
+
+		;娘が勘付く　特に何も表示しない
+		ELSEIF ARG:2 == 4
+
+		;队友が勘付く　特に何も表示しない
+		ELSEIF ARG:2 == 5
+
+		ENDIF
+	CASE 169
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%好像对周围的环境感到不安……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%好像对周围的环境感到不安……
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%好像对周围的环境很熟悉……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%好像对周围的环境很熟悉……
+			ENDIF
+
+		ENDIF
+	CASE 201
+		;表示なし
+	CASE 202
+		;表示なし
+
+	CASE 205
+		;表示なし
+
+	CASE 207
+		;表示なし
+
+	CASE 209
+		;表示なし
+
+	CASE 211
+		;表示なし
+
+	CASE 213
+		;表示なし
+	CASE 214
+		;表示なし
+	;ここから追加信息
+	CASE 221
+		IF ARG:1 >= 12
+			PRINTFORML %ARGS:0%寄生在屁股里的幼体生长似乎还需要一段时间…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0%觉得身体有点不协调。寄生在屁股里的幼体好像开始慢慢长大了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0%有时喘不过气来。寄生在屁股里的幼体好像长大了很多…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0%露出了痛苦的表情。寄生在屁股里的幼体快要出生了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0%的样子怪怪的。已经刻不容缓了…
+			CALL MSG_WAIT(1)
+		ENDIF
+	CASE 222
+		;表示なし
+	CASE 223
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 一看、匍匐着的%ARGS:0%屁股里冒出一个沾满粘液的蛋…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  一看、匍匐着的%ARGS:0%屁股里冒出一个沾满粘液的蛋…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML ………
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ………
+			ENDIF
+
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+			ENDIF
+			PRINTFORML %ARGS:0%的下体喷出着卵蛋、一直持续到嗓子嘶哑、只能痉挛……
+				IF FLAG:AUTOMODE
+				    PRINTFORML 仿佛看见生命在卵中蠕动、无数卵状物如水洼般蔓延开来……
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  仿佛看见生命在卵中蠕动、无数卵状物如水洼般蔓延开来……
+				ENDIF
+
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML 地面像活的一样隆起、吞下了卵、留下倒地的%ARGS:0%……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  地面像活的一样隆起、吞下了卵、留下倒地的%ARGS:0%……
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			PRINTFORML 在多次产卵的过程中、%ARGS:0%的身体好像被改变了什么了……
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%得到了【产卵体质】
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%得到了【产卵体质】
+			ENDIF
+
+		ELSEIF ARG:1 == 4
+			PRINTFORML 房间的触手开始袭击产卵中不能动的%ARGS:0%！
+		ENDIF
+	CASE 224
+		;表示なし
+	CASE 225
+		IF ARG:1 >= 12
+			PRINTFORML %ARGS:0% 寄生在屁股里的幼体生长似乎还需要一段时间…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0% 觉得身体有点不协调。寄生在屁股里的幼体好像开始慢慢长大了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0% 有时喘不过气来。寄生在屁股里的幼体好像长大了很多…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0% 露出了痛苦的表情。寄生在屁股里的幼体快要出生了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0% 的样子怪怪的。已经刻不容缓了…
+			CALL MSG_WAIT(1)
+		ENDIF
+	CASE 226
+		;表示なし
+	CASE 227
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 仔细一看、寄生在%ARGS:0%屁股里的幼体慢慢的钻了来…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  仔细一看、寄生在%ARGS:0%屁股里的幼体慢慢的钻了来…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML ………
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ………
+			ENDIF
+
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+			ENDIF
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0% 在产下幼体后精疲力尽、正喘着粗气…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0% 在产下幼体后精疲力尽、正喘着粗气…
+			ENDIF
+
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML ……幼体留下倒下的%ARGS:0%、消失在某处…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ……幼体留下倒下的%ARGS:0%、消失在某处…
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			PRINTFORML 房间的触手开始袭击在分娩中不能动的%ARGS:0%！
+		ENDIF
+	CASE 228
+		;表示なし
+	CASE 229
+		IF ARG:1 == 0
+			PRINTFORML %ARGS:0%向%ARGS:1%宣告了与%PETNAME%的婚约！
+		ELSEIF ARG:1 == 1
+			;表示なし
+		ENDIF
+	CASE 230
+		IF ARG:1 == 0
+			PRINTFORML %ARGS:0%的触手聚集起来、堵住致死的伤口！
+			PRINTFORML %ARGS:0%已经复活了……看来是死不了了……
+			PRINTFORML %ARGS:0%还记得临死前的痛苦和恐惧……
+		ELSEIF ARG:1 == 1
+			;表示なし
+		ENDIF
+
+	CASE 401
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 落败的%ARGS:0%被%PETNAME%袭击、花了几个小时在心和身体上刻下失败的刻印……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  落败的%ARGS:0%被%PETNAME%袭击、花了几个小时在心和身体上刻下失败的刻印……
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%的常识被抹掉、意志消失了……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%的常识被抹掉、意志消失了……
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%的一生都将作为%PETNAME%的【奴隶】生活……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%的一生都将作为%PETNAME%的【奴隶】生活……
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			;何もなし
+
+		ELSEIF ARG:1 == 2
+			PRINTFORML 坚持到最后的%ARGS:0%、让%PETNAME%露出了些许遗憾的神情……
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%失去了素质【宠物】！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%失去了素质【宠物】！
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			    PRINTFORMW
+			ENDIF
+
+			PRINTFORML 眼前堕落的%ARGS:1%的样子怪怪的。
+			PRINTFORML %ARGS:0%向后退着、但被%PETNAME%阻挡住了……
+			PRINTFORML %ARGS:1%想让%ARGS:0%一同堕落、
+			PRINTFORML 和%PETNAME%一起扑了上来……
+		ELSEIF ARG:1 == 4
+			;何もなし
+		ELSEIF ARG:1 == 5
+			PRINTFORML
+			PRINTFORML  %ARGS:1%正与%PETNAME%一同贪婪地享用着%ARGS:0%…
+			PRINTFORML
+		ELSEIF ARG:1 == 6
+			;何もなし
+		ENDIF
+	CASE 403
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 打试图驱逐宠物的%ARGS:0%、看到%ARGS:1%压制住了同伴！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  试图驱逐宠物的%ARGS:0%、看到%ARGS:1%压制住了同伴！
+			ENDIF
+
+			PRINTFORML 想要施以援手、却被%PETNAME%阻拦而遭捕获……
+
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			;何もなし
+
+		ELSEIF ARG:1 == 2
+			PRINTFORML %ARGS:1%从背后裸绞制服了正欲驱逐宠物的%ARGS:0%！
+			PRINTFORML 即使抵抗、%PETNAME%也马上来到了旁边……
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			;何もなし
+		ELSEIF ARG:1 == 4
+			;何もなし
+		ELSEIF ARG:1 == 5
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			ENDIF
+
+			PRINTFORML %ARGS:1%目露凶光、与%PETNAME%一同逼近……
+			PRINTFORML %ARGS:0%拼命地反抗着全员的拘束……
+			PRINTFORML %ARGS:1%尝试求救、可是那声音没能传出来……
+			IF FLAG:AUTOMODE
+			    PRINTFORML
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 6
+			;何もなし
+		ELSEIF ARG:1 == 7
+			;何もなし
+		ELSEIF ARG:1 == 8
+			;何もなし
+		ENDIF
+	CASE 414
+		PRINTFORML %ARGS:0%感受到了本不该存在的女性器正在被侵犯！
+	CASE 415
+		PRINTFORML %ARGS:0%产生了明明是男人却怀孕的错觉！
+	CASE 427
+		IF FLAG:507 < 1
+			IF ARG:1 == 0
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%的胸中装满了母乳…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%的胸中装满了母乳…
+				ENDIF
+
+			ELSEIF ARG:1 == 1
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%的胸都要吐出挤不尽的母乳了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%的胸都要吐出挤不尽的母乳了…
+				ENDIF
+
+			ELSEIF ARG:1 == 2
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%的胸部更加发达、终于可以无休止地生产母乳了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%的胸部更加发达、终于可以无休止地生产母乳了…
+				ENDIF
+
+			ELSEIF ARG:1 == 3
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%胸部经常脉动、大量生产着母乳…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%胸部经常脉动、大量生产着母乳…
+				ENDIF
+
+				IF FLAG:AUTOMODE
+				    PRINTFORML 由于无法承受剧烈的喷乳、%ARGS:0%的胸部似乎坏掉了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  由于无法承受剧烈的喷乳、%ARGS:0%的胸部似乎坏掉了…
+				ENDIF
+
+			ELSEIF ARG:1 == 4
+				IF TALENT:130 == 0
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【%TALENTNAME:130%】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【%TALENTNAME:130%】
+					ENDIF
+
+				ELSEIF TALENT:130 == 1
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳分泌过多】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳分泌过多】
+					ENDIF
+
+				ELSEIF TALENT:130 == 2
+					IF FLAG:AUTOMODE
+					    PRINTFORML  %ARGS:0%获得了【母乳异常分泌】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW   %ARGS:0%获得了【母乳异常分泌】
+					ENDIF
+
+				ELSEIF TALENT:130 == 3
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳制造装置】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳制造装置】
+					ENDIF
+
+				ELSEIF TALENT:130 == 4
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳间歇泉】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳间歇泉】
+					ENDIF
+
+				ELSEIF TALENT:130 == 5
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳活火山】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳活火山】
+					ENDIF
+
+				ENDIF
+			ELSEIF ARG:1 == 5
+				IF FLAG:AUTOMODE
+				    PRINTFORML 从%ARGS:0%的乳头溢出的母乳的粘度、好像比以前更黏了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  从%ARGS:0%的乳头溢出的母乳的粘度、好像比以前更黏了…
+				ENDIF
+
+			;超乳
+			ELSEIF ARG:1 == 6
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%的胸不知界限持续肥大、滴下有粘性的母乳…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%的胸不知界限持续肥大、滴下有粘性的母乳…
+				ENDIF
+
+				IF FLAG:AUTOMODE
+				    PRINTFORML 无法忍受异常激烈的喷乳、%ARGS:0%的胸部似乎坏掉了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  无法忍受异常激烈的喷乳、%ARGS:0%的胸部似乎坏掉了…
+				ENDIF
+
+			ENDIF
+		ELSE
+			IF ARG:1 == 0
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%的胸部因为粘稠的母乳而膨胀起来、变得无法复原了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%的胸部因为粘稠的母乳而膨胀起来、变得无法复原了…
+				ENDIF
+
+			ELSEIF ARG:1 == 1
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%的胸部被挤不尽的母乳挤得鼓鼓囊囊的…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%的胸部被挤不尽的母乳挤得鼓鼓囊囊的…
+				ENDIF
+
+			ELSEIF ARG:1 == 2
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%的胸部更加发达、终于膨胀到了身体的极限…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%的胸部更加发达、终于膨胀到了身体的极限…
+				ENDIF
+
+			ELSEIF ARG:1 == 3
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%那达到极限的肥大的胸噗噜噗噜地流下了\@ FLAG:507 > 0 ? 酸奶状的 #  \@浓稠母乳…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%那达到极限的肥大的胸噗噜噗噜地流下了\@ FLAG:507 > 0 ? 酸奶状的 #  \@浓稠母乳…
+				ENDIF
+
+				IF FLAG:AUTOMODE
+				    PRINTFORML 无法忍受急剧的成长、%ARGS:0%的胸似乎坏掉了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  无法忍受急剧的成长、%ARGS:0%的胸似乎坏掉了…
+				ENDIF
+
+			ELSEIF ARG:1 == 4
+				IF TALENT:130 == 0
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【%TALENTNAME:130%】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【%TALENTNAME:130%】
+					ENDIF
+
+				ELSEIF TALENT:130 == 1
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳分泌过多】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳分泌过多】
+					ENDIF
+
+				ELSEIF TALENT:130 == 2
+					IF FLAG:AUTOMODE
+					    PRINTFORML  %ARGS:0%获得了【母乳异常分泌】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW   %ARGS:0%获得了【母乳异常分泌】
+					ENDIF
+
+				ELSEIF TALENT:130 == 3
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳制造装置】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳制造装置】
+					ENDIF
+
+				ELSEIF TALENT:130 == 4
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳间歇泉】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳间歇泉】
+					ENDIF
+
+				ELSEIF TALENT:130 == 5
+					IF FLAG:AUTOMODE
+					    PRINTFORML %ARGS:0%获得了【母乳活火山】
+					    TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+					    PRINTFORMW  %ARGS:0%获得了【母乳活火山】
+					ENDIF
+
+				ENDIF
+			ELSEIF ARG:1 == 5
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%小小的胸部积蓄了浑浊的母乳、开始谨慎地成长…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%小小的胸部积蓄了浑浊的母乳、开始谨慎地成长…
+				ENDIF
+
+			;超乳
+			ELSEIF ARG:1 == 6
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%那达到极限的肥大的胸噗噜噗噜地流下了\@ FLAG:507 > 0 ? 酸奶状的 #  \@浓稠母乳…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%那达到极限的肥大的胸噗噜噗噜地流下了\@ FLAG:507 > 0 ? 酸奶状的 #  \@浓稠母乳…
+				ENDIF
+
+				IF FLAG:AUTOMODE
+				    PRINTFORML 无法忍受急剧的成长、%ARGS:0%的胸似乎坏掉了…
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  无法忍受急剧的成长、%ARGS:0%的胸似乎坏掉了…
+				ENDIF
+
+			ENDIF
+		ENDIF
+	CASE 449
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%获得了【%TALENTNAME:167%】
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%获得了【%TALENTNAME:167%】
+			ENDIF
+
+	CASE 451
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%无法忍受刺激、射精了！
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%无法忍受刺激、射精了！
+		ENDIF
+
+	CASE 452
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%的胯间寄生着的触手喷出了精液、萎靡不振…
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%的胯间寄生着的触手喷出了精液、萎靡不振…
+		ENDIF
+
+	CASE 453
+		IF FLAG:AUTOMODE
+		    PRINTFORML 与%ARGS:0%下体融为一体的异物、正对周围的触手产生反应并传递着刺激…
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  与%ARGS:0%下体融为一体的异物、正对周围的触手产生反应并传递着刺激…
+		ENDIF
+
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%获得了【发情】！
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%获得了【发情】！
+		ENDIF
+
+	CASE 454
+		IF FLAG:AUTOMODE
+		    PRINTFORML 经过多次射精后、%ARGS:0%的身体似乎已接受了【扶他】的状态…
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  经过多次射精后、%ARGS:0%的身体似乎已接受了【扶他】的状态…
+		ENDIF
+
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%的淫茎触手完全固定下来了！
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%的淫茎触手完全固定下来了！
+		ENDIF
+
+;性欲発散される側口上呼び出し用 ARG:1が1でV、2でB、3でA、4で口
+	CASE 458
+		;表示なし
+;治疗を行う側の口上呼び出し用 ARG:1が0でV、1でB、2でA、3で口、4で手
+	CASE 461
+		;表示なし
+;触手放置プレイされる側の口上
+	CASE 463
+		;表示なし
+
+
+	CASE 466
+		IF ARG:1 == 0
+			PRINTFORML
+			PRINTFORML %ARGS:0%的乳头变得充血、光是空气的流动也能感受到快乐…
+			PRINTFORML 如果被责弄的话、肯定会一边垂涎一边娇声高喊吧…
+			PRINTFORML
+		ELSEIF ARG:1 == 1
+			PRINTFORML
+			PRINTFORML %ARGS:0%的阴核越痛越肥大、光是身体活动也能感受到快乐…
+			PRINTFORML 如果被玩弄的话、肯定会有意识地颤抖着、露出可怜的样子吧…
+			PRINTFORML
+		ELSEIF ARG:1 == 2
+			PRINTFORML
+			PRINTFORML %ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎因精液积蓄过多、仿佛随时都会爆发…
+			PRINTFORML 苦恼的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎脉动着…
+			PRINTFORML
+		ELSEIF ARG:1 == 3
+			PRINTFORML
+			PRINTFORML %ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎因精液积蓄过多、开始肥大化了…
+			PRINTFORML 只要轻轻摩擦就会喷发、泼洒里面的东西吧…
+			PRINTFORML
+		ENDIF
+
+	CASE 467
+		;表示なし
+	CASE 468
+		IF GET_ERECTION_STATE_B(TARGET) <= 1
+			PRINTFORML 发情的%ARGS:0%乳头立了起来…
+		ELSE
+			PRINTFORML 发情的%ARGS:0%的乳头勃起到极限、等待着绝顶的瞬间…
+		ENDIF
+	CASE 469
+		PRINTFORML
+		IF GET_PENIS(TARGET)
+			IF GET_ERECTION_STATE_C(TARGET) <= 1
+				PRINTFORML 发情的%ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎勃起了…
+			ELSEIF GET_ERECTION_STATE_C(TARGET) == 2
+				PRINTFORML 发情的%ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎勃起到了极限…
+			ELSE
+				PRINTFORML 发情的%ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎一边滴着大量的先走汁一边等待射精的瞬间…
+			ENDIF
+		ELSE
+			IF GET_ERECTION_STATE_C(TARGET) <= 1
+				PRINTFORML 发情的%ARGS:0%的阴核勃起了…
+			ELSE
+				PRINTFORML 发情的%ARGS:0%的阴核勃起到极限、等待着绝顶的瞬间…
+			ENDIF
+		ENDIF
+	CASE 470
+		PRINTFORML
+		SELECTCASE ARG:1
+			CASE 0
+				PRINTFORML %ARGS:0%的乳头完全恢复了平静
+			CASE 1
+				PRINTFORML %ARGS:0%的乳头渐渐恢复了平静、勃起平息了…
+			CASE 2
+				PRINTFORML %ARGS:0%的勃起乳头一点一点地失去了硬度、如果能忍受住甜蜜的麻痹的话、就可以顺利结束了吧…
+			CASEELSE
+				PRINTFORML 虽然稍微平静了一点、但是%ARGS:0%的乳头依旧因发情而勃起着！
+		ENDSELECT
+	CASE 471
+		PRINTFORML
+		IF GET_PENIS(TARGET)
+			SELECTCASE ARG:1
+				CASE 0
+					PRINTFORML %ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎完全恢复了平静
+				CASE 1
+					PRINTFORML %ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎渐渐恢复了平静、勃起平息了…
+				CASE 2
+					PRINTFORML %ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎一点一点地失去了硬度、如果不碰的话、剩下的疼痛也能忍耐吧…
+				CASE 3
+					PRINTFORML 喷出大量精液的%ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎、还在有力的脉搏着
+				CASE 4
+					PRINTFORML 虽然稍微平静了一点、肥大的%ARGS:0%的\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎的射精欲望仍未消退！
+				CASEELSE
+					PRINTFORML %ARGS:0%的勃起\@GET_PENIS(TARGET) < 4 ? 扶他 # \@阴茎快感仅仅略微消退、但一波又一波想要玩弄的欲望不断从脑海中涌现！
+			ENDSELECT
+		ELSE
+			SELECTCASE ARG:1
+				CASE 0
+					PRINTFORML %ARGS:0%的阴核完全恢复了平静
+				CASE 1
+					PRINTFORML %ARGS:0%的阴核渐渐恢复了平静、勃起平息了…
+				CASE 2
+					PRINTFORML %ARGS:0%的阴核一点一点地失去了硬度、如果不碰的话、剩下的疼痛也能忍耐吧…
+				CASEELSE
+					PRINTFORML 大多数快感消退的%ARGS:0%的阴核、还在有力的挺立着！
+			ENDSELECT
+		ENDIF
+
+;精液ダメージ
+	CASE 500
+		IF RAND:3 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%虽然注入了白浊液、但仍感到奇怪的快感……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%虽然注入了白浊液、但仍感到奇怪的快感……
+			ENDIF
+
+		ELSE
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%感觉小穴发热、这精液是春药……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%感觉小穴发热、这精液是春药……
+			ENDIF
+
+		ENDIF
+	CASE 501
+		IF FLAG:AUTOMODE
+		    PRINTFORML %ARGS:0%陷没的乳头勃起了！
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  %ARGS:0%陷没的乳头勃起了！
+		ENDIF
+
+	;B寄生ここから↓
+	;521～524　产卵プレイON
+	CASE 521
+		IF ARG:1 >= 12
+			PRINTFORML %ARGS:0%寄生在乳腺上的幼体生长似乎还需要一段时间…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0%觉得身体有点不协调。寄生在乳腺上的幼体似乎开始慢慢长大…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0%有时喘不过气来。寄生在乳腺上的幼体好像长了很多…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0%露出了痛苦的表情。寄生在乳腺上的幼体快要出生了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0%的样子怪怪的。已经刻不容缓了…
+			CALL MSG_WAIT(1)
+		ENDIF
+	CASE 522
+		;表示なし
+	CASE 523
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 仔细一看、%ARGS:0%的乳头中、粘液\@ TALENT:130 >= 1 ? 和母乳 # \@混着卵流了出来…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  仔细一看、%ARGS:0%的乳头中、粘液\@ TALENT:130 >= 1 ? 和母乳 # \@混着卵流了出来…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML ………
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ………
+			ENDIF
+
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+			ENDIF
+			PRINTFORML %ARGS:0%的下体喷出着卵蛋、嗓子发不出声音、只能痉挛……
+			IF FLAG:AUTOMODE
+			    PRINTFORML 仿佛看见生命在卵中蠕动、无数卵状物如水洼般蔓延开来……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  仿佛看见生命在卵中蠕动、无数卵状物如水洼般蔓延开来……
+			ENDIF
+
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML 地面像活的一样隆起、吞下了卵、留下倒地的%ARGS:0%……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  地面像活的一样隆起、吞下了卵、留下倒地的%ARGS:0%……
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			PRINTFORML 在多次产卵的过程中、%ARGS:0%的身体好像被改变了什么……
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%得到了【产卵体质】
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%得到了【产卵体质】
+			ENDIF
+
+		ELSEIF ARG:1 == 4
+			PRINTFORML 房间的触手开始袭击产卵中不能动的%ARGS:0%！
+		ENDIF
+	CASE 524
+		;表示なし
+	;525～528　产卵プレイOFF
+	CASE 525
+		IF ARG:1 >= 12
+			PRINTFORML %ARGS:0%寄生在乳腺上的幼体生长似乎还需要一段时间…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0%觉得身体有点不协调。寄生在乳腺上的幼体似乎开始慢慢长大…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0%有时喘不过气来。寄生在乳腺上的幼体好像长了很多…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0%露出了痛苦的表情。寄生在乳腺上的幼体快要出生了…
+			CALL MSG_WAIT(1)
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0%的样子怪怪的。已经刻不容缓了…
+			CALL MSG_WAIT(1)
+		ENDIF
+	CASE 526
+		;表示なし
+	CASE 527
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 一看、寄生在%ARGS:0%身体上的幼体从%ARGS:0%的乳头中\@ TALENT:130 >= 1 ? 一边伴着母乳 # \@一点一点地爬出来…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  一看、寄生在%ARGS:0%身体上的幼体从%ARGS:0%的乳头中\@ TALENT:130 >= 1 ? 一边伴着母乳 # \@一点一点地爬出来…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML ………
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ………
+			ENDIF
+
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+			ENDIF
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0% 在产下幼体后精疲力尽、正喘着粗气…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0% 在产下幼体后精疲力尽、正喘着粗气…
+			ENDIF
+
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML ……幼体留下倒下的%ARGS:0%、消失在某处…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ……幼体留下倒下的%ARGS:0%、消失在某处…
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			PRINTFORML 房间的触手开始袭击在分娩中不能动的%ARGS:0%！
+		ENDIF
+	CASE 528
+		;表示なし
+	;B寄生ここまで↑
+	CASE 529
+		;N性欲発散　最中
+		IF ARG:1 == 0
+			;1人
+		ELSEIF ARG:1 == 1
+			;2人同時
+			IF GET_BUST(TARGET) >= 4
+				IF RAND:2
+					PRINTFORML 两颗乳头被同时激烈的刺激着、%ARGS:0%的特大型乳肉多次变形变形、挠曲、摇动…
+				ELSE
+					PRINTFORML 两颗乳头被同时激烈的刺激着、%ARGS:0%的特大的乳肉像别的生物一样弯曲、摇晃着…
+				ENDIF
+			ELSE
+				PRINTFORML 在眼前、两个乳头被激烈地抽插着、%ARGS:0%的两个乳房多次变形、挠曲、摇晃…
+			ENDIF
+		ENDIF
+	CASE 530
+		;N性欲発散　射精
+		IF ARG:1 == 0
+			;1人のみ
+;			PRINTFORMW
+		ELSEIF ARG:1 == 1
+			;2人同時
+;			PRINTFORMW
+		ELSEIF ARG:1 == 2
+			;1人のみ、1人継続
+;			PRINTFORMW
+		ENDIF
+	CASE 531
+		;N性欲発散　事後
+		IF ARG:1 == 0
+			;1人のみ
+			PRINTFORML 拟态阴茎撑开了%ARGS:0%的乳头、精液\@ TALENT:130 ? 混着母乳 # \@流淌下来…
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			;2人同時
+			PRINTFORML 拟态阴茎撑开了%ARGS:0%的乳头、精液\@ TALENT:130 ? 混着母乳 # \@流淌下来…
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ELSEIF ARG:1 == 2
+			;1人終了＋1人継続
+			IF FLAG:AUTOMODE
+			    PRINTFORML 拟态阴茎撑开了%ARGS:0%的乳头、精液\@ TALENT:130 ? 混着母乳 # \@滴滴答答的流了下来…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  拟态阴茎撑开了%ARGS:0%的乳头、精液\@ TALENT:130 ? 混着母乳 # \@滴滴答答的流了下来…
+			ENDIF
+
+			PRINTFORML 就在这间隙、%ARGS:1%已将腰部抵上另一侧乳房、持续玩弄着乳穴…
+			IF FLAG:AUTOMODE
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW
+			ENDIF
+
+		ENDIF
+	CASE 532
+		PRINTFORML 注入的大量白浊液让%ARGS:0%的小腹鼓了起来……
+		PRINTFORML 这样下去恐怕要怀孕了……
+	CASE 533
+		IF CFLAG:TARGET:29
+			PRINTFORML %ARGS:0%进入%ARGS:1%准备好的精液温泉！
+			PRINTFORML 触手和温热的白浊液凌辱全身……
+		ELSE
+			PRINTFORML %ARGS:0%进入%ARGS:1%准备好的精液温泉！
+			PRINTFORML 独特的香味笼罩着身体、白浊液渗入下半身的缝隙……
+			PRINTFORML 触手和温热的白浊液凌辱全身……
+		ENDIF
+		PRINTFORML
+
+	;触手通路
+	CASE 536
+		;表示なし
+
+	;C寄生はB寄生とCASE番号を似た感じにしておく
+	CASE 541
+		IF ARG:1 >= 12
+			PRINTFORML %ARGS:0%寄生在蛋蛋上的幼体生长似乎还需要一段时间…
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0%觉得身体有点不协调。寄生在蛋蛋上的幼体似乎开始慢慢长大…
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0%有时喘不过气来。寄生在蛋蛋上的幼体好像长了很多…
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0%露出了痛苦的表情。寄生在蛋蛋上的幼体快要出生…
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0%的样子怪怪的。已经刻不容缓了…
+		ENDIF
+	CASE 542
+		;表示なし
+	CASE 543
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 仔细一看、%ARGS:0%蛋蛋里的卵混着精液涌了出来…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  仔细一看、%ARGS:0%蛋蛋里的卵混着精液涌了出来…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML ………
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ………
+			ENDIF
+
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+			ENDIF
+			PRINTFORML %ARGS:0%的下体喷出着卵蛋、嗓子发不出声音、只能痉挛……
+			IF FLAG:AUTOMODE
+			    PRINTFORML 仿佛看见生命在卵中蠕动、无数卵状物如水洼般蔓延开来……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  仿佛看见生命在卵中蠕动、无数卵状物如水洼般蔓延开来……
+			ENDIF
+
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML 地面像活的一样隆起、吞下了卵、留下倒地的%ARGS:0%……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  地面像活的一样隆起、吞下了卵、留下倒地的%ARGS:0%……
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			PRINTFORML 在多次产卵的过程中、%ARGS:0%的身体好像被改变了什么……
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%得到了【产卵体质】
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%得到了【产卵体质】
+			ENDIF
+
+		ELSEIF ARG:1 == 4
+			PRINTFORML 房间的触手开始袭击产卵中不能动的%ARGS:0%！
+		ENDIF
+	CASE 544
+		;表示なし
+	CASE 545
+		IF ARG:1 >= 12
+			PRINTFORML %ARGS:0%寄生在蛋蛋上的幼体生长似乎还需要一段时间…
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0%觉得身体有点不协调。寄生在蛋蛋上的幼体似乎开始慢慢长大…
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0%有时喘不过气来。寄生在蛋蛋上的幼体好像长了很多…
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0%露出了痛苦的表情。寄生在蛋蛋上的幼体快要出生…
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0%的样子怪怪的。已经刻不容缓了…
+		ENDIF
+	CASE 546
+		;表示なし
+	CASE 547
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 仔细一看、%ARGS:0%寄生的幼体一点一点地爬出来…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  仔细一看、%ARGS:0%寄生的幼体一点一点地爬出来…
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML ………
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ………
+			ENDIF
+
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+			ENDIF
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%连遮掩疲软垂下的肉棒的余力都没有、只能粗重地喘息着、将幼体产落在地…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%连遮掩疲软垂下的肉棒的余力都没有、只能粗重地喘息着、将幼体产落在地…
+			ENDIF
+
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML ……幼体留下倒下的%ARGS:0%、消失在某处…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ……幼体留下倒下的%ARGS:0%、消失在某处…
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			PRINTFORML 房间的触手开始袭击在分娩中不能动的%ARGS:0%！
+		ENDIF
+	CASE 548
+		;表示なし
+	CASE 549
+		PRINTFORML %ARGS:0%的蛋蛋膨胀着、里面的寄生体阻碍着、不能射精！
+	CASE 550
+		PRINTFORML %ARGS:0%蛋蛋即使吐出了寄生体、却依然保持膨胀无法恢复原状……
+		PRINTFORM %ARGS:0%获得了
+		IF TALENT:180 == 1
+			PRINTFORM 【蛋蛋】
+		ELSEIF TALENT:180 == 2
+			PRINTFORM 【大蛋蛋】
+		ELSEIF TALENT:180 == 3
+			PRINTFORM 【大大蛋蛋】
+		ELSEIF TALENT:180 == 4
+			PRINTFORM 【大大大蛋蛋】
+		ENDIF
+		PRINTFORML ！
+	CASE 551
+		IF ARG:1 == 0
+			;主人公捕食時
+			IF !(CFLAG:1:10 == 0 && CFLAG:1:504 < 2)
+				IF CFLAG:TARGET:4 == FLAG:5
+					PRINTFORML 从同一个房间传来%ARGS:0%的悲鸣…
+				ELSE
+					PRINTFORML %ARGS:0%的悲鸣从{ARG:2}号房间传来…
+				ENDIF
+			;主人公非捕食時
+			ELSE
+				IF CFLAG:TARGET:4 == FLAG:5
+					PRINTFORML 从同一个房间传来%ARGS:0%的悲鸣！
+				ELSE
+					PRINTFORML %ARGS:0%的悲鸣从{ARG:2}号房间传来！
+				ENDIF
+			ENDIF
+		ELSEIF ARG:1 == 1
+			;表示なし
+		ENDIF
+	CASE 552
+		IF ARG:1 >= 12
+			PRINTFORML %ARGS:0%寄生在蛋蛋上的幼体生长似乎还需要一段时间…
+		ELSEIF ARG:1 >= 8
+			PRINTFORML %ARGS:0%觉得身体有点不协调。寄生在蛋蛋上的幼体似乎开始慢慢长大…
+		ELSEIF ARG:1 >= 4
+			PRINTFORML %ARGS:0%有时喘不过气来。寄生在蛋蛋上的幼体好像长了很多…
+		ELSEIF ARG:1 >= 2
+			PRINTFORML %ARGS:0%露出了痛苦的表情。寄生在蛋蛋上的幼体快要出生…
+		ELSEIF ARG:1 >= 1
+			PRINTFORML %ARGS:0%的样子怪怪的。已经刻不容缓了…
+		ENDIF
+	CASE 553
+		;表示なし
+	CASE 554
+		IF ARG:1 == 0
+			IF FLAG:AUTOMODE
+			    PRINTFORML 突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  突然%ARGS:0%瘫倒在地、紧接着发出凄厉的惨叫声
+			ENDIF
+
+			IF FLAG:AUTOMODE
+			    PRINTFORML 仔细一看、%ARGS:0%怀孕的蛋蛋脉动、肉棒鼓了起来……
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  仔细一看、%ARGS:0%怀孕的蛋蛋脉动、肉棒鼓了起来……
+			ENDIF
+
+		ELSEIF ARG:1 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML ………
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ………
+			ENDIF
+
+			IF TARGET != 1
+				;他の队友から産まれる
+				IF FLAG:11
+					PRINTFORM %CALLNAME:1%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:1%被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ENDIF
+			ELSEIF FLAG:10
+				;主人公から産まれる＋队友居る
+				IF FLAG:11
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着、
+				ELSE
+					PRINTFORM %CALLNAME:(FLAG:10)%等人被眼前的景象惊得呆立原地、而周围的一切却毫不在意地继续着
+				ENDIF
+			ELSE
+				;主人公から産まれる＋誰も居ない
+			ENDIF
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%连遮掩疲软垂下的肉棒的余力都没有、只能粗重地喘息着、将幼体产落在地…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%连遮掩疲软垂下的肉棒的余力都没有、只能粗重地喘息着、将幼体产落在地…
+			ENDIF
+
+		ELSEIF ARG:1 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML ……幼体留下倒下的%ARGS:0%、消失在某处…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  ……幼体留下倒下的%ARGS:0%、消失在某处…
+			ENDIF
+
+		ELSEIF ARG:1 == 3
+			PRINTFORML 房间的触手开始袭击在分娩中不能动的%ARGS:0%！
+		ENDIF
+	CASE 555
+		;表示なし
+	;悪落ちキャラ用口上
+	;基本的に口上呼び出し専用なのでなにもしない
+	;通常攻击
+	CASE 1012
+
+	;衣服攻击
+	CASE 1013
+
+	;性攻击
+	CASE 1014
+
+	;拘束攻击
+	CASE 1015
+
+	;寄生攻击
+	CASE 1016
+
+	;結婚式
+	CASE 1200
+
+	;下剋上失敗
+	CASE 1401
+
+	;連鎖落ち
+	CASE 1403
+
+	;宠物周り
+	CASE 1514
+
+
+
+
+	CASEELSE
+		TRYCCALLFORM SYSTEM_MESSAGE_{ARG:0}(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		CATCH
+			PRINTFORMW (SYSTEM_MESSAGE)未実装の信息ID {ARG:0} が指定されました ({ARG:1}, %ARGS:0%, %ARGS:1%, {ARG:2}, {ARG:3}, {ARG:4}, {ARG:5}, {ARG:6})
+		ENDCATCH
+ENDSELECT
+
+
+;終わったら色を戻す
+SETCOLOR LOCAL:1
+

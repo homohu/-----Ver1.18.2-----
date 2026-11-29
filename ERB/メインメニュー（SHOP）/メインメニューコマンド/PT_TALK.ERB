@@ -1,0 +1,1265 @@
+﻿;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;队友と会話・告别
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@PT_TALK(ARG)
+#DIM 入力
+#DIM 会話済,3
+#DIM 入力許可,50
+
+
+IF ARG < 0
+	VARSET 会話済
+	RETURN 1
+ENDIF
+
+WHILE 1
+
+	;＝＝＝＝＝＝＝＝＝＝
+	VARSET 入力許可
+	DRAWLINEFORM =
+	PRINTL
+	IF FLAG:10 > 0
+		PRINTFORML ・%CALLNAME:(FLAG:10)%
+		PRINTFORML [10]告别
+		入力許可:10 = 1
+		IF 会話済:1
+			SETCOLOR 0x333333
+			PRINTFORML [--]谈话
+			RESETCOLOR
+		ELSE
+			PRINTFORML [11]谈话
+			入力許可:11 = 1
+		ENDIF
+		PRINTL
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML ・
+		PRINTL [--]ーーー
+		PRINTL [--]ーーー
+		RESETCOLOR
+		PRINTL
+	ENDIF
+	IF FLAG:11 > 0
+		PRINTFORML ・%CALLNAME:(FLAG:11)%
+		PRINTFORML [20]告别
+		入力許可:20 = 1
+		IF 会話済:2
+			SETCOLOR 0x333333
+			PRINTFORML [--]谈话
+			RESETCOLOR
+		ELSE
+			PRINTFORML [21]谈话
+			入力許可:21 = 1
+		ENDIF
+		PRINTL
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML ・
+		PRINTL [--]ーーー
+		PRINTL [--]ーーー
+		RESETCOLOR
+		PRINTL
+	ENDIF
+
+	DRAWLINE
+	PRINTFORML [0]返回
+	REUSELASTLINE 要和谁谈话？
+	;＝＝＝＝＝＝＝＝＝＝
+	$INPUT
+	INPUT
+	入力 = RESULT
+	RESULT = 0
+
+	IF 入力 == 0
+		RETURN 0
+
+	ELSEIF 入力 == 10 && 入力許可:(入力)
+		;告别
+		CALL BREAK_UP_TALK(FLAG:10)
+		IF RESULT
+			CALL MEMBER_EXIT_ID(FLAG:10)
+		ENDIF
+
+	ELSEIF 入力 == 11 && 入力許可:(入力)
+		CALL PT_TALK_MENU(FLAG:10)
+		SIF RESULT > 0
+			会話済:1 = 1
+	ELSEIF 入力 == 20 && 入力許可:(入力)
+		;告别
+		CALL BREAK_UP_TALK(FLAG:11)
+		IF RESULT
+			CALL MEMBER_EXIT_ID(FLAG:11)
+		ENDIF
+
+	ELSEIF 入力 == 21 && 入力許可:(入力)
+		CALL PT_TALK_MENU(FLAG:11)
+		SIF RESULT > 0
+			会話済:2 = 1
+	ELSE
+		CLEARLINE 1
+		REUSELASTLINE 输入的数值不正确 ！
+		GOTO INPUT
+
+	ENDIF
+
+WEND
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@PT_TALK_MENU(ARG)
+#DIM 入力許可,300
+#DIM 入力
+
+WHILE 1
+	;＝＝＝＝＝＝＝＝＝＝
+	VARSET 入力許可
+	DRAWLINEFORM =
+	PRINTL
+	CALL PT_TALK_状态(ARG)
+	PRINTL
+
+	CALL PT_TALK_谈话(-1, ARG)
+	IF RESULT > 0
+		PRINTFORML [11]谈话
+		入力許可:11 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]谈话
+		RESETCOLOR
+	ENDIF
+
+	CALL PT_TALK_スキンシップ(-1, ARG)
+	IF RESULT > 0
+		PRINTFORML [12]调情
+		入力許可:12 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]调情
+		RESETCOLOR
+	ENDIF
+	PRINTL
+
+	CALL PT_TALK_母乳飲み_1(-1, ARG)
+	IF RESULT >= 0
+		PRINTFORML [20]给你挤奶
+		入力許可:20 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]给你挤奶
+		RESETCOLOR
+	ENDIF
+	CALL PT_TALK_母乳飲み_2(-1, ARG)
+	IF RESULT >= 0
+		PRINTFORML [21]帮我挤奶
+		入力許可:21 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]帮我挤奶
+		RESETCOLOR
+	ENDIF
+	CALL PT_TALK_母乳飲み_3(-1, ARG)
+	IF RESULT >= 0
+		PRINTFORML [22]互相挤奶
+		入力許可:22 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]互相挤奶
+		RESETCOLOR
+	ENDIF
+	PRINTL
+
+	CALL PT_TALK_体を拭く_1(-1, ARG)
+	IF RESULT >= 0
+		PRINTFORML [30]帮你擦拭身体
+		入力許可:30 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]帮你擦拭身体
+		RESETCOLOR
+	ENDIF
+	CALL PT_TALK_体を拭く_2(-1, ARG)
+	IF RESULT >= 0
+		PRINTFORML [31]帮我擦拭身体
+		入力許可:31 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]帮我擦拭身体
+		RESETCOLOR
+	ENDIF
+	CALL PT_TALK_体を拭く_3(-1, ARG)
+	IF RESULT >= 0
+		PRINTFORML [32]互相擦拭身体
+		入力許可:32 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [--]互相擦拭身体
+		RESETCOLOR
+	ENDIF
+	PRINTL ※擦拭身体的话、每个人都会消耗一套替换的衣服
+	PRINTL
+	PRINTL
+
+	CALL PT_TALK_睡眠(-1, ARG)
+	IF RESULT >= 0 && RESULT:1 == 0
+		PRINTFORML [100]睡觉
+		入力許可:100 = 1
+	ELSEIF RESULT >= 0 && RESULT:1 == 1
+		PRINTFORML [100]起床
+		入力許可:100 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [---]－－－
+		RESETCOLOR
+	ENDIF
+	CALL PT_TALK_催眠(-1, ARG)
+	IF RESULT >= 0 && RESULT:1 == 0
+		PRINTFORML [101]催眠
+		入力許可:101 = 1
+	ELSEIF RESULT >= 0 && RESULT:1 == 1
+		PRINTFORML [101]解开催眠
+		入力許可:101 = 1
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [---]－－－
+		RESETCOLOR
+	ENDIF
+	PRINTL
+
+	DRAWLINE
+	PRINTFORML [0]返回
+	REUSELASTLINE 你要对%CALLNAME:(ARG)%做什么？
+	;＝＝＝＝＝＝＝＝＝＝
+	$INPUT
+	INPUT
+	入力 = RESULT
+	RESULT = 0
+
+	IF 入力 == 0
+		RETURN 0
+	ELSEIF 入力 == 11 && 入力許可:(入力)
+		CALL PT_TALK_谈话(, ARG)
+
+	ELSEIF 入力 == 12 && 入力許可:(入力)
+		CALL PT_TALK_スキンシップ(, ARG)
+
+	ELSEIF 入力 == 20 && 入力許可:(入力)
+		CALL PT_TALK_母乳飲み_1(, ARG)
+	ELSEIF 入力 == 21 && 入力許可:(入力)
+		CALL PT_TALK_母乳飲み_2(, ARG)
+	ELSEIF 入力 == 22 && 入力許可:(入力)
+		CALL PT_TALK_母乳飲み_3(, ARG)
+
+	ELSEIF 入力 == 30 && 入力許可:(入力)
+		CALL PT_TALK_体を拭く_1(, ARG)
+	ELSEIF 入力 == 31 && 入力許可:(入力)
+		CALL PT_TALK_体を拭く_2(, ARG)
+	ELSEIF 入力 == 32 && 入力許可:(入力)
+		CALL PT_TALK_体を拭く_3(, ARG)
+
+	ELSEIF 入力 == 100 && 入力許可:(入力)
+		CALL PT_TALK_睡眠(, ARG)
+	ELSEIF 入力 == 101 && 入力許可:(入力)
+		CALL PT_TALK_催眠(, ARG)
+
+	ELSE
+		CLEARLINE 1
+		REUSELASTLINE 输入的数值不正确 ！
+		GOTO INPUT
+	ENDIF
+
+
+	IF RESULT > 0
+		CFLAG:(ARG):25 = 0
+		CFLAG:(ARG):43 = 0
+		RETURN 1
+	ENDIF
+WEND
+
+
+
+
+
+;=========================================
+;状态表示
+;=========================================;
+@PT_TALK_状态(ARG)
+
+IF CFLAG:(ARG):25 > 0
+	PRINTFORML %CALLNAME:(ARG)%正在睡觉…
+ELSEIF CFLAG:(ARG):29
+	PRINTFORML %CALLNAME:(ARG)%精疲力竭…
+ELSEIF CFLAG:(ARG):43
+	PRINTFORML %CALLNAME:(ARG)%对%CALLNAME:(1)%言听计从…
+ELSEIF CFLAG:(ARG):5 >= 200
+	PRINTFORML %CALLNAME:(ARG)%笑着看着%CALLNAME:(1)%…
+ELSEIF CFLAG:(ARG):5 >= 50
+	PRINTFORML %CALLNAME:(ARG)%普通的看着…
+ELSEIF CFLAG:(ARG):5 >= 0
+	PRINTFORML %CALLNAME:(ARG)%警戒的看着%CALLNAME:(1)%…
+ELSE
+	PRINTFORML %CALLNAME:(ARG)%冷冷的看着%CALLNAME:(1)%…
+ENDIF
+
+;=========================================
+;主人公がARG:0と話をする
+;=========================================
+@PT_TALK_谈话(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF CFLAG:(ARG):29 > 0 || CFLAG:(ARG):25 > 0 || CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0
+	;話せない
+	RETURN -3
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN 1
+
+;シチュ分岐
+IF CFLAG:(ARG):43 > 0
+	;催眠状态
+	SITYU = 1
+
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	SITYU = 100
+ELSEIF CFLAG:(ARG):5 >= 200
+	SITYU = 200
+ELSEIF CFLAG:(ARG):5 >= 100
+	SITYU = 300
+ENDIF
+
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+SELECTCASE SITYU
+CASE 0
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%谈话
+	PRINTFORMW %CALLNAME:(ARG)%一脸不耐烦地听着
+	CFLAG:(ARG):5 += 2
+CASE 1
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%谈话
+	PRINTFORMW %CALLNAME:(ARG)%微笑的听着%CALLNAME:(1)%的话
+	CFLAG:(ARG):5 += 0
+CASE 100
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%谈话
+	PRINTFORMW %CALLNAME:(ARG)%嬉笑着与%CALLNAME:(1)%谈论着
+	CFLAG:(ARG):5 += 2
+CASE 200
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%谈话
+	PRINTFORMW %CALLNAME:(ARG)%笑着%CALLNAME:(1)%谈论着
+	CFLAG:(ARG):5 += 2
+CASE 300
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%谈话
+	PRINTFORMW %CALLNAME:(ARG)%与%CALLNAME:(1)%谈论着
+	CFLAG:(ARG):5 += 2
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0とスキンシップする
+;=========================================
+@PT_TALK_スキンシップ(MODE = 0, ARG:0)
+#DIM LCOUNT,3
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF CFLAG:(ARG):29 > 0 || CFLAG:(ARG):25 > 0 || CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0
+	;話せない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+;---絶対いける系---
+IF CFLAG:(ARG):43 > 0
+	;催眠状态は無条件でOK
+	SITYU = 1
+
+;---　　　---
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	SITYU = 100
+ELSEIF CFLAG:(ARG):5 >= 200
+	SITYU = 200
+ELSEIF CFLAG:(ARG):5 >= 100
+	SITYU = 300
+ELSE
+	;乗り気ではない
+	SITYU = 0
+ENDIF
+
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+SELECTCASE SITYU
+CASE 0
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%互相接触着
+	PRINTFORMW %CALLNAME:(ARG)%脸上没半点笑容…
+	CFLAG:(ARG):5 += 0
+CASE 1
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%互相爱抚着
+	PRINTFORMW %CALLNAME:(ARG)%接受了%CALLNAME:(1)%的行为
+	CFLAG:(ARG):5 += 0
+CASE 100
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%互相爱抚着
+	PRINTFORMW %CALLNAME:(ARG)%微笑着…
+	CFLAG:(ARG):5 += 3
+CASE 200
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%互相接触着
+	PRINTFORMW %CALLNAME:(ARG)%看起来很高兴…
+	CFLAG:(ARG):5 += 2
+CASE 300
+	PRINTFORML %CALLNAME:(1)%与%CALLNAME:(ARG)%互相接触着
+	PRINTFORMW %CALLNAME:(ARG)%有些困惑…
+	CFLAG:(ARG):5 += 1
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+
+IF GROUPMATCH(SITYU, 1, 100)
+	FOR LCOUNT, 0 , 5
+		CALL PT_TALK_簡易ダメ(1, RAND:4, RAND:101 + 100, 50)
+		CALL PT_TALK_簡易ダメ(ARG, RAND:4, RAND:101 + 100, 50)
+	NEXT
+	;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 1)
+	;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 1)
+ENDIF
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0に挤奶をする
+;=========================================
+@PT_TALK_母乳飲み_1(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF TALENT:(ARG):130 <= 0
+	;そもそも絞れない
+	RETURN -2
+ENDIF
+
+IF CFLAG:(1):29 > 0
+	;主人公が動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+;---絶対いける系---
+IF CFLAG:(ARG:0):25 > 0
+	;睡眠状态は無条件でOK
+	SITYU = 1
+
+ELSEIF CFLAG:(ARG:0):29 > 0
+	;丧失状态は無条件でOK
+	SITYU = 2
+
+ELSEIF CFLAG:(ARG:0):43 > 0
+	;催眠状态は無条件でOK
+	SITYU = 3
+
+;---　　　---
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	IF CFLAG:(ARG:0):506 > 50
+		;かつ母乳が溜まってる
+		;CFLAG:(ARG:0):506 >= 100で膨乳する
+		;50超えると張る
+		SITYU = 101
+
+	ELSE
+		;普通に
+		SITYU = 100
+
+	ENDIF
+ELSEIF CFLAG:(ARG):5 >= 200
+	;好感度があればOK
+	IF CFLAG:(ARG:0):506 > 50
+		;かつ母乳が溜まってる
+		SITYU = 201
+
+	ELSE
+		;普通に
+		SITYU = 200
+
+	ENDIF
+
+ELSEIF CFLAG:(ARG:0):506 > 50 && (CFLAG:(ARG):5 + CFLAG:(ARG:0):506 >= 200)
+	;好感度はあまり無いけど胸が張ってるから仕方なく
+	SITYU = 900
+
+ELSE
+	;ダメでした
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+;---導入---
+SELECTCASE SITYU
+CASE 0
+	;ダメでした
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"给你挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%用轻蔑的眼光看了看这边之后、像遮住胸一样地用手臂盖住、扭向了一边…
+
+CASE 1
+	;睡眠
+	PRINTFORML %CALLNAME:(1)%横坐在睡着的%CALLNAME:(ARG)%身上
+	PRINTFORMW 小声地说着要帮忙挤奶
+CASE 2
+	;丧失
+	PRINTFORML %CALLNAME:(1)%横坐在筋疲力竭的%CALLNAME:(ARG)%身上
+	PRINTFORMW 说着要帮忙挤奶
+CASE 3
+	;催眠
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"给你挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%坦率地同意了
+
+CASE 100
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"给你挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+CASE 101
+	PRINTFORML 当%CALLNAME:(1)%对痛苦的%CALLNAME:(ARG)%说"给你挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%因为胸部的酸胀、很快就同意了
+
+CASE 200
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"给你挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%有些困惑、但是同意了
+CASE 201
+	PRINTFORML 当%CALLNAME:(1)%对痛苦的%CALLNAME:(ARG)%说"给你挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%虽然有点困惑、但是因为奶子有些胀胀的、所以同意了
+
+CASE 900
+	PRINTFORML 当%CALLNAME:(1)%对痛苦的%CALLNAME:(ARG)%说"给你挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%有点鄙视的眼神看着这边、随后看着自己的胸部、稍微想了一下之后、很勉强地同意了
+
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+SIF GROUPMATCH(SITYU, 0)
+	RETURN 0, SITYU
+
+;飲むのは主人公のみ、丧失はしてない、はず
+BASE:1:HP = MIN(BASE:1:HP + MAXBASE:1:HP / 5, MAXBASE:1:HP)
+BASE:1:MP = MIN(BASE:1:MP + MAXBASE:1:MP / 10, MAXBASE:1:MP)
+
+;Bダメージ
+FOR LOCAL:0, 0, (RAND:7 +4)
+	CALL PT_TALK_簡易ダメ(ARG, 1, 800 + RAND:401, 10)
+NEXT
+
+;百合中毒
+LOCAL = 3 + RAND:5
+CALL ADD_ABL_EXP(13, 1, LOCAL)
+CALL ADD_ABL_EXP(13, ARG, LOCAL)
+
+;溜まった母乳を吐き出す
+SIF CFLAG:(ARG:0):506 > 10
+	CFLAG:(ARG:0):506 -= RAND:10 + 1
+
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 10)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 10)
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0に帮我挤奶
+;=========================================
+@PT_TALK_母乳飲み_2(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF TALENT:(1):130 <= 0
+	;そもそも絞れない
+	RETURN -2
+ENDIF
+
+IF CFLAG:(ARG):29 > 0 || CFLAG:(ARG):25 > 0 || CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0
+	;動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+;---絶対いける系---
+IF CFLAG:(ARG):43 > 0
+	;催眠状态は無条件でOK
+	SITYU = 1
+
+;---　　　---
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	SITYU = 100
+
+ELSEIF CFLAG:(ARG):5 >= 200
+	;好感度があればOK
+	SITYU = 200
+
+ELSEIF ABL:(ARG):13 >= 3
+	;好感度は無いけど百合プレイは好きだからうさ晴らしで
+	SITYU = 900
+
+ELSE
+	;ダメでした
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+;---導入---
+SELECTCASE SITYU
+CASE 0
+	;ダメでした
+	PRINTFORML %CALLNAME:(1)%说想让%CALLNAME:(ARG)%帮忙挤一下奶
+	PRINTFORMW %CALLNAME:(ARG)%用轻蔑的眼光看了看这边之后就不理睬了…
+
+CASE 1
+	;催眠
+	PRINTFORML %CALLNAME:(1)%说想让%CALLNAME:(ARG)%帮忙挤一下奶
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+
+CASE 100
+	PRINTFORML %CALLNAME:(1)%说想让%CALLNAME:(ARG)%帮忙挤一下奶
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+
+CASE 200
+	PRINTFORML %CALLNAME:(1)%说想让%CALLNAME:(ARG)%帮忙挤一下奶
+	PRINTFORMW %CALLNAME:(ARG)%有些困惑、但是同意了
+
+CASE 900
+	PRINTFORML %CALLNAME:(1)%说想让%CALLNAME:(ARG)%帮忙挤一下奶
+	PRINTFORMW %CALLNAME:(ARG)%一瞬间用轻蔑的目光看着这边、含笑着同意了
+
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+SIF GROUPMATCH(SITYU, 0)
+	RETURN 0, SITYU
+
+;飲むのは相手、丧失はしてない、はず
+BASE:(ARG):HP = MIN(BASE:(ARG):HP + MAXBASE:(ARG):HP / 5, MAXBASE:(ARG):HP)
+BASE:(ARG):MP = MIN(BASE:(ARG):MP + MAXBASE:(ARG):MP / 10, MAXBASE:(ARG):MP)
+
+;Bダメージ
+IF GROUPMATCH(SITYU, 900)
+	FOR LOCAL:0, 0, (RAND:7 +8)
+		CALL PT_TALK_簡易ダメ(1, 1, 800 + RAND:401, 10)
+	NEXT
+ELSE
+	FOR LOCAL:0, 0, (RAND:7 +4)
+		CALL PT_TALK_簡易ダメ(1, 1, 800 + RAND:401, 10)
+	NEXT
+ENDIF
+
+;百合中毒
+LOCAL = 3 + RAND:5
+CALL ADD_ABL_EXP(13, 1, LOCAL)
+CALL ADD_ABL_EXP(13, ARG, LOCAL)
+
+;溜まった母乳を吐き出す
+SIF CFLAG:(1):506 > 10
+	CFLAG:(1):506 -= RAND:10 + 1
+
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 10)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 10)
+
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0と互相挤奶
+;=========================================
+@PT_TALK_母乳飲み_3(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF TALENT:(ARG):130 <= 0 || TALENT:(1):130 <= 0
+	;そもそも絞れない
+	RETURN -2
+ENDIF
+
+IF CFLAG:(ARG):29 > 0 || CFLAG:(ARG):25 > 0 || CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0
+	;動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+;---絶対いける系---
+IF CFLAG:(ARG):43 > 0
+	;催眠状态は無条件でOK
+	SITYU = 1
+
+;---　　　---
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	SITYU = 100
+
+ELSEIF CFLAG:(ARG):5 >= 200
+	;好感度があればOK
+	SITYU = 200
+
+ELSE
+	;ダメでした
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+;---導入---
+SELECTCASE SITYU
+CASE 0
+	;ダメでした
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%用轻蔑的眼光看了看这边之后就不理睬了…
+
+CASE 1
+	;催眠
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+
+CASE 100
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+
+CASE 200
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相挤奶"时
+	PRINTFORMW %CALLNAME:(ARG)%有些困惑、但是同意了
+
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+SIF GROUPMATCH(SITYU, 0)
+	RETURN 0, SITYU
+
+
+;飲むのは自分と相手
+BASE:1:HP = MIN(BASE:1:HP + MAXBASE:1:HP / 5, MAXBASE:1:HP)
+BASE:1:MP = MIN(BASE:1:MP + MAXBASE:1:MP / 10, MAXBASE:1:MP)
+BASE:(ARG):HP = MIN(BASE:(ARG):HP + MAXBASE:(ARG):HP / 5, MAXBASE:(ARG):HP)
+BASE:(ARG):MP = MIN(BASE:(ARG):MP + MAXBASE:(ARG):MP / 10, MAXBASE:(ARG):MP)
+
+;Bダメージ
+FOR LOCAL:0, 0, (RAND:7 +4)
+	CALL PT_TALK_簡易ダメ(1, 1, 800 + RAND:401, 10)
+	CALL PT_TALK_簡易ダメ(ARG, 1, 800 + RAND:401, 10)
+	SIF CFLAG:(1):29 || CFLAG:(ARG):29
+		BREAK
+NEXT
+
+;百合中毒
+LOCAL = 3 + RAND:5
+CALL ADD_ABL_EXP(13, 1, LOCAL)
+CALL ADD_ABL_EXP(13, ARG, LOCAL)
+
+;溜まった母乳を吐き出す
+SIF CFLAG:(1):506 > 10
+	CFLAG:(1):506 -= RAND:10 + 1
+SIF CFLAG:(ARG):506 > 10
+	CFLAG:(ARG):506 -= RAND:10 + 1
+
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 10)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 10)
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0の体を拭く
+;=========================================
+@PT_TALK_体を拭く_1(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF ITEM:54 < 1
+	;拭くものが無い
+	RETURN -2
+ENDIF
+
+IF CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0
+	;動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+;---絶対いける系---
+IF CFLAG:(ARG):25 > 0
+	;睡眠状态は無条件でOK
+	SITYU = 1
+
+ELSEIF CFLAG:(ARG):29 > 0
+	;丧失状态は無条件でOK
+	SITYU = 2
+
+ELSEIF CFLAG:(ARG):43 > 0
+	;催眠状态は無条件でOK
+	SITYU = 3
+
+;---　　　---
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	SITYU = 100
+
+ELSEIF CFLAG:(ARG):5 >= 150
+	;好感度があればOK
+	SITYU = 200
+
+ELSE
+	;ダメでした
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+;---導入---
+SELECTCASE SITYU
+CASE 0
+	;ダメでした
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%拒绝了…
+CASE 1
+	;睡眠
+	PRINTFORML %CALLNAME:(1)%横坐在%CALLNAME:(ARG)%身上
+	PRINTFORMW 轻声对%CALLNAME:(ARG)%说"帮你擦拭身体"
+CASE 2
+	;丧失
+	PRINTFORML %CALLNAME:(1)%横坐在%CALLNAME:(ARG)%身上
+	PRINTFORMW 对%CALLNAME:(ARG)%说"帮你擦拭身体"
+CASE 3
+	;催眠
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+CASE 100
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+CASE 200
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%有些困惑、但是同意了
+
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+SIF GROUPMATCH(SITYU, 0)
+	RETURN 0, SITYU
+
+
+
+SELECTCASE SITYU
+CASE 1
+	;睡眠
+	PRINTFORMW %CALLNAME:(1)%正温柔地擦拭着污垢、以免惊醒%CALLNAME:(ARG)%
+CASE 2
+	;丧失
+	PRINTFORMW %CALLNAME:(1)%轻轻的擦拭着%CALLNAME:(ARG)%的身体
+CASE 3
+	;催眠
+	PRINTFORMW %CALLNAME:(1)%专心的擦拭着%CALLNAME:(ARG)%的身体
+CASE 100
+	PRINTFORMW %CALLNAME:(1)%嬉笑着擦拭着%CALLNAME:(ARG)%的身体
+CASE 200
+	PRINTFORMW %CALLNAME:(1)%擦拭着%CALLNAME:(ARG)%的身体
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 1)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 1)
+
+
+;微小ダメージ
+FOR LOCAL:0, 0, (RAND:7 + 4)
+	CALL PT_TALK_簡易ダメ(ARG, RAND:4, 50 + RAND:151, 50)
+NEXT
+
+;百合中毒
+LOCAL = 1 + RAND:2
+CALL ADD_ABL_EXP(13, 1, LOCAL)
+CALL ADD_ABL_EXP(13, ARG, LOCAL)
+
+;污垢が無くなる
+BASE:(ARG):DP = 0
+
+CALL ADD_ITEM(54, -1, 0)
+
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 10)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 10)
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0に帮我擦拭身体
+;=========================================
+@PT_TALK_体を拭く_2(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF ITEM:54 < 1
+	;拭くものが無い
+	RETURN -2
+ENDIF
+
+IF CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0 || CFLAG:(ARG):29 > 0 || CFLAG:(ARG):25 > 0
+	;動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+;---絶対いける系---
+IF CFLAG:(ARG):43 > 0
+	;催眠状态は無条件でOK
+	SITYU = 1
+
+;---　　　---
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	SITYU = 100
+
+ELSEIF CFLAG:(ARG):5 >= 150
+	;好感度があればOK
+	SITYU = 200
+
+ELSE
+	;ダメでした
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+;---導入---
+SELECTCASE SITYU
+CASE 0
+	;ダメでした
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%拒绝了…
+CASE 1
+	;催眠
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+CASE 100
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+CASE 200
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"帮你擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%有些困惑、但是同意了
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+SIF GROUPMATCH(SITYU, 0)
+	RETURN 0, SITYU
+
+
+SELECTCASE SITYU
+CASE 1
+	;催眠
+	PRINTFORMW %CALLNAME:(1)%开心地擦拭着%CALLNAME:(ARG)%的身体…
+CASE 100
+	PRINTFORMW %CALLNAME:(1)%高兴地擦拭着%CALLNAME:(ARG)%的身体…
+CASE 200
+	PRINTFORMW %CALLNAME:(1)%安静的%CALLNAME:(ARG)%的身体…
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 1)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 1)
+
+
+;微小ダメージ
+FOR LOCAL:0, 0, (RAND:7 + 4)
+	CALL PT_TALK_簡易ダメ(1, RAND:4, 50 + RAND:151, 50)
+NEXT
+
+;百合中毒
+LOCAL = 1 + RAND:2
+CALL ADD_ABL_EXP(13, 1, LOCAL)
+CALL ADD_ABL_EXP(13, ARG, LOCAL)
+
+;污垢が無くなる
+BASE:(1):DP = 0
+
+CALL ADD_ITEM(54, -1, 0)
+
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 10)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 10)
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0と互相擦拭身体
+;=========================================
+@PT_TALK_体を拭く_3(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF ITEM:54 < 2
+	;拭くものが足りない
+	RETURN -2
+ENDIF
+
+IF CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0 || CFLAG:(ARG):29 > 0 || CFLAG:(ARG):25 > 0
+	;動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+;---絶対いける系---
+IF CFLAG:(ARG):43 > 0
+	;催眠状态は無条件でOK
+	SITYU = 1
+
+;---　　　---
+ELSEIF CFLAG:(ARG):5 >= 500
+	;好感度が沢山あれば快く
+	SITYU = 100
+
+ELSEIF CFLAG:(ARG):5 >= 150
+	;好感度があればOK
+	SITYU = 200
+
+ELSE
+	;ダメでした
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN SITYU
+
+
+;---導入---
+SELECTCASE SITYU
+CASE 0
+	;ダメでした
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%嫌恶的拒绝了…
+CASE 1
+	;催眠
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+CASE 100
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%欣然同意了
+CASE 200
+	PRINTFORML 当%CALLNAME:(1)%对%CALLNAME:(ARG)%说"想互相擦拭身体"时
+	PRINTFORMW %CALLNAME:(ARG)%有些困惑、但是同意了
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 0)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 0)
+
+SIF GROUPMATCH(SITYU, 0)
+	RETURN 0, SITYU
+
+
+SELECTCASE SITYU
+CASE 1
+	;催眠
+	PRINTFORMW %CALLNAME:(ARG)%与%CALLNAME:(1)%互相轻轻擦拭着身体…
+CASE 100
+	PRINTFORMW %CALLNAME:(ARG)%与%CALLNAME:(1)%互相开心地擦拭着身体…
+CASE 200
+	PRINTFORMW %CALLNAME:(ARG)%与%CALLNAME:(1)%害羞地擦拭着彼此的身体…
+ENDSELECT
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 1)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 1)
+
+
+;微小ダメージ
+FOR LOCAL:0, 0, (RAND:7 + 4)
+	CALL PT_TALK_簡易ダメ(1, RAND:4, 50 + RAND:151, 50)
+	CALL PT_TALK_簡易ダメ(ARG, RAND:4, 50 + RAND:151, 50)
+	SIF CFLAG:(1):29 || CFLAG:(ARG):29
+		BREAK
+NEXT
+
+;百合中毒
+LOCAL = 1 + RAND:2
+CALL ADD_ABL_EXP(13, 1, LOCAL)
+CALL ADD_ABL_EXP(13, ARG, LOCAL)
+
+;污垢が無くなる
+BASE:(1):DP = 0
+BASE:(ARG):DP = 0
+
+CALL ADD_ITEM(54, -2, 0)
+
+;CALL PRINT_MESSAGE(1, ---, ARG:0, CALLNAME:(1), CALLNAME:(ARG:0), SITYU, 10)
+;CALL PRINT_MESSAGE(ARG:0, ---, 1, CALLNAME:(ARG:0), CALLNAME:(1), SITYU, 10)
+
+RETURN 1, SITYU
+;=========================================
+;主人公がARG:0を眠らす・起床
+;=========================================
+@PT_TALK_睡眠(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF ITEM:65 < 1 && ITEM:40 < 1
+	;睡觉ものが無い
+	RETURN -2
+ENDIF
+
+IF CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0
+	;動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+IF CFLAG:(ARG):25 > 0
+	;睡眠状态
+	SITYU = 1
+ELSE
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN 1, SITYU
+
+SELECTCASE SITYU
+CASE 0
+	IF ITEM:40 > 0
+		PRINTFORMW %CALLNAME:(1)%用%ITEMNAME:40%令%CALLNAME:(ARG)%入睡了…
+	ELSE
+		PRINTFORMW %CALLNAME:(1)%用%ITEMNAME:40%令%CALLNAME:(ARG)%入睡了…
+	ENDIF
+	CFLAG:(ARG):25 = 2
+CASE 1
+	PRINTFORMW %CALLNAME:(1)%把%CALLNAME:(ARG)%叫起来了…
+	CFLAG:(ARG):25 = 0
+ENDSELECT
+
+RETURN 0, SITYU
+;=========================================
+;主人公がARG:0に催眠・解く
+;=========================================
+@PT_TALK_催眠(MODE = 0, ARG:0)
+#DIM MODE
+#DIM SITYU
+
+;エラー予防
+IF ARG:0 <= 0 || ARG:0 >= CHARANUM
+	RETURN -1
+	;THROW 不正な角色IDが指定されました！角色ID = {ARG:0}
+ENDIF
+
+IF ITEM:40 < 1
+	;催眠ものが無い
+	RETURN -2
+ENDIF
+
+IF CFLAG:(1):29 > 0 || CFLAG:(1):25 > 0
+	;動けない
+	RETURN -3
+ENDIF
+
+;シチュ分岐
+IF CFLAG:(ARG):43 > 0
+	;催眠状态
+	SITYU = 1
+ELSE
+	SITYU = 0
+ENDIF
+
+;テストモード
+SIF MODE
+	RETURN 1, SITYU
+
+SELECTCASE SITYU
+CASE 0
+	PRINTFORMW %CALLNAME:(1)%催眠了%CALLNAME:(ARG)%…
+	SIF !CFLAG:(ARG):43
+		CALL SET_HYPNO_TYPE(ARG)
+	CFLAG:(ARG):43 = 1
+CASE 1
+	PRINTFORMW %CALLNAME:(1)%解除了%CALLNAME:(ARG)%的催眠…
+	CFLAG:(ARG):43 = 0
+ENDSELECT
+
+RETURN 0, SITYU
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;EPダメ簡易呼び出し
+;キャラ、部位(ABCV)、ダメ量、MP倍率
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@PT_TALK_簡易ダメ(ARG:0, ARG:1, ARG:2, ARG:3 = 0)
+SIF ARG == 0
+	RETURN -1
+
+TFLAG:63 = ARG:1
+
+LOCAL = CALC_SENSITIVITY(ARG, TFLAG:63, ARG:2)
+CALL DAMAGE_COMMON(ARG, 2, LOCAL, ARG:3)
+
+TFLAG:63 = 0
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡

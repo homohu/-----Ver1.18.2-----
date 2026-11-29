@@ -1,0 +1,44 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 2 真空
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; はいてる！
+	SIF !CFLAG:44
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"（内裤……）\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「没穿内裤、像在说请侵犯我一样♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（衣服下面什么都不穿就出门、有点兴奋♥）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（内裤都没穿的状态被袭击……我……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「得快点换衣服…… 内裤……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想要新内裤、但穿掉下来的也不好……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哪里没有替换的内裤？ 空荡荡的好不安……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「兔子的身体就无所谓、为什么人类的身体时、真空会不安呢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（内裤没掉吗…… 不、只掉内裤的话很可疑……）\n"
+	ENDSELECT
+RETURN 1

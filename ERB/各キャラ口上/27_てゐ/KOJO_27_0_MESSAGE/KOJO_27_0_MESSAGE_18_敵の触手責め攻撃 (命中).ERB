@@ -1,0 +1,74 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 18 敵の触手責め攻击 (命中)
+;    敵の触手責め攻击には汎用口上が存在しない為、確実に個別口上が呼び出される
+;    その為、優先口上指定は不要
+; ------------------------------------------------------------------------------
+
+; □ 攻击種類別
+; ◆ 0953 污染攻击(污垢を追加)
+@KOJO_27_0_SYSTEM_MESSAGE_18_953(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好臭♥　这个好臭♥　雄性气味♥♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「干、干什……呜咕！？　嗯呜！？　呜咕！？\n　咳……！　咳……不要……了……！　呜咕！！　嗯嗯嗯……呜呜！！」\n"
+	ENDSELECT
+RETURN 1
+
+; 攻击種類別
+; ◆ 0982 植物 or 软体 M攻击
+@KOJO_27_0_SYSTEM_MESSAGE_18_982(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这……草！　要咬断了！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（往草食动物的嘴里塞植物，好大的胆子！）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（尝到了不能吃的东西的草的味道……！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯！　不要……！　放……开……！」\n"
+	ENDSELECT
+RETURN 1

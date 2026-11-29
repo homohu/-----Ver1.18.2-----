@@ -1,0 +1,175 @@
+﻿
+; PRINT_MESSAGE前に見出しで行动内容を表示
+@PRINT_MESSAGE_HEADLINE (ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM  LCOUNT
+#DIMS VALUE
+#DIM  TEMP_REDRAW
+
+	; 初期化
+	VARSET VALUE
+
+	; 信息によっては探索・战斗中的区分がないも的がある
+	; 探索時に見出しが表示されると邪魔な的で、表示は战斗中的み
+	SIF !TFLAG:13
+		RETURN 0
+
+	; 状況ID分岐 SYSTEM_MESSAGE.ERB的ARG:0と同じも的
+	SELECTCASE ARG:0
+	; 味方的行动 ---------------------------------------------------------------
+	CASE 1
+		SELECTCASE ARG:1
+		CASE 1
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：防御
+		CASE 2
+			VALUE = %VALUE%【%CALLNAME:TARGET%】使用道具　≫　【%CALLNAME:(ARG:3)%】
+		CASE 3 TO 4
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：移动
+		CASE 5
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：逃走
+		CASE 8
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：浄化
+		CASE 10 TO 35
+			IF ARG:1 == 12 && CFLAG:50 == 19
+				VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：灵击　≫　【%SAVESTR:(TFLAG:53)%】
+			ELSEIF ARG:1 == 13 && ARG:2 == 0
+				VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：蓄力攻击
+			ELSEIF ARG:1 == 15
+				VALUE = %VALUE%【%CALLNAME:TARGET%】的攻击　≫　【全体】
+			ELSE
+				VALUE = %VALUE%【%CALLNAME:TARGET%】的攻击　≫　【%SAVESTR:(TFLAG:53)%】
+			ENDIF
+		CASE 42
+			SIF ARG:3 == 0
+				VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：脱出
+		CASE 43
+			SIF ARG:2 == 0
+				VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：蓄力
+		CASE 44
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：放弃
+		CASE 45
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：无法行动
+		CASE 46
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：自慰
+		CASE 47
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：自慰攻击
+		CASE 50 TO 53
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：防御
+		CASE 54 TO 58
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：诱惑
+		CASE 60 TO 61
+			SIF ARG:3 == 1
+				VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：使用道具　≫　【%SAVESTR:(TFLAG:53)%】
+		CASE 71 TO 79
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：催眠行动
+		CASE 80 TO 86
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的性攻击　≫　【%SAVESTR:(TFLAG:53)%】
+		CASE 95
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：脱出
+		CASE 96
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：发情行动
+		CASE 97
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：脱出
+		CASE 98
+			VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：强制行动
+		ENDSELECT
+
+	; 敵的行动 -----------------------------------------------------------------
+	CASE 2
+		VALUE = %VALUE%【%SAVESTR:(TFLAG:52)%】的通常攻击　≫　
+	CASE 3
+		VALUE = %VALUE%【%SAVESTR:(TFLAG:52)%】的衣服攻击　≫　
+	CASE 4
+		VALUE = %VALUE%【%SAVESTR:(TFLAG:52)%】的性攻击　≫　
+	CASE 5
+		VALUE = %VALUE%【%SAVESTR:(TFLAG:52)%】的拘束攻击　≫　
+	CASE 6
+		VALUE = %VALUE%【%SAVESTR:(TFLAG:52)%】的寄生攻击　≫　
+	CASE 7
+		VALUE = %VALUE%【%SAVESTR:(TFLAG:52)%】的特殊攻击　≫　
+	CASE 8
+		VALUE = %VALUE%【%SAVESTR:(TFLAG:52)%】的触手玩弄攻击　≫　
+
+	; ターン開始時処理 ---------------------------------------------------------
+	CASE 467
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：由发情引起的勃起
+
+	; ターン終了時処理 ---------------------------------------------------------
+	CASE 43, 44, 45
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：属性恢复
+	CASE 46
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：衣服状态
+	CASE 47
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：污染房间
+	CASE 48
+		VALUE = %VALUE%【%CALLNAME:TARGET%】的行动：自慰
+	CASE 59
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：捕食中
+	CASE 445
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：寄生侵食
+	CASE 453
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：男性器发情
+	CASE 508
+		VALUE = %VALUE%【%CALLNAME:TARGET%】：触手绷带
+
+	; 宠物関連処理 ---------------------------------------------------------
+	CASE 400, 514
+		IF TALENT:1:140
+			VALUE = %VALUE%【主人公】的行动
+		ELSE
+			VALUE = %VALUE%【宠物】的行动
+		ENDIF
+	ENDSELECT
+
+	; 味方的攻击は既に対象が死亡している可能性がある的で確認
+	IF ARG:0 == 1 && (ARG:1 >= 10 && ARG:1 <= 35 && ARG:1 != 15)
+		SIF DA:(TFLAG:53):1 <= 0
+			VALUE = %VALUE%（自动选择已经击破的敌人）
+	ENDIF
+
+
+	; 敵的攻击は範囲攻击的可能性がある的で対象指定を別にする
+	IF ARG:0 >= 2 && ARG:0 <= 8
+		; 単体
+		IF TFLAG:59 == 0
+			VALUE = %VALUE%【%CALLNAME:(TFLAG:54)%】
+		; 全体
+		ELSE
+			VALUE = %VALUE%【全体】
+		ENDIF
+	ENDIF
+
+	; 表示処理
+	; VALUEが空なら何も表示しない
+	IF VALUE != ""
+		CURRENTREDRAW
+		TEMP_REDRAW = RESULT
+		REDRAW 0
+
+		; 黄色っぽい色
+		SETCOLOR RGBCOLOR(229, 255, 38)
+
+		; 見やすさ重視 前的処理ブロックと的間に空白を挟む
+		PRINTL
+
+		; 左側的罫線
+		FONTSTYLE 4
+		PRINT 　　
+		FONTSTYLE 0
+
+		; 内容表示
+		PRINTFORM 　%VALUE%　
+
+		; 右側的罫線(触手宮的標準設定 横全角50文字 に合わせて数を調整)
+		FONTSTYLE 4
+		STRLENSU VALUE
+		FOR LCOUNT, (RESULT + 4), 49
+			PRINT 　
+		NEXT
+		FONTSTYLE 0
+
+		; 後片付け
+		PRINTL
+		RESETCOLOR
+		REDRAW TEMP_REDRAW
+	ENDIF
+RETURN 1

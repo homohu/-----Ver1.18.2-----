@@ -1,0 +1,60 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 74 着替える
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_1_74(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 服を着る
+			IF ITEM:54 > 0 && BASE:3 <= MAXBASE:3 / 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（明明有换的衣服……为什么……穿着这么破烂的衣服……）\n（必须换衣服……）\n"
+
+			; 服を脱ぐ
+			ELSE
+				; 催眠深度によって変化
+				SELECTCASE CFLAG:43
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（我……为什么……穿着这种衣服……）\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（为什么……穿着衣服……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（必须脱掉……）\n"
+				ENDSELECT
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 服を着る
+	IF ITEM:54 > 0 && BASE:3 <= MAXBASE:3 / 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「接下来穿什么衣服做色色的事呢？　可爱的衣服好呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「换的衣服是贵重品啊！？」\n"
+		ENDSELECT
+
+	; 服を脱ぐ
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我……为了被侵犯而脱衣服……♥　啊♥　兴奋起来了……♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不～要～！　不想脱～！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要脱……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

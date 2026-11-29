@@ -1,0 +1,73 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 126 妊娠が進行
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_126(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 少し体の調子が悪いようだ…
+	IF ARG:1 >= 11
+        CALL KOJO_27_0_ADD_MESSAGE , @"（待在这种明显对健康有害的地方，身体出点状况也是理所当然的吧…）\n"
+
+	; 顔色が悪い…体調がよくないのだろうか
+	ELSEIF ARG:1 >= 9
+		; 出产经验なし
+		IF EXP:22 == 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜欸… 是不是吃了什么不好的东西啊…」\n"
+		; 出产经验あり
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这种感觉… 错觉，一定是错觉…！）\n"
+		ENDIF
+
+	; 妊娠発觉
+	ELSEIF ARG:1 >= 8
+		; 妊娠は気のせい
+		IF CFLAG:36 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不知什么时候，恶心的感觉消失了…）\n"
+
+		; 妊娠した
+		ELSE
+			; 出产经验なし
+			IF EXP:22 == 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"（开…开玩笑的吧…！？ 我有了孩子…什么的…！？）\n"
+
+				; [宠物]所持時 追加口上
+				IF TALENT:140 == 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（我怀孕了…♥ 如果是主人大人的孩子就好了呢…♥）\n"
+
+				; [花嫁]所持時 追加口上
+				ELSEIF TALENT:140 == 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（我怀孕了…♥ 如果是%PETNAME%大人的孩子就好了呢…♥）\n"
+
+				; [奴隶化]所持時 追加口上
+				ELSEIF TALENT:140 == 3
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（我怀孕了…♥ 如果是%PETNAME%大人的孩子的话真是惶恐…♥）\n"
+				ENDIF
+
+			; 出产经验あり
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（果然♥ 我又被弄怀孕了♥♥）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「够、够了！ 我又不是生孩子的机器！」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（又要… 又要… 被强迫生孩子了…）\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+
+	; お腹が大きくなってきた…
+	ELSEIF ARG:1 >= 5
+
+	; お腹は、もはやはっきり分かるほどに大きくなっている
+	ELSEIF ARG:1 >= 3
+
+	; 陣痛
+	ELSEIF ARG:1 >= 1
+		; 【母乳体质】取得済 陣痛に苦しんでいる…
+		IF TALENT:130
+		; 【母乳体质】未取得 陣痛に苦しむ%ARGS:0%の胸から、母乳が滲み始めている…
+		ELSE
+		ENDIF
+	ENDIF
+RETURN 1

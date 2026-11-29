@@ -1,0 +1,49 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0711 黑毛猪 A
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_711(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我的屁股♥ 被猪鸡鸡挖弄……♥ 一直张开着♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被猪的鸡鸡、挖弄屁股♥ 酥酥麻麻……的……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「猪先生的小鸡鸡♥ 在我的屁股里咯吱咯吱♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘿嘿♥ 我的屁股、变成猪先生的鸡鸡厕所了♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「屁股里面♥ 猪的鸡鸡……♥ 嘻啊啊♥ 不要咯吱咯吱……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不、不行♥ 我的屁股……、被猪的鸡鸡有感觉了♥ 变得舒服了……♥♥」\n"
+	CASEELSE
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

@@ -1,0 +1,62 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 14 ドリル
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_113_14(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	; 出来るだけ専用信息を見せたいので、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 初発見
+	IF KOJO_27_0_GET_ITEMGET_COUNT(ARG:1) == 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「看起来很厉害，但这……不危险吗？」\n"
+		ENDSELECT
+
+	; 2つめ以降
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯~，有一把钻头就够了\n　是要我戴在头上吗？」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; キャラクター対応 追加口上
+	FOR LCOUNT, 1, CHARANUM
+		; 自分と娘は除外
+		IF !(NO:LCOUNT == NO:(TARGET) || CFLAG:LCOUNT:104 != 0)
+
+			; PTに居る
+			IF IN_PT(NO:LCOUNT)
+
+				SELECTCASE NO:LCOUNT
+				; 铃仙
+				CASE 28
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d看着力竭的%CALLNAME:(GET_ID_FROM_NO(NO:LCOUNT))%和刚捡到的钻头，%CALLNAME:TARGET%轻轻叹了口气…\d\n"
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「哦！是钻头，钻头！\n　%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:LCOUNT))%很适合钻头呢！　来%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:LCOUNT))%，快点！装到手臂上！」\n"
+					ENDIF
+				ENDSELECT
+
+			; PTに居ない
+			ELSE
+				SELECTCASE NO:LCOUNT
+				; 铃仙
+				CASE 28
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「钻头啊，%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:LCOUNT))%明明很适合真遗憾呢~」\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+	NEXT
+RETURN 1

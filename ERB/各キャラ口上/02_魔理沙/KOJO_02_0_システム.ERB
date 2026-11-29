@@ -1,0 +1,502 @@
+﻿;　東方触手宮　魔理沙口上
+
+;口上基礎知识
+;　口上を書く時は基本的に ARG:0 と ARG:1 の中に「シチュエーション」が入っているので、
+;　それに応じて分岐を行い、適切な信息を表示する……というのが基本方針になります
+;　
+;　なお、TARGET に口上を表示する角色指定された状态になっているので、
+;　自分の名前や自分のCFLAGを見たい時などは CALLNAME:TARGET とか CFLAG:1 とかで参照できます
+;===========================================================================================================
+;この口上のCFLAG活用
+;ビット演算に１が開いてるのは単なる趣味、個人的に２の倍数で觉えたほうがわかりやすいので
+;CFLAG:801　战斗回数
+;CFLAG:802　ビット演算　2 出产经验　4 娘出产经验　8 幼体出产经验　16 寄生经验
+;CFLAG:803　トラウマフラグ
+;CFLAG:804　队友入り经验（主人公以外専用）　0で队友になったことなし、1で共闘止まり、2で正式に队友　系统で管理
+;CFLAG:805　口上非表示管理　1で探索時、2で出产時、3で自慰、4で战斗開始、6でリロード二刀流
+;CFLAG:806　連続絶頂管理　絶頂するたびに+1、他のところいくと０に　こっちの構文は灵梦口上と違って娘の連続絶頂管理を兼ねない
+;CFLAG:807　素質変化の管理
+;CFLAG:898　ビット演算　会ったキャラ　1 灵梦　2 帕秋莉　4 芙兰　8 爱丽丝
+;CFLAG:899　ビット演算　死亡確認したキャラ　1 灵梦　2 帕秋莉　4 芙兰　8 爱丽丝
+;===========================================================================================================
+;ここは口上の系统中枢
+;===========================================================================================================
+
+
+;修正、加筆、転載、再配布はご自由に
+;改変は元の内容をあまり削除しないレベルでお願いします
+
+;口上選択時のタイトル
+@KOJO_TITLE_2_0
+RESULTS = 東方触手宮　魔理沙を泣かせ隊口上
+
+
+;口上選択時の詳細説明
+;フリーフォーマットです。ご自由にどうぞ
+@KOJO_DETAIL_2_0
+	PRINTFORML 是强调魔理沙心理崩溃状态的口上。
+	PRINTFORML 由于角色设定强调魔理沙本质是少女的创作原则，涉及贞操与妊娠相关描写会对角色造成直接心理冲击。
+	PRINTFORML 但需注意角色在崩溃场景中会频繁切换女性化口吻，对此敏感的读者请谨慎阅读后续内容。
+
+;ダークグレイ　最初はライトグレイだったがほとんど白と変わらなかった
+@KOJO_DEFAULT_COLOR_2_0
+	RETURN RGBCOLOR(169, 169, 169)
+
+;口上本体
+@KOJO_2_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;子供をさよならする
+IF CFLAG:104 >= 1
+	RESETCOLOR
+	RETURN 0
+ENDIF
+
+;PTに勧誘された時、队友入り前までトラウマ値自動変動
+;累積せず逐一計算し直す
+IF (ARG:0 == 140 || ARG:0 == 109) && (CFLAG:804 == 0 || CFLAG:804 == 1)
+	;日数
+	CFLAG:803 = DAY * 8
+
+	;能力
+	CFLAG:803 += ABL:6 * ABL:6 * 10
+	CFLAG:803 += ABL:7 * ABL:7 * 10
+	CFLAG:803 += ABL:8 * ABL:8 * 10
+	CFLAG:803 += ABL:9 * ABL:9 * 20
+	CFLAG:803 += ABL:10 * ABL:10 * 5
+	CFLAG:803 += ABL:11 * ABL:11 * 20
+
+	;处女モードで处女が消えている
+	SIF TALENT:0:0 && TALENT:0 == 0
+		CFLAG:803 += 200
+
+	;出产经验
+	SIF EXP:22
+		CFLAG:803 += 500
+
+	;发情時・MP1/4時・HP0時・妊娠時以外は900でとどまる
+	SIF (CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3) && CFLAG:803 > 900
+		CFLAG:803 = 900
+
+	;通常正式加入で計算終了
+	SIF (ARG:0 == 140 && ARG:2 == 1 && ARG:1 == 0) || ARG:0 == 109
+		CFLAG:804 = 2
+
+ENDIF
+
+;連続絶頂の管理
+IF ARG:0 == 120 || ARG:0 == 122
+	CFLAG:806 += 1
+;EPダメージ・MP0になった・EPが0になった・自慰全般・自慰でイけなかった・发情が収まった・
+;母乳を吸われる・射精関連・触手スーツ以外の時にフラグをウォッシュ（回数蓄積の無効化）
+ELSEIF ARG:0 != 14 && ARG:0 != 33  && ARG:0 != 34 && ARG:0 != 118 && ARG:0 != 119 && ARG:0 != 121 && ARG:0 != 123 && ARG:0 != 440 && ARG:0 != 441 && ARG:0 != 442 && ARG:0 != 451 && ARG:0 != 452 && ARG:0 != 454 && ARG:0
+	CFLAG:806 = 0
+ENDIF
+
+;オープニング（任意ではないほう）
+IF ARG:0 == 159
+	PRINTFORMDL ※魔理沙口上初期設定
+	PRINTFORMDL 要根据对话内容和魔理沙的开发程度来改变素质等属性吗？
+	PRINTFORMDL [0] 是
+	PRINTFORMDL [1] 否
+	$INPUT_LOOP_OP2_0
+	INPUT
+	IF RESULT == 0
+		PRINTFORMDL 设置完成
+		;害羞＋贞操观念追加、快楽に素直消滅
+		TALENT:35 = 1
+		TALENT:30 = 1
+		TALENT:70 = 0
+		CFLAG:807 = 1
+	ELSEIF RESULT == 1
+		PRINTFORMDL 未设置
+	ELSE
+		GOTO INPUT_LOOP_OP2_0
+	ENDIF
+
+	;EXモード時トラウマ値加算
+	SIF FLAG:999
+		CFLAG:803 += 300
+;オープニング（主人公時の任意オープニング）
+ELSEIF ARG:0 == 203
+		DRAWLINE
+		SETCOLOR CFLAG:700
+		IF FLAG:AUTOMODE
+			PRINTFORML 「灵梦！　灵梦！　有异变！　异变！」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「灵梦！　灵梦！　有异变！　异变！」
+		ENDIF
+		SETCOLOR 245, 160, 199
+		IF FLAG:AUTOMODE
+			PRINTFORML 「…………（z~z~z）」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「…………（z~z~z）」
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 博丽神社的走廊中。在阴天微妙的明亮下，两个少女在争吵。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 博丽神社的走廊中。在阴天微妙的明亮下，两个少女在争吵。
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 不，“争吵”这个表达不正确。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 不，“争吵”这个表达不正确。
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 一方正在悠闲地喝茶，而另一方只是在争吵。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 一方正在悠闲地喝茶，而另一方只是在争吵。
+		ENDIF
+		SETCOLOR CFLAG:700
+		IF FLAG:AUTOMODE
+			PRINTFORML 「听说不管是人、妖怪还是妖精，都有神隐的传闻哦！而且只有女性！据我预测，是紫在搞什么鬼……」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「听说不管是人、妖怪还是妖精，都有神隐的传闻哦！而且只有女性！据我预测，是紫在搞什么鬼……」
+		ENDIF
+		SETCOLOR 245, 160, 199
+		IF FLAG:AUTOMODE
+			PRINTFORML 「这猜的啥啊，都不知道错到哪里去了」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「这猜的啥啊，都不知道错到哪里去了」
+		ENDIF
+		SETCOLOR CFLAG:700
+		IF FLAG:AUTOMODE
+			PRINTFORML 「嗯、你知道什么吗？」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「嗯、你知道什么吗？」
+		ENDIF
+		SETCOLOR 245, 160, 199
+		IF FLAG:AUTOMODE
+			PRINTFORML 「直觉」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「直觉」
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 灵梦喝完茶站起身来，但看起来并不打算出去，而是伸手要去拿第二杯。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 灵梦喝完茶站起身来，但看起来并不打算出去，而是伸手要去拿第二杯。
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 魔理沙虽然带着不满的神情看着这一幕，但随即像是改变主意似的挺起了胸膛。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 魔理沙虽然带着不满的神情看着这一幕，但随即像是改变主意似的挺起了胸膛。
+		ENDIF
+		SETCOLOR CFLAG:700
+		IF FLAG:AUTOMODE
+			PRINTFORML 「那么、我一个人解决就好了？」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「那么、我一个人解决就好了？」
+		ENDIF
+		SETCOLOR 245, 160, 199
+		IF FLAG:AUTOMODE
+			PRINTFORML 「……我觉得还是放弃比较好。没有确凿的证据，看起来很麻烦」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「……我觉得还是放弃比较好。没有确凿的证据，看起来很麻烦」
+		ENDIF
+		SETCOLOR CFLAG:700
+		IF FLAG:AUTOMODE
+			PRINTFORML 「有什么不麻烦的异变吗！如果不来的话，就没有你出场的机会了！」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「有什么不麻烦的异变吗！如果不来的话，就没有你出场的机会了！」
+		ENDIF
+		PRINTFORMDL
+		IF FLAG:AUTOMODE
+			PRINTFORMDL ……
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW ……
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL ………
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW ………
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL …………几天后。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW …………几天后。
+		ENDIF
+		PRINTFORMDL
+		IF FLAG:AUTOMODE
+			PRINTFORML 「……终于找到了。根据我的调查，异常的原因在这里没错」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 「……终于找到了。根据我的调查，异常的原因在这里没错」
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 在洞窟前单手拿着扫帚，魔理沙挺起胸膛。脚下的草不自然地凹陷着。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 在洞窟前单手拿着扫帚，魔理沙挺起胸膛。脚下的草不自然地凹陷着。
+		ENDIF
+		PRINTFORML 「有什么东西爬过去之后，还露骨地残留着呢！
+		IF FLAG:AUTOMODE
+			PRINTFORML 　……即便如此，这是什么呢。也不像一部分蘑菇的分泌物」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 　……即便如此，这是什么呢。也不像一部分蘑菇的分泌物」
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 魔理沙一边触摸着残留在草上的粘液一边扭头，没有注意到。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 魔理沙一边触摸着残留在草上的粘液一边扭头，没有注意到
+		ENDIF
+		PRINTFORML
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 散布着粘液，一边炫耀自己的存在一边转动的物体、
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 散布着粘液，一边炫耀自己的存在一边转动的物体、
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORMDL 正在黑暗的洞窟中张牙舞爪地等待着――
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMDW 正在黑暗的洞窟中张牙舞爪地等待着――
+		ENDIF
+		RESETCOLOR
+		DRAWLINE
+;エンディングへ
+ELSEIF ARG:0 == 206 || ARG:0 == 208 || ARG:0 == 210
+	CALL ENDING_2_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+ELSEIF CFLAG:803 < 200
+	CALL KOJO_2_0_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+ELSEIF CFLAG:803 < 1000
+	CALL KOJO_2_0_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+ELSE
+	CALL KOJO_2_0_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+ENDIF
+
+
+;战斗回数の管理
+IF ARG:0 == 54
+	CFLAG:801 += 1
+;出会いのフラグ管理
+ELSEIF ARG:0 == 101 && CFLAG:(ARG:1):104 == 0
+	;CFLAG:898　ビット演算　会ったキャラ　1 灵梦　2 帕秋莉　4 芙兰　8 爱丽丝
+	;初対面じゃないフラグ
+	SELECTCASE NO:(ARG:1)
+		;灵梦
+		CASE 1
+			CFLAG:898 |= 1
+		;帕秋莉
+		CASE 8
+			CFLAG:898 |= 2
+		;芙兰
+		CASE 11
+			CFLAG:898 |= 4
+		;爱丽丝
+		CASE 14
+			CFLAG:898 |= 8
+	ENDSELECT
+;遗物回収のフラグ管理
+ELSEIF ARG:0 == 202 && CFLAG:(ARG:1):104 == 0
+	SELECTCASE NO:(ARG:1)
+		;灵梦
+		CASE 1
+			CFLAG:899 |= 1
+		;帕秋莉
+		CASE 8
+			CFLAG:899 |= 2
+		;芙兰
+		CASE 11
+			CFLAG:899 |= 4
+		;爱丽丝
+		CASE 14
+			CFLAG:899 |= 8
+	ENDSELECT
+ENDIF
+
+CALL KOJO_2_0_TORAUMA_CHANGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;トラウマによる能力変化
+IF CFLAG:807
+	;現状、200以上になった後200未満に復帰する可能性はないが……まぁ念のため
+	IF CFLAG:807 != 1 && CFLAG:803 < 200
+		;好奇心復帰、贞操观念＋害羞追加、快楽に素直消滅、性格は強気なねっけつかん
+		TALENT:23 = 1
+		TALENT:30 = 1
+		TALENT:35 = 1
+		TALENT:70 = 0
+		CFLAG:807 = 1
+		CFLAG:12 = 20
+		CFLAG:100 = 10
+	;こちらには1000以上になった後から復帰する場合あり
+	ELSEIF CFLAG:807 != 2 && CFLAG:803 < 1000 && CFLAG:803 >= 200
+		;贞操观念と抵抗と快楽の否定追加、好奇心と害羞と快楽に素直消滅、性格は強気なねっけつかん
+		TALENT:30 = 1
+		TALENT:34 = 1
+		TALENT:71 = 1
+		TALENT:23 = 0
+		TALENT:35 = 0
+		TALENT:70 = 0
+		CFLAG:807 = 2
+		CFLAG:12 = 20
+		CFLAG:100 = 10
+	ELSEIF CFLAG:807 != 3 && CFLAG:803 > 999
+		;好奇心、贞操观念、抵抗、害羞、快楽の否定消滅、快楽に素直追加、性格は弱気なひっこみじあん
+		TALENT:23 = 0
+		TALENT:30 = 0
+		TALENT:34 = 0
+		TALENT:35 = 0
+		TALENT:71 = 0
+		TALENT:70 = 1
+		CFLAG:807 = 3
+		CFLAG:12 = -20
+		CFLAG:100 = 12
+	ENDIF
+ENDIF
+
+
+RESETCOLOR
+RETURN 1
+
+;===========================================================================================================
+;トラウマ値の増減
+;～200　「お前に足りないものがある……危機感だ」
+;～999　 キレ魔理沙
+;1000～　心が折れた
+;===========================================================================================================
+;並び順は口上書いてるERBの順
+@KOJO_2_0_TORAUMA_CHANGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+SELECTCASE ARG:0
+	;ターン終了時自慰
+	CASE 48
+		CFLAG:803 += 1
+	;EPダメージ
+	CASE 14
+		CFLAG:803 += 1
+	;寄生攻击
+	CASE 16
+		IF CFLAG:803 < 200
+			CFLAG:803 += 10
+		ELSE
+			CFLAG:803 += 2
+		ENDIF
+	;战意丧失
+	CASE 33
+		CFLAG:803 += 5
+	;服が破ける
+	CASE 35
+		;全裸
+		SIF ARG:1 == 0
+			CFLAG:803 += 2
+	;ARG:1 の種族と初遭遇
+	CASE 61
+		;娘
+		SIF ARG:1 == 19 && TFLAG:14 != 3
+			CFLAG:803 += 10
+
+	;見捨てて逃げた
+	CASE 62
+		;灵梦はクリティカル
+		IF NO:(ARG:2) == 1 || NO:(ARG:3) == 1
+			CFLAG:803 += 10
+		ELSE
+			CFLAG:803 += 1
+		ENDIF
+
+	;見捨てられた
+	CASE 63
+		;灵梦はクリティカル
+		IF NO:(ARG:2) == 1 || NO:(ARG:3) == 1
+			CFLAG:803 += 10
+		ELSE
+			CFLAG:803 += 5
+		ENDIF
+	;絶頂
+	CASE 120
+		CFLAG:803 += 2
+	;丧失中絶頂
+	CASE 122
+		CFLAG:803 += 3
+	;母乳を吸われる
+	CASE 123
+		CFLAG:803 += 3
+
+	;处女丧失
+	CASE 136
+		SELECTCASE ARG:1
+			;敵の攻击で
+			CASE 0
+				SELECTCASE ARG:3
+				;丧失直前
+				CASE 1
+					CFLAG:803 += 5
+				;守れた
+				CASE 2
+					CFLAG:803 += 3
+				CASEELSE
+					CFLAG:803 += 195
+				ENDSELECT
+			;自慰で
+			CASE 1
+				CFLAG:803 += 100
+			;出产
+			CASE 2
+				CFLAG:803 += 250
+		ENDSELECT
+	;寄生・出产イベント
+	;ARG:1はイベント進行
+	CASE 127
+		;最後
+		SIF ARG:1 == 2
+				CFLAG:803 += 300
+	;妊娠・出产イベント
+	CASE 129
+		;最後
+		SIF ARG:1 == 2
+				CFLAG:803 += 400
+;	;捕食中
+	CASE 151
+		IF CFLAG:805 < 200
+			CFLAG:803 += 60
+		ELSE
+			CFLAG:803 += 25
+		ENDIF
+	;遗物発見
+	CASE 202
+		;娘か不死身モードは弾く
+		SIF CFLAG:(ARG:1):104 || FLAG:503 > 1
+			RETURN
+
+			SELECTCASE NO:(ARG:1)
+				;灵梦
+				CASE 1
+					IF CFLAG:803 < 600
+						CFLAG:803 += 200
+					;灵梦の仇！
+					ELSE
+						CFLAG:803 = 250
+					ENDIF
+				;其他
+				CASEELSE
+					IF CFLAG:803 < 200
+						CFLAG:803 += 20
+					ELSEIF CFLAG:803 < 900
+						CFLAG:803 += 50
+					;もうだめだーみたいな感じ
+					ELSE
+						CFLAG:803 += 100
+					ENDIF
+			ENDSELECT
+	ENDSELECT
+
+RETURN

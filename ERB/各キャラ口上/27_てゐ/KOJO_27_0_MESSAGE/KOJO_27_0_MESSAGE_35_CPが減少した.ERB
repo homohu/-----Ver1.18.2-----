@@ -1,0 +1,234 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 35 CPが減少した
+; ------------------------------------------------------------------------------
+
+; □ 0 全裸になった
+@KOJO_27_0_SYSTEM_MESSAGE_35_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中なら何もせずに帰る
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; ランダムイベント：史莱姆 で服を溶かされた
+	IF KOJO_27_0_GET_PREV_ARG(0) == 200 && KOJO_27_0_GET_PREV_ARG(1) == 136 && KOJO_27_0_GET_PREV_ARG(2) == 1
+		; 队伍成员ーにいる
+		IF NO:1 == 27 || NO:(FLAG:10) == 27 || NO:(FLAG:11) == 27
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「衣服以外都不融化什么的，真是个不得了的色情怪物呢…」\n"
+			ENDSELECT
+
+		; 同室に居て巻き込まれた
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「为什么我会遭遇这种事……」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「被卷入其中，衣服被融化……　呜呜，真是倒霉的一天呢…」\n"
+			ENDSELECT
+		ENDIF
+
+	; 宠物に身体を捧げている最中(宠物系素質所持時のみ)
+	ELSEIF TEMP_FLAG:1 && TALENT:140
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d尽管身上所有的衣服都被夺走了，%CALLNAME:TARGET%却毫不在意地沉醉于与主人的行为中…\d\n"
+
+	; 通常処理
+	ELSE
+		; 丧失中
+		IF CFLAG:29
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……啊……　衣服……啊……」\n"
+
+		; 放弃済み
+		ELSEIF TFLAG:16 == 2
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「已经不要用衣服挑逗了呜呜♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「已经没有可脱的东西了♥　接下来，轮到我被弄得乱七八糟了呜呜♥」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d露出火烫的素肌的%CALLNAME:TARGET%，喘息着像撒娇般扭动身体…\d\n"
+
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呀啊啊……♥　不要看♥　不要看呜呜……♥」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d完全被剥光衣服的%CALLNAME:TARGET%，无法隐藏从发情牝穴滴落蜜液的姿态\d\n"
+
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊……　不要呜呜……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……啊……　全部、都被看见了……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d一丝不挂的身体被触手爬行的感觉，让%CALLNAME:TARGET%恐惧地颤抖\d\n"
+			ENDSELECT
+
+		; 通常状态
+		ELSE
+			; 汎用口上
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呀嗯♥　全部脱掉了呜呜♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「就是说嘛，要做色色的事的话衣服只是碍事呢♪」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要呜呜……！　全部、都被看见了…！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「确实有全裸健康法什么的，但在这种地方裸体还是有点…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「色狼！　笨蛋！　变态！　不要看这边啊啊！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呀呜！？　要做什么呜呜！？」\n（在这种地方没穿衣服……　相当不妙吧！？）\n"
+			ENDSELECT
+
+			; 触装中 追加口上
+			IF CFLAG:40
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊，那件衣服……明明那么舒服的……」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「那件色情衣服……终于脱掉了呢\n　……不过全裸这件事，本身也是个问题呢」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呼……　终于脱掉了\n　接下来想穿件正经的衣服呢」\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 1 半裸になった
+@KOJO_27_0_SYSTEM_MESSAGE_35_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中なら何もせずに帰る
+	SIF CFLAG:25
+		RETURN 0
+
+	; 放弃済み
+	IF TFLAG:16 == 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再稍微、温柔地帮我脱嘛……」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈……哈……　我、被脱光了……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不要了……」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 宠物に身体を捧げている最中(宠物系素質所持時のみ)
+	IF TEMP_FLAG:1 && TALENT:140
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被兴奋的%PETNAME%撕破衣服的%CALLNAME:TARGET%，以发情雌性的表情凝视着主人…\d\n"
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 汎用口上
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「动了的话这个会走光吧？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这样留下衣服什么的……　比全裸色多了呢♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……这要怎么办啊……」\n"
+	ENDSELECT
+
+	; 触装中 追加口上
+	IF CFLAG:40
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊嗯，舒服的衣服脱掉了……　好可惜…」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这件色情衣服能脱掉的话，这点疼痛算什么…！\n　没关系，尽管来吧」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 2 破れはじめた
+@KOJO_27_0_SYSTEM_MESSAGE_35_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中なら何もせずに帰る
+	SIF CFLAG:25
+		RETURN 0
+
+	; 放弃済み
+	IF TFLAG:16 == 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「都投降了，就不要做太过分的事了嘛……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不用特意撕破也行嘛……」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 宠物に身体を捧げている最中(宠物系素質所持時のみ)
+	IF TEMP_FLAG:1 && TALENT:140
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d整齐的衣服被弄乱，%CALLNAME:TARGET%向%PETNAME%投去期待的目光…\d\n"
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「衣服……　要脱吗……？」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 汎用口上
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呀ー不要ー♥　要被侵犯了ー♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，强行的嘛♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「衣、衣服！？」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是的！　撕破了不是嘛！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「剥皮撒盐……\n　强行撕破衣服，让我想起不好的事呢」\n"
+	ENDSELECT
+
+	; 触装中 追加口上
+	IF CFLAG:40
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「诶！？　这件触手衣服会破！？\n　明明凭我的力量完全没办法的！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

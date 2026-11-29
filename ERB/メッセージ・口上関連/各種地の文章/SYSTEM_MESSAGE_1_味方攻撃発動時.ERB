@@ -1,0 +1,551 @@
+﻿;味方のコマンド発動
+@SYSTEM_MESSAGE_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+SETCOLOR 0x10EEEE
+
+SELECTCASE ARG:1
+	CASE 0
+IF FLAG:AUTOMODE
+    PRINTFORML (SYSTEM_MESSAGE_1)命令ID无效 ({ARG:1}, %ARGS:0%, %ARGS:1%, {ARG:2}, {ARG:3}, {ARG:4}, {ARG:5}, {ARG:6})
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  (SYSTEM_MESSAGE_1)命令ID无效 ({ARG:1}, %ARGS:0%, %ARGS:1%, {ARG:2}, {ARG:3}, {ARG:4}, {ARG:5}, {ARG:6})
+ENDIF
+
+	CASE 1
+		IF ARG:2 == 0
+			PRINTFORML %ARGS:0%保护着自己的身体！
+		ENDIF
+		IF ARG:2 == 1
+			SELECTCASE ARG:3
+				;装備品によって信息変えようかと思ったけど、思いつかなかったので投げる。
+				CASE 1
+					PRINTFORML %ARGS:0%丟掉了子弾耗尽的%ARGS:1%、拿出了新的%ARGS:1%！
+				CASE 2
+					PRINTFORML %ARGS:0%丟掉了子弾耗尽的%ARGS:1%、拿出了新的%ARGS:1%！
+				CASE 3
+					PRINTFORML %ARGS:0%丟掉了子弾耗尽的%ARGS:1%、拿出了新的%ARGS:1%！
+				CASE 4
+					PRINTFORML %ARGS:0%丟掉了子弾耗尽的%ARGS:1%、拿出了新的%ARGS:1%！
+				CASE 5
+					PRINTFORML %ARGS:0%丟掉了子弾耗尽的%ARGS:1%、拿出了新的%ARGS:1%！
+				CASE 6
+					PRINTFORML %ARGS:0%丟掉了子弾耗尽的%ARGS:1%、拿出了新的%ARGS:1%！
+				CASE 7
+					PRINTFORML %ARGS:0%丟掉了子弾耗尽的%ARGS:1%、拿出了新的%ARGS:1%！
+			ENDSELECT
+		ENDIF
+	CASE 2
+		PRINTFORML %ARGS:0%使用了%ARGS:1%！
+	CASE 3
+		PRINTFORML %ARGS:0%缩短了和敌人的距离！
+	CASE 4
+		PRINTFORML %ARGS:0%逃离了敌人！
+	CASE 5
+		PRINTFORML %ARGS:0%%TACHI()%逃跑了！
+		RESETCOLOR
+		IF ARG:2 == 0
+			PRINTFORML 但是逃跑的路被堵住了！
+		ENDIF
+	CASE 8
+		IF FLAG:6 >= 50
+			PRINTFORML %ARGS:0%进行了紧急净化！
+		ELSE
+			PRINTFORML %ARGS:0%虽然想净化房间、但是净化力不足！
+		ENDIF
+	CASE 10
+		PRINTFORML %ARGS:0%释放了重视命中的弹幕！
+	CASE 11
+		PRINTFORML %ARGS:0%释放了通常弹幕！
+	CASE 12
+		PRINTFORML %ARGS:0%释放了重视威力的弹幕！
+	CASE 13
+		IF ARG:2 == 0
+			PRINTFORML %ARGS:0%积蓄着弹幕射击的能量！
+		ELSE
+			PRINTFORML %ARGS:0%使用了积蓄的力量、释放了强烈的弹幕！
+		ENDIF
+	CASE 14
+		PRINTFORML %ARGS:0%为了限制敌人的行动散射着弹幕！
+	CASE 15
+		PRINTFORML %ARGS:0%释放了贯通性很高的弹幕！
+	CASE 20
+		PRINTFORML %ARGS:0%释放了重视命中的攻击！
+	CASE 21
+		PRINTFORML %ARGS:0%释放了普通攻击！
+	CASE 22
+		PRINTFORML %ARGS:0%释放了重视威力的攻击！
+	CASE 23
+		PRINTFORML %ARGS:0%释放了效率很好的攻击！
+	CASE 24
+		PRINTFORML %ARGS:0%释放乱射攻击了全体敌人！
+	CASE 25
+		PRINTFORML %ARGS:0%释放了集中在敌人弱点的攻击！
+	CASE 30
+		PRINTFORML %ARGS:0%重视着命中攻击了！
+	CASE 31
+		PRINTFORML %ARGS:0%平衡地攻击了！
+	CASE 32
+		PRINTFORML %ARGS:0%重视着威力攻击了！
+	CASE 33
+		PRINTFORML %ARGS:0%对准对手的脚下攻击了！
+	CASE 34
+		PRINTFORML %ARGS:0%对准对手的要害攻击了！
+	CASE 35
+		;カウンター中（ARG:0が50）の方で記述
+	CASE 42
+		IF ARG:3 == 0
+			IF ARG:2
+				PRINTFORML %ARGS:0%想要从%ARGS:1%之中逃脱！
+			ELSE
+				PRINTFORML %ARGS:0%想要从%ARGS:1%的拘束中逃脱！
+			ENDIF
+		ELSEIF ARG:3 == 1
+			RESETCOLOR
+			PRINTFORML 却因为高潮而失去了力气、没有成功！
+		ELSEIF ARG:3 == 2
+			RESETCOLOR
+			IF ARG:2
+				PRINTFORML %ARGS:0%终于从%ARGS:1%之中逃脱！
+			ELSE
+				PRINTFORML %ARGS:0%终于从%ARGS:1%的拘束中逃脱！
+			ENDIF
+		ELSEIF ARG:3 == 3
+			RESETCOLOR
+			IF ARG:2
+				PRINTFORML %ARGS:0%稍微从%ARGS:1%中爬出来一点！
+			ELSE
+				PRINTFORML %ARGS:0%总算是挣脱了几根触手！
+			ENDIF
+		ELSEIF ARG:3 == 4
+			RESETCOLOR
+			IF ARG:2
+				PRINTFORML 但是%ARGS:0%再次被%ARGS:1%吞了下去…
+			ELSE
+				PRINTFORML 但是缠绕的触手没有让%ARGS:0%逃掉…
+			ENDIF
+		ENDIF
+	CASE 43
+		IF ARG:2 == 0
+			PRINTFORML %ARGS:0%积蓄着从%ARGS:1%逃脱的力量！
+		ELSEIF ARG:2 == 1
+			RESETCOLOR
+			PRINTFORML 却因为高潮而失去了力气、没有成功！
+		ENDIF
+	CASE 44
+		IF ARG:2 == 0
+			CALL SYSTEM_MESSAGE_44(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		ELSEIF ARG:2 == 1
+			PRINTFORML %ARGS:0%完全放弃了、委身给了敌人…
+		ENDIF
+	CASE 45
+		PRINTFORML %ARGS:0%一动不动的站着…
+	CASE 46
+		PRINTFORML %ARGS:0%满脑子都想着自慰的事！
+	CASE 47
+		PRINTFORML %ARGS:0%一边自慰一边释放着弹幕！
+	CASE 50
+		PRINTFORML %ARGS:0%拼命地隐藏着屁股！
+	CASE 51
+		PRINTFORML %ARGS:0%拼命地隐藏着胸部！
+	CASE 52
+		IF GET_PENIS(TARGET)
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%拼命守护着股间！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%拼命防止着性交！
+			ENDIF
+
+					ELSE
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%拼命守护着阴蒂！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%努力的想要保护阴蒂！
+			ENDIF
+
+		ENDIF
+	CASE 53
+		IF TALENT:0
+			PRINTFORML %ARGS:0%拼命守护着处女！
+		ELSE
+			PRINTFORML %ARGS:0%努力避免着性交！
+		ENDIF
+	CASE 54
+		PRINTFORML %ARGS:0%在主动求欢！
+	CASE 55
+		PRINTFORML %ARGS:0%在主动求欢！
+	CASE 56
+		PRINTFORML %ARGS:0%在主动求欢！
+	CASE 57
+		PRINTFORML %ARGS:0%在主动求欢！
+	CASE 58
+		PRINTFORML %ARGS:0%在主动求欢！
+	CASE 60
+		IF ARG:3 == 1
+			SELECTCASE ARG:2
+				CASE 20 TO 23
+					PRINTFORML %ARGS:1%使用%ARGS:0%的力量、释放了强力的弹幕！
+				CASE 24
+					PRINTFORML %ARGS:1%掀起的狂风把%ARGS:0%%TACHI()%送到了某处！
+				CASE 25
+					PRINTFORML %ARGS:0%举起了%ARGS:1%！
+					PRINTFORML 掀起了剧烈的风暴！
+				CASE 26
+					PRINTFORML %ARGS:0%从怀中取出了%ARGS:1%！
+					PRINTFORML The・World！
+					PRINTFORML 但什么都没发生！
+				CASE 27
+					PRINTFORML %ARGS:0%紧抱着%ARGS:1%！
+					PRINTFORML 但什么都没发生！
+				CASE 28
+					PRINTFORML %ARGS:0%打开了%ARGS:1%！
+					PRINTFORML 周囲的触手化作了樱花花瓣消失在了空中！
+				CASE 32, 36
+					PRINTFORML %ARGS:0%握紧了%ARGS:1%！
+					PRINTFORML 但什么都没发生！
+				CASE 40
+					PRINTFORML 催眠兽的魔眼发起光来！
+				CASEELSE
+					PRINTFORML %ARGS:0%使用了%ARGS:1%！
+					PRINTFORML 但什么都没发生！
+			ENDSELECT
+		ELSEIF ARG:3 == 2
+			SELECTCASE ARG:2
+				CASE 20, 23
+					PRINTFORML %ARGS:1%变得粉碎！
+				CASE 21
+					PRINTFORML %ARGS:1%失去了光辉…
+				CASE 22
+					PRINTFORML %ARGS:1%的身形逐渐消散…
+				CASE 24
+					PRINTFORML %ARGS:1%变成了普通的鞋子！
+				CASE 25
+					PRINTFORML 烟幕被吹飞了！
+				CASE 28
+					PRINTFORML %ARGS:1%失去了光彩…
+				CASE 40
+					PRINTFORML %ARGS:0%%TACHI()%眼神变得空洞…
+				CASEELSE
+			ENDSELECT
+		ENDIF
+	CASE 71
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%亲吻着眼前的敌人开始调情！
+		ELSE
+			PRINTFORML %ARGS:0%帯着空洞的眼神身体开始了熟悉的日常活动！
+		ENDIF
+	CASE 73
+		IF CFLAG:(ARG:2):10 || CFLAG:(ARG:2):20
+			IF ARG:3
+				IF FLAG:AUTOMODE
+				    PRINTFORML 再也无法忍耐的%ARGS:0%、圧在了被拘束的%ARGS:1%身上、强行把股间的阴茎插了进去！
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  再也无法忍耐的%ARGS:0%、圧在了被拘束的%ARGS:1%身上、凶狠的把阴茎插了进去！
+				ENDIF
+
+			ELSE
+				IF FLAG:AUTOMODE
+				    PRINTFORML 已经忍耐不住的%ARGS:0%从背后推倒了%ARGS:1%、互相磨合着性器！
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  已经忍耐不住的%ARGS:0%从背后推倒了%ARGS:1%、、互相摩擦着下体！
+				ENDIF
+
+			ENDIF
+		ELSE
+			IF ARG:3
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%不想再忍耐了、把%ARGS:1%从背后推到、把自己的肉棒插了进去！
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%不想再忍耐了、把%ARGS:1%从背后推到、强硬的把肉棒插了进去！
+				ENDIF
+
+			ELSE
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%再也忍耐不住、扑倒了%ARGS:1%、开始摩擦起了下体！
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%再也忍耐不住、扑倒了%ARGS:1%、互相摩擦着性器！
+				ENDIF
+
+			ENDIF
+		ENDIF
+
+	CASE 74
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%在眼前敌人的注视下换起了衣服！
+		ELSE
+			PRINTFORML %ARGS:0%注意到自己的衣服后换了起来！
+		ENDIF
+	CASE 75
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%因为眼前的敌人露出了安心的表情！
+		ELSE
+			PRINTFORML %ARGS:0%不知道为什么走向了敌人！
+		ENDIF
+	CASE 76
+		PRINTFORML %ARGS:0%当场躺下开始睡觉
+	CASE 79
+		SELECTCASE RAND:7
+			CASE 0
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%用看起来很色情的舌头舔舐着触手……
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%漏出来看起来很色情的舌头、舔食起了触手……
+				ENDIF
+
+			CASE 1
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%小心翼翼地将舌头伸向伸出的触手、然后慢慢地含在嘴里……
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%小心翼翼地将舌头伸向伸出的触手、然后慢慢地含在嘴里……
+				ENDIF
+
+			CASE 2
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%开始用手淫荡的榨起了精液……
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%开始用手淫荡的榨起了精液……
+				ENDIF
+
+			CASE 3
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%注意到触手先端冒出了液体后、张嘴含了进去……
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%注意到触手先端冒出了液体后、张嘴含了进去……
+				ENDIF
+
+			CASE 4
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%闭上了眼、把触手含进了嘴里……
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%闭上了眼、把触手含进了嘴里……
+				ENDIF
+
+			CASE 5
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%把触手含进了嘴里、用舌尖刺激着先端………
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%把触手含进了嘴里、用舌尖刺激着先端………
+				ENDIF
+
+			CASE 6
+				IF FLAG:AUTOMODE
+				    PRINTFORML %ARGS:0%色情的喘息着、把触手含了进去……
+				    TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+				    PRINTFORMW  %ARGS:0%色情的喘息着、把触手含了进去……
+				ENDIF
+
+			CASEELSE
+
+		ENDSELECT
+	CASE 80
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%用力踩踏着触手以示惩罚！
+		ELSE
+			PRINTFORML %ARGS:0%完全没有注意到缠着自己的触手
+			PRINTFORML 为了惩罚而用力的踩着无礼的触手！
+		ENDIF
+	CASE 81
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%一次又一次的扇着触手的耳光！
+		ELSE
+			PRINTFORML %ARGS:0%抓住了手边的触手、并甩它耳光来解闷！
+		ENDIF
+	CASE 82
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%为了让触手打开新世界的大门而用脚爱抚起它来！
+			PRINTFORML 但在触手忍不住想要以自己的方式附和、慢慢立起来时又用力得踩了下去！
+		ELSE
+			PRINTFORML %ARGS:0%面无表情的踩碎了触手！
+		ENDIF
+	CASE 83
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%用双手温柔的握住了触手后含了进去！
+		ELSE
+			PRINTFORML %ARGS:0%柔软的嘴唇被触手插了进去！
+		ENDIF
+	CASE 84
+		IF FLAG:526 == 1
+			PRINTFORML %ARGS:0%带着陶醉的表情侍奉着触手！
+		ELSE
+			PRINTFORML %ARGS:0%带着好色的表情侍奉着触手！
+		ENDIF
+	CASE 85
+		IF ABL:11 > 2 && ABL:14 > 2
+			PRINTFORML %ARGS:0%一边大声吮吸着触手一边舔舐着白浊液！
+		ELSEIF FLAG:526 == 1
+			PRINTFORML %ARGS:0%高兴地吸着触手、舔着白浊液、把脸弄得粘糊糊地！
+		ELSEIF FLAG:526 == 2
+			PRINTFORML %ARGS:0%面无表情的吸着嘴里的触手！
+		ELSE
+			PRINTFORML %ARGS:0%吸着触手并舔舐着脸上的白浊液！
+		ENDIF
+	CASE 86
+		IF ABL:11 > 2 && ABL:14 > 2
+			IF GET_BUST(TARGET) >= 3 && BASE:3 > MAXBASE:3 / 2
+				PRINTFORML %ARGS:0%把触手用巨大的乳房夹住了！
+			ELSEIF GET_BUST(TARGET) >= 3
+				PRINTFORML %ARGS:0%用巨大的乳房夹着触手、完全不介意被体液弄脏并侍奉着！
+			ELSEIF GET_BUST(TARGET) >= 1 && BASE:3 > MAXBASE:3 / 2
+				PRINTFORML %ARGS:0%把触手用丰满的乳房夹住了！
+			ELSEIF GET_BUST(TARGET) >= 1
+				PRINTFORML %ARGS:0%用丰满的乳房夹着触手、完全不介意被体液弄脏并侍奉着！
+			ELSE
+				PRINTFORML %ARGS:0%热切的用胸部摩擦着触手！
+			ENDIF
+		ELSEIF FLAG:526 == 1
+			IF GET_BUST(TARGET) >= 3
+				PRINTFORML %ARGS:0%用巨大的乳房夹着触手、完全不介意被体液弄脏并侍奉着！
+			ELSEIF GET_BUST(TARGET) >= 1
+				PRINTFORML %ARGS:0%用丰满的乳房夹着触手、完全不介意被体液弄脏并侍奉着！
+			ELSE
+				PRINTFORML %ARGS:0%一边微笑一边用胸部摩擦着触手！
+			ENDIF
+		ELSE
+			IF GET_BUST(TARGET) >= 3
+				PRINTFORML %ARGS:0%面无表情的用巨大的乳房夹住触手、完全不介意被弄脏的身体、持续侍奉着！
+			ELSEIF GET_BUST(TARGET) >= 1
+				PRINTFORML %ARGS:0%面无表情的用丰满的乳房夹住触手、完全不介意被弄脏的身体、持续侍奉着！
+			ELSE
+				PRINTFORML %ARGS:0%用祈祷的姿势摩擦着触手！
+			ENDIF
+		ENDIF
+	CASE 95
+		IF ARG:3 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%被%ARGS:1%释放了…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%被%ARGS:1%释放了…
+			ENDIF
+
+		ELSEIF ARG:3 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%摆脱了%ARGS:1%！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%摆脱了%ARGS:1%！
+			ENDIF
+
+		ELSE
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%被%ARGS:1%搁置着…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%被%ARGS:1%搁置着…
+			ENDIF
+
+		ENDIF
+	CASE 96
+		IF ARG:3 == 3
+			IF FLAG:AUTOMODE
+			    PRINTFORML 再也无法忍耐的%ARGS:0%、圧在了被拘束的%ARGS:1%身上、强行把股间的阴茎插了进去！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  再也无法忍耐的%ARGS:0%、圧在了被拘束的%ARGS:1%身上、强行把股间的阴茎插了进去！
+			ENDIF
+
+		ELSEIF ARG:3 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML 已经忍耐不住的%ARGS:0%从背后推倒了%ARGS:1%、互相磨合着性器！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  已经忍耐不住的%ARGS:0%从背后推倒了%ARGS:1%、互相磨合着性器！
+			ENDIF
+
+		ELSEIF ARG:3 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML 露出充斥着欲望的表情的%ARGS:0%压倒了%ARGS:1%、在她的背后持续的侵犯着…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  露出充斥着欲望的表情的%ARGS:0%压倒了%ARGS:1%、在她的背后持续的侵犯着…
+			ENDIF
+
+		ELSE
+			IF FLAG:AUTOMODE
+			    PRINTFORML 露出充斥着欲望的表情的%ARGS:0%压倒了%ARGS:1%、互相摩擦着彼此的性器…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  露出充斥着欲望的表情的%ARGS:0%压倒了%ARGS:1%、互相摩擦着彼此的性器…
+			ENDIF
+
+		ENDIF
+	CASE 97
+		IF ARG:3 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%被%ARGS:1%释放了…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%被%ARGS:1%释放了…
+			ENDIF
+
+		ELSEIF ARG:3 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%摆脱了%ARGS:1%！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%摆脱了%ARGS:1%！
+			ENDIF
+
+		ELSE
+			IF FLAG:AUTOMODE
+			    PRINTFORML %ARGS:0%被%ARGS:1%放置着…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  %ARGS:0%被%ARGS:1%放置着…
+			ENDIF
+
+		ENDIF
+	CASE 98
+		IF ARG:3 == 3
+			IF FLAG:AUTOMODE
+			    PRINTFORML 被操纵的%ARGS:0%屈服于支配、从背后压倒了%ARGS:1%、强行把股间的阴茎插了进去！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  被操纵的%ARGS:0%屈服于支配、从背后压倒了%ARGS:1%、强行把股间的阴茎插了进去！
+			ENDIF
+
+		ELSEIF ARG:3 == 2
+			IF FLAG:AUTOMODE
+			    PRINTFORML 被操纵的%ARGS:0%屈服于支配、从背后压倒了%ARGS:1%、互相磨合着性器！
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  被操纵的%ARGS:0%屈服于支配、从背后压倒了%ARGS:1%、互相磨合着性器！
+			ENDIF
+
+		ELSEIF ARG:3 == 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML 被操纵的%ARGS:0%屈服于欲望、从背后持续侵犯着%ARGS:1%…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  被操纵的%ARGS:0%屈服于欲望、从背后持续侵犯着%ARGS:1%…
+			ENDIF
+
+		ELSE
+			IF FLAG:AUTOMODE
+			    PRINTFORML 被操纵的%ARGS:0%屈服于欲望、和%ARGS:1%互相摩擦着性器…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  被操纵的%ARGS:0%屈服于欲望、和%ARGS:1%互相摩擦着性器…
+			ENDIF
+
+		ENDIF
+	CASEELSE
+		PRINTFORML (SYSTEM_MESSAGE_1)命令ID无效 ({ARG:1}, %ARGS:0%, %ARGS:1%, {ARG:2}, {ARG:3}, {ARG:4}, {ARG:5}, {ARG:6})
+
+ENDSELECT
+
+RESETCOLOR
+

@@ -1,0 +1,69 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 7 宠物関連
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 宠物が居ないなら帰りましょう
+	SIF !PET:0
+		RETURN 0
+
+	; 雌犬
+	IF TALENT:140 || CFLAG:400 >= 90
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%斜眼望着主人%PETNAME%，喘息粗重…\d\n"
+
+		; [宠物]所持時 追加口上
+		IF TALENT:140 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"（主、主人是不是肚子饿了♥ 会不会想吃掉我呀♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不、不要呀♥ 一想到主人的事……就、心跳加速了……♥）\n"
+
+			; 发情中
+			IF CFLAG:28
+                CALL KOJO_27_0_ADD_MESSAGE , @"（好想被侵犯♥ 想要主人给我做色色的调教♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%PETNAME%大人♥ 请给不知羞耻的发情宠物调教吧♥♥」\n"
+			ENDIF
+
+		; [花嫁]所持時 追加口上
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"（%PETNAME%大人喜欢什么样的性爱呢……♥ 作为妻子很在意呢……♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（诶嘿嘿♥ 光是和夫君在一起，脸上就不自觉地露出笑容♥）\n"
+
+			; 发情中
+			IF CFLAG:28
+                CALL KOJO_27_0_ADD_MESSAGE , @"（肚子里，酥酥麻麻地停不下来♥ 好想履行新娘的职责呀♥♥）\n"
+			ENDIF
+
+		; [奴隶化]所持時 追加口上
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我是%PETNAME%大人的仆人……♥ 只是欣然绝顶变态受虐奴隶……♥♥）\n"
+
+			; 发情中
+			IF CFLAG:28
+                CALL KOJO_27_0_ADD_MESSAGE , @"（用我吧……♥ 现在立刻就用我吧♥ %PETNAME%大人专用的自慰穴♥ 变态奴隶小穴……♥）\n"
+			ENDIF
+		ENDIF
+
+	; 其他
+	ELSE
+		SELECTCASE CFLAG:400
+		; 堕ちかけ
+		CASE IS >= 70
+            CALL KOJO_27_0_ADD_MESSAGE , @"（给%PETNAME%喂食吧♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（喂食……♥ 宠物的话，必须喂食才行……♥♥）\n"
+
+		; 中毒気味
+		CASE IS >= 50
+            CALL KOJO_27_0_ADD_MESSAGE , @"（想象着被宠物吃掉的地方……♥ 这样下去哪边才是宠物都搞不清楚了……♥）\n"
+
+		; ハマった
+		CASE IS >= 30
+            CALL KOJO_27_0_ADD_MESSAGE , @"（给%PETNAME%喂食…… 好像，有点舒服……呢……）\n"
+
+		; 清純
+		CASE IS >= 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"「兔子养宠物什么的，想都没想过呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（虽说是宠物但原本是敌人的触手…… 真的能派上用场吗？）\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

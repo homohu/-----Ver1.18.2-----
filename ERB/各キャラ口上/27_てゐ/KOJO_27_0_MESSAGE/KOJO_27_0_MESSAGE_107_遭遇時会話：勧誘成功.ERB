@@ -1,0 +1,121 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 107 遭遇時会話：勧誘成功
+; ------------------------------------------------------------------------------
+; 遭遇時会話：勧誘成功 は主人公時のみ呼び出されるので判定はそれに準じて
+
+; □ 0 通常
+@KOJO_27_0_SYSTEM_MESSAGE_107_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好耶！　获得同伴！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这样就能轻松一点了~」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「对了对了，救助小兔子的话会更幸福哦~」\n"
+	ENDSELECT
+
+	; 相手の初期战斗素质が、自分の初期战斗素质より低いなら追加口上
+	IF ABL:(ARG:1):98 < ABL:98
+        CALL KOJO_27_0_ADD_MESSAGE , @"（看起来不太强的样子，但也没资格挑三拣四了）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（嘛，人数越多越好呢）\n"
+	ENDIF
+
+
+	; 2人目勧誘成功なら追加口上
+	IF GET_MEMBER_SUM() == 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「同伴也增加了，赶紧攻略这个地下城吧」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「柔弱的小兔子一只的话，什么也做不了很困扰呢~」\n"
+		ENDSELECT
+
+		; 相手の初期战斗素质が、自分の初期战斗素质より低いなら追加口上
+		IF ABL:(ARG:1):98 < ABL:98
+            CALL KOJO_27_0_ADD_MESSAGE , @"（嘛，比一个人要好点吧……）\n"
+		ENDIF
+	ENDIF
+
+	; 3人目勧誘成なら追加口上
+	IF GET_MEMBER_SUM() == 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「一人不如两人，两人不如三人嘛♪」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「人数凑齐了心里就踏实了」\n"
+		ENDSELECT
+	ENDIF
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 铃仙
+	CASE 28
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%一起的话各种方便呢\n　首先是诱饵对吧？　还有陷阱感知、试毒之类的！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「眼睛派不上用场的%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%就是那个呢，被骗的角色……」\n"
+	; 永琳
+	CASE 29
+        CALL KOJO_27_0_ADD_MESSAGE , @"（虽然心里踏实了，但感觉危险也增加了……）\n"
+	; 辉夜
+	CASE 30
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在这种地方迷路了，公主大人还这么从容呢\n　啊，当然是褒义」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 1 丧失キャラを連れていく
+@KOJO_27_0_SYSTEM_MESSAGE_107_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我这边也没什么余力，能带你走就该感恩戴德了」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「就这样放着不管也不好……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要带走的话，得先运到安全的地方……」\n"
+	ENDSELECT
+
+	; 相手の初期战斗素质が、自分の初期战斗素质より低いなら追加口上
+	IF ABL:(ARG:1):98 < ABL:98
+        CALL KOJO_27_0_ADD_MESSAGE , @"（实在不行就丢下她吧……）\n"
+	ENDIF
+
+
+	; 2人目勧誘成功なら追加口上
+	IF GET_MEMBER_SUM() == 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果能让她恢复的话，比一个人行动要好呢」\n"
+		ENDSELECT
+	ENDIF
+
+	; 3人目勧誘成なら追加口上
+	IF GET_MEMBER_SUM() == 2
+		; 現在PTに居る队友は行動可能
+		IF CHECK_FINE(FLAG:10)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呐%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(FLAG:10)))%，难得的机会就带她走吧」\n"
+			ENDSELECT
+
+		; 現在PTに居る队友は行動不能
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我真是个老好人呢，主动背上新的包袱」\n\d%CALLNAME:TARGET%在无法行动的%CALLNAME:(FLAG:10)%之后，握住了力竭的%ARGS:1%的手\d\n"
+			ENDSELECT
+
+			; 相手の初期战斗素质が、自分の初期战斗素质より低いなら追加口上
+			IF ABL:(ARG:1):98 < ABL:98
+                CALL KOJO_27_0_ADD_MESSAGE , @"（嘛，挡箭牌越多越好吧……）\n"
+			ENDIF
+		ENDIF
+	ENDIF
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 灵梦
+	CASE 1
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我会带你走的，赶紧醒过来解决异变吧」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「只要能醒过来，应该能成为最强的帮手……」\n"
+	; 铃仙
+	CASE 28
+        CALL KOJO_27_0_ADD_MESSAGE , @"「变成这样的%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%很难醒过来呢……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%倒下了的话，说明有和%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(29))%的训斥一样厉害的家伙在呢\n　好可怕好可怕」\n"
+	ENDSELECT
+RETURN 1

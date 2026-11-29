@@ -1,0 +1,56 @@
+﻿;四肢や翅膀を丧失する
+;とりあえず片腕だけだけど他に扩张できるように準備はする
+;丧失が発生した場合1を返す
+
+;ARG
+;0	対象角色ID
+;1	部位　0:左腕　1:右腕　2:轴腿　3:惯用脚　4:羽毛・翅膀　5:右目　6:左目
+;2	成功率
+;3	丧失レベル、失う量的なやつ
+;4	丧失させてくる敵ID
+
+@CUT_LIMBS(ARG:0, CUT_PARTS, CUT_RATE, ARG:3, ARG:4)
+#DIM CUT_RATE
+#DIM CUT_PARTS
+
+;残虐度表現が低い设置だと発生しない
+IF FLAG:507 <= 1
+	RETURN 0
+ENDIF
+
+;成功しなければ返回
+IF CUT_RATE < RAND:100
+	RETURN 0
+ELSE
+	IF CUT_PARTS >= 0 && CUT_PARTS <= 3
+		;すでに腕がなくても返回
+		IF TALENT:(ARG:0):左腕丧失 == 1
+			RETURN 0
+		ELSE
+			;成功した場合
+			TALENT:(ARG:0):左腕丧失 = 1
+		ENDIF
+	ELSEIF CUT_PARTS >= 5 && CUT_PARTS <= 6
+		;すでに目がなくても返回
+		IF TALENT:(ARG:0):右目丧失 == 1
+			RETURN 0
+		ELSE
+			;成功した場合
+			TALENT:(ARG:0):右目丧失 = 1
+		ENDIF
+	ENDIF
+ENDIF
+
+
+;ここまで来ると切断されている
+RETURN 1
+
+
+
+
+
+
+
+
+
+

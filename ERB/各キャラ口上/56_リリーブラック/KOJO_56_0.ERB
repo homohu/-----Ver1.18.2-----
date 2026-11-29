@@ -1,0 +1,3570 @@
+﻿;キャラ番号56_莉莉黑口上
+;
+;
+;口上基礎知识
+;　口上を書く時は基本的に ARG:0 と ARG:1 の中に「シチュエーション」が入っているので、
+;　それに応じて分岐を行い、適切な信息を表示する……というのが基本方針になります
+;　
+;　なお、TARGET に口上を表示する角色指定された状态になっているので、
+;　自分の名前や自分のCFLAGを見たい時などは CALLNAME:TARGET とか CFLAG:1 とかで参照できます
+;
+
+
+
+;口上選択時のタイトル
+@KOJO_TITLE_56_0
+RESULTS = 東方触手宮v1.05.2用 莉莉黑口上ver0.20
+
+
+;口上選択時の詳細説明
+;フリーフォーマットです。ご自由にどうぞ
+@KOJO_DETAIL_56_0
+PRINTFORML -----------------------------------------------------------------------------------------------------
+PRINTFORM 
+PRINTFORML 作者：无名
+PRINTFORML （口上样本参考了上海与半灵、阿求口上，此外各种分支参考了桑尼米尔克口上与屠自古口上
+PRINTFORML 说实话其实是把需要的语法复制粘贴，出错了再当场重写，抱歉）
+PRINTFORM 
+PRINTFORML ・强势系女主角→没能赢啊……
+PRINTFORM 
+PRINTFORML ・内容的一半由春天构成。剩下的一半……　是梗。
+PRINTFORM 
+PRINTFORML ・除了一部分外，口上没有加「」，这是设定。
+PRINTFORM 
+PRINTFORML ・如果出现可疑的行为或错误等情况，请各自优化语法。
+PRINTFORM 
+PRINTFORML ・许可证等详情请阅读readme。好吗？
+PRINTFORM 
+PRINTFORML -----------------------------------------------------------------------------------------------------
+
+
+;デフォルトの文字色を返す関数
+;これが無い場合、デフォルトは系统カラー（白文字）になります
+@KOJO_DEFAULT_COLOR_56_0
+
+;文字色：ワインレッド
+;こっちはリボンとかの色＋彼岸花のイメージ…？　秋の花だけど
+RETURN RGBCOLOR(179, 62, 92)
+
+
+;ロールバックするかも
+;RETURN RGBCOLOR(255, 220, 45)
+
+;10進数で書きたい場合は上、16進数で書きたい場合は下のような表現を使えばOKです
+;RETURN RGBCOLOR(179, 62, 92)
+;RETURN 0xb33e5c
+
+
+
+;口上本体
+@KOJO_56_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;デフォルトの地の文を表示するコマンドです
+CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;そのキャラの口上の文字色を反映します
+SETCOLOR CFLAG:700
+
+
+
+;↓↓↓　　ここから口上のメイン処理　　↓↓↓
+
+;ARG:0 や ARG:1 の内容で分岐をかけます
+;それぞれの値の意味は「資料とか\PRINT_MESSAGE(口上)フラグ一覧.txt」を参照してください
+
+;睡眠時分岐
+IF CFLAG:25 && CFLAG:29 != 1
+SELECTCASE ARG:0
+
+	CASE 12 TO 13
+		;通常・衣服攻击（まとめて処理）
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML …春天的话找白百合要就行了……
+			CASE 1
+                PRINTFORML …乳酸菌…摄取中……
+			CASEELSE
+                PRINTFORML ……呼噜呼噜……。
+		ENDSELECT
+
+	CASE 14
+		;性攻击
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML ……在做什么呀……
+			CASE 1
+                PRINTFORML …白百合…干嘛呀……。
+			CASEELSE
+                PRINTFORML 嗯……好痒——……。
+		ENDSELECT
+
+	CASE 15
+		;拘束攻击
+		;ARG:1にコマンドID　ARG:2に丸呑フラグ
+		IF ARG:2 != 0
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML …好暖和…已经是春天了吗……
+				CASE 1
+                    PRINTFORML ……春天还没来？…再睡个回笼觉……zzz
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ？…咕呜…呼噜呼噜……
+				CASE 1
+                    PRINTFORML 动不了…再…睡一会儿……。
+			ENDSELECT
+		ENDIF
+	CASE 16
+		;寄生攻击
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML …呜…总觉得…好热……。
+			CASE 1
+                PRINTFORML …那里…不行呀…嗯嗯……
+		ENDSELECT
+
+	CASE 33
+		;丧失
+            PRINTFORML 「…大家…都是梦……」
+
+	CASE 120
+		;絶頂
+		;ARG:1に部位　ARG:2にMPダメージ
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML …呀…啊啊…　…啊呼…啊啊啊啊……！？
+			CASE 1
+                PRINTFORML 啊…啊啊啊！？…嗯啊啊啊————呜……
+			CASE 2
+                PRINTFORML …呀…啊…啊嗯…　呜…呜呜啊啊啊————……！！
+		ENDSELECT
+
+	CASE 136
+		;处女丧失　（ARG:1は丧失原因　0：敵の攻击　1：自慰　2：出产）　
+		;ARG:2にMP減少量　ARG:3が1の場合、丧失の直前　2の場合、丧失を防いだ
+		IF ARG:1 == 0
+			;『ARG:3が1』の場合は「处女を丧失しそうなとき」
+			;V防御などで处女丧失を防げる場合も表示されるけどここでは無視
+			;本当に丧失するかどうかチェックしたい場合は…後で説明するのぜ！
+			;とにかく『ARG:3が0』の場合が「実際の处女丧失」
+			IF CFLAG:29 || TFLAG:16 == 2
+				IF ARG:3 == 1
+                    PRINTFORML ……不要……不要……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 缠绕上已无力抵抗的莉莉黑的身体、企图将其尽情玩弄的触手强行掰开了她的双腿，
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 缠绕上已无力抵抗的莉莉黑的身体、企图将其尽情玩弄的触手强行掰开了她的双腿，
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 将前端伸向那深处紧紧闭合的花蕾……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 将前端伸向那深处紧紧闭合的花蕾……
+					ENDIF
+				ELSEIF ARG:3 == 0
+                    PRINTFORML ……呜…不要啊啊啊……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 每当触手撬开稚嫩的花瓣、蠕动的前端侵入那从未接纳过任何人的深处时，
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 每当触手撬开稚嫩的花瓣、蠕动的前端侵入那从未接纳过任何人的深处时，
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 昏暗呆滞的表情嘴角便微微漏出苦闷的喘息声……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 昏暗呆滞的表情嘴角便微微漏出苦闷的喘息声……
+					ENDIF
+                    PRINTFORML ……呜呜…　啊…啊啊……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 在狭窄的膣内分开潜入胎内深处的触手，将纯洁被夺走的感受铭刻在她的心灵与身体中
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 在狭窄的膣内分开潜入胎内深处的触手，将纯洁被夺走的感受铭刻在她的心灵与身体中
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑的眼睛似乎瞬间睁开了，但当被玷污的自己的肢体和缠绕其上的触手映入眼帘的瞬间
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑的眼睛似乎瞬间睁开了，但当被玷污的自己的肢体和缠绕其上的触手映入眼帘的瞬间
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 她仿佛拒绝现实一般再次放开了意识……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 她仿佛拒绝现实一般再次放开了意识……
+					ENDIF
+                    PRINTFORML 「……这是…不好的…梦……」
+				ENDIF
+			ELSEIF CFLAG:28
+				IF ARG:3 == 1
+                    PRINTFORML …不行…呀……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑没有意识到逼近自己纯洁的危机……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑没有意识到逼近自己纯洁的危机……
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 她的脸颊微微染红，稚嫩的花蕾滴落着爱蜜……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 她的脸颊微微染红，稚嫩的花蕾滴落着爱蜜……
+					ENDIF
+;				ELSEIF ARG:3 == 2
+					;『ARG:3が2』の場合は「处女丧失を防げた時」だけど……寝てたら無理！
+					;
+				ELSEIF ARG:3 == 0
+                    PRINTFORML ……呜呜嗯…啊啊啊啊…　————啊呼呜呜……！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 稚嫩的花蕾盛满爱蜜张开花瓣，毫无抵抗地接纳了蠕动的触手……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 稚嫩的花蕾盛满爱蜜张开花瓣，毫无抵抗地接纳了蠕动的触手……
+					ENDIF
+                    PRINTFORML …啊啊啊…！　…已…已经不行了啊啊啊…啊啊……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 快乐远比痛苦更胜一筹吗，每次膣内被凌辱都会溢出混杂着纯洁之证的蜜液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 快乐远比痛苦更胜一筹吗，每次膣内被凌辱都会溢出混杂着纯洁之证的蜜液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 当触手从膣内拔出时，莉莉黑浮现出恍惚的表情和浑浊的笑容，
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 当触手从膣内拔出时，莉莉黑浮现出恍惚的表情和浑浊的笑容，
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 浑身沾满触手与粘液，堕入了意识的黑暗中……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 浑身沾满触手与粘液，堕入了意识的黑暗中……
+					ENDIF
+                    PRINTFORML 「……好厉害的感觉…像做梦一样……」
+				ENDIF
+			ELSE
+				IF ARG:3 == 1
+                    PRINTFORML 「zzz……不行呀…啊啊……」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑没有意识到逼近自己纯洁的危机……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑没有意识到逼近自己纯洁的危机……
+					ENDIF
+;				ELSEIF ARG:3 == 2
+					;『ARG:3が2』の場合は「处女丧失を防げた時」だけど……寝てたら無理！
+					;
+				ELSEIF ARG:3 == 0
+                    PRINTFORML ……不要啊啊…进来…不要进来……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 稚嫩的花瓣被触手贯穿，从未接纳过任何人的那深处被凌辱的恐惧与痛苦使面容扭曲
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 稚嫩的花瓣被触手贯穿，从未接纳过任何人的那深处被凌辱的恐惧与痛苦使面容扭曲
+					ENDIF
+                    PRINTFORML ……骗人…的吧……这种事……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 从膣内拔出的触手的粘液中，混杂着意味着纯洁被夺走的鲜血
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 从膣内拔出的触手的粘液中，混杂着意味着纯洁被夺走的鲜血
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑的眼睛似乎瞬间睁开了，但当被玷污的自己的肢体和缠绕其上的触手映入眼帘的瞬间
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑的眼睛似乎瞬间睁开了，但当被玷污的自己的肢体和缠绕其上的触手映入眼帘的瞬间
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 她仿佛拒绝现实一般再次放开了意识……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 她仿佛拒绝现实一般再次放开了意识……
+					ENDIF
+                    PRINTFORML 「……是噩梦…对吧……？」
+				ENDIF
+			ENDIF
+;		ELSEIF ARG:1 == 1
+				;死に分岐だよなこれ
+				;PRINTFORML
+				;PRINTFORMDW
+;			ENDIF
+		ELSEIF ARG:1 == 2
+			IF CFLAG:29 || TFLAG:16 == 2
+                PRINTFORML 「……不要啊啊啊！！　……呜呜…啊啊啊啊啊啊啊……！！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑浑浊的眼眸中渗满泪水，发出无声的呐喊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑浑浊的眼眸中渗满泪水，发出无声的呐喊……
+				ENDIF
+			ELSEIF CFLAG:28
+                PRINTFORML 「……哈啊哈啊…不要弄痛我呀…　…呀啊啊！…啊啊啊啊啊啊啊！！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 被撕裂处女膜的痛苦远不及胎内被孩子刺激的快乐吗，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 被撕裂处女膜的痛苦远不及胎内被孩子刺激的快乐吗，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑发出近乎欢喜又似娇声的叫喊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑发出近乎欢喜又似娇声的叫喊……
+				ENDIF
+			ELSE
+                PRINTFORML 「咿咿咿！！　不要不要不要！！　呜啊啊啊啊啊啊啊！！！！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑紧咬牙齿发出痛苦的叫喊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑紧咬牙齿发出痛苦的叫喊……
+				ENDIF
+                PRINTFORML 「……这种事……这种事算什么……」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 发生在自己身上的过于异常的事件，让莉莉黑的眼眸迅速浑浊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 发生在自己身上的过于异常的事件，让莉莉黑的眼眸迅速浑浊……
+				ENDIF
+			ENDIF
+		ENDIF
+
+
+ENDSELECT
+;ここまで寝言
+ELSE
+;ここから通常
+SELECTCASE ARG:0
+	CASE 1
+		;味方の攻击（発動時）
+		;ARG:1にコマンドID
+		SELECTCASE ARG:1
+			; *----汎用----*
+			CASE 1
+				;防御
+                PRINTFORML 这里要坚守防线……
+			CASE 2
+				;道具使用
+                PRINTFORML 用这个！
+			CASE 3
+				;前に出る
+				IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15 || NO:(FLAG:15) == 15 || NO:(FLAG:16) == 15
+				;PTに莉莉白が居る
+                    PRINTFORML 白百合，我来吸引注意！
+				ELSE
+                    PRINTFORML 拉近间距……！
+				ENDIF
+			CASE 4
+				;後退
+				IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15 || NO:(FLAG:15) == 15 || NO:(FLAG:16) == 15
+				;PTに莉莉白が居る
+                    PRINTFORML 白百合，让我退后一次！
+				ELSE
+                    PRINTFORML 不拉开距离的话……！
+				ENDIF
+			CASE 5
+				;逃走　成功したら55
+                PRINTFORML 转进！转进——！！
+
+			; *----弾幕----*
+			CASE 10
+				;弱弾幕
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手放出了精准瞄准的弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手放出了精准瞄准的弹幕！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑瞄准后放出了弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑瞄准后放出了弹幕！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑瞄准后放出了弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑瞄准后放出了弹幕！
+					ENDIF
+				ENDSELECT
+			ENDIF
+			CASE 11
+				;中弾幕
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手放出了气势十足的弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手放出了气势十足的弹幕！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑气势十足地放出了弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑气势十足地放出了弹幕！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑气势十足地放出了弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑气势十足地放出了弹幕！
+					ENDIF
+				ENDSELECT
+			ENDIF
+			CASE 12
+				;強弾幕
+			IF TFLAG:55 == 9
+				;霊撃の場合
+                    PRINTFORML 「裁决吧！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑向敌人放出了闪耀的弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑向敌人放出了闪耀的弹幕！
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 耀眼的光辉令敌人瞬间退缩！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 耀眼的光辉令敌人瞬间退缩！
+					ENDIF
+			ELSEIF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手放出了浑身的弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手放出了浑身的弹幕！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑向敌人放出了浑身的弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑向敌人放出了浑身的弹幕！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑向敌人放出了浑身的弹幕！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑向敌人放出了浑身的弹幕！
+					ENDIF
+				ENDSELECT
+			ENDIF
+
+			CASE 13
+				;溜め撃ち
+				;溜め動作
+			IF CFLAG:31 == 2
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，要用那个了！！」
+                    PRINTFORML 「——春日的…叶隙阳光——」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑正在充能春度！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑正在充能春度！
+					ENDIF
+				ELSE
+                    PRINTFORML ——春日的…叶隙阳光中…　你的…——
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑正在充能春度！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑正在充能春度！
+					ENDIF
+				ENDIF
+			ELSE
+				;発射！
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「释放吧春风·黑！！！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑释放了充能的春度！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑释放了充能的春度！
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 被释放的春风化为光之风暴粉碎敌人！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 被释放的春风化为光之风暴粉碎敌人！
+					ENDIF
+				ELSE
+                    PRINTFORML 莉莉黑，春风之审判！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑释放了充能的春度！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑释放了充能的春度！
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 被释放的春风化为光之风暴粉碎敌人！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 被释放的春风化为光之风暴粉碎敌人！
+					ENDIF
+				ENDIF
+			ENDIF
+
+			CASE 14
+				;ばら撒き弾
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，合作封住敌人的动作！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑向敌人撒出无数卒塔婆！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑向敌人撒出无数卒塔婆！
+					ENDIF
+				ELSE
+                    PRINTFORML 莉莉黑，弹幕开花宣言！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑向敌人撒出无数卒塔婆！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑向敌人撒出无数卒塔婆！
+					ENDIF
+				ENDIF
+
+			CASE 15
+				;贯通弹
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，齐心协力吧！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑用数道激光贯穿了周围的敌人！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑用数道激光贯穿了周围的敌人！
+					ENDIF
+				ELSE
+                    PRINTFORML 莉莉黑，春告精之风暴！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑用数道激光贯穿了周围的敌人！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑用数道激光贯穿了周围的敌人！
+					ENDIF
+				ENDIF
+				ENDSELECT
+
+		SELECTCASE ARG:1
+			; *---消耗武器---*
+			CASE 20
+				;弱攻击
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手瞄准射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手瞄准射击了武器！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑瞄准后射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑瞄准后射击了武器！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑瞄准后射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑瞄准后射击了武器！
+					ENDIF
+				ENDSELECT
+			ENDIF
+			CASE 21
+				;中攻击
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手气势十足地射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手气势十足地射击了武器！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑气势十足地射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑气势十足地射击了武器！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑气势十足地射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑气势十足地射击了武器！
+					ENDIF
+				ENDSELECT
+			ENDIF
+			CASE 22
+				;強攻击
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手全力射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手全力射击了武器！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑向敌人以最大火力射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑向敌人以最大火力射击了武器！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑向敌人以最大火力射击了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑向敌人以最大火力射击了武器！
+					ENDIF
+				ENDSELECT
+			ENDIF
+
+			CASE 23
+				;節約攻击
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，用那个战法！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑在意着残弹射击着武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑在意着残弹射击着武器！
+					ENDIF
+				ELSE
+                    PRINTFORML 才不会给你春天呢！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑在意着残弹射击着武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑在意着残弹射击着武器！
+					ENDIF
+				ENDIF
+
+			CASE 24
+				;みだれ撃ち
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，一口气解决掉！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑转向敌人一齐扫射手中的武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑转向敌人一齐扫射手中的武器！
+					ENDIF
+				ELSE
+                    PRINTFORML 春日风暴要肆虐了！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑转向敌人一齐扫射手中的武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑转向敌人一齐扫射手中的武器！
+					ENDIF
+				ENDIF
+
+			CASE 25
+				;一点集中
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，瞄准那家伙！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑锁定目标集中炮火猛攻！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑锁定目标集中炮火猛攻！
+					ENDIF
+				ELSE
+                    PRINTFORML 沉没吧——！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑锁定目标集中炮火猛攻！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑锁定目标集中炮火猛攻！
+					ENDIF
+				ENDIF
+		ENDSELECT
+		SELECTCASE ARG:1
+			; *--非消耗武器--*
+			CASE 30
+				;弱攻击
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手挥出了精准的一击！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手挥出了精准的一击！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑精准瞄准敌人挥动了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑精准瞄准敌人挥动了武器！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑精准瞄准敌人挥动了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑精准瞄准敌人挥动了武器！
+					ENDIF
+			ENDSELECT
+			ENDIF
+			CASE 31
+				;中攻击
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手挥出了锐利的一击！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手挥出了锐利的一击！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑气势十足地向敌人挥动了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑气势十足地向敌人挥动了武器！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑气势十足地向敌人挥动了武器！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑气势十足地向敌人挥动了武器！
+					ENDIF
+			ENDSELECT
+			ENDIF
+			CASE 32
+				;強攻击
+			IF BASE:TP >= 170
+                    PRINTFORML 「已经什么都不怕了！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑以轻盈的身手大上段架势，放出了强烈的一击！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑以轻盈的身手大上段架势，放出了强烈的一击！
+					ENDIF
+			ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 春风之怒，接招吧！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑大幅挥起武器，向敌人砸下！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑大幅挥起武器，向敌人砸下！
+					ENDIF
+				CASE 1
+                    PRINTFORML 中弹坠落吧——！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑大幅挥起武器，向敌人砸下！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑大幅挥起武器，向敌人砸下！
+					ENDIF
+			ENDSELECT
+			ENDIF
+
+			CASE 33
+				;下段狙い
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，我来拖住敌人！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑将武器架于下段，迅速横扫敌人！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑将武器架于下段，迅速横扫敌人！
+					ENDIF
+				ELSE
+                    PRINTFORML 太天真了，脚下可没防备哦！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑将武器架于下段，迅速横扫敌人！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑将武器架于下段，迅速横扫敌人！
+					ENDIF
+				ENDIF
+
+			CASE 34
+				;急所狙い
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「白百合，我来攻击敌人的要害！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑将武器架于正眼，锐利地斩入敌人要害！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑将武器架于正眼，锐利地斩入敌人要害！
+					ENDIF
+				ELSE
+                    PRINTFORML 吃我一招——！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑将武器架于正眼，锐利地斩入敌人要害！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑将武器架于正眼，锐利地斩入敌人要害！
+					ENDIF
+				ENDIF
+
+			CASE 50
+			;A防御
+                PRINTFORML 背后可不行…！
+			CASE 51
+			;B防御
+                PRINTFORML 不要，别碰我…
+			CASE 52
+			;C防御
+                PRINTFORML …想碰哪里呀！
+			CASE 53
+			;V防御
+				IF TALENT:0
+                    PRINTFORML 才不会让你夺走…！
+				ELSE
+                    PRINTFORML 不会让你进来的…
+				ENDIF
+
+		CASE 42
+			;拘束からの離脱
+			;ARG:2が丸呑フラグ、ARG:4に誰に捕まっているか（CFLAG を直接見れば十分…）
+			;ARG:3が　0→実行時　1→絶頂で失敗　2→脱出成功　3→拘束レベル低下　4→脱出失敗
+			IF ARG:2 == 1 || TFLAG:55 == 10
+			;丸呑
+			;全身系と下半身系で分けるべきか…
+			IF ARG:3 == 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 才不会成为你的饵料……！！
+					CASE 1
+                        PRINTFORML 咕…！乖乖被吃掉什么的恕不奉陪！！
+				ENDSELECT
+			ELSEIF ARG:3 == 1
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 呜啊啊…！不…不要，要被吞…掉…了呜呜……
+					CASE 1
+                        PRINTFORML ……呜啊啊…身体…动不了……
+                        PRINTFORML 力量…流…失…呜呜呜……！！
+				ENDSELECT
+			ELSEIF ARG:3 == 2
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 体内还残留着讨厌的感觉……。
+					CASE 1
+                        PRINTFORML ……终于逃出来了，真是的……。
+				ENDSELECT
+			ELSEIF ARG:3 == 3
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……伸手就能…逃出去……
+					CASE 1
+                        PRINTFORML ……现在的话…能逃出去……
+				ENDSELECT
+			ELSEIF ARG:3 == 4
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不行…又…被拖回去了……。
+                        PRINTFORML ……外面…看不见了……
+					CASE 1
+                        PRINTFORML ……呜、啊…不要啊啊……
+                        PRINTFORML 又…要被吞…掉呜呜呜……！！
+				ENDSELECT
+				ENDIF
+			ELSE
+			;其他の拘束
+			IF ARG:3 == 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不…不要…放开我——！！
+					CASE 1
+                        PRINTFORML ……默默被抓着……
+                        PRINTFORML 才不可能啊啊啊啊————！！！！
+				ENDSELECT
+			ELSEIF ARG:3 == 1
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……嗯…不、行……。
+                        PRINTFORML 力量…进不…来呜呜……！？
+					CASE 1
+                        PRINTFORML ……啊…啊啊……。
+                        PRINTFORML 不行，已经…求求你…放…开…我……。
+				ENDSELECT
+			ELSEIF ARG:3 == 2
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……终于…被解放了呢……。
+					CASE 1
+                        PRINTFORML ……再被抓久一点的话……！！
+				ENDSELECT
+			ELSEIF ARG:3 == 3
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……再一点…再一点就好了……
+					CASE 1
+                        PRINTFORML ……现在的话…能挣脱开……
+				ENDSELECT
+			ELSEIF ARG:3 == 4
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不要呀……
+                        PRINTFORML ……不想再被…玷污了……。
+					CASE 1
+                        PRINTFORML ……再一点…明明再一点就好了……
+                        PRINTFORML 不行…再这样下去…力量啊啊……。
+				ENDSELECT
+				ENDIF
+			ENDIF
+
+			CASE 43
+				;蓄力
+				;実行時はARG:2が 0、絶頂で失敗するとその後ARG:2が 1 の口上が表示されます
+				IF ARG:2 == 0
+                    PRINTFORML 还没呢，还能继续战斗……！
+				ELSEIF ARG:2 == 1
+                    PRINTFORML 呜…啊啊啊啊……
+				ENDIF
+
+			CASE 44
+				;放弃る
+				;既に放弃ているかのチェックはTFLAG:16で。TFLAG:16 == 2に放弃たフラグ
+				;これを書いておかないと放弃直後の口上が毎ターン呼ばれる事になるのぜ
+				IF TFLAG:16 == 2
+				SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML （……啊…啊…　…已经…随你喜欢吧……）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑抛下肢体，任由凌辱摆布……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑抛下肢体，任由凌辱摆布……
+					ENDIF
+				CASE 1
+                    PRINTFORML ……嗯…　…啊啊啊……！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑全身被触手爱抚，发出甜美的喘息声……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑全身被触手爱抚，发出甜美的喘息声……
+					ENDIF
+				CASE 2
+                    PRINTFORML （……不要啊啊……。）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 全身被拘束的莉莉黑动弹不得，持续被侵犯着……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 全身被拘束的莉莉黑动弹不得，持续被侵犯着……
+					ENDIF
+				ENDSELECT
+				ELSE
+				;こっちが放弃直後の口上
+				IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15 || NO:(FLAG:15) == 15 || NO:(FLAG:16) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML ……白百合对不起…已经…不行了……
+				ELSE
+                    PRINTFORML ……果然…没能赢啊……
+                    PRINTFORML ……随你便吧……。
+				ENDIF
+			ENDIF
+
+			CASE 45
+				;動けない
+                PRINTFORML 「……呜呜…动不了……」
+		ENDSELECT
+
+	CASE 21
+	;攻击をかわされた
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML 好快啊……！
+			CASE 1
+                PRINTFORML 蹦蹦跳跳的……。
+		ENDSELECT
+	CASE 22
+	;敵の通常攻击を避けた
+        PRINTFORML 那种攻击，打不中的啦
+	CASE 23
+	;敵の衣服攻击を避けた　ARG:2に部位
+		IF CFLAG:28 && BASE:CP == 0
+            PRINTFORML 不小心躲开了……。
+		ELSEIF BASE:CP == 0
+            PRINTFORML 别随便碰我！！
+		ELSE
+            PRINTFORML 那种攻击，打不中的啦
+		ENDIF
+	CASE 24
+	;敵の性攻击を避けた　ARG:2に部位
+		IF CFLAG:28
+            PRINTFORML 不小心躲开了……。
+		ELSE
+            PRINTFORML 别随便碰我！！
+		ENDIF
+	CASE 25
+	;敵の拘束攻击を避けた
+		IF CFLAG:28
+            PRINTFORML 要是被抓到了，会怎么样呢……
+		ELSE
+            PRINTFORML 才不会被抓到……！！
+		ENDIF
+	CASE 26
+	;敵の寄生攻击を避けた（通常は起こらない）
+        PRINTFORML ……要是被注入里面的话……。
+	CASE 27
+	;敵の特殊攻击を避けた
+        PRINTFORML 那种攻击，打不中的啦
+
+	CASE 46
+		;裸で時間経过
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML ……虽然也想保护胸部……
+                PRINTFORML 但双手都被占住就没办法战斗了呢……。
+			CASE 1
+                PRINTFORML 别看啦…又不是给人看的……！
+                PRINTFORML ……好色……。
+		ENDSELECT
+	CASE 47
+		;重度污染で時間経过
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML ……嗯啊啊…呀…呼啊啊……
+			CASE 1
+                PRINTFORML ……啊啊…不要…嗯啊啊……
+		ENDSELECT
+
+		CASE 50
+			;カウンター待機動作
+			;部位防御とのバッティングを避けるため、必ずここに記述すること
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「……我会阻止的……！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑谨慎地摆好了架势！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑谨慎地摆好了架势！
+					ENDIF
+				ELSE
+                    PRINTFORML ……敌人一定会露出破绽的……！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑谨慎地摆好了架势！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑谨慎地摆好了架势！
+					ENDIF
+				ENDIF
+		CASE 51
+			;カウンター発動！
+		IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+			;PTに莉莉白が居る
+                    PRINTFORML 「——疾　风　迅　雷 ！！！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑抓住敌人的破绽，放出了会心一击！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑抓住敌人的破绽，放出了会心一击！
+					ENDIF
+				ELSE
+                    PRINTFORML ——太天真了呢！！！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑抓住敌人的破绽，放出了会心一击！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑抓住敌人的破绽，放出了会心一击！
+					ENDIF
+				ENDIF
+
+	CASE 54
+		;战斗開始時
+		;ARG:1にイベントID（ARG:1が　0：通常战斗　1～：ボスなどの特殊战斗 詳細はTBD）
+		IF ARG:1 == 0
+		;注意！丧失中は静かにしましょう
+		IF CFLAG:29
+		;
+		;偷袭受けて悠長に名乗りを上げてる余裕は無いです
+		ELSEIF TFLAG:14 == 2
+            PRINTFORML 偷袭…！？
+		ELSEIF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15 || NO:(FLAG:15) == 15 || NO:(FLAG:16) == 15
+			;PTに莉莉白が居る
+            PRINTFORML 「春风的使者，莉莉黑！！」
+		ELSE
+            PRINTFORML 玷污春天的人由我来打倒！
+		ENDIF
+		;女王との決戦用
+		;交わした約束万能説
+		ELSEIF ARG:1 == 1
+		;丧失中は静かに
+		IF CFLAG:29
+		;
+		ELSE
+            PRINTFORML 「还是第一次带着这种心情战斗……！！」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——不要忘记交换的约定闭上眼确认…——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——不要忘记交换的约定闭上眼确认…——
+			ENDIF
+		ENDIF
+		;守护者との決戦用
+		ELSEIF ARG:1 == 2
+		;丧失中は静かに
+		IF CFLAG:29
+		;
+		ELSE
+            PRINTFORML 「……夺回春天的我是无敌的！！」
+		ENDIF
+		ENDIF
+	CASE 55
+		;敵から逃げた
+		;注意！丧失中および図書館内は静かにしましょう
+		IF CFLAG:29
+		;
+		ELSEIF CFLAG:28
+        PRINTFORML 好像…甩掉了呢……。
+		ELSE
+        PRINTFORML 逃掉了呢……。
+		ENDIF
+	CASE 61
+		;敵初遭遇時
+		IF CFLAG:29
+		;
+		ELSE
+			SELECTCASE ARG:1
+				CASE 1
+				;女王初遭遇時
+                    PRINTFORML 「这就是"暗"的支配者……」
+                    PRINTFORML 「……将世界涂满暗黑之物……！！」
+				CASE 3
+				;守护者初遭遇時
+                    PRINTFORML 「践踏少女们纯洁的那份罪孽……」
+                    PRINTFORML 「……绝不饶恕！！」
+				CASE 4
+				;生物工厂初遭遇時
+                    PRINTFORML 「……骗人…的吧……」
+				CASE 18
+				;幻影怪初遭遇時
+					;
+				CASE 19
+				;娘初遭遇時
+                    PRINTFORML 「……您是……！？」
+				CASEELSE
+                    PRINTFORML ……究竟是何方神圣……！？
+			ENDSELECT
+		ENDIF
+	CASE 62
+		;队友を見捨てた
+		;ARG:2に見捨てたキャラ１　ARG:3に見捨てたキャラ２
+		IF ARG:2 == 15 || ARG:3 == 15
+			;莉莉白を見捨てた
+            PRINTFORML 「马上…马上就来救你……！！」
+		ELSE
+            PRINTFORML ……不行啊…再这样下去……！！
+		ENDIF
+	CASE 63
+		;队友に見捨てられた
+		;ARG:2に見捨てられたキャラ１　ARG:3に見捨てられたキャラ２
+		IF ARG:2 == 15 || ARG:3 == 15
+			;莉莉白に見捨てられた
+            PRINTFORML 「白百合…至少你……」
+		ELSE
+            PRINTFORML ……果然…我不行吗……！？
+		ENDIF
+	CASE 57
+		;敵に勝った
+		;注意！丧失中および図書館内は静かにしましょう
+		IF CFLAG:29
+		;
+		ELSEIF CFLAG:28
+        PRINTFORML 好像…赢了呢……。
+		ELSE
+        PRINTFORML 大胜利——！！
+		ENDIF
+
+		;自慰関連はまとめて全部ここに持ってくるぜ
+			CASE 48
+				;ターン終了時自慰
+                PRINTFORML …不行…集中不了精神……。
+				SELECTCASE RAND:4
+				CASE 0
+                    PRINTFORML 嗯…嗯嗯…　啊…
+                    PRINTFORML 脑袋，一片空白……！
+				CASE 1
+                    PRINTFORML …身体好热…！
+                    PRINTFORML …不是的，手自己…动了起来……！
+				CASE 2
+                    PRINTFORML 不行呀…　被看着呢…
+                    PRINTFORML 别看、别看呀…啊嗯——！！
+				CASE 3
+                    PRINTFORML 不行，忍耐…不住了呜呜…
+				ENDSELECT
+			CASE 117
+				;睡眠時自慰
+                PRINTFORML 身体发烫睡不着……
+                PRINTFORML …已经到极限了…没人看着吧……。
+			CASE 118
+				;自慰
+				SELECTCASE RAND:4
+				CASE 0
+                    PRINTFORML 嗯…嗯嗯…　啊…
+                    PRINTFORML 脑袋，一片空白……！
+				CASE 1
+                    PRINTFORML …身体好热…！
+                    PRINTFORML …不是的，手自己…动了起来……！
+				CASE 2
+                    PRINTFORML 不行呀…　被看着呢…
+                    PRINTFORML 别看、别看呀…啊嗯——！！
+				CASE 3
+                    PRINTFORML 不行，忍耐…不住了呜呜…
+				ENDSELECT
+			CASE 119
+				;自慰で絶頂失敗
+                PRINTFORML …哈啊…啊啊嗯…
+                PRINTFORML ……还…身体…还在发烫啊啊……。
+
+	CASE 12
+		;敵の通常攻击(HP攻击)が当たった
+		;ARG:2がHPダメージ量
+		IF CFLAG:29 || TFLAG:16 == 2
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……呜…啊……
+				CASE 1
+                    PRINTFORML ……咕呜……
+			ENDSELECT
+		ELSEIF BASE:TARGET:0 <= ARG:2 || ARG:2 >= 1500
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 呜呜呜…刚才好痛……。
+				CASE 1
+                    PRINTFORML …嗯…呜咕……！！
+			ENDSELECT
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……好粗暴呢……！
+				CASE 1
+                    PRINTFORML 再温柔一点摸呀……。
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 呀！
+				CASE 1
+                    PRINTFORML 好痛呢
+			ENDSELECT
+		ENDIF
+	CASE 13
+		;敵の衣服攻击(CP攻击)が当たった
+		;莉莉黑の下着は清楚ホワイト。間違いない
+		;ホワイトと百合百合する時はまた違うなんかがあるかも
+		IF CFLAG:29 && BASE:CP == 0 || TFLAG:16 == 2 && BASE:CP == 0
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……呜…啊……
+				CASE 1
+                    PRINTFORML ……咕呜……
+			ENDSELECT
+		ELSEIF CFLAG:29 || TFLAG:16 == 2
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……啊…不要……
+				CASE 1
+                    PRINTFORML ……住…手……
+			ENDSELECT
+		ELSEIF BASE:CP == 0
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 呀！
+				CASE 1
+                    PRINTFORML 不要啊，干什么……
+			ENDSELECT
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 就那么想脱掉吗……？
+				CASE 1
+                    PRINTFORML ……脱法好粗暴呢……。
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 不会吧…瞄准了衣服……！？
+				CASE 1
+                    PRINTFORML 干、干什么…不要衣服啊啊！
+			ENDSELECT
+		ENDIF
+	CASE 35
+		;CPが減少した
+		;ARG:1に破れ強度（ARG:1が　0：全裸になった　1：半裸になった　2：破れ始めた）
+		IF CFLAG:29 || TFLAG:16 == 2
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……啊…不要……
+				CASE 1
+                    PRINTFORML ……住…手……
+			ENDSELECT
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 就那么想看裸体吗……？
+				CASE 1
+                    PRINTFORML 为什么只盯着衣服……
+			ENDSELECT
+		ELSEIF ARG:1 == 0
+                PRINTFORML …不、不要！？　这样太没防备了……
+		ELSEIF ARG:1 == 1
+                PRINTFORML …这些魔物，想脱掉衣服……！？
+		ELSEIF ARG:1 == 2
+                PRINTFORML 衣服都破洞了……！！
+		ENDIF
+	CASE 14
+		;敵の性攻击(EP攻击)が当たった
+		;性攻击などの場合、ARG:2に属性（0＝A攻击　1＝B攻击　2＝C攻击　3＝V攻击　5＝肌攻击　9＝M攻击）が入っています
+		;ARG:3がEPダメージ量
+		IF CFLAG:29 || TFLAG:16 == 2
+			IF ARG:2 == 0
+				;A攻击された
+                PRINTFORML ……不要…后面…哈…　不…啊啊啊……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 与莉莉黑微弱的拒绝声相反，她的后庭毫无抵抗地吞下了异形的触手……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 与莉莉黑微弱的拒绝声相反，她的后庭毫无抵抗地吞下了异形的触手……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 咕啾咕啾地侵入体内深处蹂躏肠壁的感触，让她空洞的眼眸中浮现出泪水……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 咕啾咕啾地侵入体内深处蹂躏肠壁的感触，让她空洞的眼眸中浮现出泪水……
+				ENDIF
+			ENDIF
+			IF ARG:2 == 1
+				;B攻击された
+                PRINTFORML ……呜…嗯啊啊！？　…嗯嗯…呜呜…啊……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 沾满粘液的触手缠绕住筋疲力尽的莉莉黑的双丘，玩弄着樱色的前端
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 沾满粘液的触手缠绕住筋疲力尽的莉莉黑的双丘，玩弄着樱色的前端
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 每当此时她便浑身颤抖，漏出分不清是悲鸣还是娇声的喘息……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 每当此时她便浑身颤抖，漏出分不清是悲鸣还是娇声的喘息……
+				ENDIF
+			ENDIF
+			IF ARG:2 == 2
+				;C攻击された
+                PRINTFORML ……住手…呜啊！？　…嗯啊啊…！　啊啊…啊啊……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 触手拨开莉莉黑的秘所缠绕上阴核的湿滑感触，让她空洞的表情扭曲
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 触手拨开莉莉黑的秘所缠绕上阴核的湿滑感触，让她空洞的表情扭曲
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 少女最敏感的部位被吸吮的耻辱与快乐令身体不禁反应，数次漏出喘息声……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 少女最敏感的部位被吸吮的耻辱与快乐令身体不禁反应，数次漏出喘息声……
+				ENDIF
+			ENDIF
+			IF ARG:2 == 3
+				;V攻击された
+                PRINTFORML ……不要…里面…不行呜呜…　…不要…不要……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 触手扩张开无力抵抗的莉莉黑的秘裂，分开膣肉沉入深处……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 触手扩张开无力抵抗的莉莉黑的秘裂，分开膣肉沉入深处……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 在她体内激烈蠕动的触手与肉襞摩擦的感触，将侵犯的感受铭刻在她的心灵与身体中……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 在她体内激烈蠕动的触手与肉襞摩擦的感触，将侵犯的感受铭刻在她的心灵与身体中……
+				ENDIF
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:2 == 0
+				;A攻击された
+                PRINTFORML …嗯哈啊啊…后面的洞好舒服哦哦……。
+                PRINTFORML 再来…再往里深处咕啾咕啾搅弄吧啊啊……！！
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 伴随着莉莉黑恳求般的娇声，她的后庭毫无抵抗地吞下了异形的触手……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 伴随着莉莉黑恳求般的娇声，她的后庭毫无抵抗地吞下了异形的触手……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 咕啾咕啾地侵入体内深处蹂躏肠壁的感触，让她的心灵逐渐融化……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 咕啾咕啾地侵入体内深处蹂躏肠壁的感触，让她的心灵逐渐融化……
+				ENDIF
+			ENDIF
+			IF ARG:2 == 1
+				;B攻击された
+                PRINTFORML ……嗯啊，再来，再激烈地揉捏吧啊啊……！！
+                PRINTFORML …啊啊，前端…好痒…好厉害啊啊啊啊…！？
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 沾满粘液的触手缠绕住满脸通红的莉莉黑的双丘，玩弄着樱色的前端
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 沾满粘液的触手缠绕住满脸通红的莉莉黑的双丘，玩弄着樱色的前端
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 每当此时她便漏出分不清是悲鸣还是娇声的喘息，挺起胸膛渴求更多的责罚……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 每当此时她便漏出分不清是悲鸣还是娇声的喘息，挺起胸膛渴求更多的责罚……
+				ENDIF
+			ENDIF
+			IF ARG:2 == 2
+				;C攻击された
+                PRINTFORML ……呜啊…那里…被摩擦的话…好热、全身都啊啊啊……！？
+                PRINTFORML 嗯啊啊…这个感觉呜呜…好舒服、最棒了…啊啊啊——！！
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 触手拨开莉莉黑的秘所缠绕上阴核的湿滑感触，让她通红的脸庞融化
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 触手拨开莉莉黑的秘所缠绕上阴核的湿滑感触，让她通红的脸庞融化
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 少女最敏感的部位被吸吮的快乐令她毫无抵抗地主动接纳，数次漏出娇声与蜜液……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 少女最敏感的部位被吸吮的快乐令她毫无抵抗地主动接纳，数次漏出娇声与蜜液……
+				ENDIF
+			ENDIF
+			IF ARG:2 == 3
+				;V攻击された
+                PRINTFORML …嗯啊啊…里面、里面在动的好舒服啊啊啊……。
+                PRINTFORML 啊啊…再深一点、再激烈一点…一口气到子宫吧啊啊——！！
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 触手扩张开湿透的莉莉黑的秘裂，分开膣肉沉入深处，她也接纳了它……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 触手扩张开湿透的莉莉黑的秘裂，分开膣肉沉入深处，她也接纳了它……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 在她体内激烈蠕动的触手被炽热的蜜壶吞噬，她连被侵犯都自然转化为快感……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 在她体内激烈蠕动的触手被炽热的蜜壶吞噬，她连被侵犯都自然转化为快感……
+				ENDIF
+			ENDIF
+		ELSEIF MAXBASE:TARGET:2 <= ARG:3 || ARG:3 >= 6000
+			IF ARG:2 == 0
+				;A攻击された
+                PRINTFORML …啊、啊、啊啊啊…后面…一抽一抽的……。
+                PRINTFORML 呜呼…在里面动着、摩擦着哦哦哦……！！
+				IF FLAG:AUTOMODE
+                    PRINTFORMD 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMD 
+				ENDIF
+			ENDIF
+			IF ARG:2 == 1
+				;B攻击された
+                PRINTFORML ……嗯啊啊…被这样揉捏的话……！！
+                PRINTFORML …不、不行…胸部…好痒哦哦哦……！！
+				IF FLAG:AUTOMODE
+                    PRINTFORMD 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMD 
+				ENDIF
+			ENDIF
+			IF ARG:2 == 2
+				;C攻击された
+                PRINTFORML 不要啊…那里…很敏感的哦哦！？
+                PRINTFORML ……好热、湿透了…水声都啊啊啊……！！
+				IF FLAG:AUTOMODE
+                    PRINTFORMD 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMD 
+				ENDIF
+			ENDIF
+			IF ARG:2 == 3
+				;V攻击された
+                PRINTFORML ……咕呜呜…嗯啊啊啊……！！
+                PRINTFORML 为什么…被魔物侵犯…还会感觉舒服呜呜…！？
+				IF FLAG:AUTOMODE
+                    PRINTFORMD 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMD 
+				ENDIF
+			ENDIF
+		ELSE
+			IF ARG:2 == 0
+				;A攻击された
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 屁…屁股什么的绝对不要，太污秽了！！
+                        PRINTFORML 怎么可能进得去，呜呜…不要啊啊————……
+					CASE 1
+                        PRINTFORML ……呜啊…后面…屁股里面……！！
+                        PRINTFORML 有洞就想侵犯什么的…最差劲了嗯啊啊！？
+				ENDSELECT
+			ENDIF
+			IF ARG:2 == 1
+				;B攻击された
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML …呜啊…到、到底在摸哪里呀……！？
+                        PRINTFORML 咕呜呜…放开我呀…呜啊啊啊……。
+					CASE 1
+                        PRINTFORML 只摸胸部…想干什么呀……。
+                        PRINTFORML ……呀…住手呀…嗯啊……！！
+				ENDSELECT
+			ENDIF
+			IF ARG:2 == 2
+				;C攻击された
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不、不要…在摸哪里呀……！！
+                        PRINTFORML 用那污秽的东西…啊…不要摩擦呀、不要啊啊啊！？
+					CASE 1
+                        PRINTFORML ……诶…！？　咕呜…呜啊…嗯啊啊啊啊！！
+                        PRINTFORML 玩弄那种地方呜呜…嗯啊…想干什么呀……
+				ENDSELECT
+			ENDIF
+			IF ARG:2 == 3
+				;V攻击された
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不行呀，只有那里不行呜呜……！！
+                        PRINTFORML 不要、不要不要……！　…嗯啊啊————！！呜呜……
+					CASE 1
+                        PRINTFORML ……住手…那里…住手呜呜……！！
+                        PRINTFORML …呜…呜啊啊…！　…污秽的东西…里面……
+				ENDSELECT
+			ENDIF
+		ENDIF
+
+	;拘束関連まとめとくぜ
+	;拘束脱出は攻击行動のすぐ下に書かないとバグの元
+	CASE 15
+		;敵の拘束攻击（命中）
+		;ARG:1にコマンドID　ARG:2に丸呑フラグ
+		IF CFLAG:29 || TFLAG:16 == 2
+			IF ARG:2 != 0
+                PRINTFORML ……不要…啊…被这种家伙…　吃掉什么的…呜呜……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 无力抵抗的莉莉黑瞬间被吞入口中，被拖入体内……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 无力抵抗的莉莉黑瞬间被吞入口中，被拖入体内……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 失去力量的她的半身眼看着沉入粘液遍布的肉壁深处，她只能走向作为饵食的命运……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 失去力量的她的半身眼看着沉入粘液遍布的肉壁深处，她只能走向作为饵食的命运……
+				ENDIF
+			ELSE
+                PRINTFORML ……咕…呜呜…　放…放开…放开…我…呜呜……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 触手开始像品尝无力抵抗的莉莉黑的身体一般缠绕上她全身……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 触手开始像品尝无力抵抗的莉莉黑的身体一般缠绕上她全身……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 激烈蠕动的触手爬过脸庞、胸部、大腿的感触，将凌辱的绝望烙印在她心中……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 激烈蠕动的触手爬过脸庞、胸部、大腿的感触，将凌辱的绝望烙印在她心中……
+				ENDIF
+			ENDIF
+		ELSEIF CFLAG:35
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……嗯…现在…被那样舔的话……！！
+                        PRINTFORML 不行…呜啊…啊啊…身体要……
+					CASE 1
+                        PRINTFORML ……嗯…现在…被那样舔的话……！！
+                        PRINTFORML 不行…呜啊…啊啊…身体要……
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……缠绕上来…不行…又要堕落了……
+                        PRINTFORML ……呜啊啊…羽毛…很敏感的…哦哦……！！
+					CASE 1
+                        PRINTFORML ……缠绕上来…不行…又要堕落了……
+                        PRINTFORML ……呜啊啊…羽毛…很敏感的…哦哦……！！
+				ENDSELECT
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……我…被吃掉了……！？
+                        PRINTFORML 全身都被品尝…就那么…好吃吗……？
+					CASE 1
+                        PRINTFORML ……不行…不逃出去的话……！！
+                        PRINTFORML ……明明被吃掉了…这个感觉…是什么……？
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……果然…会变成这样啊……。
+                        PRINTFORML ……嗯啊啊…之后…会怎么样呢……？
+					CASE 1
+                        PRINTFORML ……脚上胸上…羽毛上也…缠绕着…嗯嗯……
+                        PRINTFORML 拉着丝…这个姿势…背德感…好棒啊……。
+				ENDSELECT
+			ENDIF
+		ELSE
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 呜啊啊…干、干什么呀！！
+                        PRINTFORML ……被含住了…是要吃掉我吗……！？
+					CASE 1
+                        PRINTFORML ……不要…绝对不要……
+                        PRINTFORML 成为这种魔物的饵料什么的…呜呜……。
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……好恶心，放开我……！！
+                        PRINTFORML 干什么…住手…让我摆出这种姿势……！？
+					CASE 1
+                        PRINTFORML ……呜啊…动不了…想对我做什么……！？
+                        PRINTFORML ……不要，那…那里不要抚摸呜呜……！！
+				ENDSELECT
+			ENDIF
+		ENDIF
+	CASE 52
+		;拘束レベルアップ
+		;ARG:1に拘束レベル　ARG:2に丸呑フラグ
+		IF CFLAG:29 || TFLAG:16 == 2
+			IF ARG:2 != 0
+                PRINTFORML ……不…啊…真的…　要被吞…掉…了…呜呜……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 无抵抗的莉莉黑被全身吞下，沉入蠕动肉壁的更深处……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 无抵抗的莉莉黑被全身吞下，沉入蠕动肉壁的更深处……
+				ENDIF
+			ELSE
+                PRINTFORML ……呀…呜…　住…放…开…我…呜呜……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 缠绕全身的触手为了将无抵抗的莉莉黑的身体尽情玩弄而进一步增加数量……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 缠绕全身的触手为了将无抵抗的莉莉黑的身体尽情玩弄而进一步增加数量……
+				ENDIF
+			ENDIF
+		ELSEIF CFLAG:35
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……呀…逃不…掉了呜呜……
+                        PRINTFORML ……不…行…再这样…下去…啊啊啊……！！
+					CASE 1
+                        PRINTFORML ……呀…逃不…掉了呜呜……
+                        PRINTFORML ……不…行…再这样…下去…啊啊啊……！！
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不要啊…已经…放开我呜呜呜……
+                        PRINTFORML ……那…那里啊啊…摩擦…啊啊啊……！！
+					CASE 1
+                        PRINTFORML ……不要啊…已经…放开我呜呜呜……
+                        PRINTFORML ……那…那里啊啊…摩擦…啊啊啊……！！
+				ENDSELECT
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……被吞掉了…必须逃出去……
+                        PRINTFORML 身体被揉捏…不行…好热……！？
+					CASE 1
+                        PRINTFORML ……为什么…这种事……！？
+                        PRINTFORML ……明明被吞掉了…身体…却好痒呜呜……。
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……呀啊…缠绕着…逃不掉……
+                        PRINTFORML ……但是…这个感觉…嗯…再来…再来……。
+					CASE 1
+                        PRINTFORML ……不行呜呜…离不开…嗯啊啊……！？
+                        PRINTFORML 全身…都在爬…啊啊…好舒服……
+				ENDSELECT
+			ENDIF
+		ELSE
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……这种事不要……。
+                        PRINTFORML ……被吞掉了…在黑暗的体内…呜呜……。
+					CASE 1
+                        PRINTFORML 这种狭窄又恶心的魔物肚子里不要……。
+                        PRINTFORML ……拿出来…拿出来…求你了……
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……已经够了吧……！？
+                        PRINTFORML ……求你了，放开我…放开我呀……
+					CASE 1
+                        PRINTFORML ……再有一点春天…力量的话……
+                        PRINTFORML ……这种事…好不甘心…啊啊……。
+				ENDSELECT
+			ENDIF
+		ENDIF
+	CASE 53
+		;拘束レベルMAX継続　ARG:2に丸呑フラグ
+		IF CFLAG:29 || TFLAG:16 == 2
+			IF ARG:2 != 0
+                PRINTFORML ……身体…热得像要融化…　…再这样…作为饵料…不要啊啊……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 完全被吞下的莉莉黑像人偶般被蠕动肉壁玩弄，心灵与身体都被炽热粘液融化……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 完全被吞下的莉莉黑像人偶般被蠕动肉壁玩弄，心灵与身体都被炽热粘液融化……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 动弹不得的她的肢体每次被肉壁揉捏浸泡在粘液中，力量便如糖果般从中溶解流失……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 动弹不得的她的肢体每次被肉壁揉捏浸泡在粘液中，力量便如糖果般从中溶解流失……
+				ENDIF
+			ELSE
+                PRINTFORML ……呜呜…动不…　了…不要啊…不要…呀…啊啊……
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 触手如贪婪地享用动弹不得的莉莉黑的身体般挥洒体液，爬过肢体，玩弄着……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 触手如贪婪地享用动弹不得的莉莉黑的身体般挥洒体液，爬过肢体，玩弄着……
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 数根触手侵犯着口、胸、羽毛、以及后穴和秘裂，每次都在摧毁她的心……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 数根触手侵犯着口、胸、羽毛、以及后穴和秘裂，每次都在摧毁她的心……
+				ENDIF
+			ENDIF
+		ELSEIF CFLAG:35
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不要啊…完全被…吃掉了呜呜……
+                        PRINTFORML ……肚子里…全身都…呀…嗯啊啊啊……！！
+					CASE 1
+                        PRINTFORML ……不要啊…完全被…吃掉了呜呜……
+                        PRINTFORML ……肚子里…全身都…呀…嗯啊啊啊……！！
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……不行…紧紧缠绕着…离不开呜呜……
+                        PRINTFORML ……呀…啊啊…不要碰…呜啊啊……！！
+					CASE 1
+                        PRINTFORML ……不行…紧紧缠绕着…离不开呜呜……
+                        PRINTFORML ……呀…啊啊…不要碰…呜啊啊……！！
+				ENDSELECT
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……啊啊…我…被吃掉了……
+                        PRINTFORML ……全身…都被品尝…呜呼呼呜……。
+					CASE 1
+                        PRINTFORML ……全身…都被揉捏…被舔舐呜呜……
+                        PRINTFORML ……不行呜呜呜…连心灵…都要融化了……
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……被束缚也…不算坏呢……
+                        PRINTFORML ……嗯啊…现在…羽毛被摩擦……。
+					CASE 1
+                        PRINTFORML ……这种倒错的感觉…非常…舒服啊……
+                        PRINTFORML ……啊啊…那里…敏感的…嗯……！？
+				ENDSELECT
+			ENDIF
+		ELSE
+			IF ARG:2 != 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……再这样下去…身心都会被吞噬殆尽……
+                        PRINTFORML …但是…该怎么办…！　…呜…啊…啊啊……
+					CASE 1
+                        PRINTFORML ……呜…力量…被吸走了……！？
+                        PRINTFORML …不要啊…身体…　…动不了……
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML ……动弹不得…了呜呜…！！
+                        PRINTFORML …我…　…究竟要被玷污到什么程度呢……
+					CASE 1
+                        PRINTFORML ……呜呜…已经…不要了啊啊……。
+                        PRINTFORML ……放开…放开…放…开…我……
+				ENDSELECT
+			ENDIF
+		ENDIF
+
+	CASE 16
+		;敵の寄生攻击（命中）
+		;ARG:1にコマンドID　ARG:2に妊娠フラグ　ARG:3にMPダメージ
+		IF CFLAG:29 || TFLAG:16 == 2
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……啊啊…肚子…进来了…　…不要啊啊啊……
+				CASE 1
+                    PRINTFORML ……不…不要里面…！　…不行…诶…啊啊……
+			ENDSELECT
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+					ENDIF
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……嗯啊…好热呜呜……。
+                    PRINTFORML 再来…直到子宫满满地溢出来吧啊啊……！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 明明可怖的魔物之子种正填满子宫，她的眼眸中却能看到某种近乎希望的东西……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 明明可怖的魔物之子种正填满子宫，她的眼眸中却能看到某种近乎希望的东西……
+					ENDIF
+				CASE 1
+                    PRINTFORML ……啊啊…这个，好舒服……。
+                    PRINTFORML 好厉害呀…里面，出了好多…说不定会怀上呢……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 明明可怖的魔物之子种正填满子宫，她的眼眸中却能看到某种近乎希望的东西……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 明明可怖的魔物之子种正填满子宫，她的眼眸中却能看到某种近乎希望的东西……
+					ENDIF
+			ENDSELECT
+				SIF CFLAG:29
+                    PRINTFORML ……那样的话…在某处……
+		ELSEIF BASE:TARGET:1 <= ARG:3 || ARG:3 >= 500
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……呜呜…这种事…已经不要了啊啊……
+                    PRINTFORML ……身体深处都被玷污…还被弄怀孕什么的……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入满溢而出的白浊液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入满溢而出的白浊液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+					ENDIF
+				CASE 1
+                    PRINTFORML ……骗人的吧…呀…住手呀…放开我呜呜……
+                    PRINTFORML 怎么会…还在注入…都溢出来这么多了……！？
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入满溢而出的白浊液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入满溢而出的白浊液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+					ENDIF
+			ENDSELECT
+				SIF CFLAG:29
+                    PRINTFORML ……已经…不要…啊啊……
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……不、不要啊啊…难道……！？
+                    PRINTFORML 不要射在里面呜呜…啊…啊…呜呜……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+					ENDIF
+				CASE 1
+                    PRINTFORML ……被注入到这么深的地方……
+                    PRINTFORML 呜呜呜…绝对不要怀上魔物的孩子……！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 插入莉莉黑深处的触手突然激烈脉动，向她的胎内注入大量白浊液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 可怖的魔物之子种填满子宫的感觉，让她浑浊的眼眸中泪水不断零落……
+					ENDIF
+			ENDSELECT
+				SIF CFLAG:29
+                    PRINTFORML ……已经…不要…啊啊……
+		ENDIF
+
+	CASE 33
+		;MPが0（战意丧失）になった
+        PRINTFORM 
+		IF FLAG:AUTOMODE
+            PRINTFORMDL 身心都被侵犯殆尽的莉莉黑的眼眸，如同映照出她内心一般漆黑浑浊。然后——
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMDW 身心都被侵犯殆尽的莉莉黑的眼眸，如同映照出她内心一般漆黑浑浊。然后——
+		ENDIF
+        PRINTFORML ……我…已经不行了……。
+		IF FLAG:AUTOMODE
+            PRINTFORMDL ——终于，最后一丝光芒消失了……。
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMDW ——终于，最后一丝光芒消失了……。
+		ENDIF
+        PRINTFORM 
+
+	;絶頂関連まとめとくぜ
+	CASE 34
+		;EPが0になった
+		;ARG:1に絶頂部位　ARG:2で細かい状況を分岐させる予定　※絶頂の瞬間とはまた別 絶頂信息は120
+		;ARG:1に属性（0＝A攻击　1＝B攻击　2＝C攻击　3＝V攻击）が入っています
+		IF CFLAG:29 || TFLAG:16 == 2
+			IF ARG:1 == 0
+				;A
+                PRINTFORML ……不要…　已经…住手吧……
+			ENDIF
+			IF ARG:1 == 1
+				;B
+                PRINTFORML ……不要…　已经…住手吧……
+			ENDIF
+			IF ARG:1 == 2
+				;C
+                PRINTFORML ……不要…　已经…住手吧……
+			ENDIF
+			IF ARG:1 == 3
+				;V
+                PRINTFORML ……不要…　已经…住手吧……
+			ENDIF
+		ELSEIF CFLAG:35
+			IF ARG:1 == 0
+				;A
+                PRINTFORML ……嗯…啊…　又…又被插进去了的话…不行呜呜……
+			ENDIF
+			IF ARG:1 == 1
+				;B
+                PRINTFORML ……嗯…啊…　又…又被碰到了的话…不行呜呜……
+			ENDIF
+			IF ARG:1 == 2
+				;C
+                PRINTFORML ……嗯…啊…　又…又被碰到了的话…不行呜呜……
+			ENDIF
+			IF ARG:1 == 3
+				;V
+                PRINTFORML ……嗯…啊…　又…又被插进去了的话…不行呜呜……
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:1 == 0
+				;A
+                PRINTFORML ……不要啊…　在后面什么的…已经…不行了呜呜……
+			ENDIF
+			IF ARG:1 == 1
+				;B
+                PRINTFORML ……啊…呜呜…　那样揉的话…不行…啊啊啊……
+			ENDIF
+			IF ARG:1 == 2
+				;C
+                PRINTFORML ……啊啊…啊啊…　那里啊啊…要堕…呜呜呜呜……
+			ENDIF
+			IF ARG:1 == 3
+				;V
+                PRINTFORML ……不…行…　在里面什么的…不行呜呜…要堕落了……
+			ENDIF
+		ELSE
+			IF ARG:1 == 0
+				;A
+                PRINTFORML ……不要啊…　在后面什么的…已经…不行了呜呜……
+			ENDIF
+			IF ARG:1 == 1
+				;B
+                PRINTFORML ……啊…呜呜…　那样揉的话…不行…啊啊啊……
+			ENDIF
+			IF ARG:1 == 2
+				;C
+                PRINTFORML ……啊啊…啊啊…　那里啊啊…要堕…呜呜呜呜……
+			ENDIF
+			IF ARG:1 == 3
+				;V
+                PRINTFORML ……不…行…　在里面什么的…不行呜呜…要堕落了……
+			ENDIF
+		ENDIF
+	CASE 120
+		;絶頂の瞬間
+		;ARG:1に部位　ARG:2にMPダメージ
+		IF CFLAG:35
+		SELECTCASE RAND:4
+			CASE 0
+                PRINTFORML 嗯啊啊啊！！　…啊啊…啊、啊啊啊啊啊啊啊！！！！
+			CASE 1
+                PRINTFORML 啊…啊啊…呀啊、啊啊啊啊啊啊——！！！！
+			CASE 2
+                PRINTFORML 嗯啊啊…呀啊啊啊啊啊啊……！！
+			CASE 3
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑因过度的快乐而失语，身体不断弹跳……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑因过度的快乐而失语，身体不断弹跳……
+				ENDIF
+		ENDSELECT
+		ELSEIF CFLAG:28
+		SELECTCASE RAND:4
+			CASE 0
+                PRINTFORML 啊啊啊…嗯…
+                PRINTFORML 啊咿啊————————！！！！　……嗯啊啊……
+			CASE 1
+                PRINTFORML …不要啊…啊啊…
+                PRINTFORML 嗯呀啊啊————————！！！！　…啊嗯…啊嗯……
+			CASE 2
+                PRINTFORML ……呜呜……　……啊啊————————！！！！
+			CASE 3
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑因过度的快乐而失语，身体不断弹跳……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑因过度的快乐而失语，身体不断弹跳……
+				ENDIF
+		ENDSELECT
+		ELSE
+		SELECTCASE RAND:4
+			CASE 0
+                PRINTFORML 啊啊啊…嗯…
+                PRINTFORML 啊咿啊————————！！！！　……嗯啊啊……
+			CASE 1
+                PRINTFORML …不要啊…啊啊…
+                PRINTFORML 嗯呀啊啊————————！！！！　…啊嗯…啊嗯……
+			CASE 2
+                PRINTFORML ……呜呜……　……啊啊————————！！！！
+			CASE 3
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑因过度的快乐而失语，身体不断弹跳……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑因过度的快乐而失语，身体不断弹跳……
+				ENDIF
+		ENDSELECT
+		ENDIF
+	CASE 122
+		;战意丧失中に絶頂
+        PRINTFORML ……啊啊…啊啊……
+		IF FLAG:AUTOMODE
+            PRINTFORMDL 莉莉黑因过度的快乐而失语，身体不断弹跳……
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMDW 莉莉黑因过度的快乐而失语，身体不断弹跳……
+		ENDIF
+
+	CASE 101
+		;迷宮内で誰かに会った
+		IF NO:(ARG:1) == 15
+			;莉莉白に会った
+            PRINTFORML 「白百合酱！」
+		ELSEIF NO:(ARG:1) == 5
+			;琪露诺に会った
+            PRINTFORML 「琪露诺……！？」
+		ELSEIF NO:(ARG:1) == 12
+			;蕾蒂に会った
+            PRINTFORML 「……不知是什么因果，在这种地方争斗也是无益呢」
+		ELSEIF NO:(ARG:1) == 34
+			;幽香に会った
+            PRINTFORML 「……就算借助幽香小姐的力量也脱不了身吗……」
+		ELSEIF NO:(ARG:1) == 1
+			;灵梦に会った
+            PRINTFORML 「……这果然算是异变吗……？」
+		ELSEIF NO:(ARG:1) == 2
+			;魔理沙に会った
+            PRINTFORML 「……这果然算是异变吗……？」
+		ELSEIF NO:(ARG:1) == 9
+			;咲夜に会った
+            PRINTFORML 「……没想到会在这种地方相遇……」
+		ELSEIF NO:(ARG:1) == 14
+			;爱丽丝に会った
+            PRINTFORML 「有爱丽丝小姐在就安心了呢」
+		ELSEIF NO:(ARG:1) == 19
+			;妖梦に会った
+            PRINTFORML 「……没想到会在这种地方相遇……」
+		ELSEIF NO:(ARG:1) == 36
+			;映姫に会った
+            PRINTFORML 「四季大人……！　为何会在这种地方！？」
+		ELSE
+			;其他
+            PRINTFORML 「春天在哪里呢」
+		ENDIF
+	CASE 109
+		;PTに加入した
+        PRINTFORML …春天来了哦。
+	CASE 141
+		;遭遇時逆襲：襲い掛かられた
+		;ARG:1に遭遇キャラ　ARG:2が1なら実はドッペル
+		IF ARG:2 == 1 && NO:(ARG:1) == 56
+            PRINTFORML ……要是被物理攻击反射了就糟了呢……。
+		ELSEIF ARG:2 == 1 && NO:(ARG:1) == 15
+            PRINTFORML 丑陋的魔物竟敢假扮成白百合……
+            PRINTFORML ……绝不饶恕！
+		ELSEIF ARG:2 == 1
+            PRINTFORML 「有命之处便有夺命之咆哮」说的就是这里呢。
+            PRINTFORML ……正合我意
+		ELSE
+            PRINTFORML 想干什么呀
+		ENDIF
+	CASE 142
+		;遭遇時逆襲：襲い掛かった
+		;ARG:2が1なら実はドッペル
+		;※主人公ではなく、襲った側のキャラの口上
+		IF ARG:2 == 1
+            PRINTFORML 在无尽的春天中只看着我就好了……
+		ELSE
+            PRINTFORML 来收取春天了——
+		ENDIF
+
+	CASE 125
+		;寄生が進行
+		IF CFLAG:29
+			IF ARG:1 == 8
+                PRINTFORML ……有什么…放进来了……
+			ELSEIF ARG:1 == 4
+                PRINTFORML ……在里面…成长着…不要啊啊……
+			ELSEIF ARG:1 == 1
+                PRINTFORML ……不…从里面…出来了……
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:1 == 8
+                PRINTFORML ……被产卵了呢……。
+			ELSEIF ARG:1 == 4
+                PRINTFORML ……在我的体内动着…成长着呢……
+			ELSEIF ARG:1 == 1
+                PRINTFORML ……嗯啊…马上…就要出来了……
+			ENDIF
+		ELSE
+			IF ARG:1 == 8
+                PRINTFORML ……我的体内…魔物的孩子……！？
+			ELSEIF ARG:1 == 4
+                PRINTFORML ……骗人…在肚子里…成长着吗……！？
+			ELSEIF ARG:1 == 1
+                PRINTFORML ……蠕动着…想要爬出来…住手……
+			ENDIF
+		ENDIF
+	CASE 126
+		;妊娠が進行
+		IF CFLAG:29
+			IF ARG:1 == 11
+                PRINTFORML ……呜……。
+			ELSEIF ARG:1 == 8
+				;セーフ
+				IF CFLAG:36 == 1
+                    PRINTFORML …………。
+				;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+				ELSE
+                    PRINTFORML ……有什么…放进来了……
+				ENDIF
+			ELSEIF ARG:1 == 5
+                PRINTFORML ……不要…你的孩子…不要……
+			ELSEIF ARG:1 == 3
+                PRINTFORML ……在里面…成长着…不要啊啊……
+			ELSEIF ARG:1 == 1
+                PRINTFORML ……不行呜呜呜…不要…不想生出来……
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:1 == 11
+                PRINTFORML ……总觉得最近，状态不太好……。
+			ELSEIF ARG:1 == 8
+				;セーフ
+				IF CFLAG:36 == 1
+                    PRINTFORML 只是有点累了吧。
+				;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+				ELSE
+                    PRINTFORML ……好像…怀上了呢……。
+				ENDIF
+			ELSEIF ARG:1 == 5
+                PRINTFORML ……果然…不生下来不行呢……
+			ELSEIF ARG:1 == 3
+                PRINTFORML ……长得这么大了…在成长着呢……
+			ELSEIF ARG:1 == 1
+                PRINTFORML ……已…已经马上…就要出来了！！
+                PRINTFORML ……要生出来了…我的…孩子啊啊……。
+			ENDIF
+		ELSE
+			IF ARG:1 == 11
+                PRINTFORML ……总觉得最近，状态不太好……。
+			ELSEIF ARG:1 == 8
+				;セーフ
+				IF CFLAG:36 == 1
+                    PRINTFORML 只是有点累了吧。
+				;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+				ELSE
+                    PRINTFORML ……我的体内…魔物的孩子……！？
+				ENDIF
+			ELSEIF ARG:1 == 5
+                PRINTFORML ……骗人的吧…被弄怀孕什么的…那种事……
+			ELSEIF ARG:1 == 3
+                PRINTFORML ……在我的腹中…持续成长着……
+			ELSEIF ARG:1 == 1
+                PRINTFORML ……肚子…好痛！！
+                PRINTFORML ……不要啊啊…不想生出来……。
+			ENDIF
+		ENDIF
+	CASE 127
+		;寄生出产
+		;（ARG:1が　0：最初　1：産まれた　2：吸われた）ARG:2に子供の種類
+		IF CFLAG:29
+			IF ARG:1 == 0
+                PRINTFORML 「……从里面…出来了…不要啊啊啊……」
+			ELSEIF ARG:1 == 1
+                PRINTFORML 「……怎么会…　…明明不想…生出来的呜呜……」
+			ELSEIF ARG:1 == 2
+                PRINTFORML 「……呜…不要…　不要过来呜呜……」
+			ENDIF
+		ELSEIF CFLAG:28
+			IF ARG:1 == 0
+                PRINTFORML 「……在里面那样动的话…嗯啊啊…摩擦着哦……」
+			ELSEIF ARG:1 == 1
+                PRINTFORML 「……在我的胎内…　…长得这么大了…呵呵……」
+			ELSEIF ARG:1 == 2
+                PRINTFORML 「……我的胸…被吸了好多呢……」
+			ENDIF
+		ELSE
+			IF ARG:1 == 0
+                PRINTFORML 「……不要啊啊…里面在蠕动…想要爬出来……」
+			ELSEIF ARG:1 == 1
+                PRINTFORML 「……这种魔物的孩子…　…从我的胎中…怎么会这样呜呜……」
+			ELSEIF ARG:1 == 2
+                PRINTFORML 「……咕…已经堕落到极致了呢…　我也是……」
+			ENDIF
+		ENDIF
+	CASE 129
+		;妊娠出产
+		;（ARG:1が　0：最初　1：産まれた　2：吸われた）ARG:2に子供の種類
+		;娘の場合…のはずだが、なぜか逆転してる？
+		IF ARG:2 == 19
+			IF CFLAG:29
+				IF ARG:1 == 0
+                    PRINTFORML 「……呜啊啊…肚子…要坏掉了呜呜……」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「……怎么会…　…明明不想…生出来的呜呜……」
+				ELSEIF ARG:1 == 2
+                    PRINTFORML 「……呜…不要…　不要过来呜呜……」
+				ENDIF
+			ELSEIF CFLAG:28
+				IF ARG:1 == 0
+                    PRINTFORML 「……嗯啊…不要弄痛我哦…我会好好生下来的……」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「……在我的胎内…　…长得这么大了…呵呵……」
+				ELSEIF ARG:1 == 2
+                    PRINTFORML 「……我的胸…被吸了好多呢……」
+				ENDIF
+			ELSE
+				IF ARG:1 == 0
+                    PRINTFORML 「好痛好痛呜呜！！　不行…要坏掉了呜呜呜——！！！！」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「……这种魔物的孩子…　…从我的胎中…怎么会这样呜呜……」
+				ELSEIF ARG:1 == 2
+                    PRINTFORML 「……咕…已经堕落到极致了呢…　我也是……」
+				ENDIF
+			ENDIF
+		;それ以外…と思っていたが、こっちが娘
+		ELSE
+			IF CFLAG:29
+				IF ARG:1 == 0
+                    PRINTFORML 「……呜啊啊…肚子…要坏掉了呜呜……」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「……诶…我的…孩子……？」
+				ELSEIF ARG:1 == 2
+                    PRINTFORML 「……我的…胸…被吸着……」
+				ENDIF
+			ELSEIF CFLAG:28
+				IF ARG:1 == 0
+                    PRINTFORML 「……嗯啊…不要弄痛我哦…我会好好生下来的……」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「……长得…像我呢…　…这孩子……」
+				ELSEIF ARG:1 == 2
+                    PRINTFORML 「……我…　成为…妈妈了呢……」
+                    PRINTFORML 「——啊…不要走……」
+				ENDIF
+			ELSE
+				IF ARG:1 == 0
+                    PRINTFORML 「好痛好痛呜呜！！　不行…要坏掉了呜呜呜——！！！！」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「……这就是…我的…　…孩子……！？」
+				ELSEIF ARG:1 == 2
+                    PRINTFORML 「……怎么会…　我的…胸被吸着……」
+                    PRINTFORML 「——啊…力量…使不上……」
+				ENDIF
+			ENDIF
+		ENDIF
+
+	CASE 130
+		;房间の浄化実行
+		;丧失中は（ｒｙ
+		IF CFLAG:29
+		;
+		ELSE
+            PRINTFORML ——审判之风啊，以春告精莉莉黑之名将此地之邪恶……
+            PRINTFORML 一扫而尽！！！！
+		ENDIF
+	CASE 132
+		;房间を移動（突撃）
+		IF TARGET == 1
+			;莉莉黑が主人公の時だけ信息を表示
+            PRINTFORML 春天来了哦——！！
+		ENDIF
+	CASE 133
+		;房间を移動（慎重）
+		IF TARGET == 1
+			;莉莉黑が主人公の時だけ信息を表示
+            PRINTFORML 春天来了呢…。
+		ENDIF
+	CASE 134
+		;房间を移動（埋伏）
+		IF TARGET == 1
+			;莉莉黑が主人公の時だけ信息を表示
+            PRINTFORML 是春天呢…
+		ENDIF
+	CASE 135
+		;房间を移動（探索）
+		IF TARGET == 1
+			;莉莉黑が主人公の時だけ信息を表示
+            PRINTFORML 春天在哪里呢…？
+		ENDIF
+	CASE 136
+		;处女丧失　（ARG:1は丧失原因　0：敵の攻击　1：自慰　2：出产）　
+		;ARG:2にMP減少量　ARG:3が1の場合、丧失の直前　2の場合、丧失を防いだ
+		IF ARG:1 == 0
+		;『ARG:3が1』の場合は「处女を丧失しそうなとき」
+			;V防御などで处女丧失を防げる場合も表示されるぜ
+			;本当に丧失するかどうかチェックしたい場合は、上級編でやっているように LOST_VIRGIN_CHECK を使うけどARG:3で分岐かけた方が簡単
+			;とにかく、『ARG:3が0』の場合が本当の处女丧失時なので注意だぜ！
+			IF CFLAG:29 || TFLAG:16 == 2
+				IF ARG:3 == 1
+                    PRINTFORML ……不要……不要……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 缠绕上已无力抵抗的莉莉黑的身体、企图将其尽情玩弄的触手强行掰开了她的双腿，
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 缠绕上已无力抵抗的莉莉黑的身体、企图将其尽情玩弄的触手强行掰开了她的双腿，
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 将前端伸向那深处紧紧闭合的花蕾……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 将前端伸向那深处紧紧闭合的花蕾……
+					ENDIF
+				ELSEIF ARG:3 == 0
+                    PRINTFORML ……呜…不要啊啊啊……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 每当触手撬开稚嫩的花瓣、蠕动的前端侵入那从未接纳过任何人的深处时，
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 每当触手撬开稚嫩的花瓣、蠕动的前端侵入那从未接纳过任何人的深处时，
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 昏暗呆滞的表情嘴角便微微漏出苦闷的喘息声……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 昏暗呆滞的表情嘴角便微微漏出苦闷的喘息声……
+					ENDIF
+                    PRINTFORML ……呜呜…　啊…啊啊……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 在狭窄的膣内分开潜入胎内深处的触手，将纯洁被夺走的感受铭刻在她的心灵与身体中
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 在狭窄的膣内分开潜入胎内深处的触手，将纯洁被夺走的感受铭刻在她的心灵与身体中
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 凌辱结束后，她依然从秘所垂落着混着鲜血的粘液，用漆黑浑浊的眼眸凝视着虚空……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 凌辱结束后，她依然从秘所垂落着混着鲜血的粘液，用漆黑浑浊的眼眸凝视着虚空……
+					ENDIF
+                    PRINTFORML ……没能…守护住……。
+				ENDIF
+			ELSEIF CFLAG:28
+				IF ARG:3 == 1
+                    PRINTFORML …不行…呀……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 与拒绝的话语相反，莉莉黑的脸颊微微染红，稚嫩的花蕾滴落着爱蜜……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 与拒绝的话语相反，莉莉黑的脸颊微微染红，稚嫩的花蕾滴落着爱蜜……
+					ENDIF
+				ELSEIF ARG:3 == 2
+                    PRINTFORML …已经…结束了吗……？
+				ELSEIF ARG:3 == 0
+                    PRINTFORML ……嗯呜…呀啊啊啊…　————要堕落了……！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 稚嫩的花蕾盛满爱蜜张开花瓣，毫无抵抗地接纳了蠕动的触手……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 稚嫩的花蕾盛满爱蜜张开花瓣，毫无抵抗地接纳了蠕动的触手……
+					ENDIF
+                    PRINTFORML …啊啊啊…！　…要坏掉了呜呜呜…啊啊……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 快乐远比痛苦更胜一筹吗，每次膣内被凌辱都会溢出混杂着纯洁之证的蜜液
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 快乐远比痛苦更胜一筹吗，每次膣内被凌辱都会溢出混杂着纯洁之证的蜜液
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 触手被拔出时，莉莉黑浮现出恍惚的表情和浑浊的笑容……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 触手被拔出时，莉莉黑浮现出恍惚的表情和浑浊的笑容……
+					ENDIF
+				ENDIF
+			ELSE
+				IF ARG:3 == 1
+                    PRINTFORML …不要…住手……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑铁青着脸试图挥开想要侵入秘所的触手！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑铁青着脸试图挥开想要侵入秘所的触手！
+					ENDIF
+				ELSEIF ARG:3 == 2
+                    PRINTFORML …不会让你得逞的…绝对！！
+				ELSEIF ARG:3 == 0
+                    PRINTFORML ……不要啊啊啊……！！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 稚嫩的花瓣被触手贯穿，从未接纳过任何人的那深处被凌辱的恐惧与痛苦使面容扭曲
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 稚嫩的花瓣被触手贯穿，从未接纳过任何人的那深处被凌辱的恐惧与痛苦使面容扭曲
+					ENDIF
+                    PRINTFORML ……骗人…的吧……这种事……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 从膣内拔出的触手的粘液中，混杂着意味着纯洁被夺走的鲜血
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 从膣内拔出的触手的粘液中，混杂着意味着纯洁被夺走的鲜血
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 直视了那一幕的莉莉黑的眼眸被绝望所浑浊……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 直视了那一幕的莉莉黑的眼眸被绝望所浑浊……
+					ENDIF
+				ENDIF
+				SIF CFLAG:29
+                    PRINTFORML ……没能…守护住……
+			ENDIF
+		ELSEIF ARG:1 == 1
+			IF CFLAG:28
+				IF ARG:3 == 1
+                    PRINTFORML 「……我呜呜…身体好热呜呜呜…　已经不行了呜呜呜……」
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 噗嗤
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 噗嗤
+					ENDIF
+                    PRINTFORML 「啊啊啊啊，……我…堕落了啊啊啊啊……」
+                    PRINTFORML 「……但是哦……里面摩擦的话…好舒服，所以没关系吧啊啊……」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑浮现出浑浊的笑容，不顾流淌的一缕鲜血自慰着……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑浮现出浑浊的笑容，不顾流淌的一缕鲜血自慰着……
+					ENDIF
+				ENDIF
+			ELSE
+				IF ARG:3 == 1
+                    PRINTFORML 「我…在做什么呀…哈啊啊啊啊……」
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 噗嗤
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 噗嗤
+					ENDIF
+                    PRINTFORML 「嗯啊啊…痛，……弄坏了呢……」
+                    PRINTFORML 「……但是……　总比被那些家伙夺走要好呢……」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑满脸通红，不顾流淌的一缕鲜血自慰着……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑满脸通红，不顾流淌的一缕鲜血自慰着……
+					ENDIF
+				ENDIF
+			ENDIF
+		ELSEIF ARG:1 == 2
+			IF CFLAG:29 || TFLAG:16 == 2
+                PRINTFORML 「……不要啊啊啊！！　……呜呜…啊啊啊啊啊啊啊……！！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑浑浊的眼眸中渗满泪水，发出无声的呐喊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑浑浊的眼眸中渗满泪水，发出无声的呐喊……
+				ENDIF
+			ELSEIF CFLAG:28
+                PRINTFORML 「……哈啊哈啊…不要弄痛我呀…　…呀啊啊！…嗯啊啊啊啊啊啊啊！！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 被撕裂处女膜的痛苦远不及胎内被孩子刺激的快乐吗，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 被撕裂处女膜的痛苦远不及胎内被孩子刺激的快乐吗，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑发出近乎欢喜又似娇声的叫喊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑发出近乎欢喜又似娇声的叫喊……
+				ENDIF
+			ELSE
+                PRINTFORML 「咿咿咿！！　不要不要不要！！　呜啊啊啊啊啊啊啊！！！！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 被扩张产道的自己的孩子撕裂处女膜这种不合理的痛苦，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑紧咬牙齿发出痛苦的叫喊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑紧咬牙齿发出痛苦的叫喊……
+				ENDIF
+                PRINTFORML 「……这种事……这种事算什么……」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 发生在自己身上的过于异常的事件，让莉莉黑的眼眸迅速浑浊……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 发生在自己身上的过于异常的事件，让莉莉黑的眼眸迅速浑浊……
+				ENDIF
+			SIF CFLAG:29
+                PRINTFORML ……没能…守护住……
+			ENDIF
+		ENDIF
+
+	CASE 114
+		;睡眠開始（ARG:1が　0：見張り無し　1：PTで見張り　2：ARG:2の角色見張り）ARG:2に見張りNPC
+		;重度污染の場合、表示せずに115へ
+		IF FLAG:(50+FLAG:5) == 100
+		;
+		ELSEIF BASE:CP == 0
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML ……能睡的时候就要睡呢。
+			CASE 1
+                PRINTFORML ……真想快点逃出去在正常的地方睡觉……
+		ENDSELECT
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 露出白皙肌肤入睡的莉莉黑毫无防备的裸体看起来有些煽情……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 露出白皙肌肤入睡的莉莉黑毫无防备的裸体看起来有些煽情……
+			ENDIF
+		ELSE
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML ……能睡的时候就要睡呢。
+			CASE 1
+                PRINTFORML ……真想快点逃出去在正常的地方睡觉……
+		ENDSELECT
+		ENDIF
+	CASE 115
+		;重度污染房间で睡眠開始
+		IF BASE:CP == 0 && CFLAG:28
+            PRINTFORML 软绵绵的睡起来好舒服呢，这个……
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 白皙的肌肤被满地的触手埋没入睡的莉莉黑毫无防备的裸体看起来有些背德……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 白皙的肌肤被满地的触手埋没入睡的莉莉黑毫无防备的裸体看起来有些背德……
+			ENDIF
+		ELSEIF BASE:CP == 0
+            PRINTFORML ……在这种地方睡觉会变成羽毛眼的……。
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 白皙的肌肤被满地的触手埋没入睡的莉莉黑毫无防备的裸体看起来有些背德……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 白皙的肌肤被满地的触手埋没入睡的莉莉黑毫无防备的裸体看起来有些背德……
+			ENDIF
+		ELSEIF CFLAG:28
+            PRINTFORML 软绵绵的睡起来好舒服呢，这个……
+		ELSE
+            PRINTFORML ……在这种地方睡觉会变成羽毛眼的……。
+		ENDIF
+	CASE 116
+		;重度污染房间で睡眠
+		IF BASE:CP == 0
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML ……嗯嗯…嗯啊…啊呼呜呜……
+			CASE 1
+                PRINTFORML ……哈啊…哈啊啊…嗯呜呜……
+		ENDSELECT
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 房间中的触手包裹住毫无防备地露出裸身的莉莉黑的素肌……。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 房间中的触手包裹住毫无防备地露出裸身的莉莉黑的素肌……。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 从颈项到后背、羽毛、脚底到大腿…然后到双丘、秘所，蠕动着爬上去，玩弄着沉睡中的她的身体
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 从颈项到后背、羽毛、脚底到大腿…然后到双丘、秘所，蠕动着爬上去，玩弄着沉睡中的她的身体
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 全身性感带持续被爱抚，她的睡息中渐渐混入了喘息声……。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 全身性感带持续被爱抚，她的睡息中渐渐混入了喘息声……。
+			ENDIF
+		ELSE
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML ……嗯嗯…嗯啊…啊呼呜呜……
+			CASE 1
+                PRINTFORML ……哈啊…哈啊啊…嗯呜呜……
+		ENDSELECT
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 房间中的触手爬上毫无防备地露出睡姿的莉莉黑的手脚，钻入衣服的缝隙……。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 房间中的触手爬上毫无防备地露出睡姿的莉莉黑的手脚，钻入衣服的缝隙……。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 从颈项到后背、羽毛、脚底到大腿…然后到内衣中…双丘、秘所，潜入进去，玩弄着沉睡中的她的身体
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 从颈项到后背、羽毛、脚底到大腿…然后到内衣中…双丘、秘所，潜入进去，玩弄着沉睡中的她的身体
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 全身性感带持续被爱抚，她的睡息中渐渐混入了喘息声……。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 全身性感带持续被爱抚，她的睡息中渐渐混入了喘息声……。
+			ENDIF
+		ENDIF
+	CASE 149
+		;入浴
+		;だから丧失中は（ｒｙ
+		IF CFLAG:29
+		;
+		ELSE
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML 我世之春呢——……
+			CASE 1
+                PRINTFORML 清爽多了。
+		ENDSELECT
+		ENDIF
+	CASE 150
+		;捕食開始
+		;捕食関係はARG:1に敵の種類、ARG:2に丸呑フラグ
+        PRINTFORML ……我，已经不行了……
+        PRINTFORML ……求求你…原谅我吧……
+	CASE 151
+		;捕食されている
+		IF ARG:2 != 0
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……我…正在被融化……
+				CASE 1
+                    PRINTFORML ……全身…被吸收着……
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML ……不行…我已经……
+				CASE 1
+                    PRINTFORML ……力量…被夺走了……
+			ENDSELECT
+		ENDIF
+	CASE 152
+		;捕食されきった
+		IF ARG:2 != 0
+            PRINTFORML ……心灵也…身体也…都在融化……
+            PRINTFORML ……我好像…正在消失……
+            PRINTFORML ……简直……
+            PRINTFORML ……就像变成了至今从未感受过的……
+            PRINTFORML ……快感本身……
+            PRINTFORML ……为了这个目的我…才来到这里的呢……
+		ELSE
+            PRINTFORML ……心灵里…身体里…都被注入了好多……
+            PRINTFORML ……我好像…正在消失……
+            PRINTFORML ……不对……
+            PRINTFORML ……变成了另一种东西…永远不会改变的东西……
+            PRINTFORML ……那就是快感本身……
+            PRINTFORML ……为了这个目的我…才来到这里的呢……
+		ENDIF
+	CASE 156
+		;敵ランクアップ
+		;ARG:1に敵の種類
+        PRINTFORML 「……比以前更加，可怖的姿态……！！」
+	CASE 154
+		;一回休み
+        PRINTFORML ……意识…远去……
+        PRINTFORML …已经…　…到极限了吗……？
+	CASE 157
+		;ゲームオーバー
+		;ARG:1に敵の種類
+		IF FLAG:AUTOMODE
+            PRINTFORMD 
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMD 
+		ENDIF
+        PRINTFORML 「……即使我消失了……　春天也会到来」
+		IF FLAG:AUTOMODE
+            PRINTFORMD 
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMD 
+		ENDIF
+	CASE 158
+		;復活！
+		SELECTCASE ARG:1
+			;助けてもらった
+			CASE 0
+                PRINTFORML 「……现在的我，是第几个呢」
+			;捨てられた
+			CASE 1
+                PRINTFORML ……得救了，呢……？
+		ENDSELECT
+	CASE 160
+		;MAP表示時（日常？のつぶやきなどにどうぞ）
+		IF CFLAG:29
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「………………」
+				CASE 1
+                    PRINTFORML 「…不…要啊……」
+				CASEELSE
+                    PRINTFORML 「…呜呜…啊……」
+			ENDSELECT
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑用漆黑浑浊的眼眸凝视着虚空
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑用漆黑浑浊的眼眸凝视着虚空
+				ENDIF
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「堕落…是不行的呜呜……」
+				CASE 1
+                    PRINTFORML 「……身体好热……」
+				CASEELSE
+                    PRINTFORML 「不行…身体发痒…注意力……」
+			ENDSELECT
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑满脸通红，表情有些松弛
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑满脸通红，表情有些松弛
+				ENDIF
+		ELSEIF MAXBASE:MP/4 >= BASE:MP
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 有点严厉呢……
+				CASE 1
+                    PRINTFORML ……这种程度…没问题的
+				CASEELSE
+                    PRINTFORML ……已经…想回去了……
+			ENDSELECT
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 莉莉黑的眼眸中有浑浊，精神上似乎没有余裕
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 莉莉黑的眼眸中有浑浊，精神上似乎没有余裕
+				ENDIF
+		ELSE
+			SELECTCASE RAND:255
+			;もっとましな分岐方法が絶対ある
+				CASE 0
+				IF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15
+                    PRINTFORML 「在西方百合花是圣母玛利亚的象征呢」
+					SETCOLOR 0xffe9a9
+                    PRINTFORML 「说起来受胎告知的天使加百列也一起被画了呢——」
+					RESETCOLOR
+				ELSE
+                    PRINTFORML 「白百合酱没事吧……」
+				ENDIF
+				CASE 1 TO 50
+                    PRINTFORML 好怀念春风呢……。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑正在播撒春天
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑正在播撒春天
+					ENDIF
+				CASE 51 TO 100
+                    PRINTFORML 这里到底是什么地方呢……
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑正在播撒春天
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑正在播撒春天
+					ENDIF
+				CASE 101 TO 150
+                    PRINTFORML 白百合酱……！
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑正在播撒春天
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑正在播撒春天
+					ENDIF
+				CASE 151 TO 200
+                    PRINTFORML 到处都弥漫着讨厌的空气呢，真是的。
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑正在播撒春天
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑正在播撒春天
+					ENDIF
+				CASEELSE
+                    PRINTFORML 春天来了哦——
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 莉莉黑正在播撒春天
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 莉莉黑正在播撒春天
+					ENDIF
+			ENDSELECT
+		ENDIF
+
+	CASE 166
+		;遭遇時会話：丧失キャラを浄化した
+        PRINTFORML 「……拜托了…给她光芒吧……更多的光芒！！」
+	CASE 167
+		;遭遇時会話：丧失中に浄化してもらった
+        PRINTFORML ……这就是…"光"呢……。
+
+	;CASE 159
+		;オープニング（各種設定が終わって、MAPが表示される直前に全キャラに対して実行　口上独自の設定などにどうぞ）
+
+	CASE 203
+		;任意のオープニング
+		;春が来ない香霖堂とか我ながら古すぎるぜ
+            PRINTFORMDL 要看莉莉黑口上开场吗？
+            PRINTFORMDL [0] 全部看
+            PRINTFORMDL [1] 只看梗概
+            PRINTFORMDL [2] 不看
+			$INPUT_LOOP_OP56_0
+			INPUT
+			IF RESULT == 0
+			;リセットカラーしないとドローラインの色ががが
+            PRINTFORM 
+			RESETCOLOR
+			DRAWLINE
+			SETCOLOR CFLAG:700
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——20XX年，春。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——20XX年，春。
+			ENDIF
+            PRINTFORM 
+            PRINTFORML 「今年这样传达春天的工作也结束了」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 莉莉黑作为春告精的活动也即将结束……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 莉莉黑作为春告精的活动也即将结束……
+			ENDIF
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「请等一下——！」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……本该是这样的。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……本该是这样的。
+			ENDIF
+            PRINTFORML 「香霖堂的样子很奇怪哦——」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 果然是春告精的莉莉白。与Black是二人一体、一人二体的关系。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 果然是春告精的莉莉白。与Black是二人一体、一人二体的关系。
+			ENDIF
+			SETCOLOR CFLAG:700
+            PRINTFORML 「那是什么意思呢？」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「总之，快点过来吧——！！」
+			RESETCOLOR
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——香霖堂——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——香霖堂——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			SETCOLOR CFLAG:700
+            PRINTFORML 「春天来了哦——…哎呀？」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 香霖堂周边积雪深厚，完全感受不到春天的气息。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 香霖堂周边积雪深厚，完全感受不到春天的气息。
+			ENDIF
+            PRINTFORML 「嗯，我觉得应该不是『异变』之类的那种东西……」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「但是感觉以这家店为中心春天正在消失……」
+			SETCOLOR CFLAG:700
+            PRINTFORML 「如果真是异变的话，巫女和魔法使之类的应该已经开始行动了」
+			RESETCOLOR
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这时，从店里走出了一位男性。是香霖堂的店主，森近霖之助。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这时，从店里走出了一位男性。是香霖堂的店主，森近霖之助。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「你们应该是…春天的妖精吧，有什么事吗？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「你们应该是…春天的妖精吧，有什么事吗？」
+			ENDIF
+			SETCOLOR CFLAG:700
+            PRINTFORML 「我们来传达春天」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「有没有发生什么奇怪的事——？」
+			RESETCOLOR
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「说起来最近没看到住在阁楼里的读书妖怪呢」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「说起来最近没看到住在阁楼里的读书妖怪呢」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「想让她把从书库擅自拿出去的书还回……咦？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「想让她把从书库擅自拿出去的书还回……咦？」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 两人的身影已经从霖之助的视野中消失了……。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 两人的身影已经从霖之助的视野中消失了……。
+			ENDIF
+            PRINTFORM 
+			SETCOLOR CFLAG:700
+            PRINTFORML 「阁楼里可能有线索呢」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「我也这么想…消失的读书妖怪的事也让人在意……」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 莉莉黑登上香霖堂的阁楼，莉莉白紧随其后。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 莉莉黑登上香霖堂的阁楼，莉莉白紧随其后。
+			ENDIF
+			SETCOLOR CFLAG:700
+            PRINTFORML 「没错，春天就是在这深处消失的」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「……我也感觉得到，这深处绝对有什么东西」
+			RESETCOLOR
+			SETCOLOR CFLAG:700
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——此时二人尚不知晓，前方等待着她们的是什么——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——此时二人尚不知晓，前方等待着她们的是什么——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			RESETCOLOR
+			DRAWLINE
+            PRINTFORM 
+		ELSEIF RESULT == 1
+		;唐突に始まる「これまでのあらすじ」
+            PRINTFORM 
+			RESETCOLOR
+			DRAWLINE
+			SETCOLOR CFLAG:700
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「此前的梗概」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「此前的梗概」
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 春告精莉莉黑察觉到古道具店香霖堂附近春天消失的异变。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 春告精莉莉黑察觉到古道具店香霖堂附近春天消失的异变。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 她判断元凶就在阁楼里，于是开始调查……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 她判断元凶就在阁楼里，于是开始调查……
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 南无！误入了来历不明的触手蠕动的奇怪迷宫般洞窟。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 南无！误入了来历不明的触手蠕动的奇怪迷宫般洞窟。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 退路被切断，与搭档莉莉白也被分开了。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 退路被切断，与搭档莉莉白也被分开了。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 既然没有退路，就必须在这个混沌中寻找逃脱之法。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 既然没有退路，就必须在这个混沌中寻找逃脱之法。
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——在无慈悲的春天中，她看到了什么——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——在无慈悲的春天中，她看到了什么——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 为了应当守护之物，奔跑吧！莉莉黑！奔跑吧！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 为了应当守护之物，奔跑吧！莉莉黑！奔跑吧！
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORML 「ZERO TOLERANT SPRING」
+            PRINTFORM 
+			RESETCOLOR
+			DRAWLINE
+            PRINTFORM 
+		ELSEIF RESULT == 2
+		;
+		ELSE
+		GOTO INPUT_LOOP_OP56_0
+		ENDIF
+
+	;CASE 204
+		;エンディング（队友を囮にして脱出）
+	CASE 206
+		;エンディング（守护者撃破）
+		IF CFLAG:29
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 少女们激烈的弹幕，确实在削减守护者的邪恶力量！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 少女们激烈的弹幕，确实在削减守护者的邪恶力量！
+			ENDIF
+            PRINTFORM 
+            PRINTFORML ——感觉得到…大家的光芒……。
+            PRINTFORML ——太好了…大家希望的光芒，一直都在身边……！！
+            PRINTFORM 
+            PRINTFORML ……这就是光呢…让我站起来…还能再战斗一次……！！
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——莉莉黑的眼中重新散发出光芒！——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——莉莉黑的眼中重新散发出光芒！——
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORML 「就用这个…来决定胜负…！！」
+            PRINTFORM 
+            PRINTFORM 
+		ELSEIF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15 || NO:(FLAG:15) == 15 || NO:(FLAG:16) == 15
+		;白黒揃えばこうもなるぜ
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 少女们激烈的弹幕，确实在削减守护者的邪恶力量！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 少女们激烈的弹幕，确实在削减守护者的邪恶力量！
+			ENDIF
+            PRINTFORM 
+            PRINTFORML 「要上了哦，白百合！！」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「知道了，Black！！」
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 二人齐心协力，将寄宿于身的全部春度转化为力量……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 二人齐心协力，将寄宿于身的全部春度转化为力量……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 守护者将剩余的力量化为邪恶视线反击，却被包裹二人的耀眼光芒所阻挡！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 守护者将剩余的力量化为邪恶视线反击，却被包裹二人的耀眼光芒所阻挡！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			SETCOLOR CFLAG:700
+            PRINTFORML 「RELEASE SPRING WIND·BLACK！」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「RELEASE SPRING WIND·WHITE！」
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——二人浑身的弹幕重叠为一，化为闪耀的光之漩涡净化一切！——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——二人浑身的弹幕重叠为一，化为闪耀的光之漩涡净化一切！——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			SETCOLOR CFLAG:700
+            PRINTFORML 「就用这个来决定胜负！！」
+            PRINTFORM 
+            PRINTFORM 
+			SETCOLOR 0xe6afcf
+            PRINTFORML 「「RELEASE SPRING WIND·MARBLE……MAX呜呜呜！！！！」」
+            PRINTFORM 
+            PRINTFORM 
+			RESETCOLOR
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 少女们激烈的弹幕，确实在削减守护者的邪恶力量！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 少女们激烈的弹幕，确实在削减守护者的邪恶力量！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 守护者将剩余的力量集中于邪视，试图最后的反击……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 守护者将剩余的力量集中于邪视，试图最后的反击……
+			ENDIF
+            PRINTFORM 
+            PRINTFORML （……就用这一击来决定胜负……！）
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 大量春度聚集在莉莉黑的手边……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 大量春度聚集在莉莉黑的手边……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 气合一闪，从前伸出的指尖放出浑身的雷击，贯穿守护者的眼睛！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 气合一闪，从前伸出的指尖放出浑身的雷击，贯穿守护者的眼睛！
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORML 「莉莉黑·THUNDER FALL！！！！」
+            PRINTFORM 
+            PRINTFORM 
+		ENDIF
+	;CASE 208
+		;エンディング（転移門で脱出）
+	CASE 210
+		;エンディング（女王撃破）
+		IF CFLAG:29
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 少女们激烈的弹幕，确实在削减迷宫之主的邪恶力量！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 少女们激烈的弹幕，确实在削减迷宫之主的邪恶力量！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （…你们…竟敢……！！）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （…你们…竟敢……！！）
+			ENDIF
+            PRINTFORM 
+            PRINTFORML ——感觉得到…大家的光芒……。
+            PRINTFORML ——太好了…大家希望的光芒，一直都在身边……！！
+            PRINTFORM 
+            PRINTFORML ……这就是光呢…让我站起来…还能再战斗一次……！！
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——莉莉黑的眼中重新散发出光芒！——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——莉莉黑的眼中重新散发出光芒！——
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （——还能战斗…你说……！？）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （——还能战斗…你说……！？）
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （——心灵明明已经沉入黑暗了才对……！！）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （——心灵明明已经沉入黑暗了才对……！！）
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （现在你身上缠绕的那道光究竟是什么！！！！）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （现在你身上缠绕的那道光究竟是什么！！！！）
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORML 「我就是我！是莉莉黑！　传达吧啊啊啊——！！！！」
+            PRINTFORM 
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——Take me,take me higher…——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——Take me,take me higher…——
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+		ELSEIF NO:1 == 15 || NO:(FLAG:10) == 15 || NO:(FLAG:11) == 15 || NO:(FLAG:15) == 15 || NO:(FLAG:16) == 15
+		;白黒揃えばこうもなるぜ
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 少女们激烈的弹幕，确实在削减迷宫之主的邪恶力量！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 少女们激烈的弹幕，确实在削减迷宫之主的邪恶力量！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （…你们…竟敢……！！）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （…你们…竟敢……！！）
+			ENDIF
+            PRINTFORM 
+            PRINTFORML 「要上了哦，白百合！！」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「知道了，Black！！」
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 二人齐心协力，将寄宿于身的全部春度转化为力量……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 二人齐心协力，将寄宿于身的全部春度转化为力量……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 迷宫之主伸出剩余的全部触手反击，却全被包裹二人的清净之风所阻挡！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 迷宫之主伸出剩余的全部触手反击，却全被包裹二人的清净之风所阻挡！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			SETCOLOR CFLAG:700
+            PRINTFORML 「RELEASE SPRING WIND·BLACK！」
+			SETCOLOR 0xffe9a9
+            PRINTFORML 「RELEASE SPRING WIND·WHITE！」
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——二人浑身的弹幕重叠为一，化为闪耀的光之漩涡净化一切！——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——二人浑身的弹幕重叠为一，化为闪耀的光之漩涡净化一切！——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMD 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMD 
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （……为何…为何啊啊啊……！！！！）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （……为何…为何啊啊啊……！！！！）
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+			SETCOLOR 0xe6afcf
+            PRINTFORML 「「RELEASE SPRING WIND·MARBLE……MAX呜呜呜！！！！」」
+            PRINTFORM 
+            PRINTFORM 
+			RESETCOLOR
+		ELSE
+		;頭冷やそうか
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 少女们激烈的弹幕，确实在削减迷宫之主的邪恶力量！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 少女们激烈的弹幕，确实在削减迷宫之主的邪恶力量！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （…你们…竟敢……！！）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （…你们…竟敢……！！）
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 莉莉黑高高飞舞而起，向迷宫之主呼喊
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 莉莉黑高高飞舞而起，向迷宫之主呼喊
+			ENDIF
+            PRINTFORML 「来吧，把夺走的春天还回来……！！」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 与她娇小的身体相反，那声音中飘荡着足以威压听者的气魄。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 与她娇小的身体相反，那声音中飘荡着足以威压听者的气魄。
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL （……那又如何？）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW （……那又如何？）
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 满身疮痍的迷宫之主看起来依然游刃有余。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 满身疮痍的迷宫之主看起来依然游刃有余。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 然而那却点燃了春告精激情的最后一把火……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 然而那却点燃了春告精激情的最后一把火……
+			ENDIF
+            PRINTFORM 
+            PRINTFORML 「春夏秋冬，四季轮回乃自然之理……
+            PRINTFORML ……而我们妖精，正是其代言者……！！」
+            PRINTFORM 
+            PRINTFORML 「……已经结束了！」
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 莉莉黑将全身的春度凝缩于头顶一点，
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 莉莉黑将全身的春度凝缩于头顶一点，
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 转换为足以撼动空气的强力魔力，放出激烈的雷击！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 转换为足以撼动空气的强力魔力，放出激烈的雷击！
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORML 「莉莉黑·THUNDER FALL！！！！」
+            PRINTFORM 
+            PRINTFORM 
+		ENDIF
+	;CASE 212
+		;エンディング（女王ソロ撃破）
+		;战斗素质17でどうしろと
+
+
+
+	CASEELSE
+		;特に処理しない口上は全部ここに飛んできます
+		;ここでは別に何もしなくてもOKです
+ENDSELECT
+ENDIF
+
+;↑↑↑　　ここまで口上のメイン処理　　↑↑↑
+
+
+
+;表示が終わったら文字の色をリセットしておきましょう
+RESETCOLOR
+
+;自分で口上を書いた場合は RETURN 1 になります　　基本的にこのままにしておいてください
+RETURN 1

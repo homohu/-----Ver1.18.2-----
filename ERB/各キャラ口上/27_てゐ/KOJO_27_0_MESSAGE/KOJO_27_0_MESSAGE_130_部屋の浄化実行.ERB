@@ -1,0 +1,34 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 130 房间の浄化実行
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_130(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 房间の状态:清浄～通常
+	IF FLAG:(50 + FLAG:5) < 40
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然没怎么弄脏，但还是清理一下吧」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%满意地眺望着被净化的房间…\d\n"
+		ENDSELECT
+
+	; 房间の状态:軽度污染～重度污染
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊——啊，真浪费…」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%贪婪地眺望着被净化的房间…\d\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「果然祸根要从源头斩断才对呢！」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%满意地眺望着被净化的房间…\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「健康最重要的是清洁，那种房间感觉会生病呢…」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%满意地眺望着被净化的房间…\d\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

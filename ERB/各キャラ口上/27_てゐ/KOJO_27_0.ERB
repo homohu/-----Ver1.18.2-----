@@ -1,0 +1,1337 @@
+﻿
+; ========================================
+;  東方触手宮 因幡帝口上
+;                     Author : ふぅりすと
+; ========================================
+
+; ------------------------------------------------------------------------------
+; ■ 口上情報
+; ------------------------------------------------------------------------------
+
+; □ 口上選択時のタイトル
+@KOJO_TITLE_27_0
+RESULTS = 東方触手宮　因幡帝口上
+RETURN 1
+
+; □ 口上選択時の詳細説明
+@KOJO_DETAIL_27_0
+PRINTFORML 让娇小兔娘堕落的台词
+PRINTFORML 努力战斗会得意忘形，总是被做色色的事就会雌堕
+PRINTFORML 特点是根据之前的行动改变说话内容
+RETURN 1
+
+
+; □ キャラクタ文字色指定
+@KOJO_DEFAULT_COLOR_27_0
+
+	; 世代によって分岐
+	; オリジナル
+	IF CFLAG:104 == 0
+		RETURN RGBCOLOR(255, 120, 160)
+
+	; 娘以降世代
+	ELSE
+		; 娘の種族によって分岐
+		; 種族詳細に関してはSHOW_FAMILY_LIST.ERBを参照
+		SELECTCASE CFLAG:107
+
+		; 触手宮に存在する種族由来
+		CASE 1, 2, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 45, 50, 51, 52, 53, 54
+			; オリジナル帝 と BAD色(赤) の中間色
+			RETURN RGBCOLOR(246, 76, 96)
+
+		; 幻想郷や月などに存在する種族由来
+		CASE 20, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39
+			; オリジナル帝 と GOOD色(青) の中間色
+			RETURN RGBCOLOR(135, 179, 199)
+
+		; 其他種族由来(未定義などは全部ここ)
+		CASEELSE
+			; オリジナル帝 と 系统色(白) の中間色
+			RETURN RGBCOLOR(255, 187, 207)
+		ENDSELECT
+	ENDIF
+
+	; ここに来ることはないハズだけど一応対策で系统カラー返しておく
+	GETDEFCOLOR
+
+RETURN RESULT
+
+; ------------------------------------------------------------------------------
+; ■ 口上
+; ------------------------------------------------------------------------------
+
+; □ 口上ROOT
+@KOJO_27_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 口上の有無チェック時は何も行わずに返回
+	SIF ARG:0 == 0
+		RETURN 0
+
+	; 娘は汎用口上に任せる
+	SIF CFLAG:104 != 0
+		RETURN 0
+
+	; 素質[男娘]所持 & 口上を表示しないモード
+	; 口上の違和感を消す為の処理なので、汎用口上も利用しない
+	; 汎用口上側の処理がなくなるので地の文の表示だけ行う
+	CALL KOJO_27_0_CHECK_OTOKONOKO(ARG:0)
+	IF TALENT:122 && CFLAG:810 == 2
+		CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		RETURN 1
+	ENDIF
+
+	; りばーす東方触手宮での口上モード指定
+	CALL KOJO_27_0_SET_REVERSE_KOJO_MODE(ARG:0)
+
+	; 初期化
+	CALL KOJO_27_0_INIT(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 调试情報表示
+	CALL KOJO_27_0_SHOW_DEBUG_INFO(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 口上が呼び出される前に行う追加処理
+	CALL KOJO_27_0_BEFORE_SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 口上処理 + パラメータ変動
+	CALL KOJO_27_0_SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 表示処理
+	CALL KOJO_27_0_PRINT_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 終了処理
+	CALL KOJO_27_0_CLEANUP(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+RETURN 1
+
+; □ 初期化
+@KOJO_27_0_INIT(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 信息表示関連変数初期化
+	CALL KOJO_27_0_CLEAR_MESSAGE
+
+	; 地の文スキップフラグ初期化
+	CALL KOJO_27_0_SET_TEXT_SKIP(0)
+
+	; 系统信息表示済フラグを初期化
+	CALL KOJO_27_0_SET_PRINTED_SYSYTEM_MESSAGE(0)
+
+	; 各キャラの呼び名を初期化
+	CALL KOJO_27_0_INIT_CALLNAME()
+
+	; TURN_FINALIZE発生中かどうか確認する
+	SIF !TURN_FINALIZE
+		TURN_FINALIZE = KOJO_27_0_IS_TURN_FINALIZE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 寸止めインクリメント
+	; 前ターン自慰をしたのに絶頂を阻まれた
+	; 絶頂に失敗するとEP1になる、自慰で偶然EP1になる事は殆どないので処理を簡略化
+	; 二連続自慰信息の呼び出しは、母乳飲みなので除外する
+	IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 118 && BASE:EP == 1 && ARG:0 != 118
+		CFLAG:820++
+	; 前ターンに絶頂の瞬間が呼び出されているのに、このターン絶頂出来なかった
+	ELSEIF KOJO_27_0_GET_PREV_PURE_ARG(0) == 34 && ARG:0 != 120
+		CFLAG:820++
+	; 前ターンに自慰、2ターン前に强制自慰が発生した上で、このターン絶頂出来なかった
+	ELSEIF KOJO_27_0_GET_PREV_PURE_ARG(0) == 118 && (KOJO_27_0_GET_PREV_PURE_ARG(0, 2) == 1 && KOJO_27_0_GET_PREV_PURE_ARG(1, 2) == 46) && ARG:0 != 120
+		CFLAG:820++
+	ENDIF
+
+	; 战斗中 ターンの切り替わりを確認
+	IF KEEP_TURN != TFLAG:11
+
+		; TURN_FINALIZE発生中フラグをOFF
+		VARSET TURN_FINALIZE
+
+		; 宠物によるレイプが発生していた場合のフラグOFF
+		TEMP_FLAG:1 = 0
+
+		; 連続自慰フラグOFF
+		CLEARBIT CFLAG:900, 3
+
+		; 保持ターン数更新
+		KEEP_TURN = TFLAG:11
+	ENDIF
+
+	; 日常パート(捕食中含む)で战斗中利用の各種カウンタリセット
+	; 非PT時は口上の最終呼び出し日時と現在の日時を比較(保持してる値と違う日になっているならリセット)
+	; 出产イベント直前にも一応リセット
+	IF ARG:0 == 151 || ARG:0 == 160  || (!(CHECK_MEMBER_FROM_ID(TARGET)) && !(CFLAG:830 == DAY && CFLAG:831 == TIME:0)) || ((ARG:0 == 127 || ARG:0 == 129) && ARG:1 == 0)
+
+		; PT外状态で各種カウンタをリセット
+		IF (!(CHECK_MEMBER_FROM_ID(TARGET)) && !(CFLAG:830 == DAY && CFLAG:831 == TIME:0))
+			; PT外状态リセット時に無意味なARG情報を追記しておく
+			; 遥か过去のARG情報を参照して口上が狂わないようにする為
+			CALL KOJO_27_0_SAVE_ARG(0, 0, "", "", 0, 0, 0, 0, 0)
+
+			; 一応確認の為に
+			[IF_DEBUG]
+				SETCOLOR 0x444444
+                PRINTFORML 队伍外状态下已重置各种计数器
+				RESETCOLOR
+			[ENDIF]
+		ENDIF
+
+		; 膣内射精カウンタ・战斗中絶頂カウンタ・战斗中受性攻击カウンタ・一時利用変数群
+		VARSET CREAMPIE_COUNT
+		VARSET ORGASM_COUNT
+		VARSET SEXUAL_ASSAULT_COUNT
+		VARSET TEMP_FLAG
+
+		; 被レイプチェック用の一時保持変数群
+		FOR LCOUNT, 0, 49
+			CFLAG:(951 + LCOUNT) = 0
+		NEXT
+
+		; 暗示フラグOFF
+		CLEARBIT CFLAG:900, 0
+
+		; 連続自慰フラグOFF
+		CLEARBIT CFLAG:900, 3
+
+		; 战斗中拘束フラグOFF
+		CLEARBIT CFLAG:900, 4
+
+		; 战斗中チェック用一時フラグOFF
+		VARSET TURN_FINALIZE
+
+		; 队友Noをクリア
+		VARSET PARTY_NO
+	ENDIF
+
+	; 理性度の増減信息表示
+	CALL KOJO_27_0_MIND_SHIFT_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 理性度の増減を実際に行う(RESULTに増減値)
+	CALL KOJO_27_0_MIND_MAPPING(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CFLAG:800 += RESULT
+
+	; 理性度確定後に口上モード初期化
+	KOJO_MODE = %KOJO_27_0_MIND_SET(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)%
+
+	; このループ中の情報を保存する
+	; PT外状态でのエラー対策後に現情報を保存しないと動作が狂う為、初期化の最後で情報保存
+	CALL KOJO_27_0_SAVE_ARG(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN 1
+
+; □ 理性度の初期化
+@KOJO_27_0_MIND_INIT()
+	CFLAG:805 = 0						; 淫乱堕ちのスイッチ(0で標準 1で淫乱堕ち)
+	CFLAG:800 = KOJO_27_0_MIND_DEFAULT	; 理性度
+RETURN 1
+
+; □ 理性度の増減
+@KOJO_27_0_MIND_MAPPING(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM CONST RAISE = 100000 ; 小数点計算用の底上げ値
+#DIM VALUE
+
+	; 初期化
+	VARSET VALUE
+
+	; 復活フラグが立っている間は理性度の増減を行ってはならない
+	SIF CFLAG:800 == __INT_MAX__
+		RETURN 0
+
+	SELECTCASE ARG:0
+
+	; 初期値であれば何もしないで返回
+	CASE 0
+		RETURN 0
+
+	; 味方行動
+	CASE 1
+		SELECTCASE ARG:1
+		; おねだり
+		CASE 54 TO 58
+			VALUE -= 3
+
+		; 拘束からの離脱
+		CASE 42
+			SELECTCASE ARG:3
+			CASE 1
+				; 絶頂で脱力
+				VALUE -= 2
+			CASE 2
+				; 離脱成功
+				VALUE += 2
+			CASE 3
+				; 少しだけ離脱
+				VALUE += 1
+			CASE 4
+				; 離脱失敗
+				VALUE -= 2
+			ENDSELECT
+
+		; 放弃る(全滅まで放置)
+		CASE 44
+			; 放弃た瞬間にのみ数値反映
+			SIF TFLAG:16 != 2
+				VALUE -= 5
+
+		; 强制自慰(下にある各種自慰と数値をあわせる)
+		CASE 46
+			VALUE -= 1
+		ENDSELECT
+
+	; 味方の攻击(カウンター待ちも)
+	CASE 11, 50
+		VALUE += 2
+
+	; 敵の通常攻击, 衣服攻击, 拘束攻击(命中)
+	CASE 12, 13, 15
+		VALUE -= 1
+
+	; 敵の性攻击(命中) - 感度ボーナスあり
+	CASE 14
+		VALUE -= 1
+
+		; 淫乱持ちなら
+		IF TALENT:74
+			VALUE -= 3
+		ENDIF
+
+		; 部位ごとに感度ボーナス
+		IF TALENT:(101 + ARG:2) <= -1
+			; 钝感
+			VALUE -= 0
+		ELSEIF TALENT:(101 + ARG:2) == 1
+			; 敏感
+			VALUE -= 1
+		ELSEIF TALENT:(101 + ARG:2) == 2
+			; 过敏
+			VALUE -= 2
+		ELSEIF TALENT:(101 + ARG:2) >= 3
+			; 异常过敏
+			VALUE -= 3
+		ENDIF
+
+		; 淫～系素質ボーナス
+		IF TALENT:(75 + ARG:2)
+			VALUE -= 1
+		ENDIF
+
+	; 敵の寄生攻击(命中)
+	CASE 16
+		VALUE -= 2
+
+	; 味方の攻击(回避)
+	CASE 16
+		VALUE -= 1
+
+	;敵の攻击を回避
+	CASE 22 TO 27
+		VALUE += 1
+
+	; 敵を撃破
+	CASE 31
+		VALUE += 4
+
+	; HPが0になった, MPが0になった
+	CASE 32, 33
+		VALUE -= 2
+
+	; 寄生された
+	CASE 40
+		VALUE -= 3
+
+	; 裸で時間経过
+	CASE 46
+		SELECTCASE ARG:1
+		CASE 0
+			; 脸皮薄ので何も
+		CASE 1
+			VALUE -= 1
+		CASE 2
+			VALUE -= 2
+		ENDSELECT
+
+	; 重度污染房间で時間経过
+	CASE 47
+		VALUE -= 1
+
+	; カウンター発動
+	CASE 51
+		VALUE += 2
+
+	; 战斗から逃げた
+;	CASE 55
+;		VALUE ++
+
+	; 战斗で敗北
+;	CASE 56
+;		VALUE -= 3
+
+	; 战斗に勝利
+	CASE 57
+		VALUE += 6
+
+	; 先发攻击・偷袭発生
+	CASE 60
+		; 先发攻击
+		IF ARG:2 == 1
+			VALUE += 2
+		; 偷袭
+		ELSEIF ARG:2 == 2
+			;VALUE -= 1
+		ENDIF
+
+	; 队友を見捨てて逃げた
+	CASE 62
+		;VALUE -= 2
+
+	; 队友に見捨てられた
+	CASE 63
+		VALUE -= 3
+
+	; 遭遇時会話 雑談・情報交換・道具強請り成功・勧誘成功 PT加入
+	CASE 103, 104, 105, 107, 109
+		VALUE += 2
+
+	; 遭遇時逆襲
+	CASE 111, 112
+		VALUE -= 2
+
+	; 探索で道具を見つけた
+	CASE 113
+		VALUE += 2
+
+	; 睡眠開始
+	CASE 114
+		VALUE += 2
+
+	; 重度污染房间で睡眠開始
+	CASE 115
+		VALUE -= 1
+
+	; 自慰
+	CASE 118
+		VALUE -= 1
+
+	; EPが0になった 各種絶頂 - 感度ボーナスあり(强制自慰で絶頂すると34が呼び出されないので120)
+	CASE 120
+		VALUE -= 3
+
+		; 淫乱持ちなら
+		IF TALENT:74
+			VALUE -= 3
+		ENDIF
+
+		; 部位ごとに感度ボーナス
+		IF TALENT:(101 + ARG:1) <= -1
+			; 钝感
+			VALUE -= 1
+		ELSEIF TALENT:(101 + ARG:1) == 1
+			; 敏感
+			VALUE -= 2
+		ELSEIF TALENT:(101 + ARG:1) == 2
+			; 过敏
+			VALUE -= 3
+		ELSEIF TALENT:(101 + ARG:1) >= 3
+			; 异常过敏
+			VALUE -= 4
+		ENDIF
+
+		; 淫～系素質ボーナス
+		IF TALENT:(75 + ARG:1)
+			VALUE -= 1
+		ENDIF
+
+	; 妊娠が進行
+	CASE 126
+		; VALUE -= 2
+
+	; 寄生出产・妊娠出产
+	CASE 127, 129
+		VALUE -= 3
+
+	; 房间の浄化
+	CASE 130
+		VALUE += 3
+
+	; 处女丧失(大舞ナス)
+	CASE 136
+		; 真の处女
+		IF TALENT:0 == 1
+			; 通常の触手宮
+			IF ARG:3 == 0 && !KOJO_27_0_IS_REVERSE()
+				VALUE -= 50
+			; りばーす触手宮(りばーすは復活時の理性度リセットなしにしてるので 大舞ナスを低めに)
+			ELSEIF ARG:3 == 0
+				VALUE -= 15
+			ENDIF
+
+		; 再生处女
+		ELSEIF TALENT:0 == 2
+			; 通常の触手宮
+			IF ARG:3 == 0 && !KOJO_27_0_IS_REVERSE()
+				VALUE -= 25
+			; りばーす触手宮(りばーすは復活時の理性度リセットなしにしてるので 大舞ナスを低めに)
+			ELSEIF ARG:3 == 0
+				VALUE -= 10
+			ENDIF
+		ENDIF
+
+	; 丧失キャラに苏醒药を使った
+	CASE 143
+		VALUE += 3
+
+	; 丧失キャラに苏醒药を使われた
+	CASE 144
+		VALUE += 3
+
+	; 房间に结界を張った+入浴(中回復)
+	CASE 149
+		VALUE += 30
+
+	; 捕食されている
+	CASE 151
+		VALUE -= 2
+
+	; 好感度低下によるPT離脱
+	CASE 161
+		VALUE -= 3
+
+	; 寄生された(固定イベント)
+	CASE 200
+		SIF ARG:1 ==138 || ARG:1 == 149
+			VALUE -= 3
+
+	; 射精した(絶頂とは別にカウント, 扶他分のペナルティということで)
+	CASE 451
+		VALUE -= 3
+
+	; 触手绷带による時間経过ダメージ
+	CASE 508
+		SIF ARG:1 == 1
+			VALUE -= 1
+	ENDSELECT
+
+	; 各種補正倍率計算
+	; 小数計算用に桁を大きめに
+	VALUE = VALUE * RAISE
+
+	; 基本的に倍率変動は舞ナス時のみ
+	IF VALUE < 0
+		; 倍率変動(异常状态)
+		; 发情時 or 丧失時は2倍
+		IF CFLAG:28 || CFLAG:29
+			TIMES VALUE, 2.0
+		; 媚药2個装備時は3倍
+		ELSEIF CFLAG:7 == 39 && CFLAG:8 == 39
+			TIMES VALUE, 3.0
+		; 通常時は1倍
+		ELSE
+			TIMES VALUE, 1.0
+		ENDIF
+
+		; 倍率変動(ゲーム难易度)
+		; 難度が低いと平然と【強気】を維持する為 難度が低いほど変動値大きめ
+		SELECTCASE FLAG:4
+		; Easy(2.5倍)
+		CASE 0
+			TIMES VALUE, 2.5
+		; Normal, Extra(2.0倍)
+		CASE 1
+			TIMES VALUE, 2.0
+		; Hard(1.5倍)
+		CASE 2
+			TIMES VALUE, 1.5
+		; Lunatic, Phantasm(1.0倍)
+		CASE 3
+			TIMES VALUE, 1.0
+		ENDSELECT
+
+		; 睡眠・丧失・放弃時は倍率をちょっと高めに
+		SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+			TIMES VALUE, 1.5
+	ENDIF
+
+	; りばーす触手宮の場合、さらに倍率変動
+	; こちらはプラス舞ナス両方変動させる
+	IF KOJO_27_0_IS_REVERSE()
+		IF VALUE < 0
+			TIMES VALUE, 1.5
+		ELSE
+			TIMES VALUE, 1.4
+		ENDIF
+	ENDIF
+
+	; 小数計算終了、桁を戻す
+	VALUE = VALUE / RAISE
+
+;	[IF_DEBUG]
+;		SETCOLOR 0x444444
+;		PRINTFORML 理性度増減値：{VALUE}
+;		SETCOLOR CFLAG:700
+;	[ENDIF]
+
+RETURN VALUE
+
+
+; □ 理性度の増減信息表示
+; あくまで信息の表示を行うだけで理性度の増減は終了処理で行う
+@KOJO_27_0_MIND_SHIFT_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM MIND_VARY
+
+	; 系统信息処理前に、口上の特殊呼び出しをするのでスキップフラグをONにしておく
+	CALL KOJO_27_0_SET_TEXT_SKIP(1)
+
+	; 何かしらの理由で復活 正常な理性を手に入れる(りばーす触手宮ではリセットなし)
+	IF ARG:0 == 160 && CFLAG:800 == __INT_MAX__ && !KOJO_27_0_IS_REVERSE()
+
+		; 理性度初期化
+		CALL KOJO_27_0_MIND_INIT()
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"\g%CALLNAME:TARGET%感觉蒙眬的思绪豁然开朗！\g\n「咦？我还活着吗？」\n"
+
+		RESETCOLOR
+		RETURN 1
+	ENDIF
+
+	; 理性度の増減値を確認
+	CALL KOJO_27_0_MIND_MAPPING(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	MIND_VARY = RESULT
+
+	; 理性度増減信息(淫乱堕ちしているか, 死亡しているか, ゲーム開始時 1つでも該当するならスキップ)
+	IF !CFLAG:805 && CFLAG:800 != __INT_MAX__ && !(DAY:0 == 1 && TIME:0 == 0)
+		; プラス(催眠中はプラス表現があっても表示しない)
+		IF MIND_VARY > 0 && !KOJO_27_0_IS_HYPNO()
+			; 理性度が1200を超える
+			IF CFLAG:800 < KOJO_27_0_MIND_BORDER_0 && (CFLAG:800 + MIND_VARY) >= KOJO_27_0_MIND_BORDER_0
+                CALL KOJO_27_0_ADD_MESSAGE , @"\g%CALLNAME:TARGET%毫不畏惧地击败了障碍，如今充满自信！\g\n"
+
+			; 理性度が1100を超える
+			ELSEIF CFLAG:800 < ((KOJO_27_0_MIND_BORDER_0 + KOJO_27_0_MIND_BORDER_1) / 2) && (CFLAG:800 + MIND_VARY) >= ((KOJO_27_0_MIND_BORDER_0 + KOJO_27_0_MIND_BORDER_1) / 2)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\g即使在不讲理的境况中也能设法应对，%CALLNAME:TARGET%开始建立起自信\g\n"
+
+			; 理性度が750を超える
+			ELSEIF CFLAG:800 < ((KOJO_27_0_MIND_BORDER_1 + KOJO_27_0_MIND_BORDER_2) / 2) && (CFLAG:800 + MIND_VARY) >= ((KOJO_27_0_MIND_BORDER_1 + KOJO_27_0_MIND_BORDER_2) / 2)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\g%CALLNAME:TARGET%感觉被淫靡之雾封闭的思绪豁然开朗\g\n"
+			ENDIF
+			RESETCOLOR
+
+		; 舞ナス
+		ELSE
+			; 理性度が0を割ると淫乱堕ち
+			IF CFLAG:800 > KOJO_27_0_MIND_BORDER_4 && (CFLAG:800 + MIND_VARY) <= KOJO_27_0_MIND_BORDER_4
+				; 睡眠中
+				IF CFLAG:25
+					{
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊……啊……啊——啊——啊——……！！\n
+					                              　んひ……いぃぎぃぎいいぃぃぃ……っ！！　あがあぁぁ……っっッッッ……！！！」\w
+					                              \d%CALLNAME:TARGET%は一際大きく身を震わせると、そのまま脱力した……\d\w
+					                              \b眠ったままの%CALLNAME:TARGET%は、意識も出来ぬ間に理性を完全に破壊された！\b\w"
+					}
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「哦——……♥　哦——哦——……♥♥　哦——哦——哦——～～……♥♥♥」\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%从松弛的膀胱中流出尿液，无意识地扭动着腰肢……\d\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「嘿嘻……♥　哈嘻……嘻……♥♥」\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d等醒来时，恐怕已沦为被性欲支配的可怜存在……\d\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+				; 催眠中
+				ELSEIF KOJO_27_0_IS_HYPNO()
+					; 催眠種類で分岐
+					SELECTCASE FLAG:526
+					; 拘束・肉体操作系
+					CASE 0
+						{
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「把身体的自由还给我！别再操控我了！\n
+						                              　もうだめ……　もうだめ……　もう限界っ！　気持ちいいのいらないっ！\n
+						                              　これ以上は嫌！　嫌なの！　狂っちゃうからっ！　本当に狂っちゃ――」\w
+						                              \d%CALLNAME:TARGET%は一際大きく身を震わせると、そのまま脱力した……\d\w
+						                              \b催眠の力で操られ快感を受け続けた%CALLNAME:TARGET%は、獣の本能に逆らうことが出来なくなった！\b\w"
+						}
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「太过分了♥　太过分了♥　我才不想变得这么色色♥♥」\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d从脑海深处都被性欲支配的%CALLNAME:TARGET%，满脸泪痕与涎水，浮现出淫靡的笑容……\d\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「肚子里酥酥麻麻的♥　想要交尾……♥　想要做爱……♥♥」\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%被无尽的肉欲所吞没……\d\w"
+
+					; 发情・感情操作系
+					CASE 1
+						{
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「这个，这种感觉♥　再往前就回不去了，我知道的♥\n
+						                              　でも止まんないっ♥　イクだけのバカになるっ♥♥　壊れちゃう♥♥♥　あたし壊れ――」\w
+						                              \d%CALLNAME:TARGET%は一際大きく身を震わせると、そのまま脱力した……\d\w"
+
+						}
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b让%CALLNAME:TARGET%疯狂的催眠之力，终于将最后一点理性燃烧殆尽！\b\w"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b在被剥夺正常思考的状态下，%CALLNAME:TARGET%的理性彻底崩坏！\n将疯狂高潮视为喜悦，作为淫靡生物的记忆已根深蒂固……\b\w"
+
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿……♥　只要能做爱，其他什么都不需要了♥」\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d思绪被交尾的快感完全占据的模样，已不再是幼女，而是色狂……\d\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「想要更舒服的感觉，一起来玩吧♥」\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%锁定下一个目标，露出淫靡的表情舔了舔嘴唇……\d\w"
+
+					; 無意識・認識操作系
+					CASE 2
+						{
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「已经到极限了……\n
+						                              　これ以上続けると……　あたしの頭は、おかしくなって……　本当の肉便器に堕ちます……\n
+						                              　どうぞ、望むまま……　犯しつづけて……ください……　あたしは……どうなっても……いい――」\w
+						                              \d%CALLNAME:TARGET%は一際大きく身を震わせると、そのまま脱力した…\d\w
+						                              \b催眠の力で性欲の捌け口として使われたまま、%CALLNAME:TARGET%の理性は焼き切られた！\b\w"
+						}
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊……啊……♥　啊……啊……♥♥」\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d与被催眠之力操控时不同，%CALLNAME:TARGET%发自内心地请求侍奉……\d\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿……♥　诶嘿嘿……♥♥　我，是真正的肉棒厕所……♥♥」\w"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「来继续吧♥　请比刚才更舒服♥♥」\w"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%的大脑在无意识中被破坏，堕落为忠实于性欲的雌兽……\d\w"
+					ENDSELECT
+
+				; 丧失中
+				ELSEIF CFLAG:29
+					{
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……啊啊……已经……不要……不要啊……哦哦哦……！！\n
+					                              　もうムリ……　こんなのムリいぃっ……！！　全部ムリいいぃぃぃ…………ッ！！」\w
+					                              \d%CALLNAME:TARGET%は一際大きく身を震わせると、そのまま脱力した……\d\w
+					                              \b限界を超えた痛みや恐怖によって、%CALLNAME:TARGET%の理性は完全に破壊された！\b\w"
+					}
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+					{
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（原来如此……\n
+					                              　所詮メスなんて……オスを悦ばせるだけの存在なんだ……♥♥\n
+					                              　お男根様に媚びて……お交尾漬けにされるだけでいいんだ……♥♥）\w"
+					}
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%那双曾如孩童般明快的眼眸，渐渐变得昏暗浑浊……\d\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（再见了，从前的我……♥♥）\w"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「已经……♥　随你喜欢吧……♥♥」\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d只要不反抗就不会受苦……\n%CALLNAME:TARGET%领悟到抵抗的无意义，接受了作为性欲处理便器而活便是幸福……\d\w"
+
+				; 通常時
+				ELSE
+					{
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不行了……已经不行了……到极限了……这样不行！不行啊……！！\n
+					                              　うあﾞあﾞぁぁぁっ！？　おがじぐなるぅっ！？　やだあぁっっっ！　狂っちゃうっ！　狂っちゃ――」\w
+					                              \d%CALLNAME:TARGET%は一際大きく身を震わせると、そのまま脱力した……\d\w
+					                              \b気が狂うような快感に晒され続けた%CALLNAME:TARGET%の理性は、ついに焼ききれてしまった！\b\w"
+					}
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「终于明白了……♥♥\n　原来……♥　成为肉棒的奴隶……是这么幸福……♥♥」\w"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈……♥　我……坏掉了……♥　被变成变态了……♥」\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d从脑海深处都被性欲支配的%CALLNAME:TARGET%，满脸泪痕与涎水，浮现出淫靡的笑容……\d\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿……♥　最喜欢小穴做爱了♥♥」\w"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「想要交尾……♥　想要交尾……♥♥」\w"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「已经……不再……忍耐了……♥」\w"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%被无尽的肉欲所吞没……\d\w"
+				ENDIF
+
+				CFLAG:805 = 1
+
+			; 理性度が300を割る(发情状态に)
+			ELSEIF CFLAG:800 > KOJO_27_0_MIND_BORDER_3 && (CFLAG:800 + MIND_VARY) <= KOJO_27_0_MIND_BORDER_3
+				; 催眠中
+				IF KOJO_27_0_IS_HYPNO()
+					; 催眠種類で分岐
+					SELECTCASE FLAG:526
+					; 拘束・肉体操作系
+					CASE 0
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b在被操控的身体中获得快感的瞬间，%CALLNAME:TARGET%的理性逐渐逼近极限……\b\n"
+					; 发情・感情操作系
+					CASE 1
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b催眠之力侵蚀身体的每个角落，强烈的肉欲开始支配%CALLNAME:TARGET%……\b\n"
+					; 無意識・認識操作系
+					CASE 2
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b%CALLNAME:TARGET%感受到作为肉便器被操控的喜悦，浑身颤抖……\b\n"
+					ENDSELECT
+				; 通常時
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\b凭借仅存的理性，%CALLNAME:TARGET%忍耐着肉体的渴求……\b\n"
+				ENDIF
+
+			; 理性度が500を割る(普通と发情)
+			ELSEIF CFLAG:800 > KOJO_27_0_MIND_BORDER_2 && (CFLAG:800 + MIND_VARY) <= KOJO_27_0_MIND_BORDER_2
+				; 催眠中
+				IF KOJO_27_0_IS_HYPNO()
+					; 催眠種類で分岐
+					SELECTCASE FLAG:526
+					; 拘束・肉体操作系
+					CASE 0
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b在被操控的身体中获得快感的%CALLNAME:TARGET%，意识到厌恶感正在消退，愕然不已……\b\n"
+					; 发情・感情操作系
+					CASE 1
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b催眠之力逐渐侵蚀身体，帝的面容变得如同发情的雌兽……\b\n"
+					; 無意識・認識操作系
+					CASE 2
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\b被催眠操控思考的%CALLNAME:TARGET%，开始真心觉得能成为性欲处理的肉穴是一种幸福……\b\n"
+					ENDSELECT
+				; 通常時
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\b被逐渐融化的%CALLNAME:TARGET%的理性，开始无意识地接受快乐……\b\n"
+				ENDIF
+
+			; 理性度が1000を割る(普通状态に)
+			ELSEIF CFLAG:800 > KOJO_27_0_MIND_BORDER_1 && (CFLAG:800 + MIND_VARY) <= KOJO_27_0_MIND_BORDER_1
+                CALL KOJO_27_0_ADD_MESSAGE , @"\b%CALLNAME:TARGET%逐渐失去勉强维持的自信，开始感到恐惧……\b\n"
+			ENDIF
+		ENDIF
+	ENDIF
+
+	; 表示処理
+	; 口上ROOTとは別にこの関数内だけで完結している部分を先に表示する
+	CALL KOJO_27_0_PRINT_MESSAGE()
+
+	; 特殊処理は終わったので通常の系统信息が処理されるようスキップフラグを元に戻しておく
+	CALL KOJO_27_0_SET_TEXT_SKIP(0)
+RETURN 1
+
+
+; □ 口上が呼び出される前に行う追加処理
+@KOJO_27_0_BEFORE_SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 系统信息処理前に、口上の特殊呼び出しをするのでスキップフラグをONにしておく
+	CALL KOJO_27_0_SET_TEXT_SKIP(1)
+
+	; 暗示がとける(味方行動で解除) ※判定は战斗中のみ
+	IF ARG:0 == 1 && GETBIT(CFLAG:900, 0) && !CFLAG:43 && TFLAG:13
+
+		; 特定のコマンド実行時は対象外とする
+		SELECTCASE ARG:1
+		; 44    : 放弃る
+		; 45    : 何もしない
+		; 46    : 强制自慰
+		; 54-58 : 各種おねだり
+		CASE 44, 45, 46, 54, 55, 56, 57, 58
+			; 何もしない
+
+		; 通常処理
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\g施加在%CALLNAME:TARGET%身上的暗示解除了！\g\n"
+
+			; 暗示フラグをOFF
+			CLEARBIT CFLAG:900, 0
+		ENDSELECT
+	ENDIF
+
+	; 催眠がとける(ターン終了時に自動解除) ※判定は战斗中のみ
+	; 小型催眠兽の単体催眠用、本家催眠兽の催眠は永続するので解けない
+	IF !CFLAG:43 && PREV_CFLAG:43 && TFLAG:13
+		; 催眠设置によって変化
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"\g催眠解除，%CALLNAME:TARGET%的身体重获自由！\g\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀？人偶游戏已经结束了吗？」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「终于能正常活动身体了…」\n"
+			ENDSELECT
+
+		; 发情・感情操作系
+		CASE 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"\g催眠解除，%CALLNAME:TARGET%恢复了神智！\g\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「色色的魔法解除了也没什么变化嘛♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呀，不要…！？我…在做什么…！？」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哈…！？我…做了什么…！？」\n"
+			ENDSELECT
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"\g催眠解除，%CALLNAME:TARGET%恢复了正常的思考！\g\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「真是的♥　就算不用奇怪的魔法，我也会当肉便器的嘛♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「咕呜…！竟敢对我做这种事！」\n"
+			ENDSELECT
+		ENDSELECT
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+	ENDIF
+
+	; 暗示時 地の文を追加
+	; 拘束・肉体操作系
+	IF GETBIT(CFLAG:900, 0) && !CFLAG:43 && FLAG:526 == 0 && ARG:0 >= 12 && ARG:0 <= 17
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被暗示控制的%CALLNAME:TARGET%，自由被剥夺，无法随心所欲地行动！\d\n"
+	; 发情・感情操作系
+	ELSEIF GETBIT(CFLAG:900, 0) && !CFLAG:43 && FLAG:526 == 1 && ARG:0 >= 12 && ARG:0 <= 17
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被暗示控制的%CALLNAME:TARGET%，以发情雌兽的表情接纳着触手…\d\n"
+	; 無意識・認識操作系
+	ELSEIF GETBIT(CFLAG:900, 0) && !CFLAG:43 && FLAG:526 == 2 && ARG:0 >= 12 && ARG:0 <= 17
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被暗示控制的%CALLNAME:TARGET%，呆然地任人摆布…\d\n"
+	ENDIF
+
+	; 催眠時 地の文を追加
+	; 催眠攻击の命中時は、地の文を表示すると不自然なので表示しない
+	; 拘束・肉体操作系
+	IF CFLAG:43 && FLAG:526 == 0 && !(ARG:0 == 17 && ARG:1==22)
+		; 敵攻击命中時
+		IF ARG:0 >= 12 && ARG:0 <= 17
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的%CALLNAME:TARGET%，自由被剥夺，无法随心所欲地行动！\d\n"
+		; 味方行動時
+		ELSEIF ARG:0 == 1 || ARG:0 == 118
+			SELECTCASE ARG:1
+			; 催眠時コマンド一覧
+			CASE 54, 55, 56, 57, 58, 71, 72, 73, 74, 75, 76, 80, 81, 82, 83, 84, 85, 86
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d与%CALLNAME:TARGET%的意识无关，被催眠的身体正被操控着行动…\d\n"
+			ENDSELECT
+		ENDIF
+
+	; 发情・感情操作系
+	ELSEIF CFLAG:43 && FLAG:526 == 1 && !(ARG:0 == 17 && ARG:1==22)
+		; 敵攻击命中時
+		IF ARG:0 >= 12 && ARG:0 <= 17
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的%CALLNAME:TARGET%，以发情雌兽的表情接纳着触手…\d\n"
+		; 味方行動時
+		ELSEIF ARG:0 == 1 || ARG:0 == 118
+			SELECTCASE ARG:1
+			; 催眠時コマンド一覧
+			CASE 54, 55, 56, 57, 58, 71, 72, 73, 74, 75, 76, 80, 81, 82, 83, 84, 85, 86
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的%CALLNAME:TARGET%，以发情雌兽的表情凝视着触手…\d\n"
+			ENDSELECT
+		ENDIF
+
+	; 無意識・認識操作系
+	ELSEIF CFLAG:43 && FLAG:526 == 2 && !(ARG:0 == 17 && ARG:1==22)
+		; 敵攻击命中時
+		IF ARG:0 >= 12 && ARG:0 <= 17
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠之力扭曲了认知能力，%CALLNAME:TARGET%的思考、言语、行动全都支离破碎…\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的%CALLNAME:TARGET%的身体，无视自己的意志行动着…\d\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的%CALLNAME:TARGET%，已无法正常思考…\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的%CALLNAME:TARGET%，深信自己是性欲处理的肉便器…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为性欲处理肉便器的%CALLNAME:TARGET%，满脸幸福地接纳着快感…\d\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+
+	; 睡眠時にレイプされた場合 相手のNoを一時的に記憶する(絶頂時)
+	IF KOJO_27_0_GET_PREV_ARG(0) == 114 && ARG:0 == 120
+		FOR LCOUNT, 2, LIMIT(CHARANUM, 2, 49)
+			SIF CFLAG:(950 + LCOUNT) != CFLAG:(LCOUNT):5
+				CFLAG:951 = LCOUNT
+		NEXT
+		; 同意モードに入っている場合好感度が変動しないので苦し紛れ(队伍成员ーのみ判定)
+		IF CFLAG:951 == 0
+			SIF CFLAG:(FLAG:10):5 >= 800 && GET_PENIS(FLAG:10)
+				CFLAG:951 = FLAG:10
+			SIF CFLAG:(FLAG:11):5 >= 800 && GET_PENIS(FLAG:11)
+				CFLAG:951 = FLAG:11
+			;(队伍成员ー両方が条件を満たすか、队伍成员ー外からのレイプだとどうしようもない)
+		ENDIF
+		; CFLAG:951 == 0 ならレイプ犯不明(変数上限を超えた)
+	ENDIF
+
+	; 表示処理
+	; 口上ROOTとは別にこの関数内だけで完結している部分を先に表示する
+	CALL KOJO_27_0_PRINT_MESSAGE()
+
+	; 特殊処理は終わったので通常の系统信息が処理されるようスキップフラグを元に戻しておく
+	CALL KOJO_27_0_SET_TEXT_SKIP(0)
+RETURN 1
+
+
+; □ 口上表示 + パラメータ変動
+@KOJO_27_0_SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 標準関数名の口上を呼び出す
+	CALL KOJO_27_0_DEPLOY_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, "KOJO_27_0_SYSTEM_MESSAGE_")
+
+	; 各種変数・パラメータ変動
+	SELECTCASE ARG:0
+
+	; 敵の性攻击(発動時)
+	CASE 4
+		SELECTCASE ARG:1
+			; 催眠系攻击時 暗示フラグON
+			CASE 379, 380, 381, 382, 383, 384, 385, 386, 679, 680, 681, 682, 683
+			SETBIT CFLAG:900, 0
+		ENDSELECT
+
+	; 敵の拘束攻击(発動時)
+	CASE 5
+		SELECTCASE ARG:1
+			; 催眠系攻击時 暗示フラグON
+			CASE 542, 543
+			SETBIT CFLAG:900, 0
+		ENDSELECT
+
+	; 敵の衣服攻击(命中)
+	CASE 13
+		; 战斗中 受性攻击回数カウント(裸の場合のみ)
+		SIF BASE:CP <= 0
+			SEXUAL_ASSAULT_COUNT:(ARG:2)++
+
+	; 敵の性攻击(命中)
+	CASE 14
+		; 战斗中 受性攻击回数カウント
+		SEXUAL_ASSAULT_COUNT:(ARG:2)++
+
+	; 敵の拘束攻击(命中)
+	CASE 15
+		SETBIT CFLAG:900, 4
+
+	; 敵の寄生攻击(命中)
+	CASE 16
+		; 战斗中 受性攻击回数カウント(V固定)
+		SEXUAL_ASSAULT_COUNT:3++
+		; 膣内射精カウント
+		CREAMPIE_COUNT++
+
+	; 敵の其他攻击(命中)
+	CASE 17
+		SELECTCASE ARG:1
+		; 敵の自慰誘発行動
+		CASE 16, 20
+			; 寸止めインクリメント
+			CFLAG:820++
+		ENDSELECT
+
+	; 重度污染房间で時間経过
+	CASE 47
+		; 战斗中 受性攻击回数カウント
+		SEXUAL_ASSAULT_COUNT:(ARG:1)++
+
+	; 战斗開始時
+	CASE 54
+		; 捕食中のまま战斗に入った場合、フラグを保持する
+		SIF CFLAG:20
+			TEMP_FLAG:0 = 1
+
+	; 迷宮内で他のキャラと会った
+	CASE 101
+		[IF_DEBUG]
+			SETCOLOR 0x444444
+            PRINTFORML %ARGS:1%との遭遇回数:{KOJO_27_0_GET_ENCOUNTER_COUNT(ARG:1)}
+			RESETCOLOR
+		[ENDIF]
+
+		; 遭遇回数保存
+		CALL KOJO_27_0_SAVE_ENCOUNTER_COUNT(ARG:1)
+
+	; 探索で道具を見つけた
+	CASE 113
+		[IF_DEBUG]
+			SETCOLOR 0x444444
+            PRINTFORML %ITEMNAME:(ARG:1)%の取得回数:{KOJO_27_0_GET_ITEMGET_COUNT(ARG:1)}
+			RESETCOLOR
+		[ENDIF]
+
+		; 道具の発見個数を保存
+		CALL KOJO_27_0_SAVE_ITEMGET_COUNT(ARG:1)
+
+	; 睡眠開始
+	CASE 114
+		; 誰かにレイプされるかもしれない、帝様は全員の好感度をしっかりと觉える
+		FOR LCOUNT:0, 2, LIMIT(CHARANUM, 2, 49)
+			CFLAG:(950 + LCOUNT:0) = CFLAG:(LCOUNT:0):5
+		NEXT
+
+	; 自慰信息
+	CASE 118
+		; 触手スーツ经验フラグON
+		SETBIT CFLAG:900, 3
+
+	; 自慰で絶頂失敗
+	CASE 119
+		; 寸止めカウンタインクリメント
+		CFLAG:820++
+
+	; 絶頂の瞬間
+	CASE 120
+
+		; 寸止めカウントリセット
+		CFLAG:820 = 0
+
+		; 部位絶頂カウント
+		ORGASM_COUNT:(ARG:1)++
+
+	; 捕食された
+	CASE 152
+		; バカは死ななきゃ治らない、つまり死んだら治るんです(死亡→復活時に理性度をリセットするフラグ)]
+		; りばーす触手宮では動作しないようにする
+		SIF (CFLAG:800 < KOJO_27_0_MIND_DEFAULT) && !KOJO_27_0_IS_REVERSE()
+			CFLAG:800 = __INT_MAX__
+
+	; ゲーム開始時
+	CASE 159
+		; 理性度初期化
+		CALL KOJO_27_0_MIND_INIT()
+
+	; ランダムイベント発生
+	CASE 200
+		SELECTCASE ARG:1
+		; 结婚会场
+		CASE 179
+			; 結婚式中は身体を捧げた扱いとする
+			SIF ARG:2 == 1
+				TEMP_FLAG:1 = 1
+		ENDSELECT
+
+	; 触手が服に擬態
+	CASE 440
+		SELECTCASE ARG:1
+		; 触手が服に擬態
+		CASE 0
+			; 触手スーツ经验フラグON
+			SETBIT CFLAG:900, 2
+		ENDSELECT
+
+	; 宠物関連
+	CASE 514
+		SELECTCASE ARG:1
+		CASE 0, 1
+			; 宠物によるレイプ、又は宠物に身体を捧げた
+			TEMP_FLAG:1 = 1
+		ENDSELECT
+
+	ENDSELECT
+RETURN RESULT
+
+; □ 口上表示率の制御
+@KOJO_27_0_TALK_PERCENT(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#FUNCTION
+
+	; りばーす東方触手宮は特別扱い
+	; 战斗以外の口上表示回数が少ないので、常に喋るよう設定
+	SIF KOJO_27_0_IS_REVERSE()
+		RETURNF 100
+
+	SELECTCASE ARG:0
+
+	; 房间を移動(突撃)
+	CASE 132
+		; 喋る確率はTP依存(最低でも10%は保証)
+		RETURNF LIMIT((BASE:4 / 2), 10, 100)
+
+	; 房间を移動(慎重)
+	CASE 133
+		; 喋る確率はTP依存(最低でも10%は保証)
+		RETURNF LIMIT((BASE:4 / 2), 10, 100)
+
+	; 房间を移動(待ちぶせ)
+	CASE 134
+		; 喋る確率はTP依存(最低でも10%は保証)
+		RETURNF LIMIT((BASE:4 / 2), 10, 100)
+
+	; MAP表示時
+	CASE 160
+		; ゲーム開始直後だけ特別扱いで100%
+		IF DAY:0 == 1 && TIME:0 == 0
+			RETURNF 100
+		; 通常時
+		ELSE
+			; 喋る確率はTP依存(最低でも10%は保証)
+			RETURNF LIMIT((BASE:4 / 2), 10, 100)
+		ENDIF
+
+	; 触手绷带
+	CASE 508
+		SELECTCASE ARG:1
+		; B責め
+		CASE 1
+			; 頻繁に同じ事を喋ってしまうので25%程度に低減
+			RETURNF 25
+		CASEELSE
+			RETURNF 100
+		ENDSELECT
+
+	CASEELSE
+		RETURNF 100
+	ENDSELECT
+RETURNF 0
+
+; □ 表示処理
+@KOJO_27_0_PRINT_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM  LCOUNT, 2                                                  ; ループ用
+#DIM  FIND_ARRAY_COUNT, VARSIZE("KOJO_27_0_STOCK_MESSAGE_ARRAY") ; ストック別適合数
+#DIM  FIND_ARRAY_COUNT_MIN
+#DIMS RESOLUTION_TEXT                                            ; 確定した口上
+#DIM  KOJO_RAND_NUM
+#DIM  KOJO_PROBABILITY
+#DIM  TEMP_REDRAW
+#DIMS DEBUG_TEXT
+
+
+	; 初期化
+	VARSET FIND_ARRAY_COUNT
+
+	; 一時口上ストック確認
+	; 何かしらの文字列が入っていれば口上に追加しておく
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 调试モード専用 登録口上一覧確認
+	[IF_DEBUG]
+		IF KOJO_27_0_SHOW_REGIST_MESSAGE()
+			CURRENTREDRAW
+			TEMP_REDRAW = RESULT
+			REDRAW 0
+			FOR LCOUNT:0, 0, KOJO_27_0_STOCK_MESSAGE_COUNT
+				DEBUG_TEXT = %KOJO_27_0_STOCK_MESSAGE_ARRAY:(LCOUNT:0)%
+				SETCOLOR 0x333355
+				REPLACE DEBUG_TEXT, "\n", "n"
+                PRINTFORML 口上登録：%RESULTS%
+				RESETCOLOR
+			NEXT
+			REDRAW TEMP_REDRAW
+		ENDIF
+	[ENDIF]
+
+	; 口上非表示処理 地の文だけ表示してストックを空にして帰る
+	; 口上表示率確認 一定数以下、口上ストックが空
+	IF !(RAND:100 <= KOJO_27_0_TALK_PERCENT(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)) || KOJO_27_0_STOCK_MESSAGE_COUNT == 0
+		CALL KOJO_27_0_PRINT_SYSTEM_MESSAGE()
+		CALL KOJO_27_0_CLEAR_MESSAGE
+		RETURN 0
+	ENDIF
+
+	; 过去ログとストック口上を比較、过去に表示された口上の数をカウント
+	; ただし、登録口上が多い場合(大抵はランダム文節結合での肥大化)はカウントしない
+	; 似たような口上なので、読む方が気にしないだろうと言う事と処理高速化の為
+	IF KOJO_27_0_STOCK_MESSAGE_COUNT <= 80
+		FOR LCOUNT:0, 0, VARSIZE("KOJO_27_0_MESSAGE_LOG")
+			FOR LCOUNT:1, 0, KOJO_27_0_STOCK_MESSAGE_COUNT
+				SIF KOJO_27_0_STOCK_MESSAGE_ARRAY:(LCOUNT:1) == KOJO_27_0_MESSAGE_LOG:(LCOUNT:0)
+					FIND_ARRAY_COUNT:(LCOUNT:1)++
+			NEXT
+		NEXT
+
+		; 过去ログ表示回数の最小値を算出
+		; 後続のランダム選出で処理を軽減するため、登録口上から最小値分を引いておく
+		; (※全ての口上が2回表示されているなら、4回表示の口上は2回、2回表示の口上は0回の扱いとする)
+		FIND_ARRAY_COUNT_MIN = __INT_MAX__
+		FOR LCOUNT:0, 0, KOJO_27_0_STOCK_MESSAGE_COUNT
+			SIF FIND_ARRAY_COUNT_MIN > FIND_ARRAY_COUNT:(LCOUNT:0)
+				FIND_ARRAY_COUNT_MIN = FIND_ARRAY_COUNT:(LCOUNT:0)
+			SIF FIND_ARRAY_COUNT_MIN == 0
+				BREAK
+		NEXT
+		IF FIND_ARRAY_COUNT_MIN != 0
+			FOR LCOUNT:0, 0, KOJO_27_0_STOCK_MESSAGE_COUNT
+				FIND_ARRAY_COUNT:(LCOUNT:0) -= FIND_ARRAY_COUNT_MIN
+			NEXT
+		ENDIF
+	ENDIF
+
+	; 口上ランダム選出
+	WHILE 1
+		KOJO_RAND_NUM = RAND:KOJO_27_0_STOCK_MESSAGE_COUNT
+		; 一度も表示されていない口上、もしくは登録口上が1種類しかないので確定
+		IF FIND_ARRAY_COUNT:KOJO_RAND_NUM == 0 || KOJO_27_0_STOCK_MESSAGE_COUNT == 1
+			RESOLUTION_TEXT = %KOJO_27_0_STOCK_MESSAGE_ARRAY:(KOJO_RAND_NUM)%
+			BREAK
+
+		; ログに残っている物と同一の口上は発生確率を下げる
+		ELSE
+			VARSET KOJO_PROBABILITY
+			FOR LCOUNT:0, 0, (FIND_ARRAY_COUNT:KOJO_RAND_NUM + 1)
+				KOJO_PROBABILITY += RAND:(FIND_ARRAY_COUNT:KOJO_RAND_NUM + 2)
+			NEXT
+			IF RAND:(KOJO_PROBABILITY + 1) == 0
+				RESOLUTION_TEXT = %KOJO_27_0_STOCK_MESSAGE_ARRAY:(KOJO_RAND_NUM)%
+				BREAK
+			ENDIF
+		ENDIF
+	WEND
+
+	ARRAYSHIFT KOJO_27_0_MESSAGE_LOG, 1, ""
+	KOJO_27_0_MESSAGE_LOG:0 = %RESOLUTION_TEXT%
+
+	; 信息表示処理
+	CURRENTREDRAW
+	TEMP_REDRAW = RESULT
+	REDRAW 0
+	CALL KOJO_27_0_PRINT_ESCAPE(RESOLUTION_TEXT)
+	REDRAW TEMP_REDRAW
+
+	RESETCOLOR
+
+	; 信息表示関連変数初期化
+	; KOJO_27_0_PRINT_MESSAGEが複数回呼び出された場合、同じ信息を二重表示してしまうので
+	; それを避ける為、表示済の信息は消去する
+	CALL KOJO_27_0_CLEAR_MESSAGE
+RETURN 1
+
+; □ 終了処理
+@KOJO_27_0_CLEANUP(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 口上が呼び出さされた最終日時を保存する
+	CFLAG:830	= DAY
+	CFLAG:831	= TIME:0
+
+	; 队友1, 2のNoを保持する
+	PARTY_NO:1	= FLAG:10
+	PARTY_NO:2	= FLAG:11
+
+	; BASE値保持
+	FOR LCOUNT, 0, VARSIZE("PREV_BASE")
+		PREV_BASE:LCOUNT = BASE:LCOUNT
+	NEXT
+
+	; FLAG値保存
+	FOR LCOUNT, 0, VARSIZE("PREV_FLAG")
+		PREV_FLAG:LCOUNT = FLAG:LCOUNT
+	NEXT
+
+	; CFLAG値保存
+	FOR LCOUNT, 0, VARSIZE("PREV_CFLAG")
+		PREV_CFLAG:LCOUNT = CFLAG:LCOUNT
+	NEXT
+
+	; TALENT値保存
+	FOR LCOUNT, 0, VARSIZE("PREV_TALENT")
+		PREV_TALENT:LCOUNT = TALENT:LCOUNT
+	NEXT
+RETURN 1
+

@@ -1,0 +1,1692 @@
+﻿;*********************************************************
+;　東方触手宮　露娜萨口上　　　★スーパー静叶口上の改変  プリントDLだと白かな。
+;		2020 11/1
+;*********************************************************
+
+;	CFLAG
+;	800	スーパーモード　１オン　２オフ
+;	801	トラウマ値	エンディング分岐につかおうかなー
+;	802	相棒関連　０そもそも迷宮内にいない　１迷宮内にいる　２目撃情報あり　３であった　４遗物発見済み　５穰子生還せず(エンディングで使用)　６穰子がいないといわれた
+;	803 相棒の角色ID
+;	804 雑多な判定
+
+;口上選択時のタイトル
+@KOJO_TITLE_18_0
+RESULTS = 東方触手宮　スーパー露娜萨口上
+
+
+;口上選択時の詳細説明
+;フリーフォーマットです。ご自由にどうぞ
+@KOJO_DETAIL_18_0
+PRINTFORML 配合静叶小姐的秋天模式。
+PRINTFORML 那么，祝触手生活愉快…
+
+;文字色　銀
+@KOJO_DEFAULT_COLOR_18_0
+IF CFLAG:104
+	RETURN RGBCOLOR(236, 124, 79)
+ELSE
+	RETURN RGBCOLOR(150, 200, 200)
+ENDIF
+
+;口上本体
+@KOJO_18_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;OP、EDスキップの為に系统信息とばす
+CALL KOJO_18_0_SYSTEM(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;文字色設定
+SETCOLOR CFLAG:700
+
+	SELECTCASE ARG:0
+		;オープニング
+		CASE 203
+
+
+
+
+		;キャラ選択
+		CASE 159
+
+
+			DRAWLINE
+
+            PRINT 
+			;スーパーモードオン
+			CFLAG:800 = 1
+
+
+
+
+		ENDSELECT
+
+
+
+
+;スーパーモード口上
+IF CFLAG:800 == 1
+
+	;寝てる
+	IF CFLAG:25 && CFLAG:29 != 1
+
+	SELECTCASE ARG:0
+		;HPダメージ
+		CASE 12
+			SELECTCASE RAND:4
+				CASE 0
+                    PRINTFORML 「真是的……梅露兰真是的」
+				CASE 1
+                    PRINTFORML 「真是的……露娜萨真是的」
+				CASE 2
+                    PRINTFORML 「……正式演出前……练习呜」
+				CASEELSE
+                    PRINTFORML 「……还在休演中呜」
+			ENDSELECT
+		;寄生、性攻击
+		CASE 14 ,16
+			SELECTCASE RAND:4
+				CASE 0
+                    PRINTFORML 「呼…zzz」
+				CASE 1
+                    PRINTFORML 「呼……呼……」
+				CASE 2
+                    PRINTFORML 「……呼～……睡睡……呼～……」
+				CASEELSE
+                    PRINTFORML 「好软啊……呼……」
+			ENDSELECT
+	ENDSELECT
+
+;*****************************************************
+
+;通常時
+ELSE
+	SELECTCASE ARG:0
+
+		CASE 1
+
+			IF ARG:1 > 9 && ARG:1 < 35 && CFLAG:28 > 0
+				SELECTCASE RAND:19
+					CASE 0
+                        PRINTFORML （这样没法演奏了……♥）
+					CASE 1
+                        PRINTFORML 「这、这种状态的话……♥」
+					CASE 2
+                        PRINTFORML 「卑、卑鄙的家伙♥」
+					CASE 3
+                        PRINTFORML （不冷静下来不行……♥）
+					CASE 4
+                        PRINTFORML （得找个地方偷偷练习『独奏』……♥）
+					CASE 5
+                        PRINTFORML （身体，发烫了……♥）
+					CASE 6
+                        PRINTFORML （已经湿了……♥）
+					CASE 7
+                        PRINTFORML （作为姐姐要坚强才行……♥）
+					CASE 8
+                        PRINTFORML （怎么办……♥）
+					CASE 9
+                        PRINTFORML （好疼……♥）
+					CASE 10
+                        PRINTFORML （那、那里……♥）
+					CASE 11
+                        PRINTFORML （集中精神……保持平常心……♥）
+					CASE 12
+                        PRINTFORML （阴、阴蒂……♥）
+					CASE 13
+                        PRINTFORML （胸、胸部摩擦到了……♥）
+					CASE 14
+                        PRINTFORML （刚才，湿了一下……♥）
+					CASE 15
+                        PRINTFORML （被弄得敏感了♥）
+					CASE 16
+                        PRINTFORML （这样的话，那种声音会漏出来的……♥）
+					CASE 17
+                        PRINTFORML （这点噪音而已……♥）
+					CASE 18
+                        PRINTFORML （得处理一下才行呜♥）
+				ENDSELECT
+
+				GOTO KOJO_18_END_LOOP
+			ENDIF
+
+
+			SELECTCASE ARG:1
+				;防御
+				CASE 1
+					;发情
+					IF CFLAG:28 > 0
+                        PRINTFORML 「不、不要靠近啊……♥」
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「小休止」
+							CASE 1
+                                PRINTFORML 「不要靠近」
+							CASE 2
+                                PRINTFORML 「这里暂时后退」
+						ENDSELECT
+	;				;全裸
+	;				ELSEIF !BASE:CP
+	;					SELECTCASE RAND:3
+	;						CASE 0
+	;							PRINTFORML
+	;						CASE 1
+	;							PRINTFORML
+	;						CASE 2
+	;							PRINTFORML
+	;					ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「小休止」
+							CASE 1
+                                PRINTFORML 「不要靠近」
+							CASE 2
+                                PRINTFORML 「这里暂时后退」
+						ENDSELECT
+					ENDIF
+				;道具
+				CASE 2
+                    PRINTFORML 「应该发生了什么……」
+				;前進
+				CASE 3
+                    PRINTFORML 「这里作为姐姐」
+				;後退
+				CASE 4
+                    PRINTFORML 「暂时拉开距离吧」
+				;逃走
+				CASE 5
+					;发情
+					IF CFLAG:28 > 0
+                        PRINTFORML 「这种状况怎么可能战斗……♥」
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「要逃了」
+							CASE 1
+                                PRINTFORML 「讨厌顽固的家伙」
+							CASE 2
+                                PRINTFORML 「乖乖待着好吗？」
+
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「要逃了」
+							CASE 1
+                                PRINTFORML 「讨厌顽固的家伙」
+							CASE 2
+                                PRINTFORML 「乖乖待着好吗？」
+						ENDSELECT
+					ENDIF
+
+				;弾幕攻击
+				;弱弾幕
+				CASE 10
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+                        PRINTFORMDL 露娜萨的呼吸紊乱了……
+
+
+						SELECTCASE RAND:6
+							CASE 0
+                                PRINTFORML 「让你回响吧」
+							CASE 1
+                                PRINTFORML 「让你听到吧」
+							CASE 2
+                                PRINTFORML 「这是我的前奏曲」
+							CASE 3
+                                PRINTFORML 「如柔和的水声一般」
+							CASE 4
+                                PRINTFORML 「诱惑的旋律…」
+							CASE 5
+                                PRINTFORML 「要加快速度了哦。这样还跟得上吗？」
+
+
+
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:6
+							CASE 0
+                                PRINTFORML 「让你回响吧」
+							CASE 1
+                                PRINTFORML 「让你听到吧」
+							CASE 2
+                                PRINTFORML 「这是我的前奏曲」
+							CASE 3
+                                PRINTFORML 「如柔和的水声一般」
+							CASE 4
+                                PRINTFORML 「诱惑的旋律…」
+							CASE 5
+                                PRINTFORML 「要加快速度了哦。这样还跟得上吗？」
+
+
+						ENDSELECT
+
+					ENDIF
+				;中弾幕
+				CASE 11
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+                        PRINTFORMDL 露娜萨的呼吸紊乱了……
+
+					ENDIF
+
+					IF RAND:10 > 1000
+						;死に分岐用
+
+					;其他
+					ELSE
+						SELECTCASE RAND:5
+							CASE 0
+                                PRINTFORML 「能否迎来好结局取决于自己」
+							CASE 1
+                                PRINTFORML 「散掉就好了」
+							CASE 2
+                                PRINTFORML 「讨厌的声音由我来消除」
+							CASE 3
+                                PRINTFORML 「永远安静下去吧」
+							CASE 4
+                                PRINTFORML 「只要温柔的旋律持续流淌就好了」
+						ENDSELECT
+					ENDIF
+				;強弾幕
+				CASE 12
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+
+                        PRINTFORMDL 露娜萨的呼吸紊乱了……
+
+					ENDIF
+
+					IF RAND:10 > 100
+						;無駄な空欄確保
+
+					;其他
+					ELSE
+						SELECTCASE RAND:5
+							CASE 0
+                                PRINTFORML 「虽然这样没法传达全部，但现在只能做到这些。明白了的话，不要再靠近了」
+							CASE 1
+                                PRINTFORML 「华丽地上吧」
+							CASE 2
+                                PRINTFORML 「一粒灰尘也不留下！」
+							CASE 3
+                                PRINTFORML 「打扫时间！」
+							CASE 4
+                                PRINTFORML 「这就是音乐的力量！」
+						ENDSELECT
+
+
+					ENDIF
+				;溜め撃ち
+				CASE 13
+					;溜め
+					IF CFLAG:31 == 2
+                        PRINTFORML 「从这里开始逐渐变强……」
+					;発射
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「将一切…冲走！」
+							CASE 1
+                                PRINTFORML 「这就是终曲！」
+
+						ENDSELECT
+
+					ENDIF
+				;ばら撒き弾
+				CASE 14
+                    PRINTFORML 「不会让你逃掉的」
+				;贯通弹
+				CASE 15
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「一起收拾干净！」
+						CASE 1
+                            PRINTFORML 「这个会场只要空席就够了！」
+						CASE 2
+                            PRINTFORML 「突破战列！」
+						CASE 3
+                            PRINTFORML 「贯穿吧！如雷鸣般！」
+						CASE 4
+                            PRINTFORML 「串刺吧！」
+					ENDSELECT
+
+				;消耗武器
+				CASE 20 TO 25
+					SELECTCASE RAND:7
+						CASE 0
+                            PRINTFORML 「这样更快手」
+						CASE 1
+                            PRINTFORML 「我可能不太会用……不，会妥善处理的」
+						CASE 2
+                            PRINTFORML 「不能浪费！」
+						CASE 3
+                            PRINTFORML 「回应期待吧。拜托了！」
+						CASE 4
+                            PRINTFORML 「帮你打扫！」
+						CASE 5
+                            PRINTFORML 「讨厌声音的发源地，无论如何都想停下来」
+						CASE 6
+                            PRINTFORML 「用这个来演奏给你看！战斗的交响曲！」
+
+					ENDSELECT
+
+				;非消耗武器
+				CASE 30 TO 34
+					SELECTCASE RAND:12
+						CASE 0
+                            PRINTFORML 「那个距离…太甜了！」
+						CASE 1
+                            PRINTFORML 「下一步，踏进去！」
+						CASE 2
+                            PRINTFORML 「不巧。演奏用的乐器和殴打用的乐器是分开的」
+						CASE 3
+                            PRINTFORML 「乐器的用法很意外？演奏者需要的是表现力和想象力所以没问题」
+						CASE 4
+                            PRINTFORML 「抱歉。现在拿着的乐器是殴打用的备用品」
+						CASE 5
+                            PRINTFORML 「是我的距离哦！」
+						CASE 6
+                            PRINTFORML 「调皮鬼有点，害羞……但是，呵呵，也不坏呢」
+						CASE 7
+                            PRINTFORML 「虽说是殴打用的……用乐器殴打……还是，会紧张呢」
+						CASE 8
+                            PRINTFORML 「莉莉卡恶作剧做的殴打用乐器系列竟然能派上用场呢」
+						CASE 9
+                            PRINTFORML 「以为骚灵的工作只是让声音响起来就是运气到头了」
+						CASE 10
+                            PRINTFORML 「这种演奏风格。嗯呵呵，感觉能比以前更积极呢」
+						CASE 11
+                            PRINTFORML 「哈啊！」
+					ENDSELECT
+
+				;拘束離脱
+				CASE 42
+					IF ARG:3 == 0
+						;丸呑
+						IF CFLAG:21
+							;MP1/4以下またはHP0
+							IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+							SELECTCASE RAND:5
+								CASE 0
+                                    PRINTFORML 「糟了…也许呢」
+								CASE 1
+                                    PRINTFORML 「呜嗯……啊，不要啊……」
+								CASE 2
+                                    PRINTFORML 「救…救命……」
+								CASE 3
+                                    PRINTFORML 「哈啊！…哈啊…」
+								CASE 4
+                                    PRINTFORML 「对不起，已经…放我出去…」
+							ENDSELECT
+							;其他
+							ELSE
+							SELECTCASE RAND:5
+								CASE 0
+                                    PRINTFORML 「讨厌吵闹的……」
+								CASE 1
+                                    PRINTFORML 「只能听到讨厌的心跳声……」
+								CASE 2
+                                    PRINTFORML 「有违和感吧？听到这个旋律的话」
+								CASE 3
+                                    PRINTFORML 「不喜欢在这个场所回响的旋律」
+								CASE 4
+                                    PRINTFORML 「不想听这种声音。由我来阻止」
+							ENDSELECT
+							ENDIF
+						;拘束
+						ELSE
+							;MP1/4以下またはHP0
+							IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+
+
+                                PRINTFORML 「哈啊……哈啊……」
+
+							ENDIF
+
+							IF RAND:10 > 100
+
+								;死に分岐
+
+							;其他
+							ELSE
+							SELECTCASE RAND:8
+								CASE 0
+                                    PRINTFORML 「虽然没练习过这种状况！」
+								CASE 1
+                                    PRINTFORML 「会挽回的，一定」
+								CASE 2
+                                    PRINTFORML 「直到成功为止……只是重复而已」
+								CASE 3
+                                    PRINTFORML 「舞台布置和乐器搬运，腿脚也锻炼过了。没问题」
+								CASE 4
+                                    PRINTFORML 「道路总是要靠自己的力量开辟的」
+								CASE 5
+                                    PRINTFORML 「那样的话，这种音色怎么样？」
+								CASE 6
+                                    PRINTFORML 「将身体委托给身体能力强化的音色……」
+								CASE 7
+                                    PRINTFORML 「勇气的旋律啊，给我力量……」
+
+							ENDSELECT
+							ENDIF
+						ENDIF
+					ENDIF
+				;蓄力
+				CASE 43
+					;发情
+					IF CFLAG:28 > 0
+                        PRINTFORML 「只能试试看了……♥」
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:5
+							CASE 0
+                                PRINTFORML 「连接到下一次……」
+							CASE 1
+                                PRINTFORML 「练习不会白费……！」
+							CASE 2
+                                PRINTFORML 「不会切断流程……」
+							CASE 3
+                                PRINTFORML 「那么，演奏什么曲子呢」
+							CASE 4
+                                PRINTFORML 「重叠旋律吧……」
+
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:5
+							CASE 0
+                                PRINTFORML 「连接到下一次……」
+							CASE 1
+                                PRINTFORML 「练习不会白费……！」
+							CASE 2
+                                PRINTFORML 「不会切断流程……」
+							CASE 3
+                                PRINTFORML 「那么，演奏什么曲子呢」
+							CASE 4
+                                PRINTFORML 「重叠旋律吧……」
+
+
+						ENDSELECT
+					ENDIF
+
+				;放弃●毎ターンでるらしいが。
+				CASE 44
+
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「梅露兰、莉莉卡……对不起…」
+						CASE 1
+                            PRINTFORML 「梅露兰、莉莉卡……对不起…」
+						CASEELSE
+                            PRINTFORML 「梅露兰、莉莉卡……对不起…」
+					ENDSELECT
+				;動けない●ひるみ関係なく出る。拘束されたターン。
+				CASE 45
+
+				;Ａを守る
+				CASE 50
+                    PRINTFORML 「绝对不要……！」
+				;Ｂを守るなんてとんでもない！
+				CASE 51
+                    PRINTFORML 「虽然觉得没有魅力，但绝对不要……！」
+				;Ｃを守る
+				CASE 52
+                    PRINTFORML 「绝对不要……！」
+
+				;Ｖを守る
+				CASE 53
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「绝对不要……！」
+						CASE 1
+                            PRINTFORML 「绝对不行哦……！」
+						CASE 2
+                            PRINTFORML 「不行！对梅露兰和莉莉卡也不能做这种事……！」
+					ENDSELECT
+			ENDSELECT
+
+
+
+
+		;HPダメージ
+		CASE 12
+
+			;HPがないまたは丧失
+			IF BASE:HP == 0 || CFLAG:29
+				SELECTCASE RAND:7
+					CASE 0
+                        PRINTFORML 「咳…」
+					CASE 1
+                        PRINTFORML 「呜诶……」
+					CASE 2
+                        PRINTFORML 「呀啊……」
+					CASE 3
+                        PRINTFORML 「呕……」
+					CASE 4
+                        PRINTFORML 「咳哈……」
+					CASE 5
+                        PRINTFORML 「不要啊……」
+					CASEELSE
+                        PRINTFORML 「……呜呜」
+				ENDSELECT
+			;少し痛い
+			ELSEIF ARG:2 >= 400
+
+
+
+				;通常攻击の属性による追加口上
+				SELECTCASE TFLAG:89
+				; 鞭
+				CASE 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「好痛…」
+						CASE 1
+                            PRINTFORML 「呀啊啊啊！」
+						CASEELSE
+                            PRINTFORML 「咳咳……」
+					ENDSELECT
+				;吸收
+				CASE 1
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「力气…」
+						CASE 1
+                            PRINTFORML 「在做什么啊……」
+						CASEELSE
+                            PRINTFORML 「啊啊啊啊……」
+					ENDSELECT
+				;毒
+				CASE 2
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「咳咳……」
+						CASE 1
+                            PRINTFORML 「瘴气！？」
+						CASEELSE
+                            PRINTFORML 「好、好痛苦……」
+					ENDSELECT
+				;関節技
+				CASE 3
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「好痛…」
+						CASE 1
+                            PRINTFORML 「呀啊啊啊！」
+						CASEELSE
+                            PRINTFORML 「不、不要……」
+					ENDSELECT
+				;首絞め
+				CASE 4
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「咳咳……」
+						CASE 1
+                            PRINTFORML 「咳哈……」
+						CASEELSE
+                            PRINTFORML 「好、好痛苦……」
+					ENDSELECT
+				;電撃
+				CASE 5
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「啊啊啊啊啊啊！」
+						CASE 1
+                            PRINTFORML 「呀啊啊啊！」
+						CASEELSE
+                            PRINTFORML 「不、不要啊啊！」
+					ENDSELECT
+				;打撃
+				CASE 6
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「好痛…」
+						CASE 1
+                            PRINTFORML 「呀啊啊啊！」
+						CASEELSE
+                            PRINTFORML 「咳咳……」
+					ENDSELECT
+				;斬撃
+				CASE 7
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「好痛…」
+						CASE 1
+                            PRINTFORML 「呀啊啊啊！」
+						CASEELSE
+                            PRINTFORML 「不、不要！」
+					ENDSELECT
+				;疲労
+				CASE 8
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「力气…」
+						CASE 1
+                            PRINTFORML 「呜、做了什么……」
+						CASEELSE
+                            PRINTFORML 「啊啊啊啊……」
+					ENDSELECT
+
+				ENDSELECT
+
+
+
+
+			;あんまり痛くない
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「有点，痛……」
+					CASE 1
+                        PRINTFORML 「不痛，的…！」
+					CASEELSE
+                        PRINTFORML 「……有点生气了」
+				ENDSELECT
+			ENDIF
+		;衣服攻击
+		CASE 13
+			;丧失　触手服
+			IF CFLAG:29 || CFLAG:40
+
+			ELSEIF BASE:3 > 0
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「糟，处理…不掉！？」
+					CASE 1
+                        PRINTFORML 「……坏心眼」
+					CASE 2
+                        PRINTFORML 「不要粗暴！」
+					CASE 3
+                        PRINTFORML 「冷、冷、冷、冷、冷静下来……！」
+					CASEELSE
+                        PRINTFORML 「……是是，那种事就算了」
+				ENDSELECT
+
+
+			ENDIF
+
+
+		;EPダメージ
+		CASE 14
+
+			IF CFLAG:29
+				;絶頂時
+				IF BASE:EP < ARG:3
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「啊—♥ 啊—♥♥ 啊—♥♥♥」
+						CASE 1
+                            PRINTFORML 「要去了♥ 要去了♥♥ 要去了♥♥♥」
+						CASEELSE
+                            PRINTFORMDL 露娜萨发出不成言语的声音全身痉挛着……
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「好厉害…」
+						CASE 1
+                            PRINTFORML 「啊嘻…」
+						CASE 2
+                            PRINTFORML 「不要啊…」
+						CASE 3
+                            PRINTFORML 「那个不行啊…」
+						CASEELSE
+                            PRINTFORML 「好舒服……」
+					ENDSELECT
+				ENDIF
+			ELSE
+				;絶頂時
+				IF BASE:EP < ARG:3
+					SELECTCASE RAND:14
+						CASE 0
+                            PRINTFORML 「来了♥ 什么来了♥♥ 啊—♥♥♥」
+						CASE 1
+                            PRINTFORML 「不行♥ 这个不行♥♥ 不行的啊♥♥♥」
+						CASE 2
+                            PRINTFORML 「要去了♥ 要去了♥♥ 要去了♥♥♥」
+						CASE 3
+                            PRINTFORML 「啊♥ 被侵犯了♥♥ 不要啊♥♥♥」
+						CASE 4
+                            PRINTFORML 「感觉到了♥ 有感觉了♥♥ 啊—♥♥♥」
+						CASE 5
+                            PRINTFORML 「要来了♥ 好舒服的要来了♥♥ 啊嘻♥♥♥」
+						CASE 6
+                            PRINTFORML 「这个♥ 这个不行♥♥ 不行啊♥♥♥」
+						CASE 7
+                            PRINTFORML 「这种♥ 这种的♥♥ 不行♥♥♥」
+						CASE 8
+                            PRINTFORML 「这种♥ 被这样♥♥ 不行♥♥♥」
+						CASE 9
+                            PRINTFORML 「狡猾♥ 这个狡猾♥♥ 啊—♥♥♥」
+						CASE 10
+                            PRINTFORML 「等♥ 等等♥♥ 这个不行的啊♥♥♥」
+						CASE 11
+                            PRINTFORML 「不行♥ 这个不行♥♥ 已经不行了所以♥♥♥」
+						CASE 12
+                            PRINTFORML 「不要♥ 不要啊♥♥ 要去了呜♥♥♥」
+
+						CASEELSE
+                            PRINTFORMDL 露娜萨表情松弛发出撒娇般的声音
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:6
+						CASE 0
+                            PRINTFORML （心灵…跳得好厉害……！）
+						CASE 1
+                            PRINTFORML 「嗯嗯嗯……！」
+						CASE 2
+                            PRINTFORML （不、忍不住的话……！）
+						CASE 3
+                            PRINTFORML 「呜呜呜……嗯！」
+						CASE 4
+                            PRINTFORML （啊、不能喘息……！）
+						CASEELSE
+                            PRINTFORML 「啊、危险……平常心，平常心…」
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:8
+						CASE 0
+                            PRINTFORML 「想…丢掉性命呢」
+						CASE 1
+                            PRINTFORML 「真是的……做法好下流啊」
+						CASE 2
+                            PRINTFORML 「触碰演奏者的身体是禁止的」
+						CASE 3
+                            PRINTFORML 「……对你已经什么都不忍耐了。全力将所有旋律敲进去。现在，就这么决定了」
+						CASE 4
+                            PRINTFORML 「是啊。看来需要说教呢」
+						CASE 5
+                            PRINTFORML 「呜…我讨厌这种的。明白了吗？」
+						CASE 6
+                            PRINTFORML 「……没说过可以碰的」
+
+						CASEELSE
+                            PRINTFORML 「啊……会好好回礼的，不要动等着哦」
+					ENDSELECT
+				ENDIF
+			ENDIF
+
+		;拘束攻击 5は発動時。１５が命中時
+		CASE 15
+			IF CFLAG:29
+
+			ELSE
+			SELECTCASE ARG:3
+				;拘束
+				CASE 0
+					SELECTCASE RAND:13
+						CASE 0
+                            PRINTFORML 「呀…放开我！」
+						CASE 1
+                            PRINTFORML 「糟了！」
+						CASE 2
+                            PRINTFORML 「好快！？」
+						CASE 3
+                            PRINTFORML 「呀啊！竟敢这样！」
+						CASE 4
+                            PRINTFORML 「呀啊！竟敢！」
+						CASE 5
+                            PRINTFORML 「啊啊！？但是，还不能结束！」
+						CASE 6
+                            PRINTFORML 「啊啊！？没看穿！」
+						CASE 7
+                            PRINTFORML 「诶诶！麻烦死了！」
+						CASE 8
+                            PRINTFORML 「骗人！？被抓住了！？」
+						CASE 9
+                            PRINTFORML 「反应慢了！？」
+						CASE 10
+                            PRINTFORML 「被引诱了！？」
+						CASE 11
+                            PRINTFORML 「怎么会！？」
+						CASE 12
+                            PRINTFORML 「这样动不了！？」
+
+					ENDSELECT
+				;丸呑
+				CASE 1
+					SELECTCASE RAND:13
+						CASE 0
+                            PRINTFORML 「要被吞了！？」
+						CASE 1
+                            PRINTFORML 「糟了！」
+						CASE 2
+                            PRINTFORML 「好快！？」
+						CASE 3
+                            PRINTFORML 「呀啊！竟敢这样！」
+						CASE 4
+                            PRINTFORML 「呀啊！竟敢！」
+						CASE 5
+                            PRINTFORML 「啊啊！？但是，还不能结束！」
+						CASE 6
+                            PRINTFORML 「啊啊！？没看穿！」
+						CASE 7
+                            PRINTFORML 「诶诶！麻烦死了！」
+						CASE 8
+                            PRINTFORML 「骗人！？被抓住了！？」
+						CASE 9
+                            PRINTFORML 「反应慢了！？」
+						CASE 10
+                            PRINTFORML 「被引诱了！？」
+						CASE 11
+                            PRINTFORML 「怎么会！？」
+						CASE 12
+                            PRINTFORML 「这样动不了！？」
+
+					ENDSELECT
+			ENDSELECT
+			ENDIF
+
+
+		;寄生攻击命中  6:発動時
+		;だけどV防御中に矛盾でちゃったから一旦封印。そのうちいじろう
+		CASE 16
+			;丧失
+			IF CFLAG:29
+
+			;中古
+			ELSEIF TALENT:0 == 0
+
+					SELECTCASE RAND:15
+					CASE 0
+                        PRINTFORML 「被、被射了……！？」
+					CASE 1
+                        PRINTFORML 「刚、刚才的……」
+					CASE 2
+                        PRINTFORML 「来、来不及……」
+					CASE 3
+                        PRINTFORML 「迟早会变成这样的……」
+					CASE 4
+                        PRINTFORML 「呜，适可而止吧……」
+					CASE 5
+                        PRINTFORML 「被、被这种家伙……」
+					CASE 6
+                        PRINTFORML 「虽然想避免最坏的结局……」
+					CASE 7
+                        PRINTFORML 「没、没什么大不了的……」
+					CASE 8
+                        PRINTFORML 「被射到里面了吗……」
+					CASE 9
+                        PRINTFORML 「最差的感觉呢……」
+					CASE 10
+                        PRINTFORML 「我不会原谅你的……」
+					CASE 11
+                        PRINTFORML 「没、没用的。做那种事我也不会屈服……」
+					CASE 12
+                        PRINTFORML 「被、被弄脏了……」
+					CASE 13
+                        PRINTFORML 「绝对不会原谅的……」
+
+					CASEELSE
+                        PRINTFORML 「为所欲为……」
+					ENDSELECT
+			ENDIF
+		;攻击回避
+		CASE 22 TO 25, 27
+			;发情
+			IF CFLAG:28 > 0
+                PRINTFORML （再被碰的话紧张的弦会断掉……♥）
+			;MP1/4以下またはHP0
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「快…再快点！」
+					CASE 1
+                        PRINTFORML 「乐器的保养好像很充分」
+					CASEELSE
+                        PRINTFORML 「按模式来」
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「快…再快点！」
+					CASE 1
+                        PRINTFORML 「乐器的保养好像很充分」
+					CASEELSE
+                        PRINTFORML 「按模式来」
+				ENDSELECT
+			ENDIF
+		;寄生攻击回避
+		;つまり防御したとき？
+		CASE 26
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 「……得救了吗？」
+				CASE 1
+                    PRINTFORML 「虽然千钧一发……」
+
+			ENDSELECT
+		;敵を撃破
+		CASE 31
+			SELECTCASE RAND:6
+				CASE 0
+                    PRINTFORML 「有手感」
+				CASE 1
+                    PRINTFORML 「努力不会说谎」
+				CASE 2
+                    PRINTFORML 「好，下一个……」
+				CASE 3
+                    PRINTFORML 「嗯。干得好」
+				CASE 4
+                    PRINTFORML 「终于安静下来的样子呢」
+				CASE 5
+                    PRINTFORML 「没有安可」
+			ENDSELECT
+		;战意丧失
+		CASE 33
+			;发情
+			IF CFLAG:28 > 0
+                PRINTFORML 「不要对妹妹们出手啊……」
+			;其他
+			ELSE
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORML 「啊啊……虚幻呢，真的……。」
+					CASE 1
+                        PRINTFORML 「梅露兰……莉莉卡……」
+					CASE 2
+                        PRINTFORML 「力气，在流失…对不起，呢…」
+					CASEELSE
+                        PRINTFORML 「啊啊……我的演奏不行吗……？」
+				ENDSELECT
+			ENDIF
+		;服の破れ強度
+		CASE 35
+			IF CFLAG:29
+
+			ELSE
+			SELECTCASE ARG:1
+			;全裸
+			CASE 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「……没办法呢…真是的」
+					CASE 1
+                        PRINTFORML 「真是的…太会惹我生气了」
+					CASEELSE
+                        PRINTFORML 「……既然变成这样，不赶紧收拾掉不行！」
+				ENDSELECT
+			;半裸
+			CASE 1
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「果然…会害羞呢。这种打扮」
+					CASE 1
+                        PRINTFORML 「虽然习惯了被注视，但变成这种打扮的话……」
+					CASEELSE
+                        PRINTFORML 「平时都是梅露兰比较显眼的……」
+				ENDSELECT
+			;破れ始め
+			CASE 2
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「统一感的服装……」
+					CASE 1
+                        PRINTFORML 「反正要变轻的话，希望这份心情也能变轻……」
+					CASEELSE
+                        PRINTFORML 「……看太多可不行」
+				ENDSELECT
+			ENDSELECT
+			ENDIF
+		;寄生された
+		CASE 40
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「！？旋律乱了？……不会吧，难道……」
+				CASE 1
+                    PRINTFORML 「！？讨厌的心跳预感……这是…呕」
+				CASEELSE
+                    PRINTFORML 「！？刚才被寄生了？……珍藏的摇篮曲竟成了祸根」
+			ENDSELECT
+
+		;战斗開始
+		CASE 54
+			IF CFLAG:20 || CFLAG:29
+				;
+			;发情
+			ELSEIF CFLAG:28 > 0
+                PRINTFORML 「诶♥ 等等♥ 还没调音呢♥」
+			;MP1/4以下またはHP0
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+
+			;其他
+			ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「战斗…提不起劲呢。」
+				CASE 1
+                    PRINTFORML 「我的演奏，能派上用场就好了……」
+				CASEELSE
+                    PRINTFORML 「能听到的，只要幻想乡的旋律就够了……」
+			ENDSELECT
+			ENDIF
+
+
+
+		;逃走成功
+		CASE 55
+			IF CFLAG:20 || CFLAG:29
+				;
+			;发情
+			ELSEIF CFLAG:28 > 0
+                PRINTFORML 「啊、腿脚……真是的♥」
+			;MP1/4以下またはHP0
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「我的力量，只有这种程度……。」
+					CASE 1
+                        PRINTFORML 「虽然不想说丧气话…！」
+					CASEELSE
+                        PRINTFORML 「那些家伙好像也叫了增援……接下来该怎么办……」
+				ENDSELECT
+			;其他
+			ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「我的力量，只有这种程度……。」
+				CASE 1
+                    PRINTFORML 「虽然不想说丧气话…！」
+				CASEELSE
+                    PRINTFORML 「那些家伙好像也叫了增援……接下来该怎么办……」
+			ENDSELECT
+			ENDIF
+
+
+		;战斗勝利
+		CASE 57
+			;丧失中は静かにしようねえ
+			IF CFLAG:29
+			;
+			ELSE
+			SELECTCASE RAND:9
+				CASE 0
+                    PRINTFORML 「呼。虽然强敌还很多问题也堆积如山……」
+				CASE 1
+                    PRINTFORML 「我能说的只有一个。无论发生什么，幻想乡都不会输」
+				CASE 2
+                    PRINTFORML 「太好了……好好地，赢了……！」
+				CASE 3
+                    PRINTFORML 「虽然想赢得更漂亮一点……。」
+				CASE 4
+                    PRINTFORML 「能弹出之前弹不好的乐句是令人高兴的事」
+				CASE 5
+                    PRINTFORML 「讨厌的声音，终于结束了的样子」
+				CASE 6
+                    PRINTFORML 「本来应该是安魂曲的时间呢」
+				CASE 7
+                    PRINTFORML 「弦的更换，什么时候做好呢」
+				CASEELSE
+                    PRINTFORML 「果然，能赢是令人高兴的事呢。」
+			ENDSELECT
+			ENDIF
+
+
+		;初回遭遇
+		CASE 61
+
+
+
+		;!!! v0.05.3で逃走口上の仕様が変わったため、勝手に改変
+		CASE 62
+            PRINTFORML 「……对不起！」
+		CASE 63
+			IF TARGET == 1
+				IF CFLAG:21
+                    PRINTFORML 「太好了……还在想如果因为我而全灭怎么办」
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「我只是相信你并等待。没问题，意外地很有趣呢」
+						CASE 1
+                            PRINTFORML 「我只是相信你并等待。没问题，意外地很有趣呢」
+						CASEELSE
+
+					ENDSELECT
+
+				ENDIF
+			ELSE
+				IF CFLAG:21
+
+                    PRINTFORML 「太好了……还在想如果因为我而全灭怎么办」
+
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+
+                            PRINTFORML 「我只是相信你并等待。没问题，意外地很有趣呢」
+						CASE 1
+                            PRINTFORML 「我只是相信你并等待。没问题，意外地很有趣呢」
+						CASEELSE
+
+					ENDSELECT
+
+
+				ENDIF
+			ENDIF
+
+		;誰かに会う
+		CASE 101
+			IF ARG:2
+                PRINTFORMDL …？
+                PRINTFORMDL 似乎听到了谁微弱的呼吸声。
+			ELSEIF CFLAG:29 != 1
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORML 「没事吧？有没有受伤？」
+					CASE 1
+                        PRINTFORML 「我也破烂不堪了，所以你的视线果然也会在意呢……」
+					CASE 2
+                        PRINTFORML 「悲伤的音色在回响呢」
+					CASEELSE
+                        PRINTFORML 「久等了。来救你了哦」
+				ENDSELECT
+			ENDIF
+
+		;別れる
+		CASE 102
+			;丧失キャラ
+			IF CFLAG:29
+
+			ELSEIF ARG:2
+                PRINTFORML 「会赢回来的，在这里等着」
+			ELSE
+                PRINTFORML 「会赢回来的，在这里等着」
+			ENDIF
+		;雑談
+		CASE 103
+			IF CFLAG:29
+
+			ELSE
+				SELECTCASE NO:(ARG:1)
+
+
+
+					CASEELSE
+						SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「课题已经看到了。大家一起加油吧」
+						CASE 1
+                            PRINTFORML 「正在为缝纫测量体型……没问题？紧了的话要说哦。」
+						CASE 2
+                            PRINTFORML 「让我多听听你美丽的音色」
+						CASE 3
+                            PRINTFORML 「我喜欢你心中流淌的旋律」
+						CASE 4
+                            PRINTFORML 「即使在这种地方也仔细侧耳倾听的话，能听到自然演奏的音色呢…」
+
+
+
+						ENDSELECT
+				ENDSELECT
+			ENDIF
+		;队伍勧誘成功
+		CASE 107
+			IF CFLAG:29
+                PRINTFORMDL 无法放着用空洞眼眸呢喃妹妹们名字的露娜萨不管
+
+
+
+			ELSE
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「要猛冲了哦。跟上来」
+					CASE 1
+                        PRINTFORML 「我这个中身应该没变，但感觉比以前更向前看了」
+					CASE 2
+                        PRINTFORML （侍奉什么的…被拜托了的话，怎么办…？）
+					CASE 3
+                        PRINTFORML 「这个瞬间，我不会忘记。无论发生什么，绝对」
+
+					CASEELSE
+                        PRINTFORML 「和我在一起，不会无聊吧……？我也不太会说话……」
+				ENDSELECT
+			ENDIF
+
+
+		;パーティ加入
+		CASE 109
+			IF CFLAG:29
+                PRINTFORMDL %CALLNAME:1%握住了露娜萨美丽的手
+			ELSE
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「要猛冲了哦。跟上来」
+					CASE 1
+                        PRINTFORML 「我这个中身应该没变，但感觉比以前更向前看了」
+					CASE 2
+                        PRINTFORML （侍奉什么的…被拜托了的话，怎么办…？）
+					CASE 3
+                        PRINTFORML 「这个瞬间，我不会忘记。无论发生什么，绝对」
+
+					CASEELSE
+                        PRINTFORML 「和我在一起，不会无聊吧……？我也不太会说话……」
+				ENDSELECT
+			ENDIF
+		CASE 110
+			;队伍成员ーと別れる
+			IF CFLAG:29
+
+			ELSEIF ARG:2
+				IF TARGET == 1
+					;主人公として表示する場合、ARG:1のキャラを見送る
+                    PRINTFORML 「虽然危险，但似乎只能暂时分开了……」
+				ELSE
+					;それ以外の場合、自分が抜ける
+					;丧失中
+					IF CFLAG:29
+                        PRINTFORMDL 无法一边守护完全燃尽力竭的露娜萨一边探索
+                        PRINTFORMDL 如此判断的%CALLNAME:1%做出了苦涩的决定将露娜萨留下……
+					ELSE
+                        PRINTFORML 「虽然危险，但似乎只能暂时分开了……」
+					ENDIF
+				ENDIF
+			ENDIF
+
+		CASE 125
+			;寄生が進行
+			IF CFLAG:29
+                PRINTFORML 「呜…啊啊……」
+			ELSE
+
+			ENDIF
+
+		CASE 126
+			;妊娠が進行
+			IF CFLAG:29
+                PRINTFORML 「呜…啊啊……」
+
+			ELSE
+
+			ENDIF
+
+		CASE 127
+			;寄生出产
+			SELECTCASE ARG:1
+				CASE 0
+					;
+				CASE 1
+					;
+				CASE 2
+					;
+				ENDSELECT
+
+
+		CASE 130
+			;浄化
+			IF CFLAG:29
+
+			ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「这里也要打扫干净才行呢」
+						CASE 1
+                            PRINTFORML 「一起收拾掉！」
+						CASEELSE
+                            PRINTFORML 「会做到的。我不讨厌打扫」
+					ENDSELECT
+			ENDIF
+
+		CASE 132
+			;房间を移動（突撃）
+			IF CFLAG:29
+
+			ELSEIF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「得、得赶紧离开这个地方……」
+						CASE 1
+                            PRINTFORML 「向前……向前进……」
+						CASEELSE
+                            PRINTFORML 「不能停…不能停下来……」
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「身体暖和着呢。没问题哦」
+						CASE 1
+                            PRINTFORML 「演奏状态变好了。感觉不错」
+						CASEELSE
+                            PRINTFORML 「目标是那里。稍微加快点吧」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 133
+			;房间を移動（慎重）
+			IF CFLAG:29
+
+			ELSEIF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「不要漏看任何东西……」
+						CASE 1
+                            PRINTFORML (不要漏出声音…)
+						CASEELSE
+                            PRINTFORML (莉莉卡好像做过声音探查的事……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「不要漏看任何东西……」
+						CASE 1
+                            PRINTFORML (不要漏出声音…)
+						CASEELSE
+                            PRINTFORML (莉莉卡好像做过声音探查的事……)
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 134
+			;房间を移動（埋伏）
+			IF CFLAG:29
+
+			ELSEIF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「趁现在调音……」
+						CASE 1
+                            PRINTFORML 「现在这样就够了……」
+						CASEELSE
+                            PRINTFORML 「说不定，现在站着的地方也很危险呢」
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「现在这样就够了……」
+						CASE 1
+                            PRINTFORML 「趁现在调音……」
+						CASEELSE
+                            PRINTFORML 「说不定，现在站着的地方也很危险呢」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 135
+			;房间を移動（探索）
+			IF CFLAG:29
+
+			ELSEIF TARGET == 1
+			;MP1/4以下またはHP0
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「不要漏看任何东西……」
+						CASE 1
+                            PRINTFORML 「被放置在这里的道具似乎成不了付丧神呢……」
+						CASEELSE
+                            PRINTFORML 「对物品不执着…虽然这么想过，但没法这么说呢」
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「不要漏看任何东西……」
+						CASE 1
+                            PRINTFORML 「对物品不执着…虽然这么想过，但没法这么说呢」
+						CASEELSE
+                            PRINTFORML 「被放置在这里的道具似乎成不了付丧神呢……」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;处女丧失
+		CASE 136
+			SELECTCASE ARG:1
+				CASE 0
+					SELECTCASE ARG:3
+						CASE 1
+                            PRINTFORML 「不、不要啊！」
+						CASE 2
+                            PRINTFORML 「求你了，只有那个请原谅我！」
+						CASEELSE
+                            PRINTFORML 「好痛，这种事不要啊啊啊！」
+					ENDSELECT
+			ENDSELECT
+
+			;おふろ
+			CASE 149
+			;死に温泉
+			IF CFLAG:29
+			;
+			ELSE
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「呼……我喜欢这段时间。没有人讨厌温泉呢」
+					CASE 1
+                        PRINTFORML 「哈啊啊…嗯，感觉不错。力气好像恢复了一些」
+					CASE 2
+                        PRINTFORML 「和莉莉卡一起洗澡～的话～♪」
+                        PRINTFORMDL 露娜萨幸福地唱着温泉的回忆
+					CASE 3
+                        PRINTFORML 「和梅露兰一起洗澡～的话～♪」
+                        PRINTFORMDL 露娜萨幸福地唱着温泉的回忆
+					CASEELSE
+                        PRINTFORMDL 露娜萨幸福地泡在浴池里
+				ENDSELECT
+			ENDIF
+		;完全捕食
+		CASE 152
+			IF FLAG:AUTOMODE
+                PRINTFORML 「梅露兰……莉莉卡……对不起」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「梅露兰……莉莉卡……对不起」
+			ENDIF
+		;復活！
+		CASE 158
+			SELECTCASE ARG:1
+				;助けてもらった
+				CASE 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「呜、呜呜……谢、谢谢」
+						CASE 1
+                            PRINTFORMDL 露娜萨用浑浊的眼眸摇摇晃晃地站了起来…
+						CASEELSE
+                            PRINTFORML 「……谢、谢谢」
+					ENDSELECT
+				;捨てられた
+				CASE 1
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「被夺走的东西……要用自己的手……夺回来……」
+						CASE 1
+                            PRINTFORMDL 露娜萨迈着摇晃的脚步拼命逃了出去……
+						CASEELSE
+                            PRINTFORML 「普莉兹姆利巴的光辉……必须由我来守护……」
+					ENDSELECT
+			ENDSELECT
+
+		;好感度でPT離脱
+		CASE 161
+            PRINTFORML 「……对不起。我感觉到必须做个了断的敌人的气息」
+
+
+		;好感度でPT離脱される
+		CASE 162
+		IF CFLAG:29
+
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「和我在一起声音会漏出来呢……」
+				CASE 1
+                    PRINTFORML 「再见不是离别的话语」
+
+				CASEELSE
+                    PRINTFORML 「滴溜溜转～♪非常遗憾地……」
+			ENDSELECT
+		ENDIF
+
+	;遗物
+	CASE 202
+
+        PRINTFORML 「怎么会。明明想让你相信…一定会没事的」
+
+
+	;MAP表示時に一言
+	CASE 160
+		;開始時
+		IF DAY == 1 && TIME:0 == 0
+            PRINTFORML 「……？我，失去意识了吗？那么，这里是，哪里……」
+		;睡眠中は静かにしようね
+		ELSEIF CFLAG:25
+		;
+		;丧失時
+		ELSEIF CFLAG:29
+
+		;汎用信息、元気があればあれこれ喋るよ！→通常汎用に統一
+
+		;MPが1/4以下またはHP0
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「希望，什么的……哪里都没有呢」
+				CASE 1
+                    PRINTFORML 「担心的事只增不减……恶性循环」
+				CASE 2
+                    PRINTFORML 「……马上就会消沉的我这性格，不改不行呢」
+			ENDSELECT
+		;朦胧
+		ELSEIF FLAG:7 >= 11
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「找个地方睡觉……」
+				CASE 1
+                    PRINTFORML 「找个地方睡觉……」
+				CASE 2
+                    PRINTFORML 「找个地方睡觉……」
+			ENDSELECT
+		;要睡觉
+		ELSEIF FLAG:7 >= 7
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「能睡觉的地方……」
+				CASE 1
+                    PRINTFORML （想休息……）
+				CASE 2
+                    PRINTFORML 「摇篮曲……」
+			ENDSELECT
+
+		ELSEIF CFLAG:22
+		;寄生時
+			IF CFLAG:23 == 12
+                PRINTFORML 「我的力量，营养价值好像很低呢…」
+			ELSEIF CFLAG:23 == 8
+                PRINTFORML 「……长得好快」
+			ELSEIF CFLAG:23 == 4
+                PRINTFORML 「顺利地成长着……」
+			ELSEIF CFLAG:23 == 2
+                PRINTFORML 「马上就要了呢……」
+			ELSEIF CFLAG:23 > 12 && TIME:0 == 2
+                PRINTFORML 「能感觉到力量被吸走……」
+			ENDIF
+		ELSEIF CFLAG:36
+		;妊娠時
+			IF CFLAG:23 == 11
+                PRINTFORML 「比平时更加心情沉重的感觉……」
+			ELSEIF CFLAG:23 == 9
+                PRINTFORML 「好像听到了讨厌的旋律……」
+			ELSEIF CFLAG:23 == 5
+                PRINTFORML 「莫、莫非这个肚子……」
+			ELSEIF CFLAG:23 == 3
+                PRINTFORML 「等等…这种事……」
+			ELSEIF CFLAG:23 == 1
+                PRINTFORML 「呜呜……」
+			ELSEIF CFLAG:23 > 11 && TIME:0 == 2
+                PRINTFORML 「……有点，发呆了。是什么呢…」
+			ENDIF
+		ELSEIF BASE:EP <= 1000 || CFLAG:28 > 0
+		;絶頂間際or发情
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML (啊♥ 啊♥ 只是走路就♥)
+				CASE 1
+                    PRINTFORML (哈啊…♥ 哈啊…♥)
+				CASE 2
+                    PRINTFORML (这样下去战斗和应对陷阱都做不到了……♥ 怎么办♥)
+			ENDSELECT
+
+		;全部ぬけたら　服や污染度のセリフはカット
+		;汎用一言２
+		ELSE
+			SELECTCASE RAND:12
+				CASE 0
+                    PRINTFORML 「没有停下来的理由。我要向前进」
+				CASE 1
+                    PRINTFORML 「至今为止的路很险峻，而且，我想今后也会很险峻」
+				CASE 2
+                    PRINTFORML 「嗯。可以的。我没问题」
+				CASE 3
+                    PRINTFORML 「好，去下一个吧」
+				CASE 4
+                    PRINTFORML 「得再积极一点……」
+				CASE 5
+                    PRINTFORML 「不停下前进…」
+				CASE 6
+                    PRINTFORML 「下次直走吧」
+				CASE 7
+                    PRINTFORML 「为了谁都不用塞住耳朵，我想努力」
+				CASE 8
+                    PRINTFORML 「切风之声。如音色一般呢」
+				CASE 9
+                    PRINTFORML 「差不多该练习新效果的曲子了吧？」
+				CASE 10
+                    PRINTFORML 「练习不会懈怠。日积月累的积累很重要」
+
+				CASEELSE
+                    PRINTFORML 「不会丢下任何人。全员一起回去……」
+			ENDSELECT
+		ENDIF
+
+	CASE 204, 206, 208, 212
+		;CALL KOJO_18_0_ENDING_SUPERSIZUHA
+
+		;女王撃破
+	CASE 210
+		;CALL KOJO_18_0_ENDING_SUPERSIZUHA_2
+
+
+	CASEELSE
+		;汎用
+
+	ENDSELECT
+	ENDIF
+
+;**********************************************************
+;	通常モード
+;**********************************************************
+;通常口上
+ELSE
+
+
+
+ENDIF
+
+
+
+$KOJO_18_END_LOOP
+
+
+
+;CALL KOJO_18_0_TORAUMA(ARG:0, ARG:1, ARG:2, ARG:3, ARG:4)
+
+
+RESETCOLOR
+
+;口上記入済み
+RETURN 1
+

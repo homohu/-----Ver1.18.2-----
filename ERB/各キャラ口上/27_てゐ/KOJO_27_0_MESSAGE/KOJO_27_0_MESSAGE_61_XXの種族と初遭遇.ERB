@@ -1,0 +1,722 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 61 XXの種族と初遭遇
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_61(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+#DIM ENEMY_ID
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「净是些没用的生物出现……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「又出现奇怪的东西了……」\n"
+	ENDSELECT
+
+	; 触手種別による汎用口上
+	; 呼び出された敵情報を確定するため敵IDを取得
+	; りばーすではDAの敵情報が足りないので未適用
+	IF !KOJO_27_0_IS_REVERSE()
+		FOR LCOUNT, 1, VARSIZE("DA", 1)
+			IF ARG:1 == DA:LCOUNT:0
+				ENEMY_ID = LCOUNT
+				BREAK
+			ENDIF
+		NEXT
+
+		; 女性系
+		IF GETBIT(DA:ENEMY_ID:85, 0)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是被这个地方吞噬了，还是本来就是那种生物\n　不管怎样肯定不是好对付的对手呢」\n"
+			ENDSELECT
+		ENDIF
+
+		; 植物系
+		IF GETBIT(DA:ENEMY_ID:85, 1)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好动的植物呢……」\n"
+			ENDSELECT
+		ENDIF
+
+		; 動物系
+		IF GETBIT(DA:ENEMY_ID:85, 2)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「在这种地方活着的动物，绝对没有正常的」\n"
+			ENDSELECT
+		ENDIF
+
+		; 丸呑系
+		IF GETBIT(DA:ENEMY_ID:85, 3)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜诶……　绝对是那种会溶解对手吃掉的类型……」\n"
+			ENDSELECT
+		ENDIF
+
+		; 海産系
+		IF GETBIT(DA:ENEMY_ID:85, 4)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「为什么这种地方会有海洋生物啊～」\n"
+			ENDSELECT
+		ENDIF
+
+		; 软体系
+		IF GETBIT(DA:ENEMY_ID:85, 5)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「滑溜溜的不想靠近啊」\n"
+			ENDSELECT
+		ENDIF
+
+		; 史莱姆系
+		IF GETBIT(DA:ENEMY_ID:85, 6)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「史莱姆系不知道会做什么所以很可怕呢—」\n"
+			ENDSELECT
+		ENDIF
+
+		; 男性系
+		IF GETBIT(DA:ENEMY_ID:85, 7)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「看到雌性就不管不顾的感觉呢……」\n"
+			ENDSELECT
+		ENDIF
+
+		; 罠系
+		IF GETBIT(DA:ENEMY_ID:85, 8)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我喜欢设陷阱，但讨厌中陷阱！」\n"
+			ENDSELECT
+		ENDIF
+
+		; 機械系
+		IF GETBIT(DA:ENEMY_ID:85, 9)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊!?　为什么这种东西会动啊!?」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 敵種族別
+; ◆ 001 女王
+@KOJO_27_0_SYSTEM_MESSAGE_61_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好、好厉害♥　输给这个的话我会变成什么样呢♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（必、必须和这种家伙战斗吗……？）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「一看就知道的敌人呢　恶趣味」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「一看就知道是boss的感觉，能想办法吗」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 003 守护者
+@KOJO_27_0_SYSTEM_MESSAGE_61_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（只是被轻轻瞪了一下就这样……♥　被抓到的话大概会被做很厉害的事……♥）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被那种眼神看着，脑袋里面不仅发麻……　肚子的瘙痒也变大了……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「赶紧给我退下！　打倒你好像就能出去了！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在出口配置强大的家伙是常理呢，怎么办……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「等、等一下好像很强……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 004 生物工厂
+@KOJO_27_0_SYSTEM_MESSAGE_61_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（有点，好像很舒服的样子……）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好过分……　那样就是生育机器了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要……　不快点从这里出去的话，我也会……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「敌人不断出现的原因好像是这家伙呢！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜……　在这里倒下就会变成那样呢……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 007 蠕虫
+@KOJO_27_0_SYSTEM_MESSAGE_61_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那么粗的果然进不去呢♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜—哇，好大的蚯蚓　一定是在营养很丰富的地方长大的吧」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 011 海葵
+@KOJO_27_0_SYSTEM_MESSAGE_61_11(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么那种动作！？　明明看起来动不了的样子！？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 013 史莱姆
+@KOJO_27_0_SYSTEM_MESSAGE_61_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀哎呀，和这地方很相称的敌人呢」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种家伙，往往和外表相反很糟糕呢……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 015 眠粉菇
+@KOJO_27_0_SYSTEM_MESSAGE_61_15(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘿……不分公母什么的真是好趣味呢♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（啊、危险！？　不是人类……！？）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想骗我还早一万年呢！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 018 幻影怪
+@KOJO_27_0_SYSTEM_MESSAGE_61_18(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这是说会被认识的脸做色色的事吗♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「没听说有这种敌人啊……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要偷袭的话瞄准对手更大意的时候呢！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「也有这样狩猎的家伙呢　讨厌的地方」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「骗人的吧！？　是假的吗！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我会被骗！？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 019 ○○之女
+@KOJO_27_0_SYSTEM_MESSAGE_61_19(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 自分の娘
+	IF ARG:2 == TARGET
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「你，是我生的孩子吧？　来来～，是妈妈哦～♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「什么，想对母亲出手？　好大的胆子……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这家伙，是我生的吧……　还挺可爱的……」\n"
+		ENDSELECT
+
+	; 誰が産んだかは知らない
+	ELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被做成苗床的话，就会变成要生这种东西呢……」\n"
+	ENDIF
+RETURN 1
+
+
+; 敵種族別
+; ◆ 027 凝胶史莱姆
+@KOJO_27_0_SYSTEM_MESSAGE_61_27(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「能让我舒服的生物是不错，但再稍微干净点的就好了」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「没溶解完的寒天……　不，像做失败了的羊羹一样的家伙呢」\n"
+	ENDSELECT
+
+RETURN 1
+
+
+; 敵種族別
+; ◆ 037 丝灵
+@KOJO_27_0_SYSTEM_MESSAGE_61_37(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「自己在做，其实被做了什么的可能是新感觉呢♥」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜……　身体自己动好恶心……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么刚才的……　难道是这家伙的原因？」\n"
+	ENDSELECT
+
+RETURN 1
+
+; 敵種族別
+; ◆ 044 小型催眠兽
+@KOJO_27_0_SYSTEM_MESSAGE_61_44(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「原来如此，被瞪了就会被为所欲为呢♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那个眼睛……　好像有什么奇怪的力量……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好大的眼球呢！　有火的话就能烤了！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那种家伙有镜子的话就能轻松打倒，虽然是常识呢」\n"
+	ENDSELECT
+
+RETURN 1
+
+; 敵種族別
+; ◆ 045 送子鸟
+@KOJO_27_0_SYSTEM_MESSAGE_61_45(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「呜……　什么鸟啊……」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 047 独角兽
+@KOJO_27_0_SYSTEM_MESSAGE_61_47(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「好像在哪听说过，有像马一样的混蛋生物……\n　弱点好像是停在角上的鸟……来着？」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 052 猎犬
+@KOJO_27_0_SYSTEM_MESSAGE_61_52(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「这家伙讨厌～！　本能上感觉不行～！」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 053 男傀儡
+@KOJO_27_0_SYSTEM_MESSAGE_61_53(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被那种东西侵犯的话，我会坏掉的♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（什么那个鸡巴♥　糟糕……♥　眼睛移不开……♥♥）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊、我也……　在这里倒下的话也会变成那样……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「还、还以为遇到普通人了」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 056 活人偶
+@KOJO_27_0_SYSTEM_MESSAGE_61_56(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「嗯……　太大了……」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 057 黑毛猪
+@KOJO_27_0_SYSTEM_MESSAGE_61_57(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「呜诶……　虽然觉得味道很臭，但没想到有这种东西……」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 061 哥布林
+@KOJO_27_0_SYSTEM_MESSAGE_61_61(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要，有点太大了♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（那么大的，能进去吗……♥）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不、不逃的话会被侵犯……啊！？）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这、这家伙……　只想着侵犯我%TACHI()%！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「用什么眼神看啊……　嘘嘘，去别的地方」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 062 风滚草
+@KOJO_27_0_SYSTEM_MESSAGE_61_62(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「是植物的话就像植物一样，埋在那边吧」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 078 山毛榉
+@KOJO_27_0_SYSTEM_MESSAGE_61_78(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「拟态成地板什么的……啊！？　要踩扁了哦！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜，什么这个！？　拟态成地板了！？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 080 YM中的你
+@KOJO_27_0_SYSTEM_MESSAGE_61_80(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「感、感觉从人类身上传来不寻常的气息……！？」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 081 巨蛙
+@KOJO_27_0_SYSTEM_MESSAGE_61_81(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「呜……　多大的青蛙啊，又不是忍者用的大蛤蟆！」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 082 黑山蛙
+@KOJO_27_0_SYSTEM_MESSAGE_61_82(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「呜……骗人的吧……！？　这么大的黏糊糊的是青蛙……！？」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 086 水晶元素
+@KOJO_27_0_SYSTEM_MESSAGE_61_86(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「看来不是人类呢……」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 089 沃加诺伊
+@KOJO_27_0_SYSTEM_MESSAGE_61_89(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「真是的！　从嘴里长出什么东西啊，这只色青蛙！」\n"
+RETURN 1
+
+
+; 敵種族別
+; ◆ 93 塞壬
+@KOJO_27_0_SYSTEM_MESSAGE_61_93(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「已经不打算隐藏了呢，好我陪你♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……　捂住耳朵还能听到……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是吵死了！　在脑袋里回响快停下那首歌！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「耳朵好在这种时候吃亏呢」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 94 食人箱
+@KOJO_27_0_SYSTEM_MESSAGE_61_94(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「看就知道了，被抓到的话会在箱子里被弄得湿漉漉的类型呢♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要……　里面，满满的，进来了……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「躲在箱子里的话，再稍微引诱一下再袭击啊\n　那种骗法是二流！二流！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「说到箱子怪物应该是锯齿状的牙齿才对，什么满满地塞着」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 101 恶堕キャラ
+@KOJO_27_0_SYSTEM_MESSAGE_61_101(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯……　输给舒服的感觉了吗？」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「怎、怎么会……　骗人的吧……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真希望是别人呢……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 102 触手姫
+@KOJO_27_0_SYSTEM_MESSAGE_61_102(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 恶堕キャラ口上に代理
+	CALL KOJO_27_0_SYSTEM_MESSAGE_61_101(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 敵種族別
+; ◆ 103 眠粉菇化
+@KOJO_27_0_SYSTEM_MESSAGE_61_103(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 恶堕キャラ口上に代理
+	CALL KOJO_27_0_SYSTEM_MESSAGE_61_101(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 敵種族別
+; ◆ 104 史莱姆化
+@KOJO_27_0_SYSTEM_MESSAGE_61_104(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 恶堕キャラ口上に代理
+	CALL KOJO_27_0_SYSTEM_MESSAGE_61_101(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 敵種族別
+; ◆ 105 拉米亚化キャラ
+@KOJO_27_0_SYSTEM_MESSAGE_61_105(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 恶堕キャラ口上に代理
+	CALL KOJO_27_0_SYSTEM_MESSAGE_61_101(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT

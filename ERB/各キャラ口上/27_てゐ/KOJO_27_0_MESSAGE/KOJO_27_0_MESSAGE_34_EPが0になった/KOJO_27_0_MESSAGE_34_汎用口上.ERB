@@ -1,0 +1,139 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 34 EPが0になった - 汎用口上
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_34(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_34_DESCRIPTION_BEFORE")
+
+	; 睡眠 or 丧失時は喋らずに帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 連続絶頂中 前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+	{
+	IF (ARG:1 == 0 && (GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 0))) ||
+	   (ARG:1 == 1 && (GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 1))) ||
+	   (ARG:1 == 2 && (GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 2))) ||
+	   (ARG:1 == 3 && (GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 3))) ||
+	   (ARG:1 == 5 && GETBIT(CFLAG:35, 5)) ||
+	   (ARG:1 == 9 && GETBIT(CFLAG:35, 6))
+	}
+
+
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还在高潮中♥　明明还在高潮中呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊……♥　哈啊啊……♥♥　啊ﾞ～～～♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊ﾞ～～♥♥　啊ﾞ啊ﾞ啊ﾞ～～♥♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要融化了♥　脑袋要融化了呜呜♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咿咿咿♥　嗯咿咿咿咿……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又要来了♥　又要去了呜呜……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咿♥　啊……♥♥　啊ﾞ～～♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要疯了！　脑袋要疯掉了呜呜呜！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ……！　嗯哦ﾞ哦ﾞ哦ﾞ哦哦……！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不要了……　明明不要了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又来了啊啊！　又要来了呜呜呜！　啊啊啊啊啊啊！！」\n"
+		ENDSELECT
+
+		RETURN 1
+	ENDIF
+
+	; 通常時
+	; 寸止め回数によって分岐
+	; 1回目の寸止めは自慰誘発でも使っているので、絶頂寸止め以外の表現が必要
+	SELECTCASE CFLAG:820
+	CASE 0 TO 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯♥　嗯♥　嗯嗯嗯嗯……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊啊♥　舒服的感觉，要爆发了呜呜……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　酥麻的感觉来了啊啊♥　要去了呜呜♥　要去了呜呜♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呀啊啊！？　要……来了！　不想高潮♥　明明不想高潮呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊啊啊♥　不想高潮♥　不想高潮啊啊啊啊♥♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要不要不要不要啊啊！　不想高潮呜呜！　明明这种只会觉得恶心而已呜呜！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经忍不住了！　要去了！！　要去了呜呜呜！！」\n"
+		ENDSELECT
+
+	CASE 2 TO 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要再寸止了呜呜……！　脑袋里面，要爆炸了呜呜……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「全身都……、一抽一抽地变得奇怪了……　请让我……高潮吧……！」\n"
+		ENDSELECT
+
+	CASE 4 TO 5
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经忍不住了呜呜♥♥　想要高潮♥♥　想要高潮呜呜呜♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「脑袋里面啊啊♥　只剩下舒服的感觉了……呜……♥　要变傻了呜呜呜呜～♥♥」\n"
+		ENDSELECT
+
+	CASE 6 TO 8
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「请给我奖励呜呜♥　我会可耻地高潮的……所以……啊♥♥　不要再寸止了啊啊啊♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈哈♥♥　啊啊哈哈哈啊啊♥♥♥　脑袋要变奇怪了呜呜♥♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不行了♥　不行了呜呜♥♥　想要高潮呜呜♥♥　要疯掉了呜呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯咿咿咿咿♥♥　让我高潮吧♥♥　让我高潮吧啊啊啊♥♥」\n"
+		ENDSELECT
+
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不要了呜呜呜呜♥　不能高潮好讨厌呜呜呜呜♥♥　要高潮了♥♥　要高潮了呜呜呜呜呜♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「喜欢这个♥♥　要死了呜呜～♥♥　再这样下去不能高潮就要死了呜呜～♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦哦咿咿咿咿～♥♥♥　拜托了♥♥♥　让我高潮吧♥　忍不住要去了呜呜呜♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「让我高潮吧……♥♥　只要能高潮，什么都愿意呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「救命啊啊啊♥♥　最舒服的东西好想要啊啊啊♥♥　想要高潮呜呜呜呜♥♥♥」\n"
+		ENDSELECT
+	ENDSELECT
+
+	; 宠物に身体を捧げているなら追加口上
+	IF TEMP_FLAG:1
+
+		; 宠物系素質所持時
+		IF TALENT:140
+            CALL KOJO_27_0_ADD_MESSAGE , @"「%PETNAME%大人♥　我、到极限了♥　到极限了呜呜♥♥」\n"
+		ENDIF
+
+		; [宠物]所持時
+		IF TALENT:140 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"「主人大人♥　要去了♥　%CALLNAME:TARGET%要去了呜呜♥」\n"
+
+		; [花嫁]所持時
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「亲爱的♥　要去了♥　%CALLNAME:TARGET%要去了呜呜♥」\n"
+
+		; [奴隶化]所持時
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"「主人大人♥　要去了♥　请欣赏下仆的高潮表情吧♥♥」\n"
+		ENDIF
+	ENDIF
+RETURN 1

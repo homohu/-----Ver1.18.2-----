@@ -1,0 +1,696 @@
+﻿
+;=================================================
+;移動先の選択
+;NOWROOM 所在地（房间番号）
+;RESULT:0 移動先房间番号（1～30）
+;RESULT:1 移動パターン（0：突进　1：慎重　2：埋伏　3：其他（探索））
+;RESULT:2 イベントフラグ
+;=================================================
+@MOVE_SELECT(NOWROOM)
+#DIM LCOUNT,3	;ループ用
+#DIM NOWROOM	;所在地
+#DIM TOROUTE,4	;移動先候補通路番号（要素番号0:上　1:左　2:右　3:下）（値-1:不可移动　以外:通路番号）
+#DIM TOROOM,4	;移動先候補房间番号（要素番号0:上　1:左　2:右　3:下）（値-1:不可移动　以外:房间番号）
+#DIM ALLROUTE	;存在する通路数
+#DIM FRIEND_ID	;队友に任せた場合の移動主導者
+
+;-MEMO-
+;FLAG
+;300～　通路
+;210　女王の位置
+
+ALLROUTE = 0
+
+	;全方位移動候補チェック
+	FOR LCOUNT, 0, 4
+
+		;通路チェック
+		CALL CHECK_ROUTE_NO(NOWROOM, LCOUNT)
+		IF (RESULT >= 0 && RESULT <= 48) && FLAG:(300 + RESULT) == 1
+			TOROUTE:(LCOUNT) = RESULT
+			ALLROUTE ++
+		ELSE
+			TOROUTE:(LCOUNT) = -1
+		ENDIF
+
+		;房间チェック
+		CALL CHECK_ROOM_NO(NOWROOM, LCOUNT)
+		IF (RESULT >= 1 && RESULT <= 30)
+			TOROOM:(LCOUNT) = RESULT
+		ELSE
+			TOROUTE:(LCOUNT) = -1
+			TOROOM:(LCOUNT) = -1
+		ENDIF
+
+	NEXT
+
+
+
+	;---表示---
+	REDRAW 0
+	PRINTFORML 要朝哪边移动？
+	PRINTL
+
+
+	FOR LCOUNT, 0, 9
+		ALIGNMENT CENTER
+		;左
+		IF LCOUNT == 3 && TOROOM:1 != -1
+			PRINTFORM 　　 【 {TOROOM:1,2} 的房间 (←) 】 　　
+		ELSEIF LCOUNT == 4 && TOROOM:1 != -1
+			CALL PRINT_MOVE_SELECT(TOROOM:1,TOROUTE:1)
+		ELSE
+			PRINTFORM %" ",30%
+		ENDIF
+		PRINT 　
+		;中央
+		IF LCOUNT == 0 && TOROOM:0 != -1
+			PRINTFORM 　　 【 {TOROOM:0,2} 的房间 (↑) 】 　　
+		ELSEIF LCOUNT == 1 && TOROOM:0 != -1
+			CALL PRINT_MOVE_SELECT(TOROOM:0,TOROUTE:0)
+
+		ELSEIF LCOUNT == 3
+			PRINTFORM 　　 【 {NOWROOM,2} 的房间 (今) 】 　　
+		ELSEIF LCOUNT == 4
+			PRINT 　　　　
+			SETCOLOR 0x00FF00 ;绿っぽいの
+			PRINTBUTTON "[300] 埋伏　", 300
+			RESETCOLOR
+			PRINT 　　　　
+		ELSEIF LCOUNT == 5 && ALLROUTE == 1
+			PRINT 　　　　
+			SETCOLOR 0x00FF00 ;绿っぽいの
+				PRINTBUTTON "[301] 打坏道路", 301
+			RESETCOLOR
+			PRINT 　　　　
+		ELSEIF LCOUNT == 5 && ALLROUTE == 0
+			PRINT 　　　　
+			SETCOLOR 0x00FF00 ;绿っぽいの
+				PRINTBUTTON "[302] 打通道路", 302
+			RESETCOLOR
+			PRINT 　　　　
+		ELSEIF LCOUNT == 5 && ALLROUTE > 1 && (FLAG:10 && CHECK_FINE(FLAG:10) || FLAG:11 && CHECK_FINE(FLAG:11))
+			PRINT 　　　　
+			SETCOLOR 0x00FF00 ;绿っぽいの
+				PRINTBUTTON "[303] 交给伙伴", 303
+			RESETCOLOR
+			PRINT 　　　　
+		ELSEIF LCOUNT == 7 && TOROOM:3 != -1
+			PRINTFORM 　　 【 {TOROOM:3,2} 的房间 (↓) 】 　　
+		ELSEIF LCOUNT == 8 && TOROOM:3 != -1
+			CALL PRINT_MOVE_SELECT(TOROOM:3,TOROUTE:3)
+		ELSE
+			PRINTFORM %" ",30%
+		ENDIF
+		PRINT 　
+		;右
+		IF LCOUNT == 3 && TOROOM:2 != -1
+			PRINTFORM 　　 【 {TOROOM:2,2} 的房间 (→) 】 　　
+		ELSEIF LCOUNT == 4 && TOROOM:2 != -1
+			CALL PRINT_MOVE_SELECT(TOROOM:2,TOROUTE:2)
+		ELSE
+			PRINTFORM %" ",30%
+		ENDIF
+		PRINTL
+	NEXT
+	ALIGNMENT LEFT
+	PRINTL
+
+	PRINTFORML [ 0] 取消
+	REDRAW 1
+
+	CALL SHOW_TUTORIAL(5)
+	SIF RESULT
+		RESTART
+
+	;---入力---
+	$INPUT_LOOP
+	IF FLAG:AUTOMODE
+		CALL PC_AUTO_MOVE
+		TWAIT FLAG:AUTOMODE * 400, 0
+		;移動先を直接入力するのでオートモードはRETURNしない
+	ELSE
+		INPUT
+		IF RESULT == 0
+			RETURN 0
+		ELSEIF RESULT == 300
+			RETURN NOWROOM, 2, 0
+		ELSEIF RESULT == 301
+			;柔软的墙壁を配置
+			FLAG:144 = NOWROOM
+			;全方位移動候補チェック
+			FOR LCOUNT, 0, 4
+
+				;通路チェック
+				CALL CHECK_ROUTE_NO(NOWROOM, LCOUNT)
+				IF (RESULT >= 0 && RESULT <= 48) && FLAG:(300 + RESULT) == 1
+					;壁崩し
+					FLAG:(300 + RESULT) = 0
+				ENDIF
+
+			NEXT
+
+			PRINTFORML 决定把墙拆掉关起来
+
+			RETURN NOWROOM, 2, 0
+		ELSEIF RESULT == 302
+
+			CALL PRINT_MESSAGE(1, 135, 0, CALLNAME:1, "")
+			CALL PRINT_MESSAGE(FLAG:10, 135, 0, CALLNAME:1, "")
+			CALL PRINT_MESSAGE(FLAG:11, 135, 0, CALLNAME:1, "")
+
+			RETURN NOWROOM, 3, 0
+		ELSEIF RESULT == 303
+			IF RAND:2 || FLAG:11 == 0 || CHECK_FINE(FLAG:11) == 0
+				FRIEND_ID = FLAG:10
+			ELSE
+				FRIEND_ID = FLAG:11
+			ENDIF
+			CALL MOVE_SELECT_FRIEND(FRIEND_ID)
+			CFLAG:FRIEND_ID:5 = MAX(130, CFLAG:FRIEND_ID:5 + 2 + RAND:3)
+			PRINTFORML %CALLNAME:FRIEND_ID%好像决定去{CFLAG:FRIEND_ID:14}号房间！
+			RETURN CFLAG:FRIEND_ID:14, CFLAG:FRIEND_ID:11, 0
+		ELSEIF RESULT >= 1 && RESULT <= 299
+			LOCAL:0 = 0
+			FOR LCOUNT, 0, 4
+				IF TOROOM:(LCOUNT) == (RESULT % 100) && TOROUTE:(LCOUNT) != -1
+					LOCAL:0 = 1
+					BREAK
+				ENDIF
+			NEXT
+			IF LOCAL:0 == 1
+				;LOCAL:1 移動先的房间番号
+				;LOCAL:2 移動パターン
+				LOCAL:1 = RESULT % 100
+				LOCAL:2 = (RESULT / 100) - 1
+				LOCAL:3 = 0
+
+				;污染度と確率で触手通路イベント発生
+				IF RAND:15000 <= FLAG:(50 + NOWROOM) * FLAG:(50 + NOWROOM)
+					CALL TENTACLE_PATHWAY(NOWROOM, LOCAL:1, LOCAL:2)
+					LOCAL:1 = RESULT:0
+					LOCAL:2 = RESULT:1
+					LOCAL:3 = 1
+				ENDIF
+				RETURN LOCAL:1, LOCAL:2, LOCAL:3
+			ENDIF
+		ENDIF
+		REUSELASTLINE 输入的值不正确。请重新输入
+		GOTO INPUT_LOOP
+
+	ENDIF
+
+
+
+
+;=================================================
+;移動パターン選択ボタン表示
+;=================================================
+@PRINT_MOVE_SELECT(TOROOM, TOROUTE)
+#DIM LCOUNT,3	;ループ用
+#DIM TOROOM		;移動先候補房间番号
+#DIM TOROUTE	;移動先候補通路番号
+
+
+	IF TOROUTE != -1
+		PRINT 　　
+		SETCOLOR 0xFF6666 ;赤っぽいの
+		LOCALS = {TOROOM + 100,3}
+		PRINTBUTTON "[" + LOCALS + "] 突进", TOROOM + 100
+		PRINT 　
+		SETCOLOR 0x3399FF ;青っぽいの
+		LOCALS = {TOROOM + 200,3}
+		PRINTBUTTON "[" + LOCALS + "] 慎重", TOROOM + 200
+		PRINT 　　
+	ELSE
+		PRINT 　　[　　　不可移动　　　]　　
+	ENDIF
+	RESETCOLOR
+
+;=================================================
+;味方の移動先選択
+;ARG:0	対象キャラ
+;=================================================
+@MOVE_SELECT_FRIEND(ARG:0)
+;LOCAL
+;0	LOOP
+;1	突进選択確率
+;2	慎重選択確率
+;3	待伏選択確率
+;4	移動先１
+;5	移動先２
+;6	移動先３
+;7	移動先４
+;8	TEMP
+;9	TEMP2
+;10	女王房间
+;11	守护者房间
+
+;不可移动能な状态异常の場合、移動無し
+IF CFLAG:(ARG:0):20 || CFLAG:(ARG:0):29 || CFLAG:(ARG:0):10 || CFLAG:(ARG:0):2 || CFLAG:(ARG:0):3 || CFLAG:(ARG:0):504 >= 1
+	CFLAG:(ARG:0):11 = 3
+	CFLAG:(ARG:0):13 = CFLAG:(ARG:0):4
+	CFLAG:(ARG:0):14 = CFLAG:(ARG:0):4
+	RETURN
+ENDIF
+
+;女王は先頭に居るので、その位置を取得
+LOCAL:10 = DA:1:4
+;守护者は4番目に居るので、その位置を取得
+LOCAL:11 = DA:4:4
+
+;行動パターン決定
+LOCAL:1 = 30
+LOCAL:2 = 40
+LOCAL:3 = 30
+
+;素質による確率補正
+;老实
+SIF TALENT:(ARG:0):14
+	LOCAL:2 += 30
+;保守的
+SIF TALENT:(ARG:0):24
+	LOCAL:3 += 30
+;悲观的
+SIF TALENT:(ARG:0):26
+	LOCAL:2 += 30
+;想引人注目
+SIF TALENT:(ARG:0):28
+	LOCAL:1 += 30
+;幼稚
+SIF TALENT:(ARG:0):132
+	LOCAL:1 += 30
+;以下、素質説明には表示していないが微妙に補正を入れるもの
+;素直
+SIF TALENT:(ARG:0):13
+	LOCAL:1 += 10
+;自制心
+SIF TALENT:(ARG:0):20
+	LOCAL:2 += 10
+;情感缺乏
+SIF TALENT:(ARG:0):22
+	LOCAL:3 += 10
+;抑圧
+SIF TALENT:(ARG:0):32
+	LOCAL:2 += 10
+;妖精
+SIF TALENT:(ARG:0):150
+	LOCAL:1 += 10
+;臭美
+SIF TALENT:(ARG:0):152
+	LOCAL:3 += 10
+;哨戒
+SIF TALENT:(ARG:0):154
+	LOCAL:3 += 10
+
+;女王と同室の場合、基本的に埋伏は選択しない
+SIF CFLAG:(ARG:0):4 == LOCAL:10
+	LOCAL:3 = 0
+;NORMAL以下の場合、守护者房间も避ける
+SIF CFLAG:(ARG:0):4 == LOCAL:11 && FLAG:4 <= 1
+	LOCAL:3 = 0
+
+LOCAL:8 = RAND:(LOCAL:1 + LOCAL:2 + LOCAL:3)
+IF LOCAL:8 < LOCAL:1
+	CFLAG:(ARG:0):11 = 0
+ELSEIF LOCAL:8 < (LOCAL:1 + LOCAL:2)
+	CFLAG:(ARG:0):11 = 1
+ELSE
+	CFLAG:(ARG:0):11 = 2
+	;埋伏の場合、移動無しで確定
+	CFLAG:(ARG:0):13 = CFLAG:(ARG:0):4
+	CFLAG:(ARG:0):14 = CFLAG:(ARG:0):4
+	RETURN
+ENDIF
+
+IF CFLAG:(ARG:0):12 <= -20
+	;弱気キャラの場合60％ランダム、40％目的地移動
+	LOCAL:8 = 60
+ELSEIF CFLAG:(ARG:0):12 >= 20
+	;強気キャラの場合20％ランダム、80％目的地移動
+	LOCAL:8 = 20
+ELSE
+	;普通キャラの場合100％ランダム
+	LOCAL:8 = 100
+ENDIF
+
+IF RAND:100 < LOCAL:8
+	;ランダム移動
+	;移動できる房间を取得
+	LOCAL:4 = 0
+	LOCAL:5 = 0
+	LOCAL:6 = 0
+	LOCAL:7 = 0
+	LOCAL:8 = 0
+	FOR LOCAL:0, 1, 31
+		IF CHECK_NEXT(CFLAG:(ARG:0):4, LOCAL:0) == 2
+			;※最大でも4方向＝4房间しか移動できない
+			LOCAL:(LOCAL:8 + 4) = LOCAL:0
+			LOCAL:8 += 1
+		ENDIF
+	NEXT
+
+	;どこにも移動できない（エラーのはずだけど）
+	IF LOCAL:4 == 0
+		CFLAG:(ARG:0):11 = 2
+		CFLAG:(ARG:0):13 = CFLAG:(ARG:0):4
+		CFLAG:(ARG:0):14 = CFLAG:(ARG:0):4
+		RETURN
+	ENDIF
+
+	LOCAL:9 = RAND:(LOCAL:8)
+
+	CFLAG:(ARG:0):13 = CFLAG:(ARG:0):4
+	CFLAG:(ARG:0):14 = LOCAL:(LOCAL:9 + 4)
+ELSE
+	;目的地に向かって移動
+
+	;目的地が設定されていなかった場合、新たな目的地を設定しておく
+	IF CFLAG:(ARG:0):105 == 0
+		IF CFLAG:(ARG:0):12 <= -20
+			;弱気キャラの場合、目的地が変更されないため、それなりに条件の良い場所を探してあげる
+			;LOCAL:1～31を使って良い場所検索
+			VARSET LOCAL, 0, 0, 32
+			FOR LOCAL:0, 1, 31
+				IF CHECK_ENEMY_EXIST(LOCAL:0,1) || CHECK_ENEMY_EXIST(LOCAL:0,3) || CHECK_ENEMY_EXIST(LOCAL:0,4)
+					;ボス系が居る房间は選ばない
+				ELSEIF LOCAL:0 == FLAG:133 || LOCAL:0 == FLAG:134
+					;固定泉のある房间は選択確率２倍
+					;※ボス房间を選ばないので、30個を溢れることは無い
+					LOCAL:(LOCAL:31 + 1) = LOCAL:0
+					LOCAL:(LOCAL:31 + 2) = LOCAL:0
+					LOCAL:31 += 2
+				ELSE
+					;普通的房间なら普通に候補に加える
+					LOCAL:(LOCAL:31 + 1) = LOCAL:0
+					LOCAL:31 += 1
+				ENDIF
+			NEXT
+
+			IF LOCAL:31 == 0
+				;候補地が見つからなければ主人公の位置を目的地にする
+				CFLAG:(ARG:0):105 = FLAG:5
+			ELSE
+				CFLAG:(ARG:0):105 = LOCAL:(RAND:(LOCAL:31) + 1)
+			ENDIF
+
+			;上手く処理できなかった場合、所在地を目的地にする
+			SIF CFLAG:(ARG:0):105 == 0
+				CFLAG:(ARG:0):105 = CFLAG:(ARG:0):4
+		ELSE
+			CFLAG:(ARG:0):105 = 1 + RAND:25
+			IF CFLAG:(ARG:0):105 == 1
+				CFLAG:(ARG:0):105 = 26
+			ELSEIF CFLAG:(ARG:0):105 == 5
+				CFLAG:(ARG:0):105 = 27
+			ELSEIF CFLAG:(ARG:0):105 == 25
+				CFLAG:(ARG:0):105 = 28
+			ENDIF
+			SIF CFLAG:(ARG:0):105 == CFLAG:(ARG:0):4
+				CFLAG:(ARG:0):105 = 29
+		ENDIF
+	ENDIF
+
+	;好感度が高い＋主人公が捕食されている場合、高確率でそちらに移動
+	IF CFLAG:1:10 && CFLAG:(ARG:0):5 >= 200 && RAND:100 < (40 + CFLAG:(ARG:0):5 / 10)
+		CALL CHECK_ROUTE(CFLAG:(ARG:0):4, CFLAG:1:4)
+		IF RESULT == CFLAG:(ARG:0):4
+			;既に目的地に到達している場合、埋伏に変更
+			CFLAG:(ARG:0):11 = 2
+			CFLAG:(ARG:0):13 = CFLAG:(ARG:0):4
+			CFLAG:(ARG:0):14 = CFLAG:(ARG:0):4
+			RETURN
+		ENDIF
+	ELSE
+		CALL CHECK_ROUTE(CFLAG:(ARG:0):4, CFLAG:(ARG:0):105)
+		IF RESULT == CFLAG:(ARG:0):4
+			;既に目的地に到達している場合、弱気キャラは埋伏に変更、強気キャラは新たな目的地に移動
+			IF CFLAG:(ARG:0):12 <= -20
+				;弱気キャラ
+				CFLAG:(ARG:0):11 = 2
+				CFLAG:(ARG:0):13 = CFLAG:(ARG:0):4
+				CFLAG:(ARG:0):14 = CFLAG:(ARG:0):4
+				RETURN
+			ELSE
+				CFLAG:(ARG:0):105 = 1 + RAND:25
+				IF CFLAG:(ARG:0):105 == 1
+					CFLAG:(ARG:0):105 = 26
+				ELSEIF CFLAG:(ARG:0):105 == 5
+					CFLAG:(ARG:0):105 = 27
+				ELSEIF CFLAG:(ARG:0):105 == 25
+					CFLAG:(ARG:0):105 = 28
+				ENDIF
+				SIF CFLAG:(ARG:0):105 == CFLAG:(ARG:0):4
+					CFLAG:(ARG:0):105 = 29
+				CALL CHECK_ROUTE(CFLAG:(ARG:0):4, CFLAG:(ARG:0):105)
+			ENDIF
+		ENDIF
+	ENDIF
+	CFLAG:(ARG:0):13 = CFLAG:(ARG:0):4
+	CFLAG:(ARG:0):14 = RESULT
+ENDIF
+
+
+;=================================================
+;敵の移動先選択
+;ARG:0	対象キャラ
+;=================================================
+@MOVE_SELECT_ENEMY(ARG:0)
+;LOCAL
+;0	LOOP
+;1	突进選択確率
+;2	慎重選択確率
+;3	待伏選択確率
+;4	移動先１
+;5	移動先２
+;6	移動先３
+;7	移動先４
+;8	TEMP
+;9	TEMP2
+
+;不可移动能な状态异常の場合、移動無し
+IF DA:(ARG:0):10
+	DA:(ARG:0):11 = 3
+	DA:(ARG:0):12 = DA:(ARG:0):4
+	DA:(ARG:0):13 = DA:(ARG:0):4
+	RETURN
+ENDIF
+
+;ロックオンしている角色居ない場合、ロックオン確認
+SIF DA:(ARG:0):7 == 0 || DA:(ARG:0):82 == 0
+	CALL CHECK_LOCKON(ARG:0)
+
+;行動パターン決定
+LOCAL:1 = DA:(ARG:0):15
+LOCAL:2 = DA:(ARG:0):16
+LOCAL:3 = DA:(ARG:0):17
+
+LOCAL:8 = RAND:(LOCAL:1 + LOCAL:2 + LOCAL:3)
+IF LOCAL:8 < LOCAL:1
+	DA:(ARG:0):11 = 0
+ELSEIF LOCAL:8 < (LOCAL:1 + LOCAL:2)
+	DA:(ARG:0):11 = 1
+ELSE
+	DA:(ARG:0):11 = 2
+	;埋伏の場合、移動無しで確定
+	DA:(ARG:0):12 = DA:(ARG:0):4
+	DA:(ARG:0):13 = DA:(ARG:0):4
+	RETURN
+ENDIF
+
+IF DA:(ARG:0):7 && DA:(ARG:0):82
+	;ロックオン中の場合、そのキャラを追いかける
+	CALL CHECK_ROUTE(DA:(ARG:0):4, CFLAG:(DA:(ARG:0):7):4)
+	DA:(ARG:0):12 = DA:(ARG:0):4
+	DA:(ARG:0):13 = RESULT
+	DA:(ARG:0):82 -= 1
+ELSE
+	;移動できる房间を取得
+	LOCAL:4 = 0
+	LOCAL:5 = 0
+	LOCAL:6 = 0
+	LOCAL:7 = 0
+	LOCAL:8 = 0
+	FOR LOCAL:0, 1, 31
+		IF CHECK_NEXT(DA:(ARG:0):4, LOCAL:0) == 2
+			;※最大でも4方向＝4房间しか移動できない
+			LOCAL:(LOCAL:8 + 4) = LOCAL:0
+			LOCAL:8 += 1
+		ENDIF
+	NEXT
+
+	;どこにも移動できない（エラーのはずだけど）
+	IF LOCAL:4 == 0
+		DA:(ARG:0):11 = 2
+		DA:(ARG:0):12 = DA:(ARG:0):4
+		DA:(ARG:0):13 = DA:(ARG:0):4
+		RETURN
+	ENDIF
+
+	LOCAL:9 = RAND:(LOCAL:8)
+
+	IF DAY == 1 && TIME == 0 && LOCAL:(LOCAL:9 + 4) == FLAG:5
+		;１ターン目のみ、最初的房间への移動はカット
+		DA:(ARG:0):11 = 2
+		DA:(ARG:0):12 = DA:(ARG:0):4
+		DA:(ARG:0):13 = DA:(ARG:0):4
+	ELSE
+		DA:(ARG:0):12 = DA:(ARG:0):4
+		DA:(ARG:0):13 = LOCAL:(LOCAL:9 + 4)
+	ENDIF
+ENDIF
+
+
+;=================================================
+;触手通路イベント
+;ARG:0 所在地
+;ARG:1 予定移動先房间番号
+;ARG:2 予定移動パターン
+
+;RESULT:0 移動先房间番号（1～30）
+;RESULT:1 移動パターン（0：突进　1：慎重　2：埋伏）
+;=================================================
+@TENTACLE_PATHWAY(ARG:0, ARG:1, ARG:2)
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3	;PT角色ID
+;-MEMO-
+;処理が特殊なので移動パターンとかも変わる
+
+	PTID:0 = 1
+	PTID:1 = FLAG:10
+	PTID:2 = FLAG:11
+
+	PRINTFORML %CALLNAME:(PTID)%%TACHI()%在移动的时候、通道的途中被大量的触手填埋了
+	PRINTFORML 发现是一个只有膝盖高度的洞。
+	PRINTFORML 洞里可以看到几个柔软的触手在蠢动。
+	PRINTFORML 好像只有通过这里才能进入隔壁的房间……
+	PRINTFORML [1] 攻击
+	IF FLAG:6 >= 50
+		PRINTFORML [2] 净化（净化力 50 消費）
+	ELSE
+		SETCOLOR 0x333333
+		PRINTFORML [ ] 净化（净化力 50 消費）
+		RESETCOLOR
+	ENDIF
+	PRINTFORML [3] 贸然闯入
+	PRINTFORML [0] 回头
+	$INPUT_LOOP
+	IF FLAG:AUTOMODE
+		TINPUT FLAG:AUTOMODE * 1000 , 3, 0, ""
+	ELSE
+		INPUT
+	ENDIF
+
+	IF RESULT == 1
+		PRINTFORML %CALLNAME:(PTID)%%TACHI()%对通道的触手发动了攻击！
+		PRINTFORMW 通道的触手因%CALLNAME:(PTID)%%TACHI()%的攻击而一个接一个地被踢散！
+		PRINTFORML 但是、更多的触手一个接一个地从墙壁和天花板上涌出、
+		PRINTFORMW 通道完全被触手填满了！
+		PRINTFORMW %CALLNAME:(PTID)%%TACHI()%放弃了回到原来的道路……
+
+		;放弃るとの差別化、攻击したことで敵を引き寄せるイメージなので移動パターンを突进扱いに
+		RETURN ARG:0, 0
+
+	ELSEIF RESULT == 2 && FLAG:6 >= 50
+		PRINTFORML %CALLNAME:(PTID)%%TACHI()%净化了通道的触手！
+		PRINTFORMW 通道回到原来的样子、触手也消失在墙壁和天花板上！
+
+		FLAG:6 -= 50
+
+		;予定通り移動
+		RETURN ARG:1, ARG:2
+
+	ELSEIF RESULT == 3
+		PRINTFORML %CALLNAME:(PTID)%%TACHI()%爬上满是触手的洞。
+		FOR LCOUNT, 0, 3
+			IF PTID:(LCOUNT) > 0
+				;対象の名前
+				LOCALS = %CALLNAME:(PTID:(LCOUNT))%
+				LOCAL = PTID:(LCOUNT) ;対象のID
+
+				FOR LCOUNT:1, 0, 3
+					IF FLAG:AUTOMODE
+						PRINTFORML 柔软的触手抚摸着%CALLNAME:(PTID)%%TACHI()%、缠绕着身体！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+						PRINTFORMW 柔软的触手抚摸着%CALLNAME:(PTID)%%TACHI()%、缠绕着身体！
+					ENDIF
+					CALL PRINT_MESSAGE(LCOUNT:1, 536, 0, CALLNAME:(LCOUNT:1))
+					TFLAG:63 = RAND:4
+					CALL DAMAGE_COMMON(LOCAL, 2, 3000 + RAND:6000, 10)
+					SELECTCASE GET_BUST(LOCAL)
+						;巨乳以上
+						CASE 1,2
+							SIF LCOUNT:1 == 0
+								PRINTFORML 贸然闯入的%LOCALS%令娇生惯养的乳房擦在地板上、传来阵阵快感！
+							TFLAG:63 = 1
+							CALL DAMAGE_COMMON(LOCAL, 2, 1000 + RAND:2000, 10)
+						;超乳以上
+						CASE 3,4
+							SIF LCOUNT:1 == 0
+								PRINTFORML 贸然闯入的%LOCALS%令丰满的乳房擦在地板上、传来阵阵快感！
+							TFLAG:63 = 1
+							CALL DAMAGE_COMMON(LOCAL, 2, 1500 + RAND:2500, 10)
+						;接地
+						CASE 5
+							SIF LCOUNT:1 == 0
+								PRINTFORML 贸然闯入的%LOCALS%令巨大的的接地乳房擦在地板上、传来阵阵快感！
+							TFLAG:63 = 1
+							CALL DAMAGE_COMMON(LOCAL, 2, 2000 + RAND:3000, 10)
+					ENDSELECT
+					;扶他 or 男
+					IF GET_PENIS(LOCAL)
+						IF LCOUNT:1 == 0
+							IF GET_PENIS(LOCAL) & 4
+								PRINTFORML %LOCALS%拼命前进着、令阴茎在地板上摩擦着、传来阵阵快感！
+							ELSE
+								PRINTFORML %LOCALS%拼命前进着、令拟态阴茎在地板上摩擦着、传来阵阵快感！
+							ENDIF
+						ENDIF
+						TFLAG:63 = 2
+						CALL DAMAGE_COMMON(LOCAL, 2, 1000 + RAND:2000, 10)
+					ENDIF
+					IF CFLAG:(LOCAL):29 == 1
+						SIF LCOUNT:1 == 0
+							PRINTFORML 在同伴的支持下前进的%LOCALS%、胯间特别粗的触手进入小穴内、开始流入白浊液！
+						TFLAG:63 = 3
+						CALL DAMAGE_COMMON(LOCAL, 2, 1000 + RAND:2000, 10)
+						;CALL RANDOM_PARASITE(LOCAL, 0, 1)
+						IF RAND:6 == 0 && CFLAG:(LOCAL):22 == 0
+							CFLAG:(LOCAL):22 = 9 + RAND:9
+							CFLAG:(LOCAL):23 = 4 + RAND:5 + RAND:5 + RAND:3
+							PRINTFORML %LOCALS%被什么【寄生】了！
+						ENDIF
+						IF BASE:(LOCAL):3 > 250
+							BASE:(LOCAL):3 -= 250
+							PRINTFORML 动作迟钝的%LOCALS%的衣服被触手扒了下来…
+						ENDIF
+					ENDIF
+				NEXT
+				CALL ADD_ABL_EXP(11,LOCAL, 8 + RAND:5)
+				TWAIT 500, 0
+			ELSE
+				BREAK
+			ENDIF
+		NEXT
+		IF FLAG:AUTOMODE
+			PRINTFORML %CALLNAME:(PTID)%%TACHI()%总算从过道里溜了出来……
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW %CALLNAME:(PTID)%%TACHI()%总算从过道里溜了出来……
+		ENDIF
+
+		;予定通り移動
+		RETURN ARG:1, ARG:2
+
+	ELSEIF RESULT == 0
+		PRINTFORMW %CALLNAME:(PTID)%%TACHI()%は移動を放弃、来た道を引き返した……
+
+		;移動パターンはそのままで移動しない
+		RETURN ARG:0, ARG:2
+
+	ELSE
+		REUSELASTLINE 输入的值不正确。请重新输入
+		GOTO INPUT_LOOP
+	ENDIF
+

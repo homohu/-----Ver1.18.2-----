@@ -1,0 +1,538 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 31 敵を撃破
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_31(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 敵別専用口上があるならそれを呼び出す
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_{DA:(ARG:1):0}")
+	SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+		RETURN 1
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"（就算不太能动也有办法呢）\n"
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「…………　动不了…　了……」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「输给这种小兔子真是丢～脸」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「再多让我开心一点嘛～」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「以为能更开心的」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀呀，已经结束了？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那样可满足不了我哦？」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「做、做就能做到呢……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「已、已经不动了吧？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「总、总算打倒了……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呼……　我还完全能行哦！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那～么，下一个是谁？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「敢反抗这位%CALLNAME:TARGET%大人还早一百万年呢！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哼，轻松取胜！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「%CALLNAME:TARGET%大人的力量，见识到了吧～」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好嘞！　打倒了！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「一个搞定！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呼……　总算一只……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 敵種族別
+; ◆ 004 生物工厂
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呼…　这样敌人的增加速度会减缓一点吧」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这样麻烦的家伙减少了吗？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 005 活藤蔓
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「终究只是草呢！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哼！　就在那里枯萎吧！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 006 猩红藤蔓
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_6(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「就算又红又快终究只是植物呢！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呼，明明是植物却很顽强呢…」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 009 章鱼
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_9(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这个色章鱼！　活该！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 010 乌贼
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_10(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「听说章鱼智商很高…　这种东西妖怪化的话会成什么样……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「烤鱿鱼什么的在庙会摊位上不错呢，虽然比不过彩色兔子」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这么大的海产在陆地上阔步，怎么回事啊\n　呜哇！？　吸盘还在动！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 013 史莱姆
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「像你们这种要么极弱要么极强，很难对付呢…」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 014 强化史莱姆
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_14(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，滑溜溜的好恶心！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 019 ○○之女
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_19(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 自分の娘
+	IF SAVESTR:(ARG:1) == CALLNAME:TARGET + "の娘"
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，对母亲做这种事！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「怎么可能赢过妈妈嘛？」\n"
+		ENDSELECT
+
+	; 他人の娘
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「终于老实了，真想见见它母亲的脸……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 敵種族別
+; ◆ 030 双头鳗
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_30(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「鳗鱼…虽然像，但完全不想吃呢…」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 033 宝箱怪
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_33(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「本%CALLNAME:TARGET%大人怎么可能输给假宝箱什么的」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 045 送子鸟
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_45(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，这个色鸟…」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 050 九尾
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_50(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么啊这家伙不是假九尾吗，白惊讶了\n　九尾狐怎么可能随便到处晃呢」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 057 黑毛猪
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_57(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「明明是猪却不想吃呢…」\n\d%CALLNAME:TARGET%对被打倒的%SAVESTR:(ARG:1)%的恶臭皱起眉头\d\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 080 YM中的你
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_80(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这家伙到底是什么啊…」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種族別
+; ◆ 089 沃加诺伊
+@KOJO_27_0_SYSTEM_MESSAGE_31_ENEMY_89(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要是能从你身上提取蟾蜍油就好了，这种地方伤药可是很珍贵的」\n"
+	ENDSELECT
+RETURN 1

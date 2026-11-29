@@ -1,0 +1,123 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 1 汎用口上 部位別 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠時, 战意丧失, 放弃た
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"（不要啊……！？ 身体…自己在……！？ 胸部…在摩擦……啊啊！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（什么啊！？ 发生什么了！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（不… 不要啊…… 用胸部、变得舒服…什么的……）\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那里…、不要玩弄…啊！？ 不要、兴奋起来了！？\n　乳首不行！ 玩弄那里的话、我…… 会变成…肉便器的！」\n\d每次被玩弄胸部思维就被覆盖，%CALLNAME:TARGET%一点点地堕落为淫荡的雌兽\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「乳首！？ 乳首不行！ 那里是、我变成肉便器的开关！\n　不要按！ 不要碰！ 会变成肉便器、完全变成肉便器的！？」\n\d每次被玩弄胸部思维就被覆盖，%CALLNAME:TARGET%已是一脸融化的雌兽表情忍耐着肉欲\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯啊啊♪ 胸部、被揉来揉去… 变得越来越色…了…♪」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…胸部被揉弄、很舒服……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「乳首… 被欺负… 最喜欢了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我是… 用胸部…高潮的… 最喜欢的…变态……」\n"
+			ENDSELECT
+
+			; 乳首勃起時 追加口上
+			IF GET_ERECTION_STATE_B(TARGET)
+				SELECTCASE CFLAG:43
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（乳首…、挺起来了！？ 不要啊、这种才不舒服…呢！？）\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「乳首…♪ 肉便器开关…♪ 按那么多的话、勃起过头会坏掉的♪」\n\d每次被玩弄胸部都满脸通红，%CALLNAME:TARGET%一脸融化地沉浸在作为肉便器被对待的喜悦中\d\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（乳首…挺起来了的话…… 得被揉弄……才行……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「…乳首…勃起了好厉害……」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「勃起的乳首… 请多多…欺负我……」\n"
+				ENDSELECT
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「胸部…♥ 胸部啊…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯…♥ 前端、发麻…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么？ 喜欢玩弄胸部吗～？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「胸部、只揉就行了吗？ 那样就满足？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊…♥ 好色的、摸法…啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「更多♥ 揉捏我♥ 更多…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（用胸部这么有感觉什么的…♥♥）\n"
+
+		; 乳首陥没中 追加口上
+		IF TALENT:159
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那样欺负的话、乳首…会勃起的…♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳首…♥ 乳首也欺负我♥ 舒服的话前端会出来的♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「前端揉弄♥ 最舒服的乳首、让我勃起♥♥」\n"
+
+		; 乳首勃起中 追加口上
+		ELSEIF GET_ERECTION_STATE_B(TARGET)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「勃起乳首…♥ 欺负勃起乳首…♥ 嗯呀♥ 那里很弱的♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「勃起乳首…♥ 刺激、太强了…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊…♥ 勃起的乳首…、很敏感的…♥♥」\n"
+		ENDIF
+
+		; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+		IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸部♥ 有感觉♥ 感觉太强烈了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦嘿嘿♥ 胸部♥ 胸部要融化了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ﾞ咿♥ 好厉害♥ 胸部好厉害♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜啊啊♥♥ 好厉害♥♥ 只是被玩弄胸部脑袋里就全是幸福了♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（太舒服了♥♥ 想就这样用胸部高潮发狂♥♥）\n"
+		ENDIF
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜嘻…！？ 不要奇怪的摸法！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…！ 玩弄胸部什么的、有什么好玩的…！？」\n"
+
+		; 乳首陥没中 追加口上
+		IF TALENT:159
+            CALL KOJO_27_0_ADD_MESSAGE , @"（那种…、只瞄准陷没乳头什么的…！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那种…、像挖核桃一样…！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要啊！！ 那样强行弄的话会勃起的——）\n"
+
+		; 乳首勃起中 追加口上
+		ELSEIF GET_ERECTION_STATE_B(TARGET)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现…现在不行！ 乳首勃起了…、感觉太强了… 呜嘻——！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「住手… 我的乳首不是你们的玩具……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜… 对勃起的乳首执拗的责罚……）\n"
+		ENDIF
+
+		; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+		IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜ﾞ啊ﾞ啊ﾞ啊ﾞ啊啊♥♥ 胸部不要啊ﾞ啊ﾞ啊ﾞ啊啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸部不行♥ 不行啊啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻♥ 用胸部有感觉不要啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊啊啊♥♥ 胸部的敏感度、坏掉了♥♥）\n"
+		ENDIF
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

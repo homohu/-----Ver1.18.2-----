@@ -1,0 +1,184 @@
+﻿@PANTSU_NUGASHI(ARG:0, ARGS:0, ARG:1, ARG:2)
+;いつもの服＝ズボン系かどうかのチェック
+;つまりもこたんと莉格露、莉莉卡
+
+IF NO:(ARG:0) == 24 || NO:(ARG:0) == 31 || NO:(ARG:0) == 16
+LOCAL:2 = 1
+ELSE
+ENDIF
+
+;今はいてるのがズボンかどうかのチェック
+IF CFLAG:(ARG:0):501 == 2 || CFLAG:(ARG:0):501 == 4 || CFLAG:(ARG:0):501 == 7 || CFLAG:(ARG:0):501 == 10 || CFLAG:(ARG:0):501 == 16 || CFLAG:(ARG:0):501 == 100 || ( CFLAG:(ARG:0):501 == 1 && LOCAL:2 == 1)
+LOCAL:3 = 1
+ELSE
+ENDIF
+
+;そもそも脱げるかの判定
+CALL CLOTH_TYPE_EFFECT_2(NO:(ARG:0))
+SIF ( RESULT:0 == 1 && RESULT:1 == 1 ) || ( CFLAG:(ARG:0):501 == 8 || CFLAG:(ARG:0):501 == 15 || CFLAG:(ARG:0):501 == 6 || CFLAG:(ARG:0):501 == 23)
+LOCAL:4 = 1
+
+;発動前のCP保存
+LOCAL:5 = BASE:(ARG:0):3
+
+;はいてなかったり服なかったら除外
+IF CFLAG:(ARG:0):44 == 1 || BASE:(ARG:0):3 <= 0
+ELSE
+	LOCAL:1 = RAND:10
+	IF LOCAL:1 <= 4 && LOCAL:4 <= 0
+	PRINTFORML %ARGS:0%总算得到了自由、但是注意到了什么。
+		IF LOCAL:3
+		;ズボン系
+IF FLAG:AUTOMODE
+    PRINTFORML %ARGS:0%眼睛朝下半身一看、衣服被剥掉了！
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  %ARGS:0%眼睛朝下半身一看、衣服被剥掉了！
+ENDIF
+
+		BASE:(ARG:0):3 = LOCAL:5 / 2
+		ELSE
+IF FLAG:AUTOMODE
+    PRINTFORML 慌乱的%ARGS:0%隔着衣服摸下半身、没有内衣的触感……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  慌乱的%ARGS:0%隔着衣服摸下半身、没有内衣的触感……
+ENDIF
+
+		BASE:(ARG:0):3 = LOCAL:5 * 3 / 4
+		ENDIF
+
+		;判断是否被吞食
+		IF ARG:2
+			SELECTCASE DA:(CFLAG:(ARG:0):20):0
+				CASE 13, 14, 27, 28, 35, 55, 84
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%的体内
+					IF LOCAL:3
+						PRINTFORM 正漂浮着%ARGS:0%刚才还穿着的衣服
+					ELSE
+						PRINTFORM 正漂浮着%ARGS:0%的内衣
+					ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ...
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ...
+ENDIF
+
+				CASE 82, 89, 90
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%的舌头上
+						IF LOCAL:3
+							PRINTFORM 缠绕着%ARGS:0%刚才还穿着的衣服
+						ELSE
+							PRINTFORM 缠绕着%ARGS:0%的内衣
+						ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……
+ENDIF
+
+				CASE 62, 77
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%的触手上
+						IF LOCAL:3
+							PRINTFORM 缠绕着%ARGS:0%刚才还穿着的衣服
+						ELSE
+							PRINTFORM 缠绕着%ARGS:0%的内衣
+						ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……
+ENDIF
+
+				CASEELSE
+IF FLAG:AUTOMODE
+    PRINTFORML 看来、%SAVESTR:(CFLAG:(ARG:0):20)%像被留在体内了……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  看来、%SAVESTR:(CFLAG:(ARG:0):20)%像被留在体内了……
+ENDIF
+
+			ENDSELECT
+		ELSE
+			SELECTCASE DA:(CFLAG:(ARG:0):20):0
+				CASE 9, 10, 29
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%的吸盘上
+					IF LOCAL:3
+						PRINTFORM 缠绕着%ARGS:0%刚才还穿着的衣服
+					ELSE
+						PRINTFORM 缠绕着%ARGS:0%的内衣
+					ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……
+ENDIF
+
+				CASE 45, 46
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%的巢中
+					IF LOCAL:3
+						PRINTFORM 混杂着%ARGS:0%刚才还穿着的衣服
+					ELSE
+						PRINTFORM 混杂着%ARGS:0%的内衣
+					ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……
+ENDIF
+
+				CASE 47, 52, 57
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%正咀嚼着
+					IF LOCAL:3
+						PRINTFORM %ARGS:0%刚才还穿着的衣服
+					ELSE
+						PRINTFORM %ARGS:0%的内衣
+					ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……
+ENDIF
+
+				CASE 59, 60
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%的牙上
+					IF LOCAL:3
+						PRINTFORM 缠绕着%ARGS:0%刚才还穿着的衣服
+					ELSE
+						PRINTFORM 缠绕着%ARGS:0%的内衣
+					ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……
+ENDIF
+
+				CASEELSE
+					PRINTFORM 仔细一看、%SAVESTR:(CFLAG:(ARG:0):20)%
+					SIF CFLAG:(ARG:0):44 >= 2
+					PRINT 的污垢中、混杂着
+					PRINT 像是在炫耀一般、展示着
+						IF LOCAL:3
+							PRINTFORM %ARGS:0%刚才还穿着的衣服
+						ELSE
+							PRINTFORM %ARGS:0%的内衣
+						ENDIF
+IF FLAG:AUTOMODE
+    PRINTFORML ……
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……
+ENDIF
+
+				ENDSELECT
+		ENDIF
+	CFLAG:(ARG:0):44 = 1
+	ENDIF
+ENDIF

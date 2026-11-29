@@ -1,0 +1,763 @@
+﻿
+; ////////////////////////////
+; / ARG:0  101    迷宮内で他のキャラ相遇了
+; / ARG:1         遭遇キャラのID
+; / ARG:2         丧失キャラフラグ
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_101(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	IF ARG:2 == 0
+        CALL ADD_RAND_MESSAGE, @"「在这种地方迷路、彼此运气都不好呢」"
+        CALL ADD_RAND_MESSAGE, @"「能沟通的对手让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「哎呀、还有其他迷路的人呢」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「呐、在这种地方做什么呢？」"
+            CALL ADD_RAND_MESSAGE, @"「怎么了？　迷路了吗？」"
+		CASE 性格_幸运
+            CALL ADD_RAND_MESSAGE, @"「能遇到其他迷路的人运气真好呢」"
+            CALL ADD_RAND_MESSAGE, @"「哎呀呀、除了我之外还有迷路的人呢」"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「你也迷路了吗？　彼此都很辛苦呢♪」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「太好了……　遇到人了……」"
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「还有其他平安的人呢、太好了」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「在好地方遇到了呢、稍微陪我一下」"
+            CALL ADD_RAND_MESSAGE, @"「哎呀、你好」"
+		ENDSELECT
+	ELSEIF ARG:2 == 1
+        CALL ADD_RAND_MESSAGE, @"「运气不好呢…」"
+        CALL ADD_RAND_MESSAGE, @"「回答……不能期待呢」"
+        CALL ADD_RAND_MESSAGE, @"「哎呀、还有其他迷路的人呢」"
+        CALL ADD_RAND_MESSAGE, @"「这样下去、不妙呢…」"
+        CALL ADD_RAND_MESSAGE, @"「想再早点遇到呢…」"
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「治疗……」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「有什么带在身上吗」"
+            CALL ADD_RAND_MESSAGE, @"「真狼狈呢」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  102    遭遇時会話:別れた
+; / ARG:1         遭遇角色ID
+; / ARG:2    0    丧失キャラフラグ 0:通常
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_102_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 雌の臭い
+	IF BASE:1:5 >= 100
+    CALL ADD_RAND_MESSAGE, @"「脸很红哦？　真的一个人没事吗？」"
+    CALL ADD_RAND_MESSAGE, @"「看起来好像发烧了……小心点哦」"
+    CALL ADD_RAND_MESSAGE, @"「你也小心哦」\n（虽然脸很红……是害羞的人吗？）"
+	ELSE
+    CALL ADD_RAND_MESSAGE, @"「你也小心哦」"
+    CALL ADD_RAND_MESSAGE, @"「还能再见吧、要平安哦」"
+    CALL ADD_RAND_MESSAGE, @"「祝好运、彼此都是呢」"
+    CALL ADD_RAND_MESSAGE, @"「嗯、再见」"
+	ENDIF
+RETURN 1
+; ////////////////////////////
+; / ARG:0  103    遭遇時会話:雑談
+; / ARG:1         遭遇角色ID
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_103(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 雌の臭い
+	IF BASE:1:5 >= 100
+        CALL ADD_RAND_MESSAGE, @"「脸很红没事吧？　……是吗、那就好」"
+        CALL ADD_RAND_MESSAGE, @"「莫非……有味道……？」"
+
+        CALL ADD_RAND_MESSAGE, @"「有棘手的陷阱呢……　所以、那个」"
+        CALL ADD_RAND_MESSAGE, @"「有棘手的敌人呢……　所以、那个」"
+        CALL ADD_RAND_MESSAGE, @"「稍微吃了点苦头……」"
+
+        CALL ADD_RAND_MESSAGE, @"「能找到漂亮的泉水就好了……」"
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「然后呢—」"
+        CALL ADD_RAND_MESSAGE, @"「说起来—」"
+        CALL ADD_RAND_MESSAGE, @"「诶—真的吗—！？」"
+        CALL ADD_RAND_MESSAGE, @"「那是真的—？」"
+	ENDIF
+
+
+RETURN 1
+; ////////////////////////////
+; / ARG:0  104    遭遇時会話:情報交換
+; / ARG:1         遭遇角色ID
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_104(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 雌の臭い
+	IF BASE:1:5 >= 100
+        CALL ADD_RAND_MESSAGE, @"「呐、脸很红没事吧？　……是吗、那就好」"
+        CALL ADD_RAND_MESSAGE, @"「莫非……有味道……？」"
+
+        CALL ADD_RAND_MESSAGE, @"「有棘手的陷阱呢……　所以、那个」"
+        CALL ADD_RAND_MESSAGE, @"「有棘手的敌人呢……　所以、那个」"
+        CALL ADD_RAND_MESSAGE, @"「稍微吃了点苦头……」"
+
+        CALL ADD_RAND_MESSAGE, @"「能找到漂亮的泉水就好了……」"
+
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「有有用的情报就好了」"
+        CALL ADD_RAND_MESSAGE, @"「这边的情报就是这样呢」"
+        CALL ADD_RAND_MESSAGE, @"「怎么样？　能帮上忙吗？」"
+        CALL ADD_RAND_MESSAGE, @"「原来如此、也就是说……」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「说起来、看到了这样的东西」"
+        CALL ADD_RAND_MESSAGE, @"「这个、知道是什么吗？　我不太清楚呢—」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「稍微整理一下情报吧」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「情、情报交换……不做吗……」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「告诉你珍藏的情报、期待你的回答哦」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「仅凭力量压制、也有无计可施的时候呢」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「啊、说起来看到了奇怪的东西」"
+	ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  105    道具強請り成功
+; / ARG:1         遭遇角色ID
+; / ARG:2         道具ID
+; / ARG:3    0    丧失キャラフラグ 0:通常
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_105_X_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「谢谢、帮大忙了」"
+    CALL ADD_RAND_MESSAGE, @"「可以吗？　谢谢！」"
+    CALL ADD_RAND_MESSAGE, @"「补偿一定会做的！」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  106    道具強請り失敗
+; / ARG:1         遭遇角色ID
+; / ARG:2    0    丧失キャラフラグ 0:通常
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_106_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「嘛、没办法呢……」"
+    CALL ADD_RAND_MESSAGE, @"「彼此都尽力了呢……　没事的、别在意」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「哎呀呀、遗憾」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「不、不会勉强你的……」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「稍微给点也行嘛—」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  107    遭遇時会話:勧誘成功
+; / ARG:1         遭遇角色ID
+; / ARG:2    0    丧失キャラフラグ 0:通常
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_107_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「谢谢、今后请多关照」"
+    CALL ADD_RAND_MESSAGE, @"「绝对一起逃出去哦」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「好—、这下力大无穷了呢」"
+        CALL ADD_RAND_MESSAGE, @"「我们在一起的话1+1也能变成100！　十倍哦十倍！」"
+	CASE 性格_积极
+        CALL ADD_RAND_MESSAGE, @"「一起以出口为目标努力吧」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「脱出成功的概率稍微上升了吧」"
+        CALL ADD_RAND_MESSAGE, @"（我们在一起的话1+1能变成10、十倍哦十倍！）"
+	CASE 性格_老成
+        CALL ADD_RAND_MESSAGE, @"「谢谢、把你也卷进来抱歉呢」"
+        CALL ADD_RAND_MESSAGE, @"「难受的话请告诉我、会尽力的」"
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「嗯嗯、果然人数多好呢」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「这下能轻松点了吧、期待着呢」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「感谢！　好、首先握手！」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「嗯嗯、旅途要有伴呢」"
+        CALL ADD_RAND_MESSAGE, @"「那么一起以出口为目标吧」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"（同伴增加了……　开心……）"
+        CALL ADD_RAND_MESSAGE, @"「一、一起从这里出去吧」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  108    遭遇時会話:勧誘失敗
+; / ARG:1         遭遇角色ID
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_108(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「是吗、遗憾呢」"
+    CALL ADD_RAND_MESSAGE, @"「说了勉强的话吗、抱歉呢」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「一个人行动、出什么事我可不管哦？」"
+	CASE 性格_沉默
+        CALL ADD_RAND_MESSAGE, @"「是吗、遗憾」"
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"（以为能轻松一点呢……）"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「这么说、被袭击了可没人救你哦？」"
+        CALL ADD_RAND_MESSAGE, @"「人多才开心呢」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"（下次要好好做……）"
+        CALL ADD_RAND_MESSAGE, @"「人多才安全呢」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「是吗、遗憾……　但是、有困难的话随时可以找我！」"
+        CALL ADD_RAND_MESSAGE, @"「是我能力不足吗、修行还不够呢」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「嘛、嘛……　既然你这么说了……」"
+        CALL ADD_RAND_MESSAGE, @"「是、是啊……　下次再拜托了……」"
+	ENDSELECT
+
+	; 好感度別 追加口上
+	; 冷めた目でこちらを見ている
+	IF CFLAG:5 < 0
+        CALL ADD_RAND_MESSAGE, @"「不想一起行动呢……　嘛、没办法呢……」"
+        CALL ADD_RAND_MESSAGE, @"「对、对不起……」"
+
+	; こちらを警戒している
+	ELSEIF CFLAG:5 < 50
+        CALL ADD_RAND_MESSAGE, @"（被相当警戒了呢……　做了什么惹人生气的事吗……）"
+        CALL ADD_RAND_MESSAGE, @"「那、那个～」"
+
+	; 通常
+	ELSEIF CFLAG:5 < 200
+		; 好感度:通常は汎用口上で記述
+
+	; 笑顔で近づいてきた
+	ELSEIF CFLAG:5 >= 200
+        CALL ADD_RAND_MESSAGE, @"（以为会一起来的呢……）"
+        CALL ADD_RAND_MESSAGE, @"「啊咧～明明绝对可以的」）"
+	ENDIF
+RETURN 1
+
+
+
+; ////////////////////////////
+; / ARG:0  137    遭遇時会話:固定イベント情報取得 提供側口上
+; / ARG:1         装具角色ID
+; / ARG:2         取得した情報
+; / ARG:3    1    会話状況 0:雑談 1:情報交換
+; / ARGS:0        自分の名前
+; / ARGS:0        遭遇キャラの名前
+@KOJO_DEFAULT_137_X_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 雌の臭い
+	IF BASE:1:5 >= 100
+    CALL ADD_RAND_MESSAGE, @"「有、有什么能帮上忙的吗？」（这个味道……）"
+    CALL ADD_RAND_MESSAGE, @"「事情是这样的……诶？　发烧？　没有没有、没事！」\n（可能被味道熏到了……）"
+	ELSE
+    CALL ADD_RAND_MESSAGE, @"「有什么能帮上忙的吗？」"
+    CALL ADD_RAND_MESSAGE, @"「事情是这样的」"
+    CALL ADD_RAND_MESSAGE, @"「对了对了、说起来」"
+	ENDIF
+RETURN 1
+
+
+
+; ////////////////////////////
+; / ARG:0  138    道具強請り開始
+; / ARG:1         遭遇角色ID
+; / ARG:2    0    丧失キャラフラグ 0:通常
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_138_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「能给点什么的话会很开心」"
+    CALL ADD_RAND_MESSAGE, @"「对不起、什么都可以」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「呐给点什么嘛—」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「有闲置的道具的话我收下了哦」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「有能用的东西能借我吗？　出去后还你」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「手头很少很困扰、有什么多余的吗？」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  139    遭遇時会話:道具を強請られた
+; / ARG:1         道具ID(0の場合は道具強請り失敗)
+; / ARGS:0        主人公の名前
+; / ARGS:1        自分の名前
+@KOJO_DEFAULT_139(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 道具強請りに失敗している場合はここでの口上は呼び出さない
+	SIF ARG:1 == 0
+		RETURN 0
+
+    CALL ADD_RAND_MESSAGE, @"「这个可以吗」"
+    CALL ADD_RAND_MESSAGE, @"「这样的话可以的话」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「嗯—、哪个好呢……」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「虽然只有一点分给你、感恩吧」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  139    遭遇時会話:道具を強請られた
+; / ARG:1    0    道具ID(0の場合は道具強請り失敗)
+; / ARGS:0        主人公の名前
+; / ARGS:1        自分の名前
+@KOJO_DEFAULT_139_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 好感度で分岐
+	; 冷めた目でこちらを見ている…
+	IF CFLAG:5 < 0
+        CALL ADD_RAND_MESSAGE, @"「为什么我必须做那种事？」"
+
+	; こちらを警戒している…
+	ELSEIF CFLAG:5 < 50
+        CALL ADD_RAND_MESSAGE, @"「这边也很忙、抱歉呢」"
+        CALL ADD_RAND_MESSAGE, @"「这边也没什么余裕……」"
+
+	; ふつう
+	ELSEIF CFLAG:5 < 200
+        CALL ADD_RAND_MESSAGE, @"「抱歉没有余裕」"
+        CALL ADD_RAND_MESSAGE, @"「抱歉」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「可以的话想帮忙、但现在手头……」"
+		ENDSELECT
+
+	; 笑顔で近づいてきた…
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「抱歉、没什么能给的东西……」"
+	ENDIF
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  140    PTに勧誘された
+; / ARG:1    0    状況 0:通常 1:共闘
+; / ARG:2    0    結果 0:失敗 1:成功
+; / ARGS:0        主人公の名前
+; / ARGS:1        自分の名前
+@KOJO_DEFAULT_140_0_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 好感度で分岐
+	; 冷めた目でこちらを見ている…
+	IF CFLAG:5 < 0
+        CALL ADD_RAND_MESSAGE, @"「和你一起行动的话不如一个人」"
+        CALL ADD_RAND_MESSAGE, @"「做你的同伴？　开玩笑吧？」"
+
+	; こちらを警戒している…
+	ELSEIF CFLAG:5 < 50
+        CALL ADD_RAND_MESSAGE, @"「虽、虽然难得邀请……」"
+        CALL ADD_RAND_MESSAGE, @"「那样更容易被发现……」"
+
+	; ふつう
+	ELSEIF CFLAG:5 < 200
+        CALL ADD_RAND_MESSAGE, @"「抱歉、想再一个人调查一下」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「那、那个……　一个人没事的……」"
+		ENDSELECT
+
+	; 笑顔で近づいてきた…
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「现在时机不好、再邀请我的话会很开心」"
+        CALL ADD_RAND_MESSAGE, @"「嗯—、想一起去但现在有事呢……」"
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  140    PTに勧誘された
+; / ARG:1    0    状況 0:通常 1:共闘
+; / ARG:2    1    結果 0:失敗 1:成功
+; / ARGS:0        主人公の名前
+; / ARGS:1        自分の名前
+@KOJO_DEFAULT_140_0_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 好感度で分岐
+	; 冷めた目でこちらを見ている…
+	IF CFLAG:5 < 0
+        CALL ADD_RAND_MESSAGE, @"（哈啊……　为什么和这种家伙……）"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「一起去所以稍微派点用场」"
+		ENDSELECT
+
+	; こちらを警戒している…
+	ELSEIF CFLAG:5 < 50
+        CALL ADD_RAND_MESSAGE, @"「嘛、嘛比一个人行动好吧……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「不拖后腿的话一起去也行」"
+		ENDSELECT
+
+	; ふつう
+	ELSEIF CFLAG:5 < 200
+        CALL ADD_RAND_MESSAGE, @"「好吧、一起去吧」"
+
+	; 笑顔で近づいてきた…
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「和%ARGS:0%在一起的话力大无穷呢」"
+        CALL ADD_RAND_MESSAGE, @"「帮大忙了、一个人很困扰」"
+	ENDIF
+RETURN 1
+
+
+
+; ////////////////////////////
+; / ARG:0  140    PTに勧誘された
+; / ARG:1    1    状況 0:通常 1:共闘
+; / ARG:2    1    結果 0:失敗 1:成功
+; / ARGS:0        主人公の名前
+; / ARGS:1        自分の名前
+@KOJO_DEFAULT_140_1_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「好吧、来帮你」"
+
+    CALL ADD_RAND_MESSAGE, @"「数量就是力量」"
+    CALL ADD_RAND_MESSAGE, @"「我的背后、交给你了哦」"
+    CALL ADD_RAND_MESSAGE, @"「形势逆转就好了呢」"
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_爱管闲事
+        CALL ADD_RAND_MESSAGE, @"「需要帮助吧？」"
+        CALL ADD_RAND_MESSAGE, @"「快点解决吧」"
+
+        CALL ADD_RAND_MESSAGE, @"「赶紧搞定吧」"
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「占位、好好站」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒、没有拒绝的理由」"
+
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「打倒那家伙就行了吧」"
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「占位、好好站」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒」"
+
+	CASE 性格_沉默
+        CALL ADD_RAND_MESSAGE, @"「助你一臂之力！」"
+
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「占位、好好站」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒、没有拒绝的理由」"
+
+	CASE 性格_积极
+
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「占位、好好站」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒、没有拒绝的理由」"
+
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「占位、好好站」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒、没有拒绝的理由」"
+        CALL ADD_RAND_MESSAGE, @"「通过沟通协作。以组织力弥补数量的劣势吧」"
+
+        CALL ADD_RAND_MESSAGE, @"「别被抓哦。没有救你的自信」"
+
+	CASE 性格_老成
+        CALL ADD_RAND_MESSAGE, @"「只是稍微帮一下哦」"
+        CALL ADD_RAND_MESSAGE, @"「危险的话快逃吧」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+
+        CALL ADD_RAND_MESSAGE, @"「吸引注意的话」"
+        CALL ADD_RAND_MESSAGE, @"「稍微当一下诱饵的话」"
+
+        CALL ADD_RAND_MESSAGE, @"「助你一臂之力！」"
+	CASE 性格_幸运
+
+        CALL ADD_RAND_MESSAGE, @"「什么事、大家一起挑战吧！」"
+        CALL ADD_RAND_MESSAGE, @"「全员攻击、全员逃跑吧！」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此等候多时了！」"
+
+        CALL ADD_RAND_MESSAGE, @"「别被抓哦。没有救你的余裕！」"
+
+	CASE 性格_辣妹
+
+        CALL ADD_RAND_MESSAGE, @"「是啊、不会亏待你的」"
+        CALL ADD_RAND_MESSAGE, @"「诱饵的话交给我吧！」"
+
+        CALL ADD_RAND_MESSAGE, @"「什么事、大家一起挑战吧！」"
+        CALL ADD_RAND_MESSAGE, @"「别被抓哦。没有救你的余裕呢」"
+
+	CASE 性格_细心
+
+        CALL ADD_RAND_MESSAGE, @"「危险的话快逃吧」"
+
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「占位、好好站」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒、没有拒绝的理由」"
+
+        CALL ADD_RAND_MESSAGE, @"「通过沟通协作。以组织力弥补数量的劣势吧」"
+        CALL ADD_RAND_MESSAGE, @"「别被抓哦。没有救你的自信」"
+
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「人数多有利吧？」"
+
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒」"
+
+        CALL ADD_RAND_MESSAGE, @"「我先冲进去跟上！」"
+
+	CASE 性格_悠闲
+
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此等候多时了」"
+        CALL ADD_RAND_MESSAGE, @"「首先观察敌人的动向吧」"
+
+        CALL ADD_RAND_MESSAGE, @"「别被抓哦。没有救你的自信」"
+
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「一、一起努力！」"
+        CALL ADD_RAND_MESSAGE, @"「危险的话快逃吧」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「首先找逃跑的路……」"
+        CALL ADD_RAND_MESSAGE, @"「先、先别被抓哦……　觉得救不了你」"
+
+        CALL ADD_RAND_MESSAGE, @"「不、不要期待太多哦」"
+
+	CASE 性格_温柔
+        CALL ADD_RAND_MESSAGE, @"「能稍微帮上忙的话」"
+        CALL ADD_RAND_MESSAGE, @"「危险的话快逃吧」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+
+        CALL ADD_RAND_MESSAGE, @"「吸引注意的话」"
+        CALL ADD_RAND_MESSAGE, @"「稍微当一下诱饵的话」"
+        CALL ADD_RAND_MESSAGE, @"「首先治疗伤口」"
+
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「没办法呢、稍微借点力量给你」"
+        CALL ADD_RAND_MESSAGE, @"「让你见识见识」"
+        CALL ADD_RAND_MESSAGE, @"「不是分散战斗能赢的对手」"
+        CALL ADD_RAND_MESSAGE, @"「彼此彼此、让人安心呢」"
+        CALL ADD_RAND_MESSAGE, @"「正好苦战的时候」"
+        CALL ADD_RAND_MESSAGE, @"「反正必须打倒、没有拒绝的理由」"
+        CALL ADD_RAND_MESSAGE, @"「可以、但我们自由战斗」"
+
+        CALL ADD_RAND_MESSAGE, @"「是啊、不会亏待你的」"
+        CALL ADD_RAND_MESSAGE, @"「别被抓哦。没有救你的余裕」"
+        CALL ADD_RAND_MESSAGE, @"「太指望我也困扰呢」"
+
+	ENDSELECT
+
+
+
+RETURN 1
+
+
+
+; ////////////////////////////
+; / ARG:0  141    遭遇時逆襲：襲い掛かられた　ARG:2が1なら実はドッペル
+; / ARG:1
+; / ARG:2    1    1:ドッペル
+; / ARGS:0        主人公の名前
+; / ARGS:1        自分の名前
+@KOJO_DEFAULT_141_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+    CALL ADD_RAND_MESSAGE, @"「被操纵了！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「什、什么！？　……难道！」"
+    CALL ADD_RAND_MESSAGE, @"「难道、是假的！？」"
+    CALL ADD_RAND_MESSAGE, @"「这、这种能力的家伙也在！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「这是洗脑！？还是、假的！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「！？　这股杀气！！」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+			CASE 性格_爱管闲事
+                CALL ADD_RAND_MESSAGE, @"「……难得的机会、带路吧。哪里、那不是已经决定了吗？」"
+                CALL ADD_RAND_MESSAGE, @"「利用那孩子的样子不可饶恕！」"
+			CASE 性格_活泼
+                CALL ADD_RAND_MESSAGE, @"「利用那孩子的样子不可饶恕！」"
+
+			CASE 性格_沉默
+                CALL ADD_RAND_MESSAGE, @"「呜、做了这么麻烦的事！」"
+			CASE 性格_积极
+                CALL ADD_RAND_MESSAGE, @"「利用那孩子的样子不可饶恕！」"
+			CASE 性格_聪明
+                CALL ADD_RAND_MESSAGE, @"「……难得的机会、带路吧。哪里、那不是已经决定了吗？」"
+                CALL ADD_RAND_MESSAGE, @"「呜、做了这么麻烦的事！」"
+
+                CALL ADD_RAND_MESSAGE, @"「疑心暗鬼想让我们同归于尽呢……」"
+			CASE 性格_老成
+
+                CALL ADD_RAND_MESSAGE, @"「对、对不起！？」"
+                CALL ADD_RAND_MESSAGE, @"「诶！？为、为什么！？」"
+                CALL ADD_RAND_MESSAGE, @"「我、我不认识吗！？」"
+                CALL ADD_RAND_MESSAGE, @"「说、说话的话应该能明白！」"
+                CALL ADD_RAND_MESSAGE, @"「请、请恢复理智！」"
+			CASE 性格_幸运
+
+                CALL ADD_RAND_MESSAGE, @"「我、我不认识吗！？」"
+                CALL ADD_RAND_MESSAGE, @"「说、说话的话应该能明白！」"
+                CALL ADD_RAND_MESSAGE, @"「请、请恢复理智！」"
+                CALL ADD_RAND_MESSAGE, @"「诶！？为、为什么！？」"
+
+			CASE 性格_辣妹
+
+                CALL ADD_RAND_MESSAGE, @"「揭晓有点早了呢。忍不住了吗？」"
+                CALL ADD_RAND_MESSAGE, @"「觉得是有趣的手段呢。但是、只有外表的人偶什么的、恕不奉陪！」"
+
+			CASE 性格_细心
+                CALL ADD_RAND_MESSAGE, @"「……难得的机会、带路吧。哪里、那不是已经决定了吗？」"
+                CALL ADD_RAND_MESSAGE, @"「疑心暗鬼想让我们同归于尽呢……」"
+                CALL ADD_RAND_MESSAGE, @"「呜、做了这么麻烦的事！」"
+			CASE 性格_热血
+                CALL ADD_RAND_MESSAGE, @"「利用那孩子的样子不可饶恕！」"
+
+			CASE 性格_悠闲
+                CALL ADD_RAND_MESSAGE, @"「……好好打倒的话、好像能成为什么线索呢」"
+                CALL ADD_RAND_MESSAGE, @"「呜、做了这么麻烦的事！」"
+			CASE 性格_消极
+
+                CALL ADD_RAND_MESSAGE, @"「对、对不起！？」"
+                CALL ADD_RAND_MESSAGE, @"「诶！？为、为什么！？」"
+			CASE 性格_温柔
+
+                CALL ADD_RAND_MESSAGE, @"「假的！？　那么、真、真货在哪里……」"
+                CALL ADD_RAND_MESSAGE, @"「对、对不起！？」"
+
+                CALL ADD_RAND_MESSAGE, @"「诶！？为、为什么！？」"
+			CASE 性格_随性
+
+                CALL ADD_RAND_MESSAGE, @"「不喜欢的手段！」"
+                CALL ADD_RAND_MESSAGE, @"「不巧、即使变成那种样子我也不会手下留情哦！」"
+
+		ENDSELECT
+
+
+
+RETURN 1
+
+
+
+; ////////////////////////////
+; / ARG:0  163    遭遇時会話:道具をあげた
+; / ARG:1         遭遇角色ID
+; / ARG:2         道具ID
+; / ARG:3    0    0:本人 1:幻影怪
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_163_X_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「这个、有什么能帮上忙的吗」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  164    遭遇時会話:道具を貰った
+; / ARG:1         自分のID
+; / ARG:2         道具ID
+; / ARG:3    0    0:本人 1:幻影怪
+; / ARGS:0        主人公の名前
+; / ARGS:1        自分の名前
+@KOJO_DEFAULT_164_X_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 好感度で分岐
+	; 冷めた目でこちらを見ている…
+	IF CFLAG:5 < 0
+        CALL ADD_RAND_MESSAGE, @"「别以为这样就是卖人情了」"
+
+	; こちらを警戒している…
+	ELSEIF CFLAG:5 < 50
+        CALL ADD_RAND_MESSAGE, @"「能拿的东西就拿走吧」"
+
+	; ふつう
+	ELSEIF CFLAG:5 < 200
+        CALL ADD_RAND_MESSAGE, @"「谢谢、帮大忙了」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「嗯、不好意思呢」"
+		ENDSELECT
+
+	; 笑顔で近づいてきた…
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「谢谢、会珍惜使用的」"
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  165    遭遇時会話:固定イベント情報取得 取得側口上
+; / ARG:1         遭遇角色ID
+; / ARG:2         取得した情報
+; / ARG:3         会話状況 0:雑談 1:情報交換
+; / ARGS:0        自分の名前
+; / ARGS:1        遭遇キャラの名前
+@KOJO_DEFAULT_165(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「为了不忘记要好好记住」"
+    CALL ADD_RAND_MESSAGE, @"「原来如此」"
+    CALL ADD_RAND_MESSAGE, @"「谢谢、帮大忙了」"
+
+RETURN 1
+
+
+

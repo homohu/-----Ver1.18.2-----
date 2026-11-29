@@ -1,0 +1,404 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 汎用口上
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM NAME_ID
+
+	; 性複合属性口上を呼び出す
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_14_MULTIPLE_{TFLAG:92}")
+	SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+		RETURN 1
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠時
+	IF CFLAG:25
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊呜……啊 嗯……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呜…」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 战意丧失
+	IF CFLAG:29
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（已经…动不了…了… 我的身体… 被当成…公共厕所…了…）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「更多…哦… 我…被…使用… 变得…舒服… 请…」\n"
+				RETURN 1
+			ENDSELECT
+		ENDIF
+
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ嘻ﾞ…♥♥ 嗯哦ﾞ哦ﾞ哦ﾞ哦♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「就这样……就这样让我高潮吧……♥ 拜托、拜托了…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「更多…♥ 更强一点的、想要…♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经…身体动不了…了\n　所以… 温柔地…让我高潮吧…♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊ﾞ～♥ 啊ﾞ啊ﾞ～～♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那、那种♥ 不行♥ 不行啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊…不要停… 更多…更多……♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不要了…♥ 不要了…哦哦♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已ﾞ经ﾞ… 原ﾞ谅ﾞ我ﾞ吧ﾞ……♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经… 原谅我吧……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊…啊…… 已经… 不要了……」\n"
+		ENDSELECT
+
+		; 自分が丧失中 + まだ队友が行動中なら追加口上
+		IF BASE:1:1 > 0 || (FLAG:10 && BASE:(FLAG:10):1 > 0) || (FLAG:11 && BASE:(FLAG:11):1 > 0)
+			; まだ行動中キャラのIDを取得
+			VARSET NAME_ID
+			WHILE 1
+				SELECTCASE RAND:3
+				CASE 0
+					IF BASE:1:1 > 0 && TARGET != 1
+						NAME_ID = 1
+					ENDIF
+				CASE 1
+					IF FLAG:10 && BASE:(FLAG:10):1 > 0 && TARGET != FLAG:10
+						NAME_ID = FLAG:10
+					ENDIF
+				CASE 2
+					IF FLAG:11 && BASE:(FLAG:11):1 > 0 && TARGET != FLAG:11
+						NAME_ID = FLAG:11
+					ENDIF
+				ENDSELECT
+
+				SIF NAME_ID
+					BREAK
+			WEND
+
+			; 好感度によって分岐
+			; 好感度:低
+			IF CFLAG:NAME_ID:5 < 0
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「嘿嘿……♥ %KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%也快、放弃被侵犯吧……♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（不要…… 被%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%看到了…… 明明… 在眼前被侵犯什么的……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（偏偏、在同伴面前被侵犯什么的…… 而且被%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%看到最差劲了……）\n"
+				ENDSELECT
+
+			; 好感度:警戒
+			ELSEIF CFLAG:NAME_ID:5 < 50
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「被、被看到了…♥ 被侵犯的地方…、被%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%看到了♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…… 快点、来救我啊…… %KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%……」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%…… 我这种样子…… 不要看……」\n"
+				ENDSELECT
+
+			; 好感度:通常
+			ELSEIF CFLAG:NAME_ID:5 < 200
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「在同伴面前被侵犯……♥ 好舒～服♥ 好舒服啊啊～～♥\n　%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%……！ 看啊♥ 看我舒服的表情♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊ﾞ～♥ 啊ﾞ啊ﾞ～♥ %KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%、不要看……♥♥ 不要看被侵犯的地方♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（被看到了…… 被%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%、看到我被侵犯的地方…… 被看到了……）\n"
+				ENDSELECT
+
+			; 好感度:高
+			ELSEIF CFLAG:NAME_ID:5 >= 200
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%♥♥ 看、看我♥♥\n　我…我、被侵犯…变成这样了…♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%…… 不、不要看…… 不是的…… 我没有感觉♥ 呜嘻♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「拜托%KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%…… 不要看这边…… 我会努力忍耐的……」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊…… %KOJO_27_0_CALLNAME_FROM_ID(NAME_ID)%…… 救我… 救救我……」\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+		RETURN 1
+	ENDIF
+
+	; 放弃た
+	IF TFLAG:16 == 2
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「能让我舒服…… 是吗…… 谢谢、谢谢您……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的身体是…… 大家的性欲处理工具…… 请随意使用……」\n"
+				RETURN 1
+			ENDSELECT
+		ENDIF
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一脸融化地接受着触手…\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d放弃抵抗的%CALLNAME:TARGET%，一脸松弛的雌兽表情将身体交给了触手…\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"「软绵绵……♥ 好舒服♥ 好舒呼♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥ 好啊♥ 好舒服♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那里♥ 那里♥ 更多……欺负我……♥♥」\n"
+
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「更多♥ 更多做舒服的事♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我…、自己摩擦舒服的地方…… 变得开心了…）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要！不要！不要啊！ 舒服的感觉一直持续、我的身体……要变笨蛋了！！）\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d身心都屈服于甜蜜的麻痹，%CALLNAME:TARGET%用融化的声音向%ARGS:1%乞求着\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（明明不愿意…… 明明不愿意…… 触手鸡鸡好舒服……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不想有感觉！ 不想因为这种有感觉！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（没有感觉没有感觉没有感觉！ 才不舒服！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不绷紧神经的话……！！）\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%泪眼汪汪地忍耐着强行涌上的快感…\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d放弃抵抗的%CALLNAME:TARGET%，因身体被任意摆布而厌恶地颤抖着…\d\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"（为什么身体自己在动！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（不要碰我！ 剥夺身体的自由任意妄为…太卑鄙了！）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我… 明明不想做这种事…！？）\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（总觉得、被弄得舒服… 有点开心……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（必须… 侍奉……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（咦？ 我在嫌弃什么来着？）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是的… 请多多… 欺负我…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我… 喜欢被、强行弄高潮…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…好舒服…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「请用我的…身体… 随意处理性欲…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我… 有好好、做色色的事吗…？」\n"
+			ENDSELECT
+
+			; バッドステータス"絶頂"時追加口上
+			IF CFLAG:35
+                CALL KOJO_27_0_ADD_MESSAGE , @"「刚高潮过的%CALLNAME:TARGET%…… 还会、好好疼爱吗……？」\n"
+			ENDIF
+
+			; おねだり時追加口上
+			IF CFLAG:50 >= 54 && CFLAG:50 <= 58
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的… 乞求、您听到了… 谢谢… 谢谢您…\n　让我、充分… 侍奉您…」\n"
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呜…♥ 酥酥麻麻…的♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊呜…♥ 好舒…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「更多…♥ 更强…一点…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「酥酥麻麻的…♥ 好厉…害♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服…♥ 好舒服…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「太舒服…了、要融化了…♥♥」\n"
+
+		; MP状态による追加口上
+		IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ﾞ咿ﾞ～♥ 嗯ﾞ嘻ﾞ～♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ♥ 哦ﾞ♥ 嗯哦ﾞ哦ﾞ♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「太舒服……♥ 意识、要飞走了……♥♥」\n"
+		ENDIF
+
+	CASE "发情"
+		; 媚药での发情か 進行での发情かによって地の文が変化
+		IF CFLAG:28 != 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被强制发情的%CALLNAME:TARGET%，因超乎想象的快感而扭动着身体\d\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被众多触手开发、热度无法平息的身体无视%CALLNAME:TARGET%的意志颤抖着…\d\n"
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜…呜…！！ 嗯嗯嗯…！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（咕呜…嗯嗯…！？ 明明应该恶心…！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被那样触摸的话…要变奇怪了…！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好烫！ 身体好烫…！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不…行… 嘻呜！ 不要碰、不要… 啊！ 要…！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻…啊…… 呼呜…♥ 不行 声音 要出来了♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呜！？ 变得敏感了…现在碰…不行♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我…才不是 那么色…的 人呢♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不行 不行 不行♥ 舒服…的…不行…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊！ 要坏了♥ 要坏掉了♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要碰！ 不要♥ 真的♥ 不要碰我♥」\n"
+
+		; MP状态による追加口上
+		IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊～♥ 哈啊～♥♥ 哈啊～♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要……♥ 不要啊……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕……♥ 啊……♥ 啊啊……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥ 不要……♥♥」\n"
+		ENDIF
+
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊真是！ 不要碰！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「适可而止吧！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「咕…！ 恶心…！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要、不要碰我！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不…要…、不要…！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（恶心、恶心、恶心！！）\n"
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「差劲… 那种东西、怎么可能…有感觉…！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻！？ 哪里… 在碰哪里啊！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呜！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这、这种怎么可能会有感觉！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要——、恶心——！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜… 好恶心…啊…！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要、不要、不要——！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要… 不要碰…我！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要…啊！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻啊！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呜！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呜…嗯！？ 什么！？ 刚才的感觉！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（奇…怪、感觉好…奇怪…！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被碰的地方…、好烫发麻…！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「碰了…啊、不行！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要那样… 欺负我…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不行… 那个不行…」\n"
+
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 多段攻击の連続命中時 追加口上
+	IF KOJO_27_0_GET_PREV_ARG(0) == 14 && KOJO_27_0_GET_PREV_ARG(1) == ARG:1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊……♥ 还在、被玩弄着……♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜呜…… 好执着……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊…… 还没、结束吗……」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 絶頂寸前(このダメージで絶頂)
+	IF BASE:EP <= ARG:3
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻啊啊啊啊♥ 要来了、这个绝对要来了♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥ 酥酥麻麻的感觉变大了♥ 啊♥ 啊♥ 啊啊啊啊♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要！ 不要啊！ 不行！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊！ 不想有感觉！ 不想因为这种有感觉！！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; バッドステータス"絶頂"時追加口上
+	IF CFLAG:35
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯♥ 一直高潮的身体、自己在跳♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 刚高潮完、舒服的感觉又来了♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊！ 已经高潮了、已经高潮了！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻——！ 已经让我高潮了够了吧…！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…！ 刚高潮完、好难受…！」\n"
+		ENDSELECT
+
+		; 絶頂中の部位を攻击された
+		{
+		IF (ARG:2 == 0 && GETBIT(CFLAG:35, 1)) ||
+		   (ARG:2 == 1 && GETBIT(CFLAG:35, 2)) ||
+		   (ARG:2 == 2 && GETBIT(CFLAG:35, 3)) ||
+		   (ARG:2 == 3 && GETBIT(CFLAG:35, 4)) ||
+		   (ARG:2 == 5 && GETBIT(CFLAG:35, 5)) ||
+		   (ARG:2 == 9 && GETBIT(CFLAG:35, 6))
+		}
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呀……♥ 一直高潮敏感的地方……♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嘻——！？ 那里还在高潮……！？」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; [尻穴狂][淫乳][淫核][淫壺]持ち時追加口上
+	; りばーす東方触手宮の場合感觉LV3以上
+	IF TALENT:(75 + ARG:2) || (KOJO_27_0_IS_REVERSE() && ABL:(6 + ARG:2) >= 3)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不够♥ 完全不够♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那ﾞ里ﾞ不ﾞ行ﾞ♥♥ 要ﾞ坏ﾞ掉ﾞ了ﾞ♥♥ 要ﾞ坏ﾞ掉ﾞ了ﾞ♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ嘻ﾞ♥♥ 啊ﾞ啊ﾞ♥♥ 嗯ﾞ啊ﾞ啊啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ﾞ呀ﾞ啊啊♥♥ 感觉太强烈…了♥♥ 好可怕♥♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻——…♥ 有感觉♥ 怎么可能有感觉♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不会输…♥ 不会输给这种东西的…♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ嘻ﾞ……♥♥ 嗯ﾞ嘻ﾞ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊啊♥♥ 身体♥ 不听使唤了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明不想有感觉…♥♥ 停不下来♥ 舒服的感觉停不下来♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻——♥ 不行♥♥ 好烫♥ 好烫♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥ 那里、坏掉了♥ 要被弄坏了♥♥」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; おねだり時追加口上
+	IF CFLAG:50 >= 54 && CFLAG:50 <= 58
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「请让我、多多舒服♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（是因为自己主动乞求了吗？ 总觉得、比平时更心跳加速……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「确、确实是我乞求了… 你明白吧！？\n　那种是骗人的！ 怎么可能真的乞求！ 放开我！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

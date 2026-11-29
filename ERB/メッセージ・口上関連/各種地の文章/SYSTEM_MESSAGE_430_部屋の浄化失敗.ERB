@@ -1,0 +1,101 @@
+﻿;房间の浄化失敗
+;長文になっていた & 独自LOCAL変数を増やす際のバグ回避目的でSYSTEM_MESSAGE.ERBから分離
+
+@SYSTEM_MESSAGE_430(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+;LOCAL
+;0	LOOP
+;1	襲われた人数
+
+IF ARG:1 == 0
+IF FLAG:AUTOMODE
+    PRINTFORML ……本来应该是这样的、但是有什么不对劲！
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……本来应该是这样的、但是有什么不对劲！
+ENDIF
+
+IF FLAG:AUTOMODE
+    PRINTFORML 为了寻求能从净化中逃脱的地方、就像房间里的触手争夺一样、潜入了%CALLNAME:1%%TACHI()%的深处！
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  为了寻求能从净化中逃脱的地方、就像房间里的触手争夺一样、潜入了%CALLNAME:1%%TACHI()%的深处！
+ENDIF
+
+	PRINTFORML 在猪鼻般撑开的鼻孔里、在下颚几乎脱臼般大张的口腔中、在因骇人触感而开始渗出蜜汁的雌肉上、在毫无防备的肛穴内——垂死挣扎的触手将最后的体液灌注进去又被净化、每当一根触手从颤抖的孔穴中抽离、便有新的触手蠕动着钻入那可怜的甬道…
+ELSEIF ARG:1 == 1
+	; 追加パッチで队伍外の同室キャラも襲われる事になったので、队伍成员ーだけを参照するTACHI()が使えない
+	; 襲われた人数(同室キャラ人数)をカウントして、二人以上が襲われていたら複数人数用の口上に切り替える
+	LOCAL:1 = 0
+		FOR LOCAL:0, 1, CHARANUM
+		; 襲われた角色人数をカウント
+		SIF CFLAG:1:4 == CFLAG:(LOCAL:0):4 && CFLAG:(LOCAL:0):2 == 0 && CFLAG:(LOCAL:0):3 == 0 && CFLAG:(LOCAL:0):21 == 0
+			LOCAL:1++
+		NEXT
+IF FLAG:AUTOMODE
+    PRINTFORML …………
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  …………
+ENDIF
+
+	PRINTFORML 在完全净化的房间里、只剩下因小穴和屁股里滴下起泡的污浊液而痉挛的%CALLNAME:1%\@(LOCAL:1 >= 2) ? 们 # \@…
+; 暴走時分岐 主人公用 丧失
+ELSEIF ARG:1 == 2
+	PRINTFORML %ARGS:0%%TACHI()%被填满房间的小触手所掩埋、绝望的持续抵抗着！
+	PRINTFORML 即使在触手射精的同时拼命地拉出来、另一只触手也会涌向空洞寻求逃跑的地方
+	PRINTFORML 只是用浑浊的眼睛凝视着虚空的%CALLNAME:1%在没有任何反应的情况下被触手的奔流吞噬了…
+; 暴走時分岐 队友用 丧失
+ELSEIF ARG:1 == 3
+	PRINTFORML %CALLNAME:1%%TACHI()%被填满房间的小触手所掩埋、绝望的持续抵抗着！
+	PRINTFORML 即使在触手射精的同时拼命地拉出来、另一只触手也会涌向空洞寻求逃跑的地方
+	PRINTFORML 只是用浑浊的眼睛凝视着虚空的%ARGS:0%在没有任何反应的情况下被触手的奔流吞噬了…
+; 暴走時分岐 主人公・队友用 通常
+ELSEIF ARG:1 == 4
+	PRINTFORML 小穴内疯狂地喷出粘液、用双手把%ARGS:0%的嘴巴、后穴中粘稠的触手拖出来的时候、
+	PRINTFORML 空闲着的秘裂中、填满房间的小触手一个接一个地潜入
+	PRINTFORML 秘裂、后穴、嘴、呼噜呼噜的触手疯狂的涌入着
+	PRINTFORML 无数因净化而减弱的细触手撬开粘膜缝隙和鼻腔侵入体内、被其他触手压碎、用可怕的体液填满%ARGS:0%的内部…
+IF FLAG:AUTOMODE
+    PRINTFORML %ARGS:0%的拼命抵抗也被触手的奔流所吞噬、渐渐失去了力量…
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  %ARGS:0%的拼命抵抗也被触手的奔流所吞噬、渐渐失去了力量…
+ENDIF
+
+; 暴走失敗　净化力Maxだと失敗しないというヒント用
+ELSEIF ARG:1 == 5
+IF FLAG:AUTOMODE
+    PRINTFORML ……本来应该是这样的、但是有什么不对劲！
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  ……本来应该是这样的、但是有什么不对劲！
+ENDIF
+
+IF FLAG:AUTOMODE
+    PRINTFORML 为了寻求能从净化中逃脱的地方、就像房间里的触手争夺一样、潜入了%CALLNAME:1%%TACHI()%的深处！
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  为了寻求能从净化中逃脱的地方、就像房间里的触手争夺一样、潜入了%CALLNAME:1%%TACHI()%的深处！
+ENDIF
+
+	PRINTFORML 但因为是充满最大的力量进行净化、还没能碰到%CALLNAME:1%%TACHI()%便消散了！
+IF FLAG:AUTOMODE
+    PRINTFORML
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW
+ENDIF
+
+; 暴走時分岐 PT外キャラ 丧失
+ELSEIF ARG:1 == 6
+	PRINTFORML 在房间中倒下的%ARGS:0%、被卷入了小触手的暴走中！
+	PRINTFORML 秘裂、后穴、嘴、呼噜呼噜的触手疯狂的涌入着
+	PRINTFORML 无数因净化而减弱的细触手撬开粘膜缝隙和鼻腔侵入体内、被其他触手压碎、用可怕的体液填满%ARGS:0%的内部…
+	PRINTFORML 只是用浑浊的眼睛凝视着虚空的%ARGS:0%在没有任何反应的情况下被触手的奔流吞噬了…
+; 暴走時分岐 PT外キャラ 通常
+ELSEIF ARG:1 == 7
+	PRINTFORML 在同一个房间里的%ARGS:0%、被卷入了小触手的暴走中！
+	PRINTFORML 即使在触手射精的同时拼命地拉出来、另一只触手也会涌向空洞寻求逃跑的地方
+	PRINTFORML 无数因净化而减弱的细触手撬开粘膜缝隙和鼻腔侵入体内、被其他触手压碎、用可怕的体液填满%ARGS:0%的内部…
+	PRINTFORML %ARGS:0%的拼命抵抗也被触手的奔流所吞噬、渐渐失去了力量…
+ENDIF

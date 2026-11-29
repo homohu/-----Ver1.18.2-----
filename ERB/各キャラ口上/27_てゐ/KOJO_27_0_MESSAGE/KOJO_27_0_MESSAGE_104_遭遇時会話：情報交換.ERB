@@ -1,0 +1,107 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 104 遭遇時会話：情報交換
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_104(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 初日の場合、情報を持ってる風のセリフは違和感があるので分岐
+	IF DAY:0 == 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「刚才突然发现自己在这里，能告诉我点什么的话就帮大忙了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「情报交换……虽然这么说，但我也刚发现\n　不太清楚这里是什么地方」\n"
+		ENDSELECT
+
+	; 2日目以降
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「淫靡的情报大欢迎哦♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不淫荡的情报和淫荡的情报♪　想先听哪个♪」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的情报，能派上用场吗……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽、虽然不知道有没有用……」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「任何细微的情报都很重要，说不定脱出的关键就在其中」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「听我说听我说！　有好情报哦！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯~，该从什么说起呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「客人有好情报哦，这种时候我也不会说谎，请放心」\n"
+		ENDSELECT
+
+		; 3日目までなら追加口上
+		IF DAY:0 <= 3
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「还没有像样的情报呢，知道什么都告诉我就帮大忙了」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我才刚到这里，没有可以交换的情报呢」\n"
+			ENDSELECT
+		ENDIF
+
+		; DPが高いと遭遇角色頬を染める、な追加口上
+		IF BASE:DP >= 100
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不久前被淫靡的敌人袭击了呢♥　我虽然拼命抵抗了——」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「什么？　我脸上有什么吗？　还是说在意淫靡的气味？」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（果然注意到了吧，我身上淫靡的气味……）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这么重的雌性气味也没办法呢……）\n"
+			ENDSELECT
+		ENDIF
+
+		; 好感度別、追加口上
+		; 好感度:低
+		IF CFLAG:(ARG:1):5 < 0
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（对%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%说谎也没关系吧）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（没必要告诉%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%真相……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（其实不太相信她呢……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%的情报，真的能相信吗……）\n"
+			ENDSELECT
+
+		; 好感度:警戒
+		ELSEIF CFLAG:(ARG:1):5 < 50
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（先听着，真假以后再说）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（说的不一定是真话，要小心……）\n"
+			ENDSELECT
+
+		; 好感度:通常
+		ELSEIF CFLAG:(ARG:1):5 < 200
+			SELECTCASE KOJO_MODE
+			CASEELSE
+			ENDSELECT
+
+		; 好感度:高
+		ELSEIF CFLAG:(ARG:1):5 >= 200
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「帮大忙了♪　不愧是%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%，真可靠~♪」\n"
+			ENDSELECT
+		ENDIF
+
+
+		; キャラクター対応 追加口上
+		SELECTCASE NO:(ARG:1)
+		; 灵梦
+		CASE 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"「别用『啊，这家伙在说谎』的表情看着我嘛」\n"
+		; 魔理沙
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「能不能别用『啊，这家伙在说谎』的表情看我」\n"
+		; 铃仙
+		CASE 28
+            CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%很容易被骗呢，你觉得这个情报是哪边的？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%，你觉得我不会说谎吗？」\n"
+		; 永琳
+		CASE 29
+            CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%，你只信一半吗？」\n"
+		ENDSELECT
+
+	ENDIF
+RETURN 1

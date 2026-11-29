@@ -1,0 +1,77 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 46 裸で時間経过
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_46(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中
+	IF CFLAG:29
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%用使不上力的手臂，勉强想要遮住身体…\d\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 放弃済み
+	IF TFLAG:16 == 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+			; [濡透]
+			IF BASE:3 > 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"（湿得一塌糊涂，衣服都透明了……　相当…色气呢……）\n"
+			; [大破]
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（反正都要被侵犯的话…　衣服什么的就不需要了吧…♥）\n"
+			ENDIF
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（为什么…　这种时候会心跳加速呢……　人家……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「害羞也没用呢……　反正……」\n"
+		ENDSELECT
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的%CALLNAME:TARGET%，连微微出汗的身体也不想遮掩\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（人家…现在，在做羞耻的事…的感觉…）\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好羞耻…但是…　被看着…的、身体…变得火热…♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被看着…的、好舒服…♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d或许是因为被看着而兴奋，%CALLNAME:TARGET%的身体微微出汗\d\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被盯着看呢…　感觉…）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是的，不要看这边啦！！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%用手臂遮住胸部和秘部，忍耐着羞耻感\d\n"
+
+		; 服の状态によって追加口上
+		; [濡透]
+		IF BASE:3 > 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜呜…　这种衣服ぅ…）\n"
+		; [大破]
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「至少有什么，能遮一下的东西也好啊…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「光着身子战斗什么的太勉强了吧ー！」\n"
+		ENDIF
+	ENDSELECT
+RETURN 1

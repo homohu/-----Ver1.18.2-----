@@ -1,0 +1,42 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 34 EPが0になった - 前回情報参照 144 遭遇時会話：丧失中に苏醒药を使われた
+; ------------------------------------------------------------------------------
+
+; □ 06 挤奶(強制)
+@KOJO_27_0_SYSTEM_MESSAGE_34_PREV_144_6(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_34_DESCRIPTION_BEFORE")
+
+	; 母乳体质素質で分岐
+	; [母乳体质]
+	IF TALENT:130 == 1
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d无法承受被榨乳的快感，%CALLNAME:TARGET%的乳头激烈地喷出母乳！\d\n"
+
+	; [母乳异常分泌]
+	ELSEIF TALENT:130 == 2
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%屈服于被榨乳的快感，从兴奋到极点的乳头滴下喝不完的母乳！\d\n"
+
+	; [母乳制造装置]
+	ELSEIF TALENT:130 == 3
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被执拗挤压的%CALLNAME:TARGET%的胸部，如射精般多次喷出散发香气的母乳！\d\n"
+	ENDIF
+RETURN 1
+
+
+; □ 07 挤奶(同意)
+@KOJO_27_0_SYSTEM_MESSAGE_34_PREV_144_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 挤奶(強制)を使用
+	CALL KOJO_27_0_SYSTEM_MESSAGE_34_PREV_144_6(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; □ 10 強制射精開始
+@KOJO_27_0_SYSTEM_MESSAGE_34_PREV_144_10(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 扶他治疗(治疗される側)を使用
+	CALL KOJO_27_0_SYSTEM_MESSAGE_34_PREV_459(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT

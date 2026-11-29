@@ -1,0 +1,428 @@
+﻿;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;パッチ本体
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;=================================================
+;便意処理
+;=================================================
+@ADD_BP(角色ID,追加量)
+#DIM 角色ID
+#DIM 追加量
+	IF FLAG:528 == 0
+		CFLAG:(角色ID):49 = 0
+		RETURN -1
+	ENDIF
+	CFLAG:(角色ID):49 += 追加量
+	IF CFLAG:(角色ID):49 >= 5
+		CFLAG:(角色ID):49 = 5
+	ENDIF
+
+@UPDATE_BP(角色ID)
+#DIM 角色ID
+	IF FLAG:528 == 0
+		CFLAG:(角色ID):49 = 0
+		RETURN
+	ENDIF
+	IF CFLAG:(角色ID):49 > 0
+		CFLAG:(角色ID):49 += 1
+	ENDIF
+	IF CFLAG:(角色ID):49 >= 5
+		CFLAG:(角色ID):49 = 5
+	ENDIF
+
+RETURN
+;=================================================
+;おもらしするかどうかのチェック
+;=================================================
+@CHECK_UNK_OMORASHI(角色ID, MP減少倍率 = 100, 状況 = "通常")
+#DIM 角色ID
+#DIMS 状況
+
+#DIM 睡眠フラグ
+#DIM 房间睡眠フラグ
+#DIM 絶頂フラグ
+#DIM MP減少倍率
+
+	睡眠フラグ = 0
+	房间睡眠フラグ = 0
+	絶頂フラグ = 0
+
+	IF 状況 == "房间睡眠"
+		LOCALS = 睡眠
+		睡眠フラグ = 1
+		房间睡眠フラグ = 1
+
+	ELSEIF 状況 == "绝顶"
+		LOCALS = 絶頂
+		絶頂フラグ = 1
+		IF FLAG:8 && TFLAG:13 == 0
+			睡眠フラグ = 1
+		ENDIF
+		IF CFLAG:(角色ID):25 > 0
+			睡眠フラグ = 1
+		ENDIF
+	ELSE
+		LOCALS = 通常
+	ENDIF
+
+
+	IF UNK_おもらしチェック(角色ID, LOCALS) == 1
+		CALL UNK_OMORASHI(角色ID, MP減少倍率, 睡眠フラグ, 房间睡眠フラグ, 絶頂フラグ)
+	ENDIF
+
+;=================================================
+;
+;=================================================
+@UNK_おもらしチェック(角色ID, 種別 = "通常")
+#FUNCTION
+#DIM 角色ID
+#DIMS 種別
+#DIM BP率
+#DIM おもらし率
+
+	BP率 = CFLAG:(角色ID):49 * 100 / 5
+
+	;緩み具合は状況で違うと思うので分岐
+	おもらし率 = 0
+	SELECTCASE 種別
+
+
+		;一番緩むと思う
+		CASE "绝顶"
+			IF TALENT:(角色ID):嗜酒癖
+				;尿意
+				IF BP率 > 60
+					おもらし率 = BP率
+				ENDIF
+			ELSE
+				;上限
+				IF BP率 >= 100
+					おもらし率 = 100
+				;決壊
+				ELSEIF BP率 > 90
+					おもらし率 = BP率
+				;限界
+				ELSEIF BP率 > 80
+					おもらし率 = BP率 * 2 / 3
+				;尿意
+				ELSEIF BP率 > 60
+					おもらし率 = BP率 / 2
+				ENDIF
+			ENDIF
+
+		;絶頂並みに脱力？
+		CASE "丧失"
+			IF TALENT:(角色ID):嗜酒癖
+				;尿意
+				IF BP率 > 60
+					おもらし率 = BP率
+				ENDIF
+			ELSE
+				;上限
+				IF BP率 >= 100
+					おもらし率 = 100
+				;決壊
+				ELSEIF BP率 > 90
+					おもらし率 = BP率
+				;限界
+				ELSEIF BP率 > 80
+					おもらし率 = BP率 * 2 / 3
+				;尿意
+				ELSEIF BP率 > 60
+					おもらし率 = BP率 / 2
+				ENDIF
+			ENDIF
+
+		;丧失や絶頂してなければそれなりに耐えれると思う
+		CASE "睡眠"
+			IF TALENT:(角色ID):嗜酒癖
+				;尿意
+				IF BP率 > 60
+					おもらし率 = BP率
+				ENDIF
+			ELSE
+				;上限
+				IF BP率 >= 100
+					おもらし率 = 100
+				;決壊
+				ELSEIF BP率 > 90
+					おもらし率 = BP率
+				;限界
+				ELSEIF BP率 > 80
+					おもらし率 = BP率 * 2 / 3
+				;尿意
+				ELSEIF BP率 > 60
+					おもらし率 = BP率 - 60
+				ENDIF
+			ENDIF
+
+		;通常、意識がはっきりしてるから一番我慢できると思う
+		CASEELSE
+			IF TALENT:(角色ID):嗜酒癖
+				;尿意
+				IF BP率 > 60
+					おもらし率 = BP率
+				ENDIF
+			ELSE
+				;上限
+				IF BP率 >= 100
+					おもらし率 = 100
+				;決壊
+				ELSEIF BP率 > 90
+					おもらし率 = BP率
+				;限界
+				ELSEIF BP率 > 80
+					おもらし率 = BP率 * 2 / 3
+				ENDIF
+			ENDIF
+
+
+	ENDSELECT
+
+	;---ラストジャッジメント---
+	SIF RAND:100 < おもらし率
+		RETURNF 1
+
+RETURNF 0
+;=================================================
+;おもらし
+;RESULT　なし
+;=================================================
+@UNK_OMORASHI(角色ID, MP減少倍率 = 100, 睡眠フラグ = 0, 房间睡眠フラグ  =0, 絶頂フラグ = 0)
+#DIM 角色ID
+#DIM 睡眠フラグ
+#DIM 房间睡眠フラグ
+#DIM 絶頂フラグ
+#DIM BP率
+#DIM MP減少倍率
+
+#DIMS 夢の種類
+
+;-MEMO-
+
+	SIF FLAG:528 == 0
+		RETURN -1
+
+	IF FLAG:20 != 0
+		CALL SET_真空(角色ID)
+		CALL CHANGE_TP(角色ID, 21)
+		BASE:(角色ID):NP = 0
+		EXP:(角色ID):漏尿经验 += 1
+		CALL CHECK_GET_OMORASHI(角色ID)
+		RETURN
+	ENDIF
+
+	BP率 = CFLAG:(角色ID):49 * 100 / 5
+
+	IF 絶頂フラグ
+
+		PRINTFORM 因绝顶而颤抖的%CALLNAME:(角色ID)%的
+
+		;衣服ないor真空
+		IF BASE:(角色ID):CP <= 0 || CFLAG:(角色ID):44 == 1
+			PRINTFORM 屁穴中、
+			IF BP率 <= 80
+				PRINTFORM 波塔波塔噗噜噗噜的
+			ELSEIF BP率 <= 90
+				PRINTFORM 像抛物线一样
+			ELSE
+				PRINTFORM 急剧地
+			ENDIF
+			PRINTFORML 溢出了%UNK_BASE()%…
+		ELSE
+			PRINTFORML 屁股上响起了潮湿的破裂声。
+			PRINTFORM 衣服
+			IF BP率 <= 80
+				PRINTFORM 慢慢地
+			ELSEIF BP率 <= 90
+			ELSE
+				PRINTFORM 急剧地
+			ENDIF
+			PRINTFORML 染上了%UNK_COLOR()%、味道越来越浓烈…
+			IF BP率 > 80
+				PRINTFORM 从内衣溢出的%UNK_BASE()%洒在脚下、
+			ENDIF
+			PRINTFORML 周围开始弥漫着%UNK_SMELL()%的味道…
+		ENDIF
+		WAIT
+
+
+		IF 睡眠フラグ
+			CALL SET_真空(角色ID)
+			;触手服時and拘束時は脱げない
+			IF RESULT == 1 && CFLAG:(角色ID):40 == 0 && CFLAG:(角色ID):20 == 0
+				PRINTFORM %CALLNAME:(角色ID)%
+				IF CFLAG:(角色ID):501 == 6 || CFLAG:(角色ID):501 == 8
+					PRINTFORM 无意中把湿了穿着不舒服的部分撕掉扔掉了…
+				ELSE
+					PRINTFORM 无法忍受穿的内衣的味道的触手剥掉了…
+				ENDIF
+			ENDIF
+			WAIT
+		ELSE
+			IF FLAG:522 == 1
+				PRINTFORM %CALLNAME:(角色ID)%自己厌恶地流泪
+			ELSE
+				PRINTFORM %CALLNAME:(角色ID)%诅咒自己让爱液溢出的体质
+			ENDIF
+			CALL SET_真空(角色ID)
+			;触手服時and拘束時は脱げない
+			IF RESULT == 1 && CFLAG:(角色ID):40 == 0 && CFLAG:(角色ID):20 == 0
+				PRINTFORML 随后、
+				IF CFLAG:(角色ID):501 == 6 || CFLAG:(角色ID):501 == 8
+					PRINTFORM 稍微烦恼了一下、最后把湿了的部分撕掉扔掉了…
+				ELSE
+					PRINTFORM 把恶心的内衣脱了…
+				ENDIF
+			ELSE
+				PRINTFORM …
+			ENDIF
+			WAIT
+		ENDIF
+
+		;処理整理中の為一時無効化
+		;CALL PRINT_MESSAGE(角色ID, 506, 5, CALLNAME:1, CALLNAME:(角色ID))
+
+	;寝てたらおねしょ。
+	ELSEIF 睡眠フラグ
+
+		IF RAND:10 >= 8
+			夢の種類 = 恶梦
+		ELSE
+			夢の種類 = 普通
+		ENDIF
+
+		;おもらし少女は触手の夢を見るか？
+		IF 夢の種類 == "恶梦"
+			PRINTFORM 睡梦中的%CALLNAME:(角色ID)%身体开始颤抖、呼吸开始变得急促。
+			PRINTFORMW 好像在梦中被触手侵犯了…
+			PRINTFORMW 绝顶后、%CALLNAME:(角色ID)%放松了下来、
+
+		ELSEIF 夢の種類 == "普通"
+			PRINTFORM 睡梦中的%CALLNAME:(角色ID)%身体微微颤抖、
+
+		ENDIF
+
+
+		;衣服ないor真空
+		IF BASE:(角色ID):CP <= 0 || CFLAG:(角色ID):44 == 1
+			PRINTFORM 屁穴中、
+			IF BP率 <= 80
+				PRINTFORM 慢慢地
+			ELSEIF BP率 <= 90
+				PRINTFORM 像抛物线一样
+			ELSE
+				PRINTFORM 急剧地
+			ENDIF
+			PRINTFORM 溢出了%UNK_BASE()%…
+		ELSE
+			PRINTFORML お尻から湿っぽい破裂音が響きだした。
+			PRINTFORM 衣服
+			IF BP率 <= 80
+				PRINTFORM 慢慢地
+			ELSEIF BP率 <= 90
+			ELSE
+				PRINTFORM 一気に
+			ENDIF
+			PRINTFORM 染上%UNK_COLOR()%、膨胀起来…
+		ENDIF
+		WAIT
+
+
+		IF 夢の種類 == "恶梦"
+			PRINTFORML
+			PRINTFORML 醒来后才发现自己的惨状的%CALLNAME:(角色ID)%脸上露出后悔的表情
+
+		ELSEIF 夢の種類 == "普通"
+			PRINTFORMW %CALLNAME:(角色ID)%的表情放松了下来…
+			IF FLAG:522 == 1
+				PRINTFORMW 看来在梦中解决了。
+			ELSE
+
+			ENDIF
+			PRINTFORML
+			PRINTFORM 醒来后才发现自己的惨状的%CALLNAME:(角色ID)%
+			IF FLAG:522 == 1
+				PRINTFORM 后悔没在睡觉前上完厕所
+			ELSE
+
+			ENDIF
+			PRINTL
+		ENDIF
+
+
+		CALL SET_真空(角色ID)
+		;触手服時and拘束時は脱げない
+		IF RESULT == 1 && CFLAG:(角色ID):40 == 0 && CFLAG:(角色ID):20 == 0
+			IF CFLAG:(角色ID):501 == 6 || CFLAG:(角色ID):501 == 8
+				PRINT 稍微烦恼了一下、最后把湿了的部分撕掉扔掉了…
+			ELSE
+				PRINT 脱下没用的内衣扔了…
+			ENDIF
+		ELSE
+			PRINT 做了善后处理…
+		ENDIF
+		WAIT
+
+		;処理整理中の為一時無効化
+		;CALL PRINT_MESSAGE(角色ID, 506, 1, CALLNAME:1, CALLNAME:(角色ID))
+
+
+
+	ELSE
+
+		;衣服ないor真空
+		IF BASE:(角色ID):CP <= 0 || CFLAG:(角色ID):44
+			PRINTFORM %CALLNAME:(角色ID)%的屁穴中、
+			IF BP率 <= 80
+				PRINTFORM 慢慢地
+			ELSEIF BP率 <= 90
+				PRINTFORM 像抛物线一样
+			ELSE
+				PRINTFORM 急剧地
+			ENDIF
+			PRINTFORM 溢出了%UNK_BASE()%…
+		ELSE
+			PRINTFORM %CALLNAME:(角色ID)%的衣服
+			IF BP率 <= 80
+				PRINTFORM 慢慢地
+			ELSEIF BP率 <= 90
+			ELSE
+				PRINTFORM 急激に
+			ENDIF
+			PRINTFORM 染上%UNK_COLOR()%、膨胀起来…
+		ENDIF
+		WAIT
+
+		CALL SET_真空(角色ID)
+		;触手服時and拘束時は脱げない
+			IF RESULT == 1 && CFLAG:(角色ID):40 == 0 && CFLAG:(角色ID):20 == 0
+			PRINTFORM %CALLNAME:(角色ID)%は
+			IF CFLAG:(角色ID):501 == 6 || CFLAG:(角色ID):501 == 8
+				PRINT 稍微烦恼了一下、最后把湿了的部分撕掉扔掉了…
+			ELSE
+				PRINT 为了继续穿、脱下恶心的内衣扔掉了…
+			ENDIF
+		ENDIF
+		WAIT
+
+
+		;処理整理中の為一時無効化
+		;CALL PRINT_MESSAGE(角色ID, 506, 5, CALLNAME:1, CALLNAME:(角色ID))
+
+
+	ENDIF
+
+	;---共通処理---
+	CALL CHANGE_TP(角色ID, 21)
+	;ループしないように前後で便意0に
+	CFLAG:(角色ID):49 = 0
+	IF ABL:(角色ID):6 > 1 && EXP:(角色ID):漏尿经验 >= 10
+		PRINTFORM %CALLNAME:(角色ID)%在喷出%UNK_BASE()%时已经能感受到快感了……
+		TFLAG:63 = 0
+		LOCAL:5 = CALC_SENSITIVITY((角色ID), TFLAG:63, 40)
+		CALL DAMAGE_COMMON(角色ID, 2, LOCAL:5 * 2 * EXP:(角色ID):漏尿经验, MP減少倍率)
+	ENDIF
+	CFLAG:(角色ID):49 = 0
+	EXP:(角色ID):漏尿经验 += 1
+
+

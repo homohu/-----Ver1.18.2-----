@@ -1,0 +1,441 @@
+﻿;サブルーチン
+
+@KOJO_GUS_7_0(ARG:0)
+;气体噴出時の共通セリフ
+;ARG:0 パターン
+
+	SELECTCASE ARG:0
+	;发情气体
+	CASE 0
+PRINTFORM 「…啊…这个气体…
+		CALL HEARTCB(0xD02830)
+		IF FLAG:AUTOMODE
+PRINTFORML 」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 」
+		ENDIF
+
+	;避ける
+	CASE 1
+		;パーティ
+		IF FLAG:10 != 0 || FLAG:11 != 0 || FLAG:15 != 0 || FLAG:16 != 0
+			CALL GET_PT_CHAR_NO_7_0(8)
+			;帕秋莉が居る
+			IF RESULT > 0
+				;淫魔
+				IF TALENT:156
+PRINTFORM 「这个气体是……帕秋莉大人，来，深呼吸～
+					CALL HEARTCB(0xD02830)
+					IF FLAG:AUTOMODE
+PRINTFORML 」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORMDL 帕秋莉完全无视，用手捂住口鼻…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMDW 帕秋莉完全无视，用手捂住口鼻…
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+PRINTFORML 「帕秋莉大人！这个气体！！！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「帕秋莉大人！这个气体！！！」
+					ENDIF
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+PRINTFORML 「大家，请屏住呼吸！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「大家，请屏住呼吸！」
+				ENDIF
+			ENDIF
+		;ぼっち
+		ELSE
+			IF FLAG:AUTOMODE
+PRINTFORML 「…………（呼…这种地方的气体…不知道有什么效果呢）」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「…………（呼…这种地方的气体…不知道有什么效果呢）」
+			ENDIF
+		ENDIF
+
+	ENDSELECT
+
+RETURN
+
+@KOJO_HEAT_7_0
+;发情の共通セリフ
+
+	;淫魔
+	IF TALENT:156
+PRINTFORM 「……哈啊啊啊啊
+		CALL HEARTCB(0xD02830)
+PRINTFORM 嗯…
+		CALL HEARTCB(0xD02830)
+PRINTFORM 非常…舒服的感觉…
+		CALL HEARTCB(0xD02830)
+		IF FLAG:AUTOMODE
+PRINTFORML 」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 」
+		ENDIF
+	;パーティ
+	ELSEIF FLAG:10 != 0 || FLAG:11 != 0 || FLAG:15 != 0 || FLAG:16 != 0
+		CALL GET_PT_CHAR_NO_7_0(8)
+		;帕秋莉が居る
+		IF RESULT > 0
+PRINTFORM 「啊……哈啊…
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 哈啊—…帕秋莉…大人……我…如果忍不住的话…对不起…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 哈啊—…帕秋莉…大人……我…如果忍不住的话…对不起…」
+			ENDIF
+		ELSE
+PRINTFORM 「…啊……呼啊…
+			CALL HEARTCB(0xD02830)
+PRINTFORM 大家…离我远点…嗯嗯
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML …在我还能…抑制住的时候…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW …在我还能…抑制住的时候…」
+			ENDIF
+		ENDIF
+	ELSE
+PRINTFORM 「…啊……呼啊…
+		CALL HEARTCB(0xD02830)
+PRINTFORM 不妙…淫魔的血……必须集中精神…嗯嗯
+		CALL HEARTCB(0xD02830)
+		IF FLAG:AUTOMODE
+PRINTFORML 」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 」
+		ENDIF
+	ENDIF
+
+RETURN
+
+@KOJO_072_7_0
+;强制自慰の共通セリフ
+
+	;パーティ
+	IF FLAG:10 != 0 || FLAG:11 != 0 || FLAG:15 != 0 || FLAG:16 != 0
+		IF FLAG:AUTOMODE
+PRINTFORML 「不行…在袭击之前…一个人…必须解决…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「不行…在袭击之前…一个人…必须解决…」
+		ENDIF
+	ELSE
+		IF FLAG:AUTOMODE
+PRINTFORML 「身体…渴求着…必须…解决…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「身体…渴求着…必须…解决…」
+		ENDIF
+	ENDIF
+
+RETURN
+
+@KOJO_WANT_7_0(ARG:0)
+;おねだり失敗時の共通セリフ
+;ARG:0 パターン
+
+	SELECTCASE ARG:0
+	;Aおねだり
+	CASE 54
+		SELECTCASE RAND:2
+		CASE 0
+			IF FLAG:AUTOMODE
+PRINTFORML 「想对屁股…做…却欺负人呢…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「想对屁股…做…却欺负人呢…」
+			ENDIF
+		CASEELSE
+			IF FLAG:AUTOMODE
+PRINTFORML 「我的屁股…这么抽搐着等不及了…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「我的屁股…这么抽搐着等不及了…」
+			ENDIF
+		ENDSELECT
+	;Bおねだり
+	CASE 55
+		SELECTCASE RAND:2
+		CASE 0
+			IF FLAG:AUTOMODE
+PRINTFORML 「胸部…想被玩弄…却欺负人……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「胸部…想被玩弄…却欺负人……」
+			ENDIF
+		CASEELSE
+			IF FLAG:AUTOMODE
+PRINTFORML 「胸部…想被揉捏得心跳加速呢……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「胸部…想被揉捏得心跳加速呢……」
+			ENDIF
+		ENDSELECT
+	;Cおねだり
+	CASE 56
+		;扶他
+		IF CFLAG:42 || TALENT:121
+			SELECTCASE RAND:2
+			CASE 0
+				IF FLAG:AUTOMODE
+PRINTFORML 「肉棒…都这样了请玩弄一下……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「肉棒…都这样了请玩弄一下……」
+				ENDIF
+			CASEELSE
+				IF FLAG:AUTOMODE
+PRINTFORML 「我的…都这么硬快要撑破了…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「我的…都这么硬快要撑破了…」
+				ENDIF
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+			CASE 0
+				IF FLAG:AUTOMODE
+PRINTFORML 「小豆豆…想被舒服地对待而抽搐着…却……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「小豆豆…想被舒服地对待而抽搐着…却……」
+				ENDIF
+			CASEELSE
+PRINTFORM 「那个…攻击更舒服的地方也可以…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 」
+				ENDIF
+			ENDSELECT
+		ENDIF
+	;Vおねだり
+	CASE 57
+		SELECTCASE RAND:2
+		CASE 0
+			IF FLAG:AUTOMODE
+PRINTFORML 「…小穴…想要啊…痒得痒得受不了却……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「…小穴…想要啊…痒得痒得受不了却……」
+			ENDIF
+		CASEELSE
+PRINTFORM 「…那里…想要那个粗大的…忍耐…不住了…
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+		ENDSELECT
+	;其他おねだり
+	CASEELSE
+		SELECTCASE RAND:2
+		CASE 0
+			IF FLAG:AUTOMODE
+PRINTFORML 「…不是…那样…现在…我最想要的是……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「…不是…那样…现在…我最想要的是……」
+			ENDIF
+		CASEELSE
+PRINTFORM 「被太挑逗的话…我会主动袭击哦？
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+		ENDSELECT
+	ENDSELECT
+
+RETURN
+
+@KOJO_FUTAKA_7_0
+;扶他化の共通セリフ
+
+	;射精中毒LV3
+	IF ABL:12 >= 3
+PRINTFORM 「啊…
+		CALL HEARTCB(0xD02830)
+PRINTFORM 又…能精液满满地射出来了
+		CALL HEARTCB(0xD02830)
+PRINTFORML 」
+PRINTFORM 「已经…光是想象射精时的舒服感…就从尖端溢出来了
+		CALL HEARTCB(0xD02830)
+		IF FLAG:AUTOMODE
+PRINTFORML 」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 」
+		ENDIF
+	;射精中毒LV2
+	ELSEIF ABL:12 >= 2
+PRINTFORML 「又…肉棒……射精…相当消耗体力呢…」
+PRINTFORM 「是啊。必须马上，噗噗地射完才行…
+		CALL HEARTCB(0xD02830)
+		IF FLAG:AUTOMODE
+PRINTFORML 」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 」
+		ENDIF
+	;射精经验あり
+	ELSEIF EXP:12 > 0
+		IF FLAG:AUTOMODE
+PRINTFORML 「又…肉棒…明明是榨取的一方却放出精液，有点…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「又…肉棒…明明是榨取的一方却放出精液，有点…」
+		ENDIF
+		;射精中毒LV1
+		IF ABL:12 >= 1
+			IF FLAG:AUTOMODE
+PRINTFORML 「…但是……亲身体验男性方的舒服感可能也很重要呢」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「…但是……亲身体验男性方的舒服感可能也很重要呢」
+			ENDIF
+		ENDIF
+	ELSE
+		IF FLAG:AUTOMODE
+PRINTFORML 「稍…稍等？！不是说讨厌肉棒本身…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「稍…稍等？！不是说讨厌肉棒本身…」
+		ENDIF
+		IF FLAG:AUTOMODE
+PRINTFORML 「但是，长在自己身上这个…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+PRINTFORMW 「但是，长在自己身上这个…」
+		ENDIF
+	ENDIF
+
+RETURN
+
+@CHECK_MD_7_0(ARG:0)
+;觉醒モードチェック
+;ARG:0 自キャラ番号（通常は省略）
+;RETURN 0:通常、1:強気
+
+	;觉醒OFF
+	IF CFLAG:850 == 0
+		RETURN 0
+	ENDIF
+
+	IF ARG:0 == 0
+		LOCAL:0 = CFLAG:12
+		LOCAL:1 = CFLAG:100
+	ELSE
+		LOCAL:0 = CFLAG:(ARG:0):12
+		LOCAL:1 = CFLAG:(ARG:0):100
+	ENDIF
+
+	;超強気（一応分けておくけど口上は基本強気と一緒）
+	IF LOCAL:0 >= 40 && LOCAL:1 == 8
+		RETURN 2
+	;強気
+	ELSEIF LOCAL:0 >= 20 && LOCAL:1 == 8
+		RETURN 1
+	ELSE
+		RETURN 0
+	ENDIF
+
+
+@GET_PT_CHAR_NO_7_0(ARG:0, ARG:1)
+;パーティに指定角色居ればそのキャラワーク番号を取得
+;ARG:0 キャラ種別
+;ARG:1 0:通常、1:健在チェック
+
+	IF NO:1 == ARG:0 && CFLAG:1:104 == 0
+		LOCAL:0 = 1
+	ELSEIF (FLAG:10 != 0) && (NO:(FLAG:10) == ARG:0) && (CFLAG:(FLAG:10):104 == 0)
+		LOCAL:0 = FLAG:10
+	ELSEIF (FLAG:11 != 0) && (NO:(FLAG:11) == ARG:0) && (CFLAG:(FLAG:11):104 == 0)
+		LOCAL:0 = FLAG:11
+	ELSE
+		RETURN 0
+	ENDIF
+
+	;健在チェック
+	IF ARG:1
+		; 拘束か丧失してる
+		IF CFLAG:(LOCAL:0):10 || CFLAG:(LOCAL:0):20 || CFLAG:(LOCAL:0):21 || CFLAG:(LOCAL:0):29
+			LOCAL:0 = 0
+		ENDIF
+	ENDIF
+
+	RETURN LOCAL:0
+
+
+@GET_ID_FROM_NAME_7_0(ARGS:0)
+;指定名称のキャラワーク番号を取得
+;ARGS:0 キャラ名称
+
+	FOR LOCAL:0, 1, CHARANUM
+		IF CFLAG:(LOCAL:0):104 == 0 && CALLNAME:(LOCAL:0) == ARGS:0
+			RETURN LOCAL:0
+		ENDIF
+	NEXT
+
+	RETURN 0
+
+
+@GET_IDX_SAVESTR_7_0(ARGS:0)
+;指定名称の敵名称ワーク番号を取得
+;ARGS:0 キャラ名称
+
+	FOR LOCAL:0, 0, FLAG:1
+		IF SAVESTR:(LOCAL:0) == ARGS:0
+			RETURN LOCAL:0
+		ENDIF
+	NEXT
+
+	RETURN 0
+
+
+
+
+
+@SET_INMA_7_0(ARG:0)
+;淫魔化パラメータセット
+
+	ABL:11 = 3			;触手中毒
+	ABL:14 = 3			;精液中毒
+	TALENT:31 = 1		;不在乎贞操
+	TALENT:33 = 1		;解放
+	TALENT:36 = 1		;脸皮薄
+	TALENT:52 = 1		;巧舌如簧
+	TALENT:70 = 1		;快感敏感
+	TALENT:74 = 1		;淫乱
+	TALENT:78 = 1		;淫壶
+	TALENT:110 = 1		;巨乳
+	TALENT:155 = 1		;异形耐性
+	TALENT:156 = 1		;淫魔
+	MAXBASE:MP = MAXBASE:MP * 2
+
+RETURN
+

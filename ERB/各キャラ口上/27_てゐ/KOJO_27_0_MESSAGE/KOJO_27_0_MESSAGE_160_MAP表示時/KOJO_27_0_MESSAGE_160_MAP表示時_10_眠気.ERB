@@ -1,0 +1,48 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 10 疲劳
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_10(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 疲劳によって分岐
+	IF FLAG:7 <= 3
+
+	ELSEIF FLAG:7 <= 7
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想要蚊帐的触手避邪版呢～、这样就能好好睡觉了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呼啊啊…… 好想念晒过的被子……」\n"
+		ENDSELECT
+
+	ELSEIF FLAG:7 <= 11
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「眼睛好涩～ 好困～」\n"
+		ENDSELECT
+
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「太困了摇摇晃晃的～」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜～ 太困了要倒下了……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

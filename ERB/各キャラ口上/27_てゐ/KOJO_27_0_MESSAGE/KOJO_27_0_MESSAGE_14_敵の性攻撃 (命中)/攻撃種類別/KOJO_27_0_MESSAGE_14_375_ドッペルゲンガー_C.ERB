@@ -1,0 +1,102 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0375 幻影怪 C
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_375(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊…♥ 手法、好淫荡…♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（那样的摸法…… 被……的话…… 声音要出来了……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不…要…… 不要摩擦……」\n"
+	ENDSELECT
+
+	; CP参照で地の文が変化 全裸なら追加口上
+	IF BASE <= 0
+		; 扶他
+		IF GET_PENIS(TARGET)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「会让小鸡鸡舒服呢♥ 呵呵、好孩子好孩子♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要吸！ 小鸡鸡、不要弄舒服……！」\n"
+			ENDSELECT
+
+		; 通常
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「放开……哦…！ 呜呜、呜啊啊啊！！ 不、不要拉！」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+
+	; 攻击角色自分の娘なら追加口上
+	; 現在攻击を行っている敵を把握する為の情報はないので敵の名前で判別する
+	; "CALLNAME:TARGET + の娘" なら自分の娘として扱う
+	; 他のキャラに同名の名前を付けられると判別が不可能になるけれど、そうそう無い可能性なので考えない
+	IF ARGS:1 == CALLNAME:TARGET + "の娘"
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这个动作…♥ 知道我舒服的地方、全部知道的动作…♥♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不…要…！？ 住手！ 不住手的话、妈妈要生气了……！」\n"
+		ENDSELECT
+
+		; CP参照で地の文が変化 全裸なら追加口上
+		IF BASE:3 <= 0
+			; 扶他
+			IF GET_PENIS(TARGET)
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 好♥ 好啊♥ 妈妈的小鸡鸡汁、让你喝个够♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「果然是我的女儿呢～♥ 乖～乖～、最喜欢小鸡鸡了呢♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（被自己的女儿、吸小鸡鸡……！？ 明明不行……、却兴奋起来了……！？）\n"
+				ENDSELECT
+
+			; 通常
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「把妈妈的阴核弄大、真是坏孩子♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（自己的……、被自己的女儿、玩弄阴核……！？）\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

@@ -1,0 +1,90 @@
+﻿;固定イベント
+;RETURN	0:失敗した　1:成功した　2:以後のイベントスキップ
+@CHECK_FIXED_EVENT_201
+;LOCAL
+;0	LOOP
+;1	目標値
+;2	達成値
+;3	戻り値
+
+LOCAL:3 = 0
+
+;目標値（イベント难易度）決定
+LOCAL:1 = 120
+
+
+;達成値決定
+CALL GET_SEARCH_RATE
+LOCAL:2 = RESULT
+
+;ドッペルモードだと必ず失敗する
+IF FLAG:998
+	;经验値が入るのは最初だけ
+	IF FLAG:201 < 100
+		CALL ADD_ABL_EXP_PT(0, 1200)
+		FLAG:201 += 100
+	ENDIF
+	IF FLAG:AUTOMODE
+	    PRINTFORML %CALLNAME:1%%TACHI()%发现了一块刻有不可思议文字的石碑！
+	    TWAIT FLAG:AUTOMODE * 400, 0
+	ELSE
+	    PRINTFORMW  %CALLNAME:1%%TACHI()%发现了一块刻有不可思议文字的石碑！
+	ENDIF
+
+	PRINTFORML 但是%CALLNAME:1%%TACHI()%读不懂上面的文字…
+ELSEIF LOCAL:2 >= LOCAL:1 || FLAG:201 >= 100
+	;经验値が入るのは最初だけ
+	IF FLAG:201 < 100
+		CALL ADD_ABL_EXP_PT(0, 1200)
+		FLAG:201 += 100
+	ENDIF
+
+	IF FLAG:201 < 200 && (LOCAL:2 >= 190 || FLAG:207 == 0)
+		;大成功か、辞書を持っていると石碑が読める
+		FLAG:201 += 100
+		FLAG:40 = RAND:6
+	ENDIF
+	IF FLAG:AUTOMODE
+	    PRINTFORML %CALLNAME:1%%TACHI()%发现了一块刻有不可思议文字的石碑！
+	    TWAIT FLAG:AUTOMODE * 400, 0
+	ELSE
+	    PRINTFORMW  %CALLNAME:1%%TACHI()%发现了一块刻有不可思议文字的石碑！
+	ENDIF
+
+	IF FLAG:201 < 200
+		PRINTFORML 但是%CALLNAME:1%%TACHI()%读不懂上面的文字…
+		CALL PRINT_MESSAGE(1, 200, 201, CALLNAME:1, "", 0)
+		CALL PRINT_MESSAGE(FLAG:10, 200, 201, CALLNAME:1, "", 0)
+		CALL PRINT_MESSAGE(FLAG:11, 200, 201, CALLNAME:1, "", 0)
+	ELSE
+		IF FLAG:207 == 0
+			PRINTFORML 使用以前捡到的词典、%CALLNAME:1%%TACHI()%解读了刻在石碑上的文章
+		ELSE
+			PRINTFORML 注意到石碑上的文字是用统一语言词典记述的、%CALLNAME:1%%TACHI()%想办法解读了内容
+		ENDIF
+		PRINTFORML 找刻有和这块石碑一样纹章的红、蓝、黄的石版、
+		PRINTFORML 按照特定的顺序对着那些石版念咒语的话、好像可以从这里逃出去
+		;★EXモードではどの順番で読んでもおっけーね。さすがに順不同じゃないと辛い
+		IF FLAG:999
+			PRINTFORML 如果颜色合适的话、按哪个顺序叫都没有问题……
+		ELSE
+			PRINTFORML 遗憾的是、按什么顺序选择石版的部分因为缺少石碑而无法阅读…
+		ENDIF
+		CALL PRINT_MESSAGE(1, 200, 201, CALLNAME:1, "", 1)
+		CALL PRINT_MESSAGE(FLAG:10, 200, 201, CALLNAME:1, "", 1)
+		CALL PRINT_MESSAGE(FLAG:11, 200, 201, CALLNAME:1, "", 1)
+	ENDIF
+
+	;どの場合でもイベントをその場に残す
+	LOCAL:3 = 1
+	IF FLAG:AUTOMODE
+		TWAIT FLAG:AUTOMODE * 500, 0
+	ELSE
+		WAIT
+	ENDIF
+ELSE
+	;見つからなかった場合（通常は何もしない）
+ENDIF
+
+RETURN LOCAL:3
+

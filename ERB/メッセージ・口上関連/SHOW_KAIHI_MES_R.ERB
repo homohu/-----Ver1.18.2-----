@@ -1,0 +1,135 @@
+﻿;攻击回避時の汎用描写  ARG:0　キャラ  　　ARG:1　拘束だけ例外
+@SHOW_KAIHI_MES_R(ARG:0, ARG:1)
+
+
+;触手服に邪魔されて回避が減少？　とおもったが、触手服の場合、通常技や衣服をくらう利点がないから、回避の邪魔はしなそう！
+;元から性攻击系は必中に近いしね。
+;拘束技の時くらいは表記を出して触手服アピール
+
+
+
+		LOCAL:1 = 0
+		LOCAL:2 = 0
+		LOCAL:3 = 0
+
+		IF BASE:(ARG:0):0 < 1
+			LOCAL:1 = 1
+		ENDIF
+
+		IF BASE:(ARG:0):2 < 1000
+			LOCAL:2 = 1
+		ENDIF
+
+		IF CFLAG:(ARG:0):35
+			LOCAL:3 = 1
+		ENDIF
+
+
+		IF ARG:1 == 1 && LOCAL:1 == 0 && LOCAL:2 == 0 && LOCAL:3 == 0 && CFLAG:(ARG:0):40 > 0
+
+			SELECTCASE RAND:5
+				CASE 0
+					PRINTFORML %CALLNAME:(ARG:0)%虽然被触手服的爱抚所妨碍、但是还是避开了攻击！
+				CASE 1
+					PRINTFORML %CALLNAME:(ARG:0)%虽然被触手服玩弄的非常难受、但是还是避开了攻击！
+				CASE 2
+					PRINTFORML %CALLNAME:(ARG:0)%忍耐住了触手服的挑逗、避开了攻击！
+				CASE 3
+					PRINTFORML %CALLNAME:(ARG:0)%虽然身体被触手服玩弄、但是还是避开了攻击！
+				CASE 4
+					PRINTFORML %CALLNAME:(ARG:0)%虽然几乎要被玩弄到昏厥、但是还是避开了攻击！
+			ENDSELECT
+
+
+
+
+			RETURN
+
+
+		ELSEIF LOCAL:1 == 0 && LOCAL:2 == 0 && LOCAL:3 == 0
+			PRINTFORML %CALLNAME:(ARG:0)%避开了攻击！
+			RETURN
+		ENDIF
+
+
+
+		IF LOCAL:3 > 0
+			SELECTCASE RAND:4
+				CASE 0
+					PRINTFORM %CALLNAME:(ARG:0)%虽然身体饥渴能耐、
+				CASE 1
+					PRINTFORM %CALLNAME:(ARG:0)%虽然因绝顶而完全使不上力气、
+				CASE 2
+					PRINTFORM %CALLNAME:(ARG:0)%由于绝顶膝盖僵硬的同时、
+				CASE 3
+					PRINTFORM %CALLNAME:(ARG:0)%虽然因为绝顶而摇晃着脚、
+			ENDSELECT
+
+
+		ELSEIF LOCAL:1 > 0
+
+			SELECTCASE RAND:6
+				CASE 0
+					PRINTFORM %CALLNAME:(ARG:0)%只靠力气移动着身体、
+				CASE 1
+					PRINTFORM %CALLNAME:(ARG:0)%虽然失去了体力、
+				CASE 2
+					PRINTFORM %CALLNAME:(ARG:0)%失去了体力、摇摇晃晃地走着、
+				CASE 3
+					PRINTFORM %CALLNAME:(ARG:0)%因为疲劳、走路摇摇晃晃的、
+				CASE 4
+					PRINTFORM %CALLNAME:(ARG:0)%由于疲劳、膝盖僵硬、
+				CASE 5
+					PRINTFORM %CALLNAME:(ARG:0)%耸着肩膀喘息着、
+
+			ENDSELECT
+		ELSEIF LOCAL:2 > 0
+			SELECTCASE RAND:5
+				CASE 0
+					PRINTFORM %CALLNAME:(ARG:0)%让快乐而无力的身体振作起来、
+				CASE 1
+					PRINTFORM %CALLNAME:(ARG:0)%用毅力抑制住了痛觉、
+				CASE 2
+					PRINTFORM %CALLNAME:(ARG:0)%膝盖僵硬的沉迷于快乐之中、
+				CASE 3
+					PRINTFORM %CALLNAME:(ARG:0)%脸颊发红、一边吐气、
+				CASE 4
+					PRINTFORM %CALLNAME:(ARG:0)%的身体看起来十分可爱、接受着吹过迷宫的风的爱抚、
+
+			ENDSELECT
+
+		ENDIF
+
+
+
+
+
+
+		SELECTCASE RAND:4
+			CASE 0
+				PRINTFORML 总算躲开了！
+			CASE 1
+				PRINTFORML 避开了！
+			CASE 2
+				PRINTFORML 拼命避开！
+			CASE 3
+				PRINTFORML 在紧要关头躲开了！
+
+		ENDSELECT
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

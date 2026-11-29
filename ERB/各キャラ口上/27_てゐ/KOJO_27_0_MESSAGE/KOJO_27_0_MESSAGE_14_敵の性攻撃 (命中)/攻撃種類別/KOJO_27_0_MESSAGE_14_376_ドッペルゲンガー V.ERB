@@ -1,0 +1,64 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0376 幻影怪 V
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_376(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 攻击角色自分の娘
+	; 現在攻击を行っている敵を把握する為の情報はないので敵の名前で判別する
+	; "CALLNAME:TARGET + の娘" なら自分の娘として扱う
+	; 他のキャラに同名の名前を付けられると判別が不可能になるけれど、そうそう無い可能性なので考えない
+	IF ARGS:1 == CALLNAME:TARGET + "の娘"
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+			; CP0超の場合はオリジナル地の文を使う
+			IF BASE:3 > 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%ARGS:1%将一脸期待的母亲的母亲按倒、拨开内裤插入了！\d\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+			ENDIF
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好啊♥ 忍耐不住的小鸡鸡、用妈妈的小穴让你舒服♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「忍耐到要侵犯妈妈的地步？ 真是忍不住的坏孩子呢～♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的小穴♥ 含着女儿的小鸡鸡♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「拔出去… 拔出去啊…… 听妈妈的话……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我、被女儿侵犯有感觉了……！？ 这孩子、准确地……我的弱点……！？）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我……、被自己的女儿侵犯着……！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「放开！ 强奸母亲有什么开心的！？」\n"
+		ENDSELECT
+
+	; 攻击角色自分以外の娘
+	ELSE
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

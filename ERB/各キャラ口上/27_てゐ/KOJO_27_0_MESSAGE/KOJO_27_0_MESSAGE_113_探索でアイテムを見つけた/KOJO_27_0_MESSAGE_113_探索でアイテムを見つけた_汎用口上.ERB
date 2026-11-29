@@ -1,0 +1,25 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 汎用口上
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_113(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 道具を複数個拾う場合汎用口上が連続するので表示は1回だけ
+	SIF KOJO_27_0_GET_PREV_ARG(0) == 113
+		RETURN 0
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有用的东西什么都行……　迟早会需要的……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有什么东西掉了……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这是什么」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「连金银财宝都不出，真寒酸呢~」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哦，发现能用的东西！」\n"
+	ENDSELECT
+RETURN 1

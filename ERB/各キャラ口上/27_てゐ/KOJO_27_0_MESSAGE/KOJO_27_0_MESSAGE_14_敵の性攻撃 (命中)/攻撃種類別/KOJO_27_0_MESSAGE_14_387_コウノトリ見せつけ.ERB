@@ -1,0 +1,56 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0387 送子鸟見せつけ
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_387(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠
+	SIF CFLAG:25
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「拜托了…… 多多内射…… 让我怀孕……」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（用那个小鸡鸡、在肚子里搅拌……\n　子宫里全部用精液灌满…… 我在想什么！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呀……！？ 肚子深处、一抽一抽的……！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不要……啊…… 看着那个触手、就想造孩子了……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不行、不行啊！ 和那种东西造孩子性交的话、知道会变成什么样……！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什……什么……！？ 突然、那里疼起来了……！？」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（诶！？ 为什么我会有孩子！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不、不是！？ 我才不想要孩子！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（为什么肚子深处这么热……！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「宝宝…… 我和触手怪物的宝宝……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要生宝宝的话…… 必须在膣内大量射精……」\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

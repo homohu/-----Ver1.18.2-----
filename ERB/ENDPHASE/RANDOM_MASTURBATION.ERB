@@ -1,0 +1,87 @@
+﻿@RANDOM_MASTURBATION(ARG:0,ARGS:0)
+;ARG:0	自慰するキャラ
+;LOCAL
+;1	同じ房间にいるか
+;2	自慰確率
+
+
+	;主人公と場所が違うかチェック
+	IF CFLAG:(ARG:0):4 != CFLAG:1:4
+		LOCAL:1 = 0
+	ELSE
+		LOCAL:1 = 1
+	ENDIF
+
+	;自慰するパターン
+	;基礎確率
+	;現在ターン - 最後に发情したターン - 8
+	LOCAL:2 = DAY * 4 - 3 + TIME - CFLAG:(ARG:0):600 - 8
+	;EP分岐
+	IF BASE:(ARG:0):2 <= MAXBASE:(ARG:0):2 / 4
+		LOCAL:2 += 3
+	ELSEIF BASE:(ARG:0):2 <= MAXBASE:(ARG:0):2 / 2
+		LOCAL:2 += 2
+	ENDIF
+	;自慰中毒分岐
+	SELECTCASE ABL:(ARG:0):自慰中毒
+		CASE 3
+			LOCAL:2 += 2
+		CASE 2
+			LOCAL:2 += 1
+	ENDSELECT
+	;射精中毒分岐
+	SELECTCASE ABL:(ARG:0):射精中毒
+		CASE 3
+			LOCAL:2 += 2
+		CASE 2
+			LOCAL:2 += 1
+	ENDSELECT
+	;現在の发情具合により分岐 发情するほど自慰率高い
+	SELECTCASE CFLAG:(ARG:0):28
+		CASE 5
+			LOCAL:2 = 20
+		CASE 4
+			MIN LOCAL:2 + 5 , 15
+		CASE 3
+			MIN LOCAL:2 + 3 , 10
+		CASE 2
+			MIN LOCAL:2 + 1 , 7
+		CASEELSE
+			MIN LOCAL:2 , 5
+	ENDSELECT
+	;容易自慰で＋
+	IF TALENT:(ARG:0):60
+		LOCAL:2 += 15
+	ENDIF
+
+	;快感敏感で＋
+	IF TALENT:(ARG:0):70
+		LOCAL:2 += 5
+	ENDIF
+
+	;自制心で－
+	IF TALENT:(ARG:0):20 && LOCAL:1
+		LOCAL:2 -= 15
+	ENDIF
+
+	;害羞で－
+	IF TALENT:(ARG:0):35 && LOCAL:1
+		LOCAL:2 -= 15
+	ENDIF
+IF RAND:100 < LOCAL:2
+	IF !CFLAG:(ARG:0):29
+		IF LOCAL:1
+			IF ABL:(ARG:0):自慰中毒 >= 2 && !RAND:3
+				PRINTFORML 了解到射精快感的%ARGS:0%再也忍耐不住、开始了自慰……
+			ELSEIF CFLAG:(ARG:0):28 >= 3
+				PRINTFORML 发情了的%ARGS:0%再也忍耐不住、开始了自慰……
+			ELSEIF CFLAG:(ARG:0):28 > 0
+				PRINTFORML 感觉身体疼痛的%ARGS:0%、为了镇定开始自慰……
+			ELSE
+				PRINTFORML 被迷宫散发出的催情气体包裹着的%ARGS:0%再也忍耐不住、开始了自慰……
+			ENDIF
+		ENDIF
+		CALL MASTURBATION(ARG:0, 0, 100)
+	ENDIF
+	CALL RANDOM_ESTRUS_INITIALIZE(ARG:0)
+ENDIF

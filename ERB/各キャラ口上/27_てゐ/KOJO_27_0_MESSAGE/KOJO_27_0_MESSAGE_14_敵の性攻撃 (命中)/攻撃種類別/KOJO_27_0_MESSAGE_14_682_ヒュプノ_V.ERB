@@ -1,0 +1,92 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0682 催眠兽 V
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_682(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「真是的♥ 不用操控、自己就会含住♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不要…… 为什么、自己……」\n"
+				ENDSELECT
+
+			CASE 2
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥ 啊哈哈♥ 我的小穴、完全被当成玩具♥♥」\n"
+				CASE "強気"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不会输……的！ 这种事、没什么大不了的……！」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（这么激烈地动的话……！ 子宫、要被压扁……！ 意识要飞……）\n"
+				ENDSELECT
+
+			CASEELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「嘿嘿♥ 免费小穴、多用用♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「我是……♥ %CALLNAME:TARGET%是……♥ 小穴飞机杯女……♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（已经不要了！ 拔出去！ 拔出去啊！！）\n"
+				ENDSELECT
+			ENDSELECT
+
+		; 发情・感情操作系
+		CASE 1
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊～～……♥ 这个、喜欢……♥ 喜欢……♥♥」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 啊♥ 好♥ 更多深处、顶我♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「性交♥ 性交……♥♥ 好舒ﾞ服ﾞ～～♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（交尾♥ 生交尾♥ 小穴交尾……♥♥）\n"
+			ENDSELECT
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"（啊…… 要交尾……）\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（啊…… 小穴感觉太强烈…… 我在潮吹……）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（小穴、滑溜溜…… 脑袋里、也滑溜溜……）\n"
+			ENDSELECT
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（更多♥ 更多挖弄到深处♥\n　那种玩弄方式…… 不够啊♥♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（膣内…… 被搅拌着…… 抵抗、做不到……！）\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

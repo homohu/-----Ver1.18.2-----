@@ -1,0 +1,57 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 11 触装
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_11(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 触手服を着ていないなら帰る
+	SIF !CFLAG:40
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 触手中毒LVによって分岐
+	SELECTCASE ABL:11
+	CASE 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种衣服、能脱的话要烧掉！」\n"
+		ENDSELECT
+
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这衣服…… 怎么才能脱掉……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这衣服…… 在抚摸我的身体……）\n"
+		ENDSELECT
+
+	CASE 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（因为这衣服、一直像被全身爱抚一样……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要、我…… 在期待被衣服弄舒服……）\n"
+		ENDSELECT
+
+	CASE 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（触手的……衣服…… 酥酥麻麻…… 好舒……服……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这衣服、下次什么时候来舒服的感觉呢？）\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

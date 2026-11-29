@@ -1,0 +1,79 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 24 敵の性攻击 (回避)
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_24(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時・丧失時・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 敵の通常攻击(回避) 汎用口上 も併用する
+	CALL KOJO_27_0_SYSTEM_MESSAGE_22(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那种软绵绵的攻击，可没法好好舒服起来呢♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊嗯♥　躲开了好可惜呢♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「可惜～♥　色色的兔子在这里哦～♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「是故意不打中手下留情吗？　那种玩法？」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想做那种事的话，先好好抓住对方不是更好吗？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「太调皮了哦，色笨蛋！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想对可爱的兔子做色色的事我理解，但不能被打中哦！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，这里的家伙马上就会用色情攻击」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那种奇怪的攻击，打中了怎么办啊～」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「没打中太好了～，讨厌的攻击呢～」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 攻击種類別
+; ◆ 0404 活人偶 V全体
+@KOJO_27_0_SYSTEM_MESSAGE_24_404(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 睡眠時・丧失時・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	SIF KOJO_27_0_IS_HYPNO()
+		RETURN 0
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「块头大做的事却很细致呢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「以为靠数量就能取胜？」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「如果有统一指挥的话会是可怕的敌人，乌合之众真是帮大忙了～」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，块头大就已经很麻烦了」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0405 活人偶 A全体
+@KOJO_27_0_SYSTEM_MESSAGE_24_405(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 0404 活人偶 V全体 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_24_404(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT

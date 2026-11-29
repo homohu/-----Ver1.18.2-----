@@ -1,0 +1,72 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0386 催眠兽 全体V
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_386(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 真の处女
+			IF TALENT:0 == 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「请…… %CALLNAME:TARGET%的处女小穴…… 请享用……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是的…… 请使用%CALLNAME:TARGET%的新品小穴……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的未使用孩子小穴…… 要让我变成大人吗…… 谢谢……」\n"
+			; 通常
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这个姿势……容易侵犯吗？ 比平时……更能感觉到深处……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是的…… 这样、容易插到深处呢……」\n"
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 真の处女
+	IF TALENT:0 == 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我的小穴♥ 弄得咕啾咕啾……♥ 让我失去处女吧♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要不要不要！ 处女、我的处女！？）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊、我……、没有经验的……！？ 这样的第一次……没有过……！？」\n"
+		ENDSELECT
+
+	; 通常
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（特意变成人类身体♥ 却像野兽一样的性交♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「从后面噗嗤噗嗤的、好♥ 这个好♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（像野兽一样的姿势被侵犯…… 却比正常做更有感觉……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（从后面被侵犯……！ 看不见好可怕！ 好可怕啊！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…… 这种姿势……哦……」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

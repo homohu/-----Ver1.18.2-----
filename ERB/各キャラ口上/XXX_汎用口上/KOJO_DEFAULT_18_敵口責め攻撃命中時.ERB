@@ -1,0 +1,72 @@
+﻿
+
+; ////////////////////////////
+; / ARG:0   18    敵の触手責め攻击(命中)
+; / ARG:1 1017    コマンドID(汎用 イラマチオ)
+; / ARG:2         部位
+; / ARG:3         MPダメージ
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_18_1017(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+;丧失時
+IF CFLAG:29 > 0
+
+	CALL COMMON_KOJO_DEFAULT_RYONA_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+
+
+
+
+
+	; important属性付与
+	; 口を封じられた専用口上となる為、他の口上が呼び出されると困る
+	CALL SET_IMPORTANT_FLAG
+
+	; M感觉LVで分岐
+	SELECTCASE ABL:15
+	; LV0
+	CASE 0
+        CALL ADD_RAND_MESSAGE, @"「呜噗……呜！？　呜噗呜！？　哦ﾞ呕ﾞ呕诶诶……！？」"
+        CALL ADD_RAND_MESSAGE, @"「嗯ﾞ～～呜！！　嗯ﾞ嗯ﾞ～～呜！！」"
+        CALL ADD_RAND_MESSAGE, @"「不要好脏……呜！　呜噗呜呜呜！？　嗯嗯嗯～～呜！？」"
+        CALL ADD_RAND_MESSAGE, @"「别把那东西靠近……呜！　不……呜，嘻呜ﾞ！？　呜噗呜！？」"
+
+	; LV1
+	CASE 1
+        CALL ADD_RAND_MESSAGE, @"「糟了……呜！　哦ﾞ呕ﾞ呕诶……　拔出来诶诶……」"
+        CALL ADD_RAND_MESSAGE, @"「嗯ﾞ噗呜呜！　嗯ﾞ呜！　嗯ﾞ嗯ﾞ嗯ﾞ嗯ﾞ呜！！」"
+        CALL ADD_RAND_MESSAGE, @"（不、不会吧！？　到喉咙深处了！？）"
+        CALL ADD_RAND_MESSAGE, @"「哦ﾞ呜……　嗯哦ﾞ哦ﾞ呜……　好臭……　好难受……呜」"
+
+	; LV2
+	CASE 2
+        CALL ADD_RAND_MESSAGE, @"「啾啪♪　啾啪♪　啾噜噜……♪　啾噜噜噜呜……♪」"
+        CALL ADD_RAND_MESSAGE, @"「哦ﾞ呕ﾞ呜♥　哦ﾞ呕ﾞ呕ﾞ呕ﾞ呜♥　嘴里被侵犯有感觉了！？　什么呀！？」"
+
+	; LV3以上
+	CASEELSE
+        CALL ADD_RAND_MESSAGE, @"（喉咙深处被责弄着♥　被当成飞机杯有感觉了……呜♥）"
+        CALL ADD_RAND_MESSAGE, @"「这个好厉害♥　啾噜噜♥　嘴里♥　噗啾噗啾♥　好舒服♥」"
+        CALL ADD_RAND_MESSAGE, @"「啾啪♥　啾噜♥　啾噜噜噜♥」"
+        CALL ADD_RAND_MESSAGE, @"「啾噜噜♥　啾噜噜噜噜♥　嗯呼～♥　好臭♥」"
+	ENDSELECT
+
+RETURN 1
+

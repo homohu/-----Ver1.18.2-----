@@ -1,0 +1,58 @@
+﻿;対象の性格を表示
+;ARG:0	対象角色ID
+@SHOW_PERSONALITY(ARG:0)
+
+PRINTFORM 性格：
+
+
+IF CFLAG:(ARG:0):12 <= -40
+	PRINTFORM 超弱气又
+ELSEIF CFLAG:(ARG:0):12 <= -20
+	PRINTFORM 弱气又
+ELSEIF CFLAG:(ARG:0):12 <= 19
+	PRINTFORM 普通又
+ELSEIF CFLAG:(ARG:0):12 <= 39
+	PRINTFORM 强气又
+ELSE
+	PRINTFORM 超强气又
+ENDIF
+
+;○○な～～　という形にするので、性格の最初に「な」を入れておく
+;一部は「な」だと変なので別の接続詞を使う
+SELECTCASE CFLAG:(ARG:0):100
+	CASE 1
+		PRINTFORML 爱管闲事
+	CASE 2
+		PRINTFORML 活泼
+	CASE 3
+		PRINTFORML 沉默
+	CASE 4
+		PRINTFORML 积极
+	CASE 5
+		PRINTFORML 聪明
+	CASE 6
+		PRINTFORML 老成
+	CASE 7
+		PRINTFORML 幸运
+	CASE 8
+		PRINTFORML 辣妹
+	CASE 9
+		PRINTFORML 细心
+	CASE 10
+		PRINTFORML 热血
+	CASE 11
+		PRINTFORML 悠闲
+	CASE 12
+		PRINTFORML 保守
+	CASE 13
+		PRINTFORML 温柔
+	CASE 14
+		PRINTFORML 随性
+	CASEELSE
+		;普通なふつう　が割と居る气がする
+		;气に入らない場合（嫁キャラな場合）は自分でCSV弄ってあげてください…
+		PRINTFORML 正常
+ENDSELECT
+
+
+

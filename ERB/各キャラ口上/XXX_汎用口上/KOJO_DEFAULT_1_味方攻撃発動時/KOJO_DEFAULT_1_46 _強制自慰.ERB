@@ -1,0 +1,154 @@
+﻿
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   46    コマンドID(强制自慰)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_46(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF CFLAG:43
+		SELECTCASE CFLAG:43
+		; 催眠強度1
+		CASE 1
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"「连脑袋都操控……　卑鄙……呢……」"
+                CALL ADD_RAND_MESSAGE, @"「不、不行！　手指停不下来！？」"
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"（对了……　变得舒服不是坏事……）"
+                CALL ADD_RAND_MESSAGE, @"（总觉得……身体暖洋洋的……）"
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"（咦？　为什么自慰停不下来了？）"
+                CALL ADD_RAND_MESSAGE, @"（女孩子变得舒服是理所当然的事是义务……更多更多……必须变得更舒服……）"
+			ENDSELECT
+
+		; 催眠強度2
+		CASE 2
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"「住手！　明明不想做这种事身体却自己……！」"
+                CALL ADD_RAND_MESSAGE, @"「不要！　被迫自己做却有感觉什么的……！」"
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"（看♥　看我自己变得舒服的样子♥）"
+                CALL ADD_RAND_MESSAGE, @"「啊♥　这个好厉害♥　比平时舒服多了♥　去了♥　」"
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"「兴奋的话，随时都可以侵犯我哦」"
+                CALL ADD_RAND_MESSAGE, @"（更多♥　更舒服♥　那是理所当然♥　义务♥　更多♥　更多♥♥）"
+			ENDSELECT
+
+		; 催眠強度最大、又は小型催眠兽の減衰あり催眠
+		CASEELSE
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"（那样展示给我看！？　好羞耻！　好羞耻呀！）"
+                CALL ADD_RAND_MESSAGE, @"（身体♥　自己在动♥而已♥　不是♥　不是我所以没关系♥　不是♥不是♥不是♥）"
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"「好♥　好舒服♥♥　被看着自慰最棒了♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「哈啊哈啊♥♥　嗯啊♥　好舒服♥　啊嗯♥♥　啊♥　哈呼♥　啊呜♥　这里好舒服♥　好♥♥♥」"
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"「请观赏可怜肉便器的自慰秀……」"
+			ENDSELECT
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 自慰中毒LVで分岐
+	SELECTCASE ABL:10
+	; 自慰中毒LV0
+	CASE 0
+        CALL ADD_RAND_MESSAGE, @"（就一点点……　就舒服一点点……）"
+        CALL ADD_RAND_MESSAGE, @"「明明不是做这种事的时候……　却……」"
+
+		; 战斗中なら追加口上
+		IF TFLAG:13
+            CALL ADD_RAND_MESSAGE, @"「得集中……精神……战斗……才行……」"
+            CALL ADD_RAND_MESSAGE, @"「咕……呼呜……必须战斗……必须战斗……明明知道的！」"
+		ENDIF
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「可……恶……　身体……变奇怪……了……」"
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「太卑鄙了……呜……　强迫我做这种事……」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「(这种事……明明不能做的……)"
+		ENDSELECT
+
+	; 自慰中毒LV1
+	CASE 1
+        CALL ADD_RAND_MESSAGE, @"「无法集中精神……所以……　就一点点……」"
+        CALL ADD_RAND_MESSAGE, @"「啊啊……啊……呜……　身体的疼痛加剧了……呜……」"
+        CALL ADD_RAND_MESSAGE, @"（就一次……高潮一次就会平息……啊♥）"
+
+		; 战斗中なら追加口上
+		IF TFLAG:13
+            CALL ADD_RAND_MESSAGE, @"（趁对方破绽，短时间结束的话——）"
+            CALL ADD_RAND_MESSAGE, @"（还没关系……还没关系所以快点……趁现在快点高潮♥）"
+		ENDIF
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「不行……呜　想那种淫荡的事……」"
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「自己安慰……　不对……　不想自慰……　不想自慰……」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"(这样不行呀……)"
+            CALL ADD_RAND_MESSAGE, @"(我变成色色的孩子了吗……)"
+
+		ENDSELECT
+
+	; 自慰中毒LV2
+	CASE 2
+        CALL ADD_RAND_MESSAGE, @"「不行……呜　手，停不下来……♥」"
+        CALL ADD_RAND_MESSAGE, @"「身体发烫……　好热……」"
+        CALL ADD_RAND_MESSAGE, @"「总之就一次……一次的话……♥」"
+
+		; 战斗中なら追加口上
+		IF TFLAG:13
+            CALL ADD_RAND_MESSAGE, @"（会被袭击♥　在敌人面前自慰绝对会被袭击♥♥）"
+            CALL ADD_RAND_MESSAGE, @"（再一点♥　啊♥　再一点♥　嗯嗯♥）"
+		ENDIF
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"（一旦开始就停不下来了……呜♥　想做……呜，想做自慰……呜♥）"
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"（羞耻的事……呜♥　想做♥　尽情，自慰♥♥）"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"(啊……♥　色色的声音出来了……♥)"
+		ENDSELECT
+
+	; 自慰中毒LV3
+	CASE 3
+        CALL ADD_RAND_MESSAGE, @"「已经不行，忍不住了♥　要自慰……呜♥♥」"
+        CALL ADD_RAND_MESSAGE, @"「啊啊……呜♥　一开始自慰，就什么都想不了了……呜♥♥♥」"
+        CALL ADD_RAND_MESSAGE, @"（自慰♥♥　自慰♥♥　自慰♥♥）"
+
+		; 战斗中なら追加口上
+		IF TFLAG:13
+            CALL ADD_RAND_MESSAGE, @"（在这种状况下自慰♥　展示自慰……呜♥　酥酥麻麻的……呜♥）"
+            CALL ADD_RAND_MESSAGE, @"（停不下来♥　停不下来♥　不想停♥♥　就这样被袭击湿哒哒地被侵犯自慰的话……♥♥　啊♥♥♥♥）"
+            CALL ADD_RAND_MESSAGE, @"（不行♥　不行♥♥　停不下来♥♥　不要停♥♥）"
+		ENDIF
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"（色色的孩子对不起♥　色色的孩子对不起♥　色色的孩子对不起♥）"
+            CALL ADD_RAND_MESSAGE, @"（啊♥　啊♥　啊♥　色色的声音停不下来♥♥）"
+		ENDSELECT
+	ENDSELECT
+RETURN 1
+
+

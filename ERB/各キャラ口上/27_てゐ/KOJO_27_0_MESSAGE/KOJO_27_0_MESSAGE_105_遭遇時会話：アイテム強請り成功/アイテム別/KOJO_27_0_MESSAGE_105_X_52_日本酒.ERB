@@ -1,0 +1,45 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 105 遭遇時会話：道具強請り成功 - 道具別 52 日本酒
+; ------------------------------------------------------------------------------
+
+; □ 0 通常交渉
+@KOJO_27_0_SYSTEM_MESSAGE_105_X_52_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（要注意别为了逃避现实而喝掉……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「酒啊，不想为了忘记讨厌的事而喝呢　太浪费了」\n"
+	ENDSELECT
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 萃香, 勇仪
+	CASE 23, 80
+        CALL KOJO_27_0_ADD_MESSAGE , @"「难、难道鬼会给我酒！？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 1 丧失キャラから強奪
+@KOJO_27_0_SYSTEM_MESSAGE_105_X_52_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「与其拼命到力竭，不如喝了算了」\n"
+	ENDSELECT
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 萃香, 勇仪
+	CASE 23, 80
+        CALL KOJO_27_0_ADD_MESSAGE , @"「鬼不喝酒就倒下什么的，是什么玩笑吗？」\n"
+	ENDSELECT
+RETURN 1

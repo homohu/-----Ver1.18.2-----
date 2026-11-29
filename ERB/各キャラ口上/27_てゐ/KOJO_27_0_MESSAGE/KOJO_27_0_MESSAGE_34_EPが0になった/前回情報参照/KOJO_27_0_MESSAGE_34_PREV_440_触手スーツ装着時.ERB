@@ -1,0 +1,89 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 34 EPが0になった - 前回情報参照 440 触手スーツ装着時
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_34_PREV_440(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIMS PARTS ; 絶頂部位名称保持用
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_34_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 絶頂部位名称保持
+	SELECTCASE ARG:1
+	CASE 0
+		PARTS = 尻穴
+	CASE 1
+		PARTS = 胸
+	CASE 2
+		IF GET_PENIS(TARGET)
+			PARTS = 扶他阴茎
+		ELSE
+			PARTS = 阴核
+		ENDIF
+	CASE 3
+		PARTS = 牝穴
+	ENDSELECT
+
+	; 部位感度がLV3以上であれば欲しがり状态(地の文が『待ちかねた』に変化)
+	; 待ちかねた
+	IF (ARG:1 == 0 && TALENT:101 >= 3) || (ARG:1 == 1 && TALENT:102 >= 3) || (ARG:1 == 2 && TALENT:103 >= 3) || (ARG:1 == 3 && TALENT:104 >= 3)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这件衣服…呜♥　太舒服了……　忍耐……、忍不住了呜呜…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊ﾞー♥　呜啊ﾞ啊ﾞー♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「更多♥　给我更多舒服的东西呜呜♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥　去了去了去了呜呜♥　要去了呜呜呜♥♥」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d回应妖艳的喘息声，包裹%CALLNAME:TARGET%身体的淫服精准地攻向绝顶寸前的%PARTS%！\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%隔着衣服抚摸着即将绝顶的%PARTS%\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d穿着衣服妖艳地摇晃腰肢发出甜美声音的%CALLNAME:TARGET%的身影，仿佛正被看不见的某人侵犯\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%从上方压迫拟态成衣服的触手，将其按向即将绝顶的%PARTS%\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不、不行呜呜！　好恶心！　不舒服呜呜！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咿…　啊…　啊啊啊…！　更多…！　更多呜呜呜…！」\n"
+		ENDSELECT
+
+	; 待ってない
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这、这个好舒服呜呜♥　舒服得……从、逃不掉……了呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥　被衣服…弄高潮了…♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这件蠢衣服…！　因为恶心…、不要蠕动…啊！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜、别动啊啊！？　这个！？」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要被弄高潮了！？　我要被衣服弄高潮了！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「衣、衣服！？　衣服里面黏糊糊的东西啊啊…！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要来了…呜！？　我…、被衣服！？　被衣服什么的呜呜！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要呜呜……　发出声音的话…　就忍不住…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊…　啊啊…　啊！？　咿！？　嗯咿咿咿！？」\n"
+		ENDSELECT
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d即使扭动身体也无法逃脱执拗的责罚，迎来极限的%CALLNAME:TARGET%发出走调的声音！\d\n"
+	ENDIF
+RETURN 1

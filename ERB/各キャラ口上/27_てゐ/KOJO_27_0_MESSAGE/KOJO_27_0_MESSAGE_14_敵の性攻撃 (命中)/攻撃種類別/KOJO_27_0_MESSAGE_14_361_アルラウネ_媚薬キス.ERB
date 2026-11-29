@@ -1,0 +1,78 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0361 眠粉菇 媚药亲吻
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_361(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 口を塞がれているのに通常口上が出ると違和感があるので優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; コマンドが强制自慰に書き換え済み
+	; 複数の眠粉菇に、多重媚药亲吻を喰らうというもの凄い狭い条件を想定
+	IF CFLAG:50 == 46
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「噗啾……♥ 嗯呜……♥♥ 舔……舔舔♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要来了……♥ 要来了……♥♥）\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d完全发情的%CALLNAME:TARGET%主动将舌头与%ARGS:1%交缠、继续着媚药深吻…\d\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要自慰♥ 要自慰了、所以原谅我吧♥♥）\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%无意识地吸吮着%ARGS:1%的舌头、舔舐着大量媚药…\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要啊！ 那样做的话……、自慰停不下来了！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（知道了！ 知道了！！ 自慰就好了吧！！）\n"
+		ENDSELECT
+
+	; 通常行動時
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（脑袋…… 一片空白……♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯…… 啾……♥ 啾噜……♥」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%主动将舌头与%ARGS:1%交缠、忘我地舔舐着混有媚药的唾液\d\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（怪物的…… 女孩子、明明在亲吻…… 好舒服……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（什么啊…… 脑袋里…… 变得……一片空白……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好烫……♥ 好烫啊……♥ 好烫啊……♥♥）\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%无意识地与%ARGS:1%交缠舌头、用涎水和媚药弄脏了脸…\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这个、不妙！ 脑袋深处、发麻……！ 呜啊啊啊……！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呜……！？ 不要……！！ 吸舌头……不要……！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呜……！？ 嗯嗯！？ 嗯嗯呜……！？」\n（什么啊……！？ 药……！？）\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

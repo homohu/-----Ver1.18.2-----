@@ -1,0 +1,158 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 34 EPが0になった - 3 汎用口上 部位別 V
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_34_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_34_DESCRIPTION_BEFORE")
+
+	; 睡眠 or 丧失時は喋らずに帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; V感觉 + 素質[淫乱] + 素質[淫壶] で分岐
+			SELECTCASE (ABL:9 + TALENT:74 + TALENT:78)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要……高潮了……　那里的洞，舒服的感觉……　要来了……」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要高潮了……　小穴要高潮了……　小穴要高潮了……　」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊……　啊……　要去了……　小穴，要绝顶了……」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「一边流出汁水，小穴要高潮了……　我是变态……　我是变态……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「接下来要在肉棒厕所里绝顶了……　这副不堪的小穴，要高潮连连了……」\n"
+
+				; NEXTコマンド 被推倒 なら追加口上
+				IF CFLAG:52 == 95
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「要去了♥　变态受虐小穴，在性爱中高潮了♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「性爱……♥　性爱……♥　性爱啊……♥」\n"
+				ENDIF
+			ENDSELECT
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; V絶頂中なら専用口上記述、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+	IF GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 3)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴明明已经在高潮了♥　又要去了♥♥　又要去了啊啊啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴连续高潮要来了啊啊♥　正在高潮的时候，下一个小穴高潮又要来了啊啊啊♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那里明明还在高潮中啊！　啊啊！！　又要去了呜呜，私处要融化掉了呜呜呜！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊！　那里明明还在高潮中啊！！　要坏掉了、要坏掉了啊啊！！」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 通常時
+	; 寸止め回数によって分岐
+	; 1回目の寸止めは自慰誘発でも使っているので、絶頂寸止め以外の表現が必要
+	SELECTCASE CFLAG:820
+	CASE 0 TO 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+			; V感觉 + 素質[淫乱] + 素質[淫壶] で分岐
+			SELECTCASE (ABL:9 + TALENT:74 + TALENT:78)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊—♥　啊—♥　小穴好热啊啊♥♥　好舒服啊啊啊♥♥」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥　啊哈哈♥　私处的穴啊……♥　一抽一抽地想要高潮啊啊♥♥」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（要去了♥　去了去了去了呜呜♥♥　露出小穴的表情，高潮了呜呜呜♥♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那、那里好棒♥♥　喜欢被研磨♥♥　喜欢小穴深处被研磨啊啊啊啊♥♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿♥♥　要去了呜呜♥♥　淫荡雌兔小穴要高潮了呜呜呜♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「咿咿♥　嗯咿咿咿♥　肉棒穴被贯穿了啊啊♥　嗯咿啊啊啊啊啊♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥♥　哦♥穴……♥♥　哦♥穴要去了♥♥　哦♥穴要高潮了呜呜♥♥♥」\n"
+			ENDSELECT
+
+		CASE "发情"
+			; V感觉 + 素質[淫乱] + 素質[淫壶] で分岐
+			SELECTCASE (ABL:9 + TALENT:74 + TALENT:78)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这种感觉……！？　私处的穴里，舒服的感觉要来了……！？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……再这样，私处的穴……被刺激的话啊啊……」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好热啊啊！！　宝宝的穴好热啊啊啊！！　救命啊啊啊！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不想高潮♥　小穴不想高潮啊啊♥♥　脑袋要变傻了啊啊♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥　哦♥穴要融化了呜呜……♥　已经不行了啊啊啊……♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要去了♥　要去了♥　要去了呜呜呜♥♥\n　对不起♥♥　淫荡的小穴对不起啊啊♥♥♥」\n"
+			ENDSELECT
+
+		CASE "強気"
+			; V感觉 + 素質[淫乱] + 素質[淫壶] で分岐
+			SELECTCASE (ABL:9 + TALENT:74 + TALENT:78)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊……！？　那里……啊啊……！？」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……！　好热……！　私处好热啊啊！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「没有感觉♥　小穴才没有感觉……才不舒服啊啊♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊♥　哈啊♥　小穴……♥　小穴啊……♥♥」\n"
+			ENDSELECT
+
+		CASEELSE
+			; V感觉 + 素質[淫乱] + 素質[淫壶] で分岐
+			SELECTCASE (ABL:9 + TALENT:74 + TALENT:78)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊……！？　那里……麻酥酥的……呜……！？」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊啊……！！　又要舒服起来了呜呜呜……！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不行啊啊啊♥　私处……♥　越来越淫荡了呜呜呜……♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（小穴要去了……♥　又要去了呜呜呜……♥♥）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要来了呜呜♥　又要舒服地去了呜呜呜呜♥♥」\n"
+			ENDSELECT
+		ENDSELECT
+
+	CASE 2 TO 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴……好烫啊啊……♥　被寸止弄得要变傻了呜呜呜呜～♥♥」\n"
+		ENDSELECT
+
+	CASE 4 TO 5
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经忍不住了呜呜♥♥　想要高潮♥♥　想要小穴高潮呜呜呜♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（想要小穴高潮♥　想要小穴高潮♥♥　小穴……啊啊……想要高潮啊啊啊♥♥♥）\n"
+		ENDSELECT
+
+	CASE 6 TO 8
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「淫荡小穴……要、要可耻地高潮了……所以……啊♥♥　不要再寸止了啊啊啊♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈哈♥♥　还不能高潮啊啊♥♥♥　脑袋要疯了啊啊啊啊♥♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「黏糊糊的小穴啊啊♥♥　让我高潮啊啊啊啊♥　让我高潮吧啊啊……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯咿咿咿咿♥♥　让我高潮吧♥♥　淫荡小穴……、再更多地折磨我吧啊啊啊♥♥」\n"
+		ENDSELECT
+
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服啊啊♥♥　好舒服好舒服啊啊啊♥♥\n　变态小鬼小穴……♥♥　马上就要去了啊啊啊好像要去了呜呜呜♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「让我高潮啊啊啊啊♥　让我高潮吧啊啊……♥♥　\n只要能高潮的话，小穴坏掉也……无所谓……了啊啊啊♥♥」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

@@ -1,0 +1,205 @@
+﻿; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1    5    コマンドID(逃げる)
+; / ARG:2    0    逃走成功フラグ 0:失敗
+; / ARGS:0        自分の名前
+
+;逃走失敗時
+@KOJO_DEFAULT_1_5_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「这样逃不掉……！」"
+    CALL ADD_RAND_MESSAGE, @"「咕，被绕后了！」"
+    CALL ADD_RAND_MESSAGE, @"「被绕后了……！！」"
+
+    CALL ADD_RAND_MESSAGE, @"「地形变了！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「瞄准脚了！？」"
+    CALL ADD_RAND_MESSAGE, @"「咕，脚已经！？」"
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「呜哇……好快……脚好快！」"
+	CASE 性格_爱管闲事
+        CALL ADD_RAND_MESSAGE, @"（如果，逃跑袭击其他的话……）"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「不让猎物逃跑的动作真快呢」"
+        CALL ADD_RAND_MESSAGE, @"「什么时候退路被堵住了！？」"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「……离别之际，时间能停止就好了」"
+        CALL ADD_RAND_MESSAGE, @"「……对方还游刃有余呢」"
+        CALL ADD_RAND_MESSAGE, @"「被这样拖走的话，似乎没法轻易回去了呢」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「不会轻易放我跑呢」"
+        CALL ADD_RAND_MESSAGE, @"「什么时候退路被堵住了！？」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「咕，被绕后了吗！」"
+        CALL ADD_RAND_MESSAGE, @"「不会轻易放我跑吗……但是！」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"（不、不要……　再这样下去……）"
+        CALL ADD_RAND_MESSAGE, @"（呜呜……　逃不掉了……）"
+        CALL ADD_RAND_MESSAGE, @"「不、不要！？　放我逃！？」"
+        CALL ADD_RAND_MESSAGE, @"「请、请原谅我～」"
+
+	ENDSELECT
+
+	; 烟幕・沙烟時 追加口上
+	IF CFLAG:26 || CFLAG:27
+        CALL ADD_RAND_MESSAGE, @"「这、这样什么都看不见……」"
+        CALL ADD_RAND_MESSAGE, @"「咳哈咳哈」"
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「看不见周围的话逃跑也很辛苦呢」"
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"（攻击困难逃跑也辛苦，麻烦的遮蔽呢）"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「不要……该往哪走……」"
+		ENDSELECT
+	ENDIF
+
+	; 包围中 追加口上
+	IF CFLAG:200
+        CALL ADD_RAND_MESSAGE, @"「完全被包围了！」"
+        CALL ADD_RAND_MESSAGE, @"「被包围了……骗人的吧！？」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「哎呀，真的假的」"
+            CALL ADD_RAND_MESSAGE, @"「包围歼灭阵吗……！」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"（迟早会有破绽的……）"
+            CALL ADD_RAND_MESSAGE, @"（冷静观察的话……突破口一定有的……！）"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「让你见识什么叫釜底抽薪……！」"
+            CALL ADD_RAND_MESSAGE, @"「咕这样的话……！　一点突破吗……但是……！」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"（被包围了没有逃跑的地方……）"
+		ENDSELECT
+	ENDIF
+
+	; 逃走成功率25%以下なら追加口上
+	IF GET_ESCAPE_RATE(TARGET) <= 25
+        CALL ADD_RAND_MESSAGE, @"「果然很严峻……」"
+        CALL ADD_RAND_MESSAGE, @"「虽然知道……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「以为能行的……」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「知道是乱来的尝试……」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「光靠气势似乎不行……」"
+            CALL ADD_RAND_MESSAGE, @"「进退两难……」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「果然不行……」"
+		ENDSELECT
+	ENDIF
+
+	; 逃走成功率75%以上なら追加口上
+	IF GET_ESCAPE_RATE(TARGET) >= 75
+        CALL ADD_RAND_MESSAGE, @"「以为能轻易逃掉的……」"
+        CALL ADD_RAND_MESSAGE, @"（刚才的不行吗……？）"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「嘿～挺能干的嘛！」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「没想到会失败」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「阻止了刚才的……挺能干的」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「我、我太笨了……」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1    5    コマンドID(逃げる)
+; / ARG:2    1    逃走成功フラグ 1:成功
+; / ARGS:0        自分の名前
+
+;逃走成功時
+@KOJO_DEFAULT_1_5_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「这里让我逃吧」"
+    CALL ADD_RAND_MESSAGE, @"「暂时撤退！」"
+
+    CALL ADD_RAND_MESSAGE, @"「这里只能退！」"
+    CALL ADD_RAND_MESSAGE, @"「再这样下去可能不行！」"
+    CALL ADD_RAND_MESSAGE, @"「得重新整顿！」"
+    CALL ADD_RAND_MESSAGE, @"「得整顿态势！」"
+    CALL ADD_RAND_MESSAGE, @"「打不倒！」"
+    CALL ADD_RAND_MESSAGE, @"「没法正面对抗！」"
+    CALL ADD_RAND_MESSAGE, @"「形势有点不利！」"
+    CALL ADD_RAND_MESSAGE, @"「谨慎过头比较好！」"
+    CALL ADD_RAND_MESSAGE, @"「如果还有运气的话！」"
+    CALL ADD_RAND_MESSAGE, @"「能打倒的手段，已经……！」"
+    CALL ADD_RAND_MESSAGE, @"「要逃的话只有这个时机！」"
+
+    CALL ADD_RAND_MESSAGE, @"「有新的敌人靠近这边！？……得后退！」"
+
+    CALL ADD_RAND_MESSAGE, @"「呜！……护符的效力！？　……似乎时间到了！」"
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「受不了——！」"
+            CALL ADD_RAND_MESSAGE, @"「别以为这样就赢了——！」"
+
+
+	CASE 性格_聪明
+
+            CALL ADD_RAND_MESSAGE, @"「……大气流动似乎不好。　这个迷宫的雨很危险，得暂时撤退……」"
+            CALL ADD_RAND_MESSAGE, @"「敌人有增援的迹象！？……不妙！」"
+            CALL ADD_RAND_MESSAGE, @"「剩余弹数似乎打不倒……」"
+            CALL ADD_RAND_MESSAGE, @"「再这样下去被干掉只是时间问题……」"
+	CASE 性格_老成
+            CALL ADD_RAND_MESSAGE, @"（希望之后不会变成麻烦事……！）"
+            CALL ADD_RAND_MESSAGE, @"「果然我这种……」"
+
+	CASE 性格_细心
+
+            CALL ADD_RAND_MESSAGE, @"「……大气流动似乎不好。　这个迷宫的雨很危险，得暂时撤退……」"
+            CALL ADD_RAND_MESSAGE, @"「敌人有增援的迹象！？……不妙！」"
+            CALL ADD_RAND_MESSAGE, @"「剩余弹数似乎打不倒……」"
+            CALL ADD_RAND_MESSAGE, @"「『还能行』的时候最危险」"
+            CALL ADD_RAND_MESSAGE, @"「再这样下去被干掉只是时间问题……」"
+
+	CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「希望回头不会就在旁边……」"
+            CALL ADD_RAND_MESSAGE, @"「果然我这种……」"
+
+	CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「我似乎力量不足……」"
+
+	CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「被逼到这种程度……」"
+
+	ENDSELECT
+	; 烟幕・沙烟時 追加口上
+	IF CFLAG:26 || CFLAG:27
+        CALL ADD_RAND_MESSAGE, @"「视野不好没法好好战斗」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「总之去那边应该能行！大概！」"
+		CASE 性格_老成
+            CALL ADD_RAND_MESSAGE, @"（希望之后不会变成麻烦事……！）"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「虽然也不讨厌从看不见的地方被袭击」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「不想和用蒙眼这种卑鄙手段的家伙战斗」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+

@@ -1,0 +1,50 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0323 活藤蔓 V+
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_323(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被植物侵犯……、总觉得……奇怪的……感觉♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（暴动着…♥ 暴动着♥♥ 我的子宫、被植物搅拌着♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 啊♥ 我…在用藤蔓鸡鸡和植物造孩子♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊…♥ 做这种事也不会有孩子的吧♥♥」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这个笨蛋植物！ 再不拔出来就烧掉你！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「为什么要瞄准那种地方…！？ 你是植物吧！？」\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

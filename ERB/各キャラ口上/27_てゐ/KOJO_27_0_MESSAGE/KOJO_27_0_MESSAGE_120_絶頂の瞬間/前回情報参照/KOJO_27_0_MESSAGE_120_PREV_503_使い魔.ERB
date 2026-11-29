@@ -1,0 +1,48 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 前回情報参照 503 使魔
+; ------------------------------------------------------------------------------
+
+; □ 1 使魔による发情解消
+; ターン開始時 使魔による发情解消
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_503_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 发情中にしか発動しないので淫乱・发情のみ埋めればOK
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 啊♥ 乳头，再用力一点啊♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈咿呀，啊咿咿♥ 嗯咿咿♥ 乳头啊♥ 乳头啊啊啊咿咿♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「乳头♪ 在抖抖着停不下来哦♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「笨蛋使魔♥ 想弄坏我的乳头吗？」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「既然是使魔的话，就做好使魔该做的工作啊…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「笨蛋使魔啊…总是碍事的话就把你扔掉哦♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「——♥ ——♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊！？ 等、等一下！？ 碍事啊！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「离我远点！不用做那种事也可以啦！」\n"
+	ENDSELECT
+RETURN 1
+

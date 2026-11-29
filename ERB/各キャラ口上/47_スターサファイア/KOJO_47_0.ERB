@@ -1,0 +1,1359 @@
+﻿;*********************************************************
+;　東方触手宮　斯塔口上
+;	桑尼ミルク口上をそのまんまひっぱってきてちょこちょこ中身替えただけ
+;		2012/07/04	ver 0.01
+;*********************************************************
+
+
+;口上選択時のタイトル
+@KOJO_TITLE_47_0
+RESULTS = 東方触手宮　斯塔口上
+
+
+;口上選択時の詳細説明
+;フリーフォーマットです。ご自由にどうぞ
+@KOJO_DETAIL_47_0
+PRINTFORML 无论何时何地都从容不迫的星星酱
+PRINTFORML 是拥有同伴怀孕时就能感知气息的能力，轻松告知怀孕的了不起家伙哦！
+
+
+;文字色　ディープスカイブルーとかなにこれカッコイイ
+@KOJO_DEFAULT_COLOR_47_0
+RETURN RGBCOLOR(0, 191, 255)
+
+;口上本体
+@KOJO_47_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;地の文はデフォルトのものを使用します
+CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;文字色設定
+SETCOLOR CFLAG:700
+
+;睡姦中…じゃなくて睡眠中限定口上、丧失中は通常口上へ
+;スター酱どうしたの真っ青な顔して？
+;え？おなかの中から気配を感じる？はははそんなバカな身に觉えなんてないんでしょう？
+;それとも寝ている間にだれかがこっそり襲ってたとでも？なんでこっちみるの？
+
+IF CFLAG:25 && CFLAG:29 != 1
+
+SELECTCASE ARG:0
+	;拘束攻击
+	CASE 12
+		;痛い
+		IF ARG:2 >= 1500
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「！？」
+				CASE 1
+                    PRINTFORML 「咳咳…要惩罚的话……去找露娜或桑尼…呜……」
+				CASEELSE
+                    PRINTFORML 「……咕」
+			ENDSELECT
+		;少し痛い
+		ELSEIF ARG:2 >= 500
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「不要啊……」
+				CASE 1
+                    PRINTFORML 「……好痛…呼噜」
+				CASEELSE
+                    PRINTFORML 「唔喵…坏事都是桑尼做的……」
+			ENDSELECT
+		;あんまり痛くない
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「………唔喵」
+				CASE 1
+                    PRINTFORML 「……呼噜……呼噜」
+				CASEELSE
+                    PRINTFORML 「嗯—…还不行♪」
+			ENDSELECT
+		ENDIF
+	;EPダメージ
+	CASE 14
+		;絶頂時
+		IF BASE:EP < ARG:3
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「嗯嗯嗯———」
+				CASE 1
+                    PRINTFORML 「呀啊啊啊！……嗯……啊啊……」
+				CASEELSE
+                    PRINTFORMDL 星星一边颤抖一边左右摇着头、但醒不过来。
+			ENDSELECT
+		;EPダメージ3000以上
+		ELSEIF ARG:3 >= 3000
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 「呼呼……好色……」
+				CASEELSE
+                    PRINTFORML 「唔喵唔喵……警察先生这个人…哟」
+			ENDSELECT
+		;EPダメージ3000未満
+		ELSE
+			SELECTCASE RAND:4
+				CASE 0
+                    PRINTFORML 「嗯嗯…」
+				CASE 1
+                    PRINTFORML 「啊嗯……」
+				CASE 2
+                    PRINTFORML 「……喵嗯」
+				CASEELSE
+                    PRINTFORML 「呼噜……？」
+			ENDSELECT
+		ENDIF
+	;拘束
+	CASE 15
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「……嗯～？嗯？」
+			CASE 1
+                PRINTFORML 「要抓的话—……抓那两个人更好…」
+			CASE 2
+                PRINTFORML 「对不——起！……呼噜……呼噜」
+		ENDSELECT
+	;寄生攻击
+	CASE 16
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「嗯嗯……好热…」
+			CASE 1
+                PRINTFORML 「……温温的…呼噜」
+			CASE 2
+                PRINTFORML 「啊啊嗯……呼呼…今天是危险日哟……呼噜呼噜…」
+		ENDSELECT
+
+	;丧失
+	;死に口上になっちゃうかな…？
+	CASE 33
+	;
+	;处女丧失
+	CASE 136
+		SELECTCASE ARG:1
+			CASE 0
+				SELECTCASE ARG:3
+					;丧失直前
+					CASE 1
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「…要对那两人…保密哦♪」
+							CASE 1
+                                PRINTFORML 「变、变态！变态！……呜呜呜…」
+							CASE 2
+                                PRINTFORML 「黏糊糊的—…」
+						ENDSELECT
+                            PRINTFORMDL 星星对逼近自身的危机丝毫未察觉的样子
+					;丧失を防ぐ！のは寝てたらできない
+					CASE 2
+					;
+					;スター酱が寝てる間に上下の口だけでなく髪の毛にも睡姦したくなるのは仕方ないこと
+					CASEELSE
+                        PRINTFORML 「……！？」
+                        PRINTFORMDL 下半身被贯穿星星皱起了眉头。
+                        PRINTFORML 「……过分的人」
+                        PRINTFORMDL 星星痛苦地挣扎了一会儿，但那微小的抵抗也被触手压制住了…
+                        PRINTFORMDL 触手贪婪地吞噬着如人偶般任人摆布的她，每次都有痛苦的小娇声漏出
+                        PRINTFORMDL 星星不知在做什么梦，紧紧握着拳头，时不时咬着下唇很痛苦的样子……
+				ENDSELECT
+		ENDSELECT
+
+ENDSELECT
+
+;通常時
+ELSE
+
+SELECTCASE ARG:0
+
+	CASE 1
+		SELECTCASE ARG:1
+			;防御
+			CASE 1
+				;发情
+				IF CFLAG:28
+                    PRINTFORML 「呜呼呼、先欠着哦」
+				;MP1/4以下またはHP0
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML (有、有什么能当盾的东西或人吗…)
+						CASE 1
+                            PRINTFORML 「看、看啊！这么好好保护着自己的我盯上了也只是白费力气哦？」
+						CASE 2
+                            PRINTFORMDL 拼命庇护身体的星星眼中含泪
+					ENDSELECT
+				;全裸
+				ELSEIF !BASE:CP
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「视线好痛…」
+						CASE 1
+                            PRINTFORML 「真是的！这副样子到处跑真不敢相信！」
+						CASE 2
+                            PRINTFORML 「看我这样平坦的身体也没什么乐趣吧？」
+                            PRINTFORMDL 与从容的口吻不同脸连耳朵都染红了
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML (果然自己才是最好的呢)
+						CASE 1
+                            PRINTFORMDL 星星露出认真的表情庇护着身体
+						CASE 2
+                            PRINTFORML 「虽然知道不攻击是不行的……」
+					ENDSELECT
+				ENDIF
+			;道具
+			CASE 2
+                PRINTFORML 「呜呼呼、终于轮到这家伙出场了呢！」
+			;前進
+			CASE 3
+				IF FLAG:10 || FLAG:11 || FLAG:15 || FLAG:16
+                    PRINTFORML 「显眼的事想交给桑尼呢…」
+                    PRINTFORML 「呜呜……就一点点哦？」
+				ENDIF
+			;後退
+			CASE 4
+				IF FLAG:10 || FLAG:11 || FLAG:15 || FLAG:16
+                    PRINTFORML 「哇！！果然我还是在后面好！！」」
+				ENDIF
+			;逃走
+			CASE 5
+				;发情
+				IF CFLAG:28
+                    PRINTFORML 「对不起，有点事要办♪」
+                    PRINTFORMDL 星星带着发热的身体跑开了
+				;MP1/4以下またはHP0
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「哇——！撤退撤退！」
+						CASE 1
+                            PRINTFORML 「不要追过来啊—！」
+						CASE 2
+                            PRINTFORML 「比起我更有袭击价值的人去追—！」
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:4
+						CASE 0
+                            PRINTFORML 「呀——！」
+						CASE 1
+                            PRINTFORML 「呼呼，下次再见吧」
+						CASE 2
+                            PRINTFORML 「遗憾，逃跑速度是三人中最快的哟」
+						CASE 3
+                            PRINTFORML 「是啊，这种时候……」
+                            PRINTFORML 「快逃———！！」
+					ENDSELECT
+				ENDIF
+
+			;弾幕攻击
+			;弱弾幕～強弾幕、ばらまき、貫通
+			CASE 10 TO 12 ,14 ,15
+				;MP1/4以下またはHP0
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:4
+						CASE 0
+                            PRINTFORML 「看！只能发出这种弹幕的杂鱼当对手也很无聊吧！」
+						CASE 1
+                            PRINTFORML 「到那边去啊—！」
+						CASE 2
+                            PRINTFORML 「已经……放过我吧」
+						CASEELSE
+                            PRINTFORMDL 星星泪眼汪汪地展开弹幕
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:4
+						CASE 0
+                            PRINTFORML 「请看如波纹般扩散的星光闪耀」
+						CASE 1
+                            PRINTFORML 「呼呼呼，不断上哦」
+						CASE 2
+                            PRINTFORML 「这个怎么样？」
+						CASEELSE
+                            PRINTFORML 「来弹幕游戏吧♪」
+					ENDSELECT
+				ENDIF
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「集中…可不是我的风格♪」
+						CASE 1
+                            PRINTFORML 「符卡放哪里了呢？」
+						CASEELSE
+                            PRINTFORML 「我的全力…虽然这么想但好累就算了☆」
+					ENDSELECT
+				;発射
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「看招！符卡♪」
+						CASE 1
+                            PRINTFORML 「很漂亮吧？星屑阵雨！」
+						CASEELSE
+                            PRINTFORML 「降下吧闪耀的群星！小彗星！开玩笑的」
+					ENDSELECT
+				ENDIF
+
+				;消耗武器
+				CASE 20 TO 25
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「这种武器真有趣呢。这场战斗结束后带回去纪念吧」
+						CASE 1
+                            PRINTFORML 「露娜看到的话会喜欢的吧—」
+						CASE 2
+                            PRINTFORML 「用这个能不能做什么有趣的恶作剧呢？」
+					ENDSELECT
+
+				;非消耗武器
+				CASE 30 TO 34
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「竟然要挥舞这么重的东西…」
+						CASE 1
+                            PRINTFORML 「这种力气活明明是那两人的任务…」
+						CASE 2
+                            PRINTFORML 「呼呼，这场战斗结束后向妖梦小姐拜师认真练习武器吧」
+					ENDSELECT
+
+			;拘束離脱
+			CASE 42
+				IF ARG:3 == 0
+					;丸呑
+					IF CFLAG:21
+						;MP1/4以下またはHP0
+						IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「放我出去！放我出去我说！」
+							CASE 1
+                                PRINTFORML 「为什么没人来救我！？真的要休息了！」
+							CASE 2
+                                PRINTFORMDL 星星一边抽泣一边无力地挣扎着
+							CASE 3
+                                PRINTFORML 「吐出来！求求你了！」
+						ENDSELECT
+						;发情
+						ELSEIF CFLAG:28
+                            PRINTFORML (虽然很舒服就这样被吃掉也不错吧……)
+                            PRINTFORML (嗯～…但果然还是不想休息)
+						;其他
+						ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「快放我出去—！」
+							CASE 1
+                                PRINTFORML 「吃我的话会吃坏肚子的哦」
+							CASE 2
+                                PRINTFORMDL 星星拼命推拉试图逃跑抵抗着
+							CASE 3
+                                PRINTFORMDL 星星拼命寻找能从蠕动的肉壁爬出去能抓住的地方
+						ENDSELECT
+						ENDIF
+					;拘束
+					ELSE
+						;MP1/4以下またはHP0
+						IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「再这样……真的……」
+							CASE 1
+                                PRINTFORML (不快逃的话…)
+							CASE 2
+                                PRINTFORMDL 抵抗的星星表情完全没有往常的从容
+							CASE 3
+                                PRINTFORML 「差不多该放开了吧？」
+						ENDSELECT
+						;发情
+						ELSEIF CFLAG:28
+                            PRINTFORML (想被放开又不想被放开)
+                            PRINTFORML (能逃掉就好，不行的话到时候再说)
+						;其他
+						ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「放开我—」
+							CASE 1
+                                PRINTFORML 「真是的！好恶心呢！」
+							CASE 2
+                                PRINTFORMDL 星星拼命挥动手脚
+							CASE 3
+                                PRINTFORMDL 星星试图一根一根仔细地解开缠绕的触手
+						ENDSELECT
+						ENDIF
+					ENDIF
+				ENDIF
+			;蓄力
+			CASE 43
+				;发情
+				IF CFLAG:28
+                    PRINTFORML (寻找机会…啊嗯♪但好舒服)
+				;MP1/4以下またはHP0
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML (知道现在不是偷懒的时候……)
+					CASE 1
+                        PRINTFORML (不在哪里找到机会的话很危险呢)
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「快来人救救我—」
+					CASE 1
+                        PRINTFORML 「不是在偷懒哦？」
+					ENDSELECT
+				ENDIF
+
+			;放弃
+			CASE 44
+
+				SELECTCASE RAND:6
+					CASE 0
+                        PRINTFORML 「哎呀到此为止……」
+					CASE 1
+                        PRINTFORML 「哈啊…早点让我休息还比较轻松…」
+					CASE 2
+                        PRINTFORML 「已经投降了，煮也好烧也好吃也好请便」
+					CASE 3
+                        PRINTFORMDL 星星瘫软地倒下了
+					CASE 4
+                        PRINTFORMDL 星星时不时扭动身体试图逃跑但终归徒劳很快就放弃了
+					CASE 5
+                        PRINTFORMDL 完全放弃抵抗的星星叹了口气
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「复活后在外面，这种方便的事不会有吧…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「复活后在外面，这种方便的事不会有吧…」
+						ENDIF
+				ENDSELECT
+			;動けない
+			CASE 45
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「咕…」
+					CASE 1
+                        PRINTFORML 「诶—多，怎么办好呢？」
+				ENDSELECT
+
+			;Ａを守る
+			CASE 50
+                PRINTFORML 「真是的，好变态呢」
+                PRINTFORMDL 星星摇着屁股试图甩开触手
+			;Ｂを守る
+			CASE 51
+                PRINTFORML 「去追更大的人绝对更有趣啦」
+                PRINTFORMDL 星星拼命拉扯着逼近胸部的触手
+			;Ｃを守る
+			CASE 52
+                PRINTFORML 「那边不行、吧？」
+                PRINTFORMDL 星星慌忙想遮住前面给缠绕的触手的手臂用力
+			;Ｖを守る
+			;スター酱はビッチ
+			CASE 53
+				IF TALENT:0
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「这已经不是开玩笑了！」
+					CASE 1
+                        PRINTFORML 「那个绝对不行—！」
+					CASE 2
+                        PRINTFORML 「这种体型还不能生宝宝呢！」
+					CASE 3
+                        PRINTFORML 「绝对不需要那么大的！」
+					CASEELSE
+                        PRINTFORML 「插入更有胸有屁股的人绝对更舒服，所以，对吧？」
+				ENDSELECT
+                        PRINTFORMDL 为了死守第一次星星拼命抵抗
+				ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「谁来—！这里有萝莉控—！救命—！」
+					CASE 1
+                        PRINTFORML 「呜呼呼、想插入吗？还不—行♪」
+					CASE 2
+                        PRINTFORML 「真是的，只有尖端哦？怎么可能这么说！」
+				ENDSELECT
+                        PRINTFORMDL 星星手忙脚乱拼命抵抗不被插入
+				ENDIF
+		ENDSELECT
+	;拘束攻击
+	CASE 5
+		IF CFLAG:29
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「……」
+				CASE 1
+                    PRINTFORMDL 星星茫然地看着缠绕身体的触手…
+				CASE 2
+                    PRINTFORML 「啊……又要做吗……？」
+			ENDSELECT
+		ELSE
+		SELECTCASE ARG:3
+			;拘束
+			CASE 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「能放过我就好了呢…不行？……呀啊！？」
+					CASE 1
+                        PRINTFORML 「呀嗯，滑溜溜的……」
+					CASE 2
+                        PRINTFORML 「不要——！放开我——！」
+				ENDSELECT
+			;丸呑
+			CASE 1
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「比起我露娜更容易抓也更美味—！」
+					CASE 1
+                        PRINTFORML 「连你也会肚子变得黑漆漆的没关系吗？听我说话—！放—开—我—！」
+					CASE 2
+                        PRINTFORML 「要、要被吃掉了！？呀———！」
+				ENDSELECT
+		ENDSELECT
+		ENDIF
+
+	;寄生攻击
+	;下のお口からいっぱいいっぱいミルクごくごくしようねー
+	CASE 6
+		;处女はどんどん妊娠させちゃおうねー
+		IF TALENT:0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「别开这种玩笑！」
+				CASE 1
+                    PRINTFORMDL 星星拼命驱赶朝自己股间爬去的触手
+				CASE 2
+                    PRINTFORML 「要负责的哦？…住手！负责也不行就是不行！」
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「真是的，不好好戴套的话…」
+				CASE 1
+                    PRINTFORML 「里面不行啊—！」
+				CASE 2
+                    PRINTFORML 「家庭计划要好好制定吧？…听我说话—！呀——！」
+			ENDSELECT
+		ENDIF
+
+
+	;HPダメージ
+	CASE 12
+		;HPがないor丧失中
+		IF BASE:HP == 0 || CFLAG:29
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「……」
+				CASE 1
+                    PRINTFORML 「咳…………咳哈…」
+				CASEELSE
+                    PRINTFORML 「……不要欺负我」
+			ENDSELECT
+		;痛い
+		ELSEIF ARG:2 >= 1500
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呀啊！」
+				CASE 1
+                    PRINTFORML 「不要！？」
+				CASEELSE
+                    PRINTFORML 「！？」
+			ENDSELECT
+		;少し痛い
+		ELSEIF ARG:2 >= 500
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「好痛呢！」
+				CASE 1
+                    PRINTFORML 「真是的，好粗暴的诶多……是什么生物呢？」
+				CASEELSE
+                    PRINTFORML 「呜呜…暴力是解决不了任何问题的哟？」
+			ENDSELECT
+		;あんまり痛くない
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「痛痛痛」
+				CASE 1
+                    PRINTFORML 「擦弹…失败了」
+				CASEELSE
+                    PRINTFORML 「哎呀？磨破了」
+			ENDSELECT
+		ENDIF
+	;EPダメージ
+	CASE 14
+	;丧失時
+		IF CFLAG:29
+			;絶頂時
+			;スター酱はビッチ
+		IF BASE:EP < ARG:3
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「好像要上瘾了啊啊呜」
+				CASE 1
+                    PRINTFORML 「已…已经……不行啊啊啊啊！」
+				CASEELSE
+                    PRINTFORMDL 星星多次尖叫着全身弹跳
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「啊哈…好舒服……」
+				CASE 1
+                    PRINTFORML 「……」
+				CASEELSE
+                    PRINTFORML 「已经……好色呢……呼呼……」
+				ENDSELECT
+			ENDIF
+		ELSE
+		;絶頂時
+		;スター酱は悪戯した後わざと捕まってえっちなお仕置きをおねだりするような子
+		IF BASE:EP < ARG:3
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「不行！再这样下去的话！」
+				CASE 1
+                    PRINTFORML 「要去了！要去了啊啊嗯嗯！」
+				CASEELSE
+                    PRINTFORML 「呜呼呼…来了来了来了啊啊啊啊——————！」
+				ENDSELECT
+			;EPダメージ3000以上
+			ELSEIF ARG:3 >= 3000
+				SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 「好厉害哦」
+				CASEELSE
+                    PRINTFORML 「呀啊啊啊啊！」
+				ENDSELECT
+			;EPダメージ3000未満
+			ELSE
+				;小ダメージを焦らしと取る感性は发情中
+				IF ( BASE:EP - ARG:3 ) < 3000 && CFLAG:28
+                    PRINTFORML 「呀嗯，坏心眼♪」
+				ELSE
+					SELECTCASE RAND:4
+						CASE 0
+                            PRINTFORML 「呀嗯…」
+						CASE 1
+                            PRINTFORML 「啊嗯…恶作剧是不行的」
+						CASE 2
+                            PRINTFORML 「真是的，摸我的身体开心吗？」
+						CASEELSE
+                            PRINTFORML 「不要总是碰色色的地方！」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		ENDIF
+	;寄生攻击命中
+	CASE 16
+		SELECTCASE RAND:4
+			CASE 0
+                PRINTFORML 「肚子要破了！不行！那么多……」
+			CASE 1
+                PRINTFORML 「……哈啊，早就预感会这样了」
+			CASE 2
+                PRINTFORML 「被注入里面意外地能感觉出来呢…」
+			CASEELSE
+                PRINTFORML 「肚子里面有很多气息好恶心…」
+		ENDSELECT
+	;攻击回避
+	CASE 22 TO 25, 27
+		;发情
+		IF CFLAG:28
+            PRINTFORML 「虽然看起来很爽，但我就客气了」
+		;MP1/4以下またはHP0
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呀啊！？」
+				CASE 1
+                    PRINTFORML 「要瞄准的话瞄准别人！」
+				CASEELSE
+                    PRINTFORML (太、太好了……)
+			ENDSELECT
+		;其他
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呜呼呼，落空♪」
+				CASE 1
+                    PRINTFORML 「哎呀哎呀，这边这边」
+				CASEELSE
+                    PRINTFORML 「来来抓住我看看」
+			ENDSELECT
+		ENDIF
+	;寄生攻击回避
+	;つまり防御したとき？
+	CASE 26
+		;スター酱はビッチ
+		IF TALENT:0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「总算只躲过了里面…」
+				CASE 1
+                    PRINTFORML 「遗憾，早泄触手先生♪」
+				CASE 2
+                    PRINTFORML 「可不是那么便宜的妖精哟♪」
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「不好意思想要宝宝的话请找别人。比如露娜」
+				CASE 1
+                    PRINTFORML 「被射到里面我就客气了」
+				CASE 2
+                    PRINTFORML 「这种事应该找身材更色色的人做吧？」
+			ENDSELECT
+		ENDIF
+	;战意丧失
+	CASE 33
+		;发情
+		IF CFLAG:28
+            PRINTFORML 「呜呼呼……难得的机会，要好好享受才行呢」
+            PRINTFORMDL 表情松弛的星星的瞳孔望向了后天……
+		;其他
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「投降了……」
+				CASE 1
+                    PRINTFORML 「呼呼……呜呼呼呼呼呼呼……」
+				CASEELSE
+                    PRINTFORML 「到此为止……了吧」
+			ENDSELECT
+		ENDIF
+	;服の破れ強度
+	CASE 35
+		SELECTCASE ARG:1
+		;全裸
+		CASE 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呀啊啊啊啊！」
+				CASE 1
+                    PRINTFORML 「哈、裸体！？不要…怎么办好呢……」
+				CASEELSE
+                    PRINTFORML 「果然好羞耻呢……」
+			ENDSELECT
+		;半裸
+		CASE 1
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「真是的！为什么尽是这种色色的怪物…」
+				CASE 1
+                    PRINTFORML 「啊啊嗯！这样衣服就没意义了嘛！」
+				CASEELSE
+                    PRINTFORML 「连内衣都破破烂烂的…」
+			ENDSELECT
+		;破れ始め
+		CASE 2
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「这种事后一样的感觉很兴奋吧？」
+				CASE 1
+                    PRINTFORML 「啊啊，快点回去补好……」
+				CASEELSE
+                    PRINTFORML 「哎呀…这种地方都有洞…」
+			ENDSELECT
+		ENDSELECT
+
+	;逃走成功
+	CASE 55
+		;拘束中は静かにね
+		IF CFLAG:20
+			;
+		;发情
+		ELSEIF CFLAG:28
+                PRINTFORML 「呼，这样就安心了…呼呼」
+		;MP1/4以下またはHP0
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「哈啊哈啊，真是的，不是开玩笑呢」
+				CASE 1
+                    PRINTFORML 「到处跑的话总会有办法的…吧？」
+				CASEELSE
+                    PRINTFORML 「呼……气息好像已经没有了」
+			ENDSELECT
+		;其他
+		ELSE
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「呼呼，在找在找」
+			CASE 1
+                PRINTFORML 「呼呼呼，逃跑是我最拿手的哟」
+			CASEELSE
+                PRINTFORML 「嗯，感觉不到气息」
+		ENDSELECT
+		ENDIF
+	;!!! v0.05.3で逃走口上の仕様が変わったため、勝手に改変
+	CASE 62
+        PRINTFORML 「对不—起，会好好去救你的再稍微等一下哦」
+        PRINTFORMDL 带着异常灿烂的笑容星星离开了…
+	CASE 63
+		IF TARGET == 1
+			IF CFLAG:21
+                PRINTFORMDL 感觉肉壁对面的气息越来越远
+                PRINTFORMDL 被抛弃后瞬间领悟的星星设法自力爬出去拼命挣扎
+                PRINTFORMDL 然而，星星纤细的手脚只是被滑溜溜的肉壁激烈的动作翻弄反而感觉被越推越深
+                PRINTFORML 「求求你了救救我！一个人逃不掉啊！」
+                PRINTFORMDL 星星用悲痛的声音叫喊，但无情地气息越来越远
+				IF BASE:CP
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 星星越挣扎肉壁与衣服摩擦，衣服从那里融化滴落……
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 星星越挣扎肉壁与衣服摩擦，衣服从那里融化滴落……
+					ENDIF
+				ENDIF
+                PRINTFORML 「要休息了！呐！呐我说！」
+                PRINTFORMDL 在肉壁中蠢动的数根触手为完全捕食星星开始缠绕全身……！
+                PRINTFORML 「……是休息吗？被吃掉被玩弄？」
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不要……那种事不要……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不要……那种事不要……」
+				ENDIF
+			ELSE
+                PRINTFORML 「等等！抛弃什么的太过分了！」
+                PRINTFORML 「一个人逃不掉的！救救我—！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 察觉到猎物完全逃不掉、没有救兵的触手为捕食星星一齐逼近
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 察觉到猎物完全逃不掉、没有救兵的触手为捕食星星一齐逼近
+				ENDIF
+                PRINTFORML 「住手……袭击我也…」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 星星的哀求当然不会被接受，房间里星星的悲鸣回荡……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 星星的哀求当然不会被接受，房间里星星的悲鸣回荡……
+				ENDIF
+			ENDIF
+		ELSE
+			IF CFLAG:21
+                PRINTFORMDL 放弃营救被吞噬的星星的%CALLNAME:1%决定离开这里…
+                PRINTFORMDL 星星很快察觉到被抛弃发出闷声的抗议但无能为力…
+			ELSE
+                PRINTFORML 「等等！抛弃什么的太过分了！」
+                PRINTFORML 「一个人逃不掉的！救救我—！」
+                PRINTFORML 「住手……袭击我也…」
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呀啊啊啊啊啊！！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呀啊啊啊啊啊！！」
+				ENDIF
+			ENDIF
+		ENDIF
+	;战斗勝利
+	CASE 57
+		;丧失中は静かにしようねえ
+		IF CFLAG:29
+		;战斗が終わったみたいだけどもうどうでもいいや早く帰りたいこれ以上動けない的な気持ち
+		ELSE
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「哎呀哎呀，真不像样呢」
+			CASE 1
+                PRINTFORML 「战斗结束♪」
+			CASEELSE
+                PRINTFORML (偷懒也能搞定呢)
+		ENDSELECT
+		ENDIF
+	;誰かに会う
+	CASE 101
+		IF ARG:2
+            PRINTFORMDL 感觉到微弱的气息
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「这个气息是…好像不是怪物呢」
+				CASE 1
+                    PRINTFORML （看起来不可怕的人就好了）
+				CASEELSE
+                    PRINTFORML （嗯—，怎么办呢？）
+			ENDSELECT
+		ENDIF
+
+	;別れる
+	CASE 102
+		;丧失キャラ
+		IF ARG:2
+			SELECTCASE NO:(ARG:1)
+			CASE 46
+                PRINTFORML 「露娜完全憔悴了呢…」
+			CASE 45
+                PRINTFORML 「桑尼在这种地方也能睡得很香呢…眼神死掉了」
+			CASEELSE
+                PRINTFORML （当作没看见吧）
+			ENDSELECT
+		ELSE
+            PRINTFORML （不扯上关系也没关系呢）
+		ENDIF
+	;雑談
+	CASE 103
+			SELECTCASE NO:(ARG:1)
+				;爱丽丝
+				CASE 14
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「爱丽丝小姐也好像很累了呢」
+						CASE 1
+                            PRINTFORML 「这里的怪物不会把人变成人偶…知道了所以不要瞪我…」
+					ENDSELECT
+				;ルナ
+				CASE 46
+					SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「露娜能活下来真意外呢♪」
+					CASE 1
+                        PRINTFORML 「呼呼，消除声音的能力对逃跑很方便呢」
+					ENDSELECT
+				;桑尼
+				CASE 45
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「桑尼果然也憔悴了呢」
+						CASE 1
+                            PRINTFORML 「诶？看起来很享受？才没有那种事♪」
+                            PRINTFORMDL 桑尼向笑眯眯的星星投去疑惑的视线。
+					ENDSELECT
+				CASEELSE
+					SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「各种气息忽增忽减…总觉得好累」
+					CASE 1
+                        PRINTFORML 「这么不可思议的地方是谁造的呢？」
+					CASE 2
+                        PRINTFORML 「雷达全体有超巨大的气息感觉很奇怪」
+                        PRINTFORML 「这个地方本身可能是一只巨大的生物」
+					ENDSELECT
+			ENDSELECT
+
+	;パーティ加入
+	CASE 109
+		IF CFLAG:29
+            PRINTFORMDL 无法放着眼神空洞横躺着的星星不管
+            PRINTFORMDL 这样想的%CALLNAME:1%决定带上星星一起走
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「我的雷达能力在探索中一定很有用」
+                    PRINTFORML 「但除此之外全部交给你♪」
+				CASE 1
+                    PRINTFORML (这样就能轻松了♪)
+                    PRINTFORML 「呜呼呼，请多关照☆」
+				CASEELSE
+                    PRINTFORML 「断后就交给我吧！」
+                    PRINTFORML （因为最后面的话偷懒也没人看见）
+			ENDSELECT
+		ENDIF
+	CASE 110
+		;队伍成员ーと別れる
+		IF ARG:2
+			IF TARGET == 1
+				;主人公として表示する場合、ARG:1のキャラを見送る
+                PRINTFORML 「分成两路不是更好吗？」
+                PRINTFORMDL （去找更强的人吧）
+			ELSE
+				;それ以外の場合、自分が抜ける
+				;丧失中
+				IF CFLAG:29
+                    PRINTFORMDL 带着瘫软无力躺在地上的星星不能再继续了
+                    PRINTFORMDL 这样判断的%CALLNAME:1%决定丢下星星
+				ELSE
+                    PRINTFORML 「让这么柔弱的妖精一个人！？」
+                    PRINTFORML 「确实一个人更难被发现…明白了」
+                    PRINTFORML 「有什么事要救我哦？」
+				ENDIF
+			ENDIF
+		ENDIF
+	CASE 125
+		;寄生が進行
+		IF ARG:1 == 8
+            PRINTFORML (肚子里面有气息…不会吧…)
+		ELSEIF ARG:1 == 4
+            PRINTFORML (能感觉到越来越有精神…)
+            PRINTFORML (没想到会有讨厌自己能力的一天)
+		ELSEIF ARG:1 == 1
+            PRINTFORML 「呜呜呜呜…」
+            PRINTFORML (肚子好痛…想出去我知道了快点—…)
+		ENDIF
+
+	;妊娠が進行
+	CASE 126
+		;丧失中
+		IF CFLAG:29
+			IF ARG:1 == 11
+				;セーフ
+				IF CFLAG:36 == 1
+                    PRINTFORML 「……就这样休息吗」
+				;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+				ELSE
+                    PRINTFORML 「怀上宝宝了呢…虽然还很小…但能感觉到」
+				ENDIF
+			ELSEIF ARG:1 == 8
+				;セーフ
+				IF CFLAG:36 == 1
+                    PRINTFORML 「……」
+				;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+				ELSE
+                    PRINTFORML 「不断成长着……」
+				ENDIF
+			ELSEIF ARG:1 == 3
+                PRINTFORML 「还给我…我的身体……」
+			ELSEIF ARG:1 == 1
+                PRINTFORMDL 星星用空洞的眼神抚摸着肚子…
+			ENDIF
+		;平常時
+		ELSE
+			IF ARG:1 == 11
+				;セーフ
+				IF CFLAG:36 == 1
+                    PRINTFORML 「呜呜呜…压力？感冒？身体好重…」
+				;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+				ELSE
+                    PRINTFORML 「…肚子里面有气息」
+                    PRINTFORML 「难道被产下了什么…？」
+				ENDIF
+			ELSEIF ARG:1 == 8
+					;セーフ
+					IF CFLAG:36 == 1
+                        PRINTFORML 「嗯—？不知不觉身体状况好多了呢」
+					;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+					ELSE
+                        PRINTFORML 「肚子里毫无疑问有什么东西…」
+                        PRINTFORML 「怎么办…」
+					ENDIF
+			ELSEIF ARG:1 == 3
+                PRINTFORML 「外面的世界好像有用刚出生的孩子做的料理呢」
+                PRINTFORML 「……就算是我也不会做那种料理哟？」
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「…………大概」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「…………大概」
+				ENDIF
+			ELSEIF ARG:1 == 1
+                PRINTFORML 「生宝宝这么痛呢……」
+                PRINTFORML 「为什么我要遭遇这种事……呜呜…」
+			ENDIF
+		ENDIF
+
+	CASE 127
+		;寄生出产
+		SELECTCASE ARG:1
+			CASE 0
+				;
+			CASE 1
+				;
+			CASE 2
+				;
+			ENDSELECT
+
+	CASE 132
+		;房间を移動（突撃）
+		IF TARGET == 1
+			IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呀——！」
+					CASE 1
+                        PRINTFORML (不快点离开这里的话)
+					CASEELSE
+                        PRINTFORML (在心灵折断之前逃跑哟！)
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「看招！上了哟！」
+					CASE 1
+                        PRINTFORML 「打扰了☆」
+					CASEELSE
+						;今最高の　奇跡に
+                        PRINTFORML 「冲进去☆」
+				ENDSELECT
+			ENDIF
+		ENDIF
+	CASE 133
+		;房间を移動（慎重）
+		IF TARGET == 1
+			IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「希望不要发现我…」
+					CASE 1
+                        PRINTFORML (在这里雷达能力有时派不上用场好可怕…)
+					CASEELSE
+                        PRINTFORML (现在被发现的话…呜呜)
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「打扰了……」
+					CASE 1
+                        PRINTFORML 「安静点，安静点……」
+					CASEELSE
+                        PRINTFORML (蹑手蹑脚…)
+				ENDSELECT
+			ENDIF
+		ENDIF
+	CASE 134
+		;房间を移動（埋伏）
+		IF TARGET == 1
+			IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「好像不太移动比较好呢…」
+					CASE 1
+                        PRINTFORML (明明不是能静下来的状态…)
+					CASEELSE
+                        PRINTFORML (想快点到外面去呢)
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呼呼，大摇大摆过来的时候嘿！就是这样☆」
+					CASE 1
+                        PRINTFORML 「嗯—…怎么还不来呢……」
+					CASEELSE
+                        PRINTFORMDL 星星一副干劲十足的样子摆好架势
+				ENDSELECT
+			ENDIF
+		ENDIF
+	CASE 135
+		;房间を移動（探索）
+		IF TARGET == 1
+		;MP1/4以下またはHP0
+			IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「没有护身的东西吗…？」
+					CASE 1
+                        PRINTFORML (不快点想办法解决这种状况不行呢…)
+					CASEELSE
+                        PRINTFORML (虽然发现陷阱会很麻烦但什么都不做也不行)
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「有什么有趣的东西吗？」
+					CASE 1
+                        PRINTFORML 「这边还没调查过呢」
+					CASEELSE
+                        PRINTFORML 「来寻宝吧♪」
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;处女丧失
+	CASE 136
+		SELECTCASE ARG:1
+			CASE 0
+				SELECTCASE ARG:3
+					CASE 1
+						SELECTCASE RAND:5
+							CASE 0
+                                PRINTFORML 「等等等等！冷静点！」
+							CASE 1
+                                PRINTFORML 「等、等等！？」
+							CASE 2
+                                PRINTFORML 「不要啊啊！那个不行！」
+							CASE 3
+                                PRINTFORML 「看、看啊胸部啊屁股啊多摸点也没关系！」
+							CASEELSE
+                                PRINTFORML 「比起我选更有侵犯价值的人…听我说话啊！」
+						ENDSELECT
+					CASE 2
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「真是的！插进去了怎么办！」
+							CASE 1
+                                PRINTFORML 「真的好色色的怪物呢！」
+							CASEELSE
+                                PRINTFORML 「哈啊…好险…」
+						ENDSELECT
+					CASEELSE
+                        PRINTFORML 「啊……」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 星星比起疼痛更对被贯穿的第一次感到恐惧和惊讶发出困惑的声音
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 星星比起疼痛更对被贯穿的第一次感到恐惧和惊讶发出困惑的声音
+						ENDIF
+                        PRINTFORML 「不要啊啊啊啊啊！！」
+                        PRINTFORMDL 苍白的脸立刻因恐惧和痛苦扭曲手脚胡乱挥舞拼命抵抗疼痛
+                        PRINTFORMDL 平时不会展现的拼命样子暴乱着，但逐渐放弃了似的开始老实接受凌辱
+						IF CFLAG:29
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 星星瞳孔的光逐渐消失，最终一动不动了……
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 星星瞳孔的光逐渐消失，最终一动不动了……
+							ENDIF
+						ENDIF
+				ENDSELECT
+		ENDSELECT
+
+	;妊娠してる队友へ
+	CASE 146
+		;妊娠していたら教えてくれる
+		IF CFLAG:(ARG:2):36 == 2 && ARG:1 == 10
+			;妖精は呼び捨て
+			IF TALENT:(ARG:2):150
+                PRINTFORML 「哎呀？%CALLNAME:(ARG:2)%，好像怀孕了呢」
+                PRINTFORML 「从肚子里面能感觉到气息」
+			ELSE
+                PRINTFORML 「那个—%CALLNAME:(ARG:2)%小姐。好像怀孕了哟」
+                PRINTFORML 「从肚子里面能感觉到」
+			ENDIF
+		ENDIF
+	CASE 149
+	;死に温泉
+	IF CFLAG:29
+	;
+	ELSE
+		SELECTCASE RAND:5
+			CASE 0
+                PRINTFORML 「呼呼…简直像天国呢」
+			CASE 1
+                PRINTFORML 「能护理头发真是感谢」
+			CASE 2
+                PRINTFORML 「清爽舒服呢」
+			CASE 3
+                PRINTFORML 「想就这样一直泡着」
+			CASEELSE
+                PRINTFORMDL 星星时不时漏出幸福的叹息悠闲地享受着入浴。
+		ENDSELECT
+	ENDIF
+
+	;完全捕食
+	CASE 152
+		IF FLAG:AUTOMODE
+            PRINTFORML （啊……意识……）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （啊……意识……）
+		ENDIF
+		IF FLAG:AUTOMODE
+            PRINTFORML （我…太舒服了要坏掉了吗？）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （我…太舒服了要坏掉了吗？）
+		ENDIF
+		IF FLAG:AUTOMODE
+            PRINTFORML （……）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （……）
+		ENDIF
+		IF FLAG:AUTOMODE
+            PRINTFORML （怎样都好啦。因为很舒服嘛……）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （怎样都好啦。因为很舒服嘛……）
+		ENDIF
+
+	;一回休み
+	CASE 154
+		IF FLAG:AUTOMODE
+            PRINTFORML （哎呀…这种感觉……）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （哎呀…这种感觉……）
+		ENDIF
+		IF FLAG:AUTOMODE
+            PRINTFORML （是休息…呢）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （是休息…呢）
+		ENDIF
+		IF FLAG:AUTOMODE
+            PRINTFORML （遗憾，晚安……）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （遗憾，晚安……）
+		ENDIF
+
+	;復活！
+	CASE 158
+		SELECTCASE ARG:1
+			;助けてもらった
+			CASE 0
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「真的遭遇了很残酷的事呢」
+					CASE 1
+                        PRINTFORMDL 星星坐在地上发呆…
+					CASE 2
+                        PRINTFORML 「真的是色色的怪物呢」
+					CASE 3
+                        PRINTFORML 「哎呀？舒服的事已经结束了？」
+					CASEELSE
+                        PRINTFORML 「这次的休息结束得真快呢」
+				ENDSELECT
+			;捨てられた
+			CASE 1
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「救命—！」
+					CASE 1
+                        PRINTFORMDL 星星像在地上爬行一样拼命试图逃跑
+					CASE 2
+                        PRINTFORML (哎呀？难道要放我走？)
+					CASE 3
+                        PRINTFORML 「不逃的话…稍微远一点…」
+					CASEELSE
+                        PRINTFORML 「得救了吗…？」
+				ENDSELECT
+		ENDSELECT
+
+	;好感度でPT離脱
+	CASE 161
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORMDL 不知不觉星星不见了！
+                PRINTFORMDL 是在哪里趁乱去了哪里吗？
+			CASE 1
+                PRINTFORML 「稍微去采花☆」
+                PRINTFORMDL 这么说后去了某处星星没有回来…
+			CASEELSE
+                PRINTFORML 「对不起，我还是一个人」
+		ENDSELECT
+
+	;好感度でPT離脱される
+	CASE 162
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「急性子的人呢」
+			CASE 1
+                PRINTFORML 「是不是利用得太露骨了呢？」
+			CASEELSE
+                PRINTFORML 「嗯—，没办法。找替代吧」
+		ENDSELECT
+
+	CASEELSE
+		;汎用
+ENDSELECT
+ENDIF
+
+RESETCOLOR
+
+;口上記入済み
+RETURN 1
+

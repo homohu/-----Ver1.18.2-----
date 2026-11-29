@@ -1,0 +1,78 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 4 扶他
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; はえてない！
+	SIF !GET_PENIS(TARGET)
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 射精中毒 Lv0
+	IF ABL:12 == 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（射精…… 好舒服呢……♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胯间挂着的这个、没办法处理吗」\n"
+		ENDSELECT
+
+	; 射精中毒 Lv1
+	ELSEIF ABL:12 == 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（雄性真狡猾、把射精这么舒服的事藏着）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（就这样一直带着小鸡鸡的话、大概我……会对射精上瘾♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（带着小鸡鸡走路的状态、怎么也静不下心）\n"
+		ENDSELECT
+
+	; 射精中毒 Lv2
+	ELSEIF ABL:12 == 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（明明没想色色的事、小鸡鸡自己勃起了太犯规了♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（……啊♥ ……小鸡鸡、有点勃起了♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不行♥ 小鸡鸡♥ 在渴求舒服的感觉♥♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%无意识地\@(BASE:3 == 0) ? 搓弄着勃起的阴茎 # 隔着衣服抚摸着 \@…\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我没有雄性的东西…… 射精不舒服…… 必须这样认为！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（——！？ 我现在、一直在想小鸡鸡射精的事！？）\n"
+
+		ENDSELECT
+
+	; 射精中毒 Lv3以上
+	ELSEIF ABL:12 >= 3 || TALENT:121
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（一直在想色色的事的雄性的心情、我好像明白了……\n　因为小鸡鸡、我也……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（谁来欺负我的小鸡鸡…… 不行吗♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（怎么办……♥ 小鸡鸡射精♥ 想要了♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要♥ 不要啊啊♥ 我的脑袋……被小鸡鸡支配了……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（小鸡鸡胀鼓鼓的……！ 谁都行想侵犯！！）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜…… 想射精…… 小鸡鸡想射精……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜呜……！ 为什么……小鸡鸡…… 自己勃起了……！？）\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

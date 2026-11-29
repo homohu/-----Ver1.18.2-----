@@ -1,0 +1,495 @@
+﻿;ARG:0 == 1の管理
+@BATTLE_MIKATA_KOUDOU_HATUDOU_25_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	IF ARG:1 < 10
+		CALL BATTLE_MIKATA_KOUDOU_SONOTA_25_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 35
+		CALL BATTLE_MIKATA_KOUDOU_KOUGEKI_25_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 54
+		CALL BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_25_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_SONOTA_25_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+	SELECTCASE ARG:1
+		;防御
+		CASE 1
+			;身を守る
+			IF ARG:2 == 0
+				;MP1/4以下か拘束中か朦胧
+				IF MAXBASE:MP/4 >= BASE:MP || CFLAG:20 || FLAG:7 >= 11
+					IF RAND:2 == 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「对我做奇怪的事会一辈子夜盲哦！？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「对我做奇怪的事会一辈子夜盲哦！？」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「真、真的生气的话，我可以叫来让你们全灭的妖怪！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「真、真的生气的话，我可以叫来让你们全灭的妖怪！」
+						ENDIF
+					ENDIF
+				;HP1/4以下か妊娠中か要睡觉か发情
+				ELSEIF MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3 || FLAG:7 >= 7 || CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「……没办法，安静待着而已」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「……没办法，安静待着而已」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「安静的歌什么的，还不如念经呢～」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「安静的歌什么的，还不如念经呢～」
+					ENDIF
+				ENDIF
+
+				;リロードフラグ洗浄
+				SIF CFLAG:805 == 5
+					CFLAG:805 = 0
+			;リロード
+			ELSEIF ARG:2 == 1
+				IF CFLAG:805 == 5
+					CFLAG:805 = 0
+				ELSE
+					;MP1/4以下かHP1/4以下か妊娠中か要睡觉か发情
+					IF MAXBASE:MP/4 >= BASE:MP || MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3 || FLAG:7 >= 7 || CFLAG:28
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「啊哇哇……下、下一个！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「啊哇哇……下、下一个！」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「气势汹汹地用起来吧～♪」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「气势汹汹地用起来吧～♪」
+						ENDIF
+					ENDIF
+					CFLAG:805 = 5
+				ENDIF
+			ENDIF
+
+		;道具
+		CASE 2
+		;前進
+		CASE 3
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+			IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「还、还能让你看看我能战斗……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「还、还能让你看看我能战斗……」
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「近距离听我的歌吧♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「近距离听我的歌吧♪」
+				ENDIF
+			ENDIF
+		;後退
+		CASE 4
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+			IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呜……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呜……」
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「从这里声音也传得到呢～」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「从这里声音也传得到呢～」
+				ENDIF
+			ENDIF
+		;逃走
+		CASE 5
+	ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_KOUGEKI_25_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;攻击系
+	;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+	IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+		SELECTCASE ARG:1
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不、不唱不行…………」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不、不唱不行…………」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「离远点！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「离远点！」
+					ENDIF
+				ENDIF
+			;其他
+			CASEELSE
+				SELECTCASE RAND:5
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「演、演唱会中止了！ 快回去！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「演、演唱会中止了！ 快回去！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「啊……道歉的话，也不是不能原谅你哦？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「啊……道歉的话，也不是不能原谅你哦？」
+						ENDIF
+					CASE 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「别让我听那种声音……！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「别让我听那种声音……！」
+						ENDIF
+					CASE 3
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「啊啊真是，吵死了！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「啊啊真是，吵死了！」
+						ENDIF
+					CASE 4
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不、不要……！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不、不要……！」
+						ENDIF
+				ENDSELECT
+		ENDSELECT
+	;响子が捕まっている時ランダム
+	ELSEIF NO:(DA:(CFLAG:51):20) == 100 && CFLAG:(DA:(CFLAG:51):20):104 == 0 && RAND:3 == 0
+		SELECTCASE RAND:2
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「再这样一直啊啊叫下去，搭档的喉咙会坏掉的！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「再这样一直啊啊叫下去，搭档的喉咙会坏掉的！」
+				ENDIF
+			CASE 1
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「搭档要还给我！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「搭档要还给我！」
+				ENDIF
+		ENDSELECT
+	;火炎放射器使用でランダム
+	ELSEIF TFLAG:67 == 3 && RAND:6 == 0
+		SELECTCASE RAND:2
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「YOU ARE SHOCK！ 爱让～天空～坠落～♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「YOU ARE SHOCK！ 爱让～天空～坠落～♪」
+				ENDIF
+			CASE 1
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「KEEP YOU BURNING～♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「KEEP YOU BURNING～♪」
+				ENDIF
+		ENDSELECT
+	ELSE
+		SELECTCASE ARG:1
+			;弱、節約
+			CASE 10, 20, 23
+				SELECTCASE RAND:3
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「先从序曲开始……」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「先从序曲开始……」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这样炒不热气氛呢～」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这样炒不热气氛呢～」
+						ENDIF
+					CASE 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「真是，太小气了！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「真是，太小气了！」
+						ENDIF
+				ENDSELECT
+			;中
+			CASE 11, 21
+				SELECTCASE RAND:4
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「用我的心跳歌声让你倾倒！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「用我的心跳歌声让你倾倒！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「在梦想的彼方热烈起来吧～♪」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「在梦想的彼方热烈起来吧～♪」
+						ENDIF
+					CASE 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「来，听我的歌！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「来，听我的歌！」
+						ENDIF
+					CASE 3
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「别爱上我哦，宝贝！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「别爱上我哦，宝贝！」
+						ENDIF
+				ENDSELECT
+			;強
+			CASE 12, 22
+				;拘束状态で強弾幕。つまり、霊撃
+				IF (CFLAG:10 || CFLAG:20) && ARG:1 == 12
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「握手会不在这里开……！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「握手会不在这里开……！」
+					ENDIF
+				ELSE
+					IF RAND:3 == 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「声符『木菟咆哮』！ 比猫头鹰什么的更有听头♪」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「声符『木菟咆哮』！ 比猫头鹰什么的更有听头♪」
+						ENDIF
+					ELSEIF RAND:2 == 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「来观鸟我看看？ 做得到的话！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「来观鸟我看看？ 做得到的话！」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「嗯～，放大招观众不够」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「嗯～，放大招观众不够」
+						ENDIF
+					ENDIF
+				ENDIF
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「珍藏的！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「珍藏的！」
+					ENDIF
+				ELSE
+                    PRINTFORM 「『Blind Nightbird』！
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 开心地夜盲吧～♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 开心地夜盲吧～♪」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 夜盲撞头♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 夜盲撞头♪」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;ばら撒き弾、乱れ撃ち
+			CASE 14, 24
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「能叫来同伴的话大家就能一起跳舞了，但这里不在呢」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「能叫来同伴的话大家就能一起跳舞了，但这里不在呢」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「鸟符『Human Cage Double』！ 不是人类也能轻松关起来♪」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「鸟符『Human Cage Double』！ 不是人类也能轻松关起来♪」
+						ENDIF
+				ENDSELECT
+			;贯通弹
+			CASE 15
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「夜盲『夜雀之歌』～♪ 其实没穿透，但在你视野里看起来是♪」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「夜盲『夜雀之歌』～♪ 其实没穿透，但在你视野里看起来是♪」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「只有你看不见哦～！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「只有你看不见哦～！」
+						ENDIF
+				ENDSELECT
+			;一点集中
+			CASE 25
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「鸟符『Mysterious Song』！ 手忙脚乱的时候一起撞♪」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「鸟符『Mysterious Song』！ 手忙脚乱的时候一起撞♪」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「夜雀『深夜的合唱大师』！ 听我的歌吧！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「夜雀『深夜的合唱大师』！ 听我的歌吧！」
+						ENDIF
+				ENDSELECT
+			;ここから非消耗武器
+			;通常攻击
+			CASE 30, 31, 32
+				SELECTCASE RAND:5
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「能近距离看我真是幸福呢～？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「能近距离看我真是幸福呢～？」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「找～到你了！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「找～到你了！」
+						ENDIF
+					CASE 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「既然那么想听我的歌，先当打击乐器可以吗？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「既然那么想听我的歌，先当打击乐器可以吗？」
+						ENDIF
+					CASE 3
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「是你们把我带到这里的，中途退场可不行哦？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「是你们把我带到这里的，中途退场可不行哦？」
+						ENDIF
+					CASE 4
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不要妨碍我唱歌！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不要妨碍我唱歌！」
+						ENDIF
+				ENDSELECT
+			;下段狙い、急所狙い
+			CASE 33, 34
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「你们只要有听我歌的耳朵就够了」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「你们只要有听我歌的耳朵就够了」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「就算趴下也要安静待着，专心听我的歌！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「就算趴下也要安静待着，专心听我的歌！」
+						ENDIF
+				ENDSELECT
+			ENDSELECT
+	ENDIF
+RETURN
+
+
+
+@BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_25_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE ARG:1
+
+		;拘束離脱
+		CASE 42
+			IF ARG:3 == 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「这么近怎么可能唱……！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「这么近怎么可能唱……！」
+				ENDIF
+			ENDIF
+		;蓄力
+		CASE 43
+		;放弃
+		CASE 44
+		;何もしない
+		CASE 45
+		;强制自慰
+		CASE 46
+		;お尻ガード
+		CASE 50
+		;胸ガード
+		CASE 51
+		;Cガード
+		CASE 52
+		;挿入ガード
+		CASE 53
+	ENDSELECT
+RETURN

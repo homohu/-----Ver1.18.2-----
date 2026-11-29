@@ -1,0 +1,254 @@
+﻿;道具一覧表示
+@SHOW_ITEM_WIKI
+;LOCAL
+;0	ループ用
+;1	表示回数
+;2	直前に選択した番号
+;3	道具詳細を見た
+;10	行削除用カウント1(計算用)
+;11	行削除用カウント2(計算用)
+;12	行削除用カウント3(項目の改行数)
+;13	行削除用カウント4(計算用)
+;14	行削除用カウント5(計算用)
+;15	行削除用カウント6(詳細の改行数)
+
+	$START
+	REDRAW 0
+	LOCAL:10 = LINECOUNT
+
+	LOCAL:1 = 0
+	DRAWLINE
+	PRINTFORML 要看哪个？
+	FOR LOCAL:0, 1, 79
+		IF ITEMNAME:(LOCAL:0) != ""
+			;催眠兽的魔眼はハード以上のみ
+			IF LOCAL:0 == 40 && FLAG:4 > 1
+				CONTINUE
+			ENDIF
+			PRINTFORM [{LOCAL:0+1,3}] %ITEMNAME:(LOCAL:0),22,LEFT%
+			LOCAL:1 += 1
+			;3つ表示するごとに改行
+			SIF (LOCAL:1 % 3) == 0 && LOCAL:1 > 0
+				PRINTL
+		ENDIF
+	NEXT
+	PRINTL
+	PRINTL
+	PRINTL [  0] 取消
+
+
+	$INPUT_LOOP
+	INPUT
+
+	LOCAL:11 = LINECOUNT
+	;項目表示の改行数を記録
+	LOCAL:12 = LOCAL:11 - LOCAL:10
+
+	IF RESULT == 0
+		REDRAW 1
+		LOCAL:3 = 0
+		RETURN
+	ELSEIF ITEMNAME:(RESULT-1) != "" && RESULT > 0
+		;行削除(初回)
+		IF LOCAL:3 == 0
+			CLEARLINE LOCAL:12
+		;行削除(2回目～)
+		ELSEIF LOCAL:3 == 1 && LOCAL:2 != RESULT
+			CLEARLINE LOCAL:15 + LOCAL:12 + 3
+		;連打のログ流れ防止
+		ELSEIF LOCAL:2 == RESULT
+			CLEARLINE 1
+			GOTO INPUT_LOOP
+		ENDIF
+		LOCAL:2 = RESULT
+		DRAWLINE
+		SETCOLOR 0x60C0FF
+		PRINTFORML >> %ITEMNAME:(RESULT-1),15,LEFT%
+		RESETCOLOR
+		LOCAL:13 = LINECOUNT
+		CALL SHOW_ITEM_EXPLAIN_WIKI(RESULT-1)
+		LOCAL:14 = LINECOUNT
+		;説明表示の改行数を記録
+		LOCAL:15 = LOCAL:14 - LOCAL:13
+		PRINTL
+		LOCAL:3 = 1
+		GOTO START
+	ELSE
+		CLEARLINE 1
+		REUSELASTLINE 输入的数值不正确 ！
+		GOTO INPUT_LOOP
+	ENDIF
+
+;道具の詳細を表示
+;ARG:0	道具ID
+@SHOW_ITEM_EXPLAIN_WIKI(ARG:0)
+
+;ステータスのコピペ
+IF ARG:0 == 1
+	PRINTFORML 威力35 弾数70 平平无奇的弩弓
+ELSEIF ARG:0 == 2
+	PRINTFORML 威力50 弾数60 注入了魔力的弓矢　相当痛
+ELSEIF ARG:0 == 3
+	PRINTFORML 威力65 弾数50 消灭污物的道具　炎属性固定
+	PRINTFORML 减少房间的污染度
+ELSEIF ARG:0 == 4
+	PRINTFORML 威力80 弾数40 念じるだけで魔法弾が飛ばせる便利な道具
+ELSEIF ARG:0 == 5
+	PRINTFORML 威力100 弾数30 某个教授拥有的强有力的工具
+ELSEIF ARG:0 == 6
+	PRINTFORML 威力140 弾数20 博丽特制札　效果贼几把好！
+ELSEIF ARG:0 == 7
+	PRINTFORML 威力200 弾数10 可以发出强大的弹幕
+ELSEIF ARG:0 == 8
+	PRINTFORML 威力10 弾数10 他们会先扣押敌人、再用触手实施电击……
+ELSEIF ARG:0 == 9
+	PRINTFORML 威力100 弾数30 高压释放触手萃取液的禁忌生物兵器
+ELSEIF ARG:0 == 10
+	PRINTFORML 威力25 威力不是很大、但对力气小的人来说是非常贵重的武器
+ELSEIF ARG:0 == 11
+	PRINTFORML 威力40 女性也能使用的长柄武器
+ELSEIF ARG:0 == 12
+	PRINTFORML 威力55 和椛使用的刀同型号的   有同样的威力
+ELSEIF ARG:0 == 13
+	PRINTFORML 威力70 好像是某个魔法少女拿着的手杖 不知为何很强
+	PRINTFORML 魔法少女に変身できる
+ELSEIF ARG:0 == 14
+	PRINTFORML 威力80 把羽毛衣缠在胳膊上就能抽出的钻头！!
+ELSEIF ARG:0 == 15
+	PRINTFORML 威力90 博丽神社的最大的秘宝…………的复制品
+ELSEIF ARG:0 == 16
+	PRINTFORML 威力100 传说中的金属、绯红色金做成的剑坚韧！无敌！最强！！
+ELSEIF ARG:0 == 17
+	PRINTFORML 威力50 要支配触手宫、只能接受触手的力量！
+	PRINTFORML 使用者通过触手服、将自己的神经和触手融合在一起
+ELSEIF ARG:0 == 18
+	PRINTFORML 威力60 用于将杀伤力高的刀具状触手置于控制下的生物设备
+	PRINTFORML 使用者通过触手服、将自己的神经和触手融合在一起
+ELSEIF ARG:0 == 20
+	PRINTFORML 弾幕攻击的威力微增大（战斗素质+10）
+ELSEIF ARG:0 == 21
+	PRINTFORML 弾幕攻击的威力小增大（战斗素质+20）
+ELSEIF ARG:0 == 22
+	PRINTFORML 弾幕攻击的威力中增大（战斗素质+40）
+	PRINTFORML 代替睡眠时的监视和项目的探索发动陷阱、在睡眠中玩弄胸部
+ELSEIF ARG:0 == 23
+	PRINTFORML 弾幕攻击的威力大增大（战斗素质+60）
+ELSEIF ARG:0 == 24
+	PRINTFORML 速度+20
+	PRINTFORML 在战斗中使用的话确实能逃跑
+ELSEIF ARG:0 == 25
+	PRINTFORML 速度+50
+ELSEIF ARG:0 == 26
+	PRINTFORML 先发攻击（速度+500）
+ELSEIF ARG:0 == 27
+	PRINTFORML 回避+15
+ELSEIF ARG:0 == 28
+	PRINTFORML HP伤害减少33％
+	PRINTFORML 减少了房间的污染度
+ELSEIF ARG:0 == 29
+	PRINTFORML MP伤害减少33％
+ELSEIF ARG:0 == 30
+	PRINTFORML EP伤害减少33％
+ELSEIF ARG:0 == 31
+	PRINTFORML CPダメージを50％カット
+ELSEIF ARG:0 == 32
+	PRINTFORML 战斗结束时HP恢复20％
+ELSEIF ARG:0 == 33
+	PRINTFORML 战斗结束时MP恢复10％
+ELSEIF ARG:0 == 34
+	PRINTFORML 战斗结束时EP恢复20％
+ELSEIF ARG:0 == 35
+	PRINTFORML 战斗结束时CP恢复33％（全裸時无法恢复）
+ELSEIF ARG:0 == 36
+	PRINTFORML 战斗中被拘束时逃脱的概率+15
+ELSEIF ARG:0 == 37
+	PRINTFORML 睡眠攻击和困倦惩罚无效化
+	PRINTFORML （疲劳减半、但身体到了极限就会昏睡）
+ELSEIF ARG:0 == 38
+	PRINTFORML 防止烟幕、沙尘
+ELSEIF ARG:0 == 39
+	PRINTFORML 经常处于发情状态、攻击的威力变成2倍
+ELSEIF ARG:0 == 40
+	PRINTFORML 好像可以使用催眠术了
+	PRINTFORML 战斗中にも使用可能
+ELSEIF ARG:0 == 41
+	PRINTFORML 可以看到有观察者的房间的影像的眼镜
+ELSEIF ARG:0 == 50
+	PRINTFORML HP恢复50％
+ELSEIF ARG:0 == 51
+	PRINTFORML HP恢复100％
+ELSEIF ARG:0 == 52
+	PRINTFORML MP恢复25％
+	PRINTFORML 有时会触手化
+ELSEIF ARG:0 == 53
+	PRINTFORML MP恢复50％
+	PRINTFORML 有时会触手化
+ELSEIF ARG:0 == 54
+	PRINTFORML CP恢复100％
+	PRINTFORML 有时会触手化
+ELSEIF ARG:0 == 55
+	PRINTFORML EP恢复100％　战斗状态下、TP会归零」
+	PRINTFORML 治疗初期扶他
+ELSEIF ARG:0 == 56
+	PRINTFORML 进入发情状态时、若处于战斗中、TP将变为200
+	PRINTFORML 扶他时使用的话会增加精力
+ELSEIF ARG:0 == 57
+	PRINTFORML 治疗状态异常
+	PRINTFORML 寄生和报卵也可以
+	PRINTFORML 有时会触手化
+ELSEIF ARG:0 == 58
+	PRINTFORML 战意丧失（MP为0）的伙伴、使之以MP25％的状态复活
+ELSEIF ARG:0 == 59
+	PRINTFORML 一定能从战斗中逃脱
+ELSEIF ARG:0 == 60
+	PRINTFORML 可以在非战斗状态下使用　自慰（＝絶頂）无法绝顶、能解除发情　唯一品　可多次使用
+ELSEIF ARG:0 == 61
+	PRINTFORML 最大HP+300
+ELSEIF ARG:0 == 62
+	PRINTFORML 战斗素质+10
+ELSEIF ARG:0 == 63
+	PRINTFORML 速度+10
+ELSEIF ARG:0 == 64
+	PRINTFORML 全军覆没时、只一次传送到随机的房室　唯一品 消耗品
+ELSEIF ARG:0 == 65
+	PRINTFORML 不是当场昏倒HP等等　唯一品　可多次使用
+	PRINTFORML 和酒在一起的话可以给其他角色盛药
+ELSEIF ARG:0 == 66
+	PRINTFORML 可以在非战斗状态下使用　使用厕所后、可将NP清零。当NP≤10时不可使用该功能
+	PRINTFORML 有时会触手化
+ELSEIF ARG:0 == 67
+	PRINTFORML HP・CP・小污垢　骨折的治疗
+	PRINTFORML 有时会触手化
+ELSEIF ARG:0 == 69
+	PRINTFORML 胸部变小
+	PRINTFORML 胸部过大有消除积聚母乳的效果
+ELSEIF ARG:0 == 70
+	PRINTFORML 非常好吃、宠物用的罐头
+	PRINTFORML 吃了发情
+ELSEIF ARG:0 == 71
+	PRINTFORML 能让房间空气清新的便利物品
+ELSEIF ARG:0 == 72
+	PRINTFORML 河童特制偷拍用护目镜
+	PRINTFORML 了解迷宫内部的情况
+ELSEIF ARG:0 == 73
+	PRINTFORML 如果空气洁净、在清澈泉水中一定能发现的药草　HP3000＋侵食治疗
+ELSEIF ARG:0 == 74
+	PRINTFORML 封住寄生直到它破裂
+	PRINTFORML 贴在股间上使用
+	PRINTFORML 可重叠粘贴
+ELSEIF ARG:0 == 75
+	PRINTFORML 直到破掉为止都不会下蛋
+	PRINTFORML 贴在肚子上使用
+	PRINTFORML 可重叠粘贴
+ELSEIF ARG:0 == 76
+	PRINTFORML 止住母乳直到破裂为止
+	PRINTFORML 贴在胸前使用
+	PRINTFORML 可重叠粘贴
+ELSEIF ARG:0 == 77
+	PRINTFORML 喝了的第二天就是危险日
+ELSEIF ARG:0 == 78
+	PRINTFORML 在这个回合结束时产卵
+ELSE
+	PRINTFORML 未实现此项目的说明
+ENDIF
+

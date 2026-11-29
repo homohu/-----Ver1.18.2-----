@@ -1,0 +1,132 @@
+﻿
+; ////////////////////////////
+; / ARG:0   16    敵の寄生攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2         0:寄生攻击 1～:妊娠攻击(射精量)
+; / ARG:3         MPダメージ
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_16(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;●睡眠
+IF CFLAG:25 > 0
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+	RETURN 1
+ENDIF
+
+
+;●バリアント分岐
+IF FLAG:600 == 1
+
+	IF ABL:11 > ABL:15
+		LOCAL:0 = ABL:11
+	ELSE
+		LOCAL:0 = ABL:15
+	ENDIF
+
+	IF ABL:9 > 2
+		LOCAL:0 += 1
+	ENDIF
+
+	IF LOCAL:0 < 1 && ABL:9 == 2
+		LOCAL:0 = 1
+	ENDIF
+
+ELSE
+
+	LOCAL:0 = ABL:9
+
+ENDIF
+
+
+	; 触手コマンド別口上
+	SELECTCASE ARG:1
+
+		;机械大王乌贼妊娠攻击
+		CASE 864
+			; V感觉LV2以上
+			IF LOCAL:0 >= 2
+                CALL ADD_RAND_MESSAGE, @"「啊♥　直接到宝宝的房间了♥♥」"
+                CALL ADD_RAND_MESSAGE, @"「直接♥　被注入了呢♥♥」"
+
+
+			; V感觉LV0
+			ELSEIF LOCAL:0 >= 0
+                CALL ADD_RAND_MESSAGE, @"「不、不会吧……直接到子宫里……出来了……！」"
+			ENDIF
+
+		;水母寄生攻击
+		CASE 857
+			; V感觉LV2以上
+			IF LOCAL:0 >= 2
+                CALL ADD_RAND_MESSAGE, @"「好的……小穴张开了……♥\n　好的……会好好养育的……♥」"
+                CALL ADD_RAND_MESSAGE, @"「啊……无法反抗……♥　这样下去……会被寄生的……♥」"
+			; V感觉LV0
+			ELSEIF LOCAL:0 >= 0
+                CALL ADD_RAND_MESSAGE, @"「手……自己……\n　……被产卵了……？」"
+			ENDIF
+	CASEELSE
+		;ENDSELECTは寄生or妊娠攻击の最後に
+
+
+
+;寄生攻击と妊娠攻击の二種類
+
+
+; ////////////////////////////
+; / ARG:0   16    敵の寄生攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2    0    0:寄生攻击 1～:妊娠攻击(射精量)
+; / ARG:3         MPダメージ
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+			;寄生or妊娠
+			SELECTCASE ARG:2
+				;寄生攻击
+				CASE 0
+					; 触手中毒LV3以上 or V感度3以上
+					IF ABL:11 >= 3 || LOCAL:0 >= 3
+                        CALL ADD_RAND_MESSAGE, @"「来吧♥　来吧♥　在子宫里注入满满的精液♥♥」"
+                        CALL ADD_RAND_MESSAGE, @"（精液哔呦哔呦♥♥　碰到深处了♥）"
+                        CALL ADD_RAND_MESSAGE, @"「啊……呜♥　触手大人的精液……好多……♥」"
+                        CALL ADD_RAND_MESSAGE, @"「出来了……呜♥　小穴内好多出来了……呜♥」"
+					; 触手中毒LV2 or V感度2
+					ELSEIF ABL:11 == 2 || LOCAL:0 == 2
+                        CALL ADD_RAND_MESSAGE, @"「不行……呜♥　在小穴内射精……不行……呜♥」"
+                        CALL ADD_RAND_MESSAGE, @"「这、这么多会怀上触手的孩子的♥」"
+					; 触手中毒LV1 or V感度1
+					ELSEIF ABL:11 == 1 || LOCAL:0 == 1
+                        CALL ADD_RAND_MESSAGE, @"「嘻……！？　不、不要出来……！！」"
+                        CALL ADD_RAND_MESSAGE, @"「在小穴内……被射了……」"
+					; 触手中毒LV0 or V感度0
+					ELSE
+                        CALL ADD_RAND_MESSAGE, @"（肚子里，被放入了什么……！？）"
+                        CALL ADD_RAND_MESSAGE, @"（什、什么呀这个……！）"
+
+					ENDIF
+
+				;妊娠攻击
+				CASEELSE
+					; 精液中毒LV3以上 or V感度3以上
+					;◆◆◆りばーすには精液中毒がなかったのでV感度で代用◆◆◆
+					IF ABL:14 >= 3 || LOCAL:0 >= 3
+                        CALL ADD_RAND_MESSAGE, @"「啊……呜♥　精液……好多……♥」"
+                        CALL ADD_RAND_MESSAGE, @"「出来了……呜♥　小穴内好多出来了……呜♥」"
+                        CALL ADD_RAND_MESSAGE, @"「这、这么多♥　怀孕♥　会怀孕的呜♥」"
+                        CALL ADD_RAND_MESSAGE, @"「来吧♥　来吧♥　在子宫里注入满满的精液♥♥」"
+					; 精液中毒LV2 or V感度2以上
+					ELSEIF ABL:14 == 2 || LOCAL:0 == 2
+                        CALL ADD_RAND_MESSAGE, @"「不行……呜♥　在小穴内射精……不行……呜♥」"
+                        CALL ADD_RAND_MESSAGE, @"「啊♥　会、会怀孕的♥」"
+					; 精液中毒LV1 or V感度1以上
+					ELSEIF ABL:14 == 1 || LOCAL:0 == 1
+                        CALL ADD_RAND_MESSAGE, @"「嘻……！？　不、不要出来……！！」"
+                        CALL ADD_RAND_MESSAGE, @"「在小穴内……被射了……」"
+					; 精液中毒LV0 or V感度0以上
+					ELSE
+                        CALL ADD_RAND_MESSAGE, @"「不要……呜！！　在小穴内被射……呜！？」"
+                        CALL ADD_RAND_MESSAGE, @"「骗人……！　才不想怀上怪物的孩子……！！」"
+					ENDIF
+			ENDSELECT
+	ENDSELECT
+RETURN 1

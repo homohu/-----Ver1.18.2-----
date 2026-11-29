@@ -1,0 +1,434 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 165 遭遇時会話：固定イベント情報取得　取得側口上
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_165(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 好感度によって分岐
+	; 好感度:低
+	IF CFLAG:(ARG:1):5 < 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%什么的能帮上忙，真难以想象呢……）\n"
+		ENDSELECT
+
+	; 好感度:警戒
+	ELSEIF CFLAG:(ARG:1):5 < 50
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（嘛，就半信半疑地听着吧……）\n"
+		ENDSELECT
+
+	; 好感度:通常
+	ELSEIF CFLAG:(ARG:1):5 < 200
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（就算是小事记下来的话总会有用的吧……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有没有用另说，记住比较好呢」\n"
+		ENDSELECT
+
+	; 好感度:高
+	ELSEIF CFLAG:(ARG:1):5 >= 200
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「谢谢情报♪ %KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%的话很有用呢～♪」\n"
+		ENDSELECT
+	ENDIF
+
+
+	; 取得した情報によって分岐
+	SELECTCASE ARG:2
+	; キャラクタの捕食状況
+	CASE 0 TO 99
+		; 声を聞いただけ
+		IF ARG:3 == 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（传到房间外面的声音，是战斗吧……那个呢♥）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（说不定，那附近就有出口……？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（虽然不知道是敌是友，靠近的话确认一下比较好）\n"
+			ENDSELECT
+
+		; 捕まってる
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（诶…… 不快点去救的话，可能会变得像我一样脑袋变笨呢♥）\n"
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（心情好的话就去救一下吧，心情好的话）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（呜…… 真是不想听的话呢……）\n"
+			ENDSELECT
+		ENDIF
+
+	; 道具情報
+	CASE 108, 109, 110, 111, 119, 169
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要是有正经的道具掉下来就好了……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在我去之前还留着就好了～」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1
+
+
+; □ 取得した情報
+; ◆ 108 媚药
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_108(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「掉在这种地方的药，效果想都不用想呢♥ 好想要呀～♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「姑且记下了，但掉在地上的药可不能乱喝呢……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「药、药吗…… 感觉多半不是什么好东西呢……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 109 万能药
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_109(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 108 媚药 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_108(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 110 苏醒药
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_110(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 108 媚药 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_108(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 111 大人的玩具
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_111(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「没见过感觉的道具呢，肯定是用来做色色事情的♥」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要是能用来出去就好了，记下了」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「可疑的道具呢…… 有点想象不出来……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 119 蝴蝶梦丸
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_119(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 108 媚药 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_108(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 133 澄清泉水
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_133(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 清潔な状态
+	IF BASE:5 < 30
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「泉水呢，能洗澡什么的吗？」\n"
+		ENDSELECT
+
+	; 被触手的体液和自己的爱液污染
+	ELSEIF BASE:5 < 60
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「泉水啊，差不多想洗澡了呢」\n"
+		ENDSELECT
+
+	; 沾上的体液散发着甜甜的香味
+	ELSEIF BASE:5 < 100
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好情报呢，现在就想马上去洗澡」\n"
+		ENDSELECT
+
+	; 散发着强烈的雌臭味
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「泉水呢，希望能洗掉这难闻的气味……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 取得した情報
+; ◆ 134 白浊泉水
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_134(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 133 澄清泉水 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_133(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 136 史莱姆
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_136(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（如果是色色的史莱姆倒欢迎，但也有强酸性的很危险呢）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「靠近就会掉下来的家伙呢，要注意不要靠近」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 137 壁触手
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_137(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「诶……♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「一直粘着就好了嘛……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 138 落穴
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_138(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（有陷阱……话说，真的会有人掉进那么明显的坑里吗？）\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 139 桃色气体
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_139(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（有点在意呢，危险的事反而想试试♥）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（吸的人没事的话，就是说没有生命危险呢）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好情报呢，中了陷阱的陷阱师什么的像笨蛋一样♪」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 142 蠕动~
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_142(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 未遭遇
+	IF FLAG:142 < 100
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果能沟通的话，也许能问到出口的事呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「诶，还有那种家伙呢」\n"
+		ENDSELECT
+
+	; 遭遇済み
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我知道哟，那家伙♥ 大意的话会被做色色的事的♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那家伙…… 见过面呢……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 取得した情報
+; ◆ 143 不可思议的气体
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_143(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 139 桃色气体 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_139(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 146 淫虫A
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_146(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「听到好事了呢，谢谢♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「诶……♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不、不知不觉靠近那种地方的话……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「能一举驱除的话一定很爽快吧」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊…… 想象了一下感觉恶心起来了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种地方嘛，有个巢穴什么的也不奇怪吧……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 147 淫虫B
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_147(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 146 淫虫A にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_146(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+
+; 取得した情報
+; ◆ 148 淫虫C
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_148(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 146 淫虫A にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_146(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+
+; 取得した情報
+; ◆ 149 淫虫V
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_149(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 146 淫虫A にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_146(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 150 落石
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_150(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「附近有发出巨大声音的家伙就最糟了，记下来……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「万一要靠近的话会注意的，能不去就不想去」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 152 C寄生淫虫
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_152(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 146 淫虫A にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_146(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 160 自动售货机
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_160(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「从奇怪的生物到奇怪的装置，这里真是应有尽有呢……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 161 亲昵
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_161(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"什么？ %KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%那家伙连女孩子也能下手？\n"
+
+		; 相手阴茎の有無で追加口上
+		; ついてる
+		IF GET_PENIS(ARG:1)
+            CALL KOJO_27_0_ADD_MESSAGE , @"既然挂着那么棒的东西，侵犯掉不就好了嘛♥\n"
+		; ついてない
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%要是有小鸡鸡就好了呢♥\n"
+		ENDIF
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（难道%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%是那方面的兴趣？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（对谁兴奋了什么的，不用特地说的……）\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 169 缩乳药
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_169(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 108 媚药 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_108(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 170 黄瓜田
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_170(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「可疑的植物……话说，周围不全是那种东西吗…… 特别在意的是哪个？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 172 敌人扭蛋
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_172(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 160 自动售货机 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_160(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 173 动物耳朵
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_173(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 170 黄瓜田 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_170(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 177 C寄生淫虫
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_177(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「绝对会记住的♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「诶……♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜恶…… 尽量不去靠近了……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 178 亲昵位置固定
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_178(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 161 亲昵 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_165_X_161(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 取得した情報
+; ◆ 179 结婚会场
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_179(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「感觉会召唤出什么糟糕的东西，好讨厌呀～」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「仪式什么的…… 连使用魔法的人都有吗？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 180 替换
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_180(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「危险的话想破坏或封印，但我没有那种知识」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「能不能从那里到外面去呢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「魔法阵呢…… 不会从那里召唤出敌人吧？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 取得した情報
+; ◆ 206 隐藏检查点
+@KOJO_27_0_SYSTEM_MESSAGE_165_X_206(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「可疑的东西最好不要碰……\n　但为了从这里出去也不能说得太绝对呢……」\n"
+	ENDSELECT
+RETURN 1
+

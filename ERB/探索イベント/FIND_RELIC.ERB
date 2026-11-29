@@ -1,0 +1,221 @@
+﻿;遗物を見つけるパッチ
+;CFLAG:41	遗物が落ちている場所。死んでなければ、または拾っていると0
+;
+;LOCAL
+;0	ループ
+
+@FIND_RELIC
+LOCAL:0 = 0
+
+FOR LOCAL:0, 0, CHARANUM
+	IF CFLAG:(LOCAL:0):41 == FLAG:5
+		;入れ子が深くなりすぎて見づらいので信息は関数で
+		CALL FIND_RELIC_MESSAGE(LOCAL:0)
+		CFLAG:(LOCAL:0):41 = 0
+		CALL ADD_HISTORY(DAY,, LOCAL:0, 11)
+	ENDIF
+NEXT
+
+RETURN 0
+
+
+;遗物発見時の信息
+;ARG:0	見つかった人
+;
+@FIND_RELIC_MESSAGE(ARG:0)
+
+	;遗物ではなく何かあった痕跡
+	PRINTL
+	IF FLAG:AUTOMODE
+		PRINTFORMDL ……
+		TWAIT FLAG:AUTOMODE * 400, 0
+	ELSE
+		PRINTFORMDW ……
+	ENDIF
+	PRINTL
+
+SELECTCASE RAND:3
+	CASE 0
+		SELECTCASE RAND:3
+			CASE 0
+				PRINTFORML 墙壁和地板上沾着大量的粘液……
+				PRINTFORML 这里到底发什么事了？
+				PRINTFORML 都现在了、不幸的的受害者恐怕已经…
+			CASE 1
+				PRINTFORML 有一个相当大的【什么】被拖走的痕迹
+				PRINTFORML 泥泞的粘液散发出令人不安的气味、反射着诡异的光、连向房间的深处
+			CASE 2
+				PRINTFORML 房间中、血、白浊液混合着衣服的碎片随着水蔓延着
+				PRINTFORML 猎物是不是抵抗的相当激烈、仔细一看、千片的原形不明的肉片也掉了下来
+				PRINTFORML 但是从白浊液的量来看……
+		ENDSELECT
+
+	;身体的特徴、配饰ー
+	CASE 1
+		SELECTCASE RAND:4
+			CASE 0
+				PRINTFORM 房间的角落中
+			CASE 1
+				PRINTFORM 房间的阴暗处
+			CASE 2
+				PRINTFORM 黏糊糊的水坑中
+			CASE 3
+				PRINTFORM 一面墙上
+		ENDSELECT
+
+		SELECTCASE RAND:3
+			CASE 0
+				PRINTFORM 脏乱不看
+			CASE 1
+				PRINTFORM 有血渗出来
+			CASE 2
+				PRINTFORM 有大量白浊液
+		ENDSELECT
+
+		SELECTCASE NO:(ARG:0)
+			;羽毛		(大酱、琪露诺、こぁ、れみりゃ、芙兰、リリーＷ、莉格露、みすちー、文、桑尼、ルナ、スター
+			;		リリーＢ、うにゅほ、朱鷺子、鵺、果、ひー酱、)
+			CASE 4, 5, 7, 10 ,11, 15, 24, 25, 32, 45, 46, 47, 56, 83, 86, 97, 98, 99
+				PRINTFORML 羽毛毛飘得到处都是……
+				PRINTFORML 推测%CALLNAME:(ARG:0)%的吧
+				PRINTFORML 恐怕他已经……
+			;陰陽球	（灵梦）
+			CASE 1
+				PRINTFORML 阴阳玉滚了出来
+				PRINTFORML 希望它的主人安好吧……
+			;ほうき	（まりさ、きょうこ）
+			CASE 2, 100
+				PRINTFORML 捡起了折断的扫把
+				PRINTFORML 它的主人的心灵也像这个扫帚一样破碎不堪了吗？
+			;本		(パチュ）
+			CASE 8
+				PRINTFORML 破破烂烂的书躺在地上
+				PRINTFORML 不知道为什么、里面全是白纸…
+			;時計	（さくや）
+			CASE 9
+				PRINTFORML 停止的怀表掉了下来
+				PRINTFORML 【它再也不会转动了】
+				PRINTFORML 为什么会有这种感觉
+			;人形	(爱丽丝)
+			CASE 14
+				PRINTFORML 小小的人偶孤零零的躺在水坑中……
+				PRINTFORML 它的眼中不断有泪水随脸颊流淌而下……
+			;楽器	(虹川共)
+			CASE 16, 17, 18
+				PRINTFORML 一具坏掉的乐器
+				PRINTFORML 失去演奏者的乐器就像摆设一样
+			;刀		（みょん）
+			CASE 19
+				PRINTFORML 折断的刀刺入了地面
+				PRINTFORML 它的刀刃又脏又模糊……
+			;扇子	(ゆゆさま、紫)
+			CASE 20, 22
+				PRINTFORML 扇子掉落在地上
+				PRINTFORML 希望这只是其主人委婉的留言……
+			;傘		（ゆうかりん）
+			CASE 34
+				PRINTFORML 一把伞
+				PRINTFORML 可爱的方格花纹从伞上脱落了下来
+				PRINTFORML 伞散发出了一股怨念、令人难以接近
+			;はっぱ	（静叶おねー酱）
+			CASE 37
+				PRINTFORML 到处都是红叶
+				PRINTFORML 少女的命也同这红叶一般……
+			;羽毛衣	(ｷｬｰｲｸｻｰﾝ)
+			CASE 62
+				PRINTFORML 被遗忘的羽毛衣
+				PRINTFORML 它的持有者恐怕也不会因为察言观色而再次出现了吧…
+			;绯想剑(てんこ酱)
+			CASE 63
+				PRINTFORML 一把绯想剑
+				PRINTFORML 地上的要石碎片标志着少女最后的抵抗
+			;本体	（小伞）
+			CASE 92
+				PRINTFORML 小伞的本体被放在这里
+				PRINTFORML 它的眼中失去了光芒、孤独的等待着小伞回来……
+			;エア巻物(ひじりん)
+			CASE 96
+				PRINTFORML 没有内容的不可思议的卷轴在滚动……
+			;汎用
+			CASEELSE
+				PRINTFORML 破破烂烂的布条掉了下来
+				PRINTFORML 恐怕是%CALLNAME:(ARG:0)%的衣服的一部分吧
+				PRINTFORML 这件衣服的主人恐怕已经……
+		ENDSELECT
+
+	;髪飾や帽子
+	CASE 2
+		SELECTCASE RAND:4
+			CASE 0
+				PRINTFORM 房间的角落中
+			CASE 1
+				PRINTFORM 房间的阴暗处
+			CASE 2
+				PRINTFORM 黏糊糊的水坑中
+			CASE 3
+				PRINTFORM 一面墙上
+		ENDSELECT
+
+		SELECTCASE RAND:4
+			CASE 0
+				PRINTFORM 脏乱不看
+			CASE 1
+				PRINTFORM 有血渗出来
+			CASE 2
+				PRINTFORM 有大量白浊液
+			CASE 3
+				PRINTFORM 看着惨不忍睹
+		ENDSELECT
+
+		SELECTCASE NO:(ARG:0)
+			;リボン	（灵梦、大酱、琪露诺酱、あえて芙兰酱、妖梦、すいか、メディ子、雏、桑尼、スター、
+			;		おりん、うにゅほ、上海、ﾎｰﾗｲ、ありす）
+			CASE 1, 4, 5, 11, 19, 23, 33, 39, 45, 47, 78, 82, 83, 88, 89, 90
+				PRINTFORML 破破烂烂的丝带……
+				PRINTFORML 似乎是%CALLNAME:(ARG:0)%经常绑在头发上的
+				PRINTFORML 因为什么才解下来了？
+				PRINTFORML 在这种情况下不难想象是什么样的事情……
+			;帽子	（まりさ、めーりん、ぱちゅ、れみりゃ、蕾蒂、ちぇん、リリー、虹川、ゆゆさま、らんしゃま、紫
+			;		みすちー、けーね、えーき様、穰子、荷取、けろ酱、ルナチャ、梅丽×莲子、黒リリー、ｷｬｰｲｸｻｰﾝ、天子酱、
+			;		恋、村纱、星、とじこ、ふと）
+			CASE 2, 6, 8, 10, 12, 13, 15, 16, 17, 18, 20, 21, 22, 25, 26, 36, 38, 40, 44, 46, 49, 50, 56, 62, 63, 84, 94, 95, 103, 104
+				PRINTFORML 留下的帽子……
+				PRINTFORML 恐怕是%CALLNAME:(ARG:0)%经常戴着的
+				PRINTFORML 现在掉在地上了……
+			;髪留め	（もこたん、小町、静叶、早苗、かなこ、琪斯美）
+			CASE 31, 35, 37, 42, 43, 77,
+				PRINTFORML 残破的发卡……
+				PRINTFORML 一定是%CALLNAME:(ARG:0)%的吧
+				PRINTFORML 它的主人到底去哪里了……
+			;髪飾り	（さくや、爱丽丝、あきゅん、觉ん、かせん）
+			CASE 9, 14, 48, 81, 85, 102
+				PRINTFORML 坏掉的发饰掉在了地上……
+				PRINTFORML %CALLNAME:(ARG:0)%经常戴在头上的
+				PRINTFORML 但是周围没有主人的迹象……
+			;リボン特殊	（るみゃー）
+			CASE 3
+				PRINTFORML 露米娅的丝带……
+				PRINTFORML 连自己都不可触碰的丝带掉下来了……
+			;カメラ	（文、果）
+			CASE 32, 98
+				PRINTFORML 相机……
+				PRINTFORML 是%CALLNAME:(ARG:0)%经常爱用的
+				PRINTFORML 无论怎么都不会放手的、为什么会在这里呢……
+			;ひまわり	（ひー酱）
+			CASE 99
+				PRINTFORML 一株枯萎的向日葵……
+				PRINTFORML 这株向日葵的主人的身体和心都一样枯萎了吗……
+			CASEELSE
+				PRINTFORML 破破烂烂的布条掉了下来
+				PRINTFORML 是%CALLNAME:(ARG:0)%的衣服的一部分吗？
+				PRINTFORML 它的主人恐怕已经……
+		ENDSELECT
+ENDSELECT
+
+PRINTFORMW
+RETURN 0
+
+
+
+
+

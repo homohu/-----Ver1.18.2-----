@@ -1,0 +1,245 @@
+﻿;宠物について
+;eraT0005754のコピペです
+@SHOW_PET_WIKI
+;LOCAL
+;2	直前に選択した番号
+;3	宠物の詳細を見た
+;10	行削除用カウント1(計算用)
+;11	行削除用カウント2(計算用)
+;12	行削除用カウント3(項目の改行数)
+;13	行削除用カウント4(計算用)
+;14	行削除用カウント5(計算用)
+;15	行削除用カウント6(詳細の改行数)
+
+	$START
+	REDRAW 0
+	LOCAL:10 = LINECOUNT
+
+	LOCAL:1 = 0
+	DRAWLINE
+	PRINTFORML 看哪个宠物项目？
+
+	FOR LOCAL:0, 1, 23
+		IF GROUPMATCH(LOCAL:0,1,8,17)
+			SETCOLOR 0x60C0FF
+			IF LOCAL:0 == 1
+				PRINTFORML ■■ 概要
+			ELSEIF LOCAL:0 == 8
+				PRINTL
+				PRINTFORML ■■ 状态
+			ELSEIF LOCAL:0 == 17
+				PRINTL
+				PRINTFORML ■■ 宠物菜单项目
+			ENDIF
+			RESETCOLOR
+			LOCAL:1 = 0
+		ENDIF
+		PRINTFORM [{LOCAL:0,3}] %PETMENU_NAME(LOCAL:0),30,LEFT%
+		LOCAL:1 += 1
+		;2つ表示するごとに改行
+		SIF (LOCAL:1 % 2) == 0 && LOCAL:1 > 0
+			PRINTL
+	NEXT
+	PRINTL
+	PRINTL
+	PRINTL [  0] 取消
+
+	$INPUT_LOOP
+	INPUT
+
+	LOCAL:11 = LINECOUNT
+	;項目表示の改行数を記録
+	LOCAL:12 = LOCAL:11 - LOCAL:10
+
+	IF RESULT == 0
+		REDRAW 1
+		LOCAL:3 = 0
+		RETURN
+	ELSEIF RESULT > 0 && RESULT < 23
+		;行削除(初回)
+		IF LOCAL:3 == 0
+			CLEARLINE LOCAL:12
+		;行削除(2回目～)
+		ELSEIF LOCAL:3 == 1 && LOCAL:2 != RESULT
+			CLEARLINE LOCAL:15 + LOCAL:12 + 3
+		;連打のログ流れ防止
+		ELSEIF LOCAL:2 == RESULT
+			CLEARLINE 1
+			GOTO INPUT_LOOP
+		ENDIF
+		LOCAL:2 = RESULT
+		DRAWLINE
+		SETCOLOR 0x60C0FF
+		PRINTFORML >> %PETMENU_NAME(RESULT),15,LEFT%
+		RESETCOLOR
+		LOCAL:13 = LINECOUNT
+		CALL SHOW_PET_EXPLAIN_WIKI(RESULT)
+		LOCAL:14 = LINECOUNT
+		;説明表示の改行数を記録
+		LOCAL:15 = LOCAL:14 - LOCAL:13
+		PRINTL
+		LOCAL:3 = 1
+		GOTO START
+	ELSE
+		CLEARLINE 1
+		REUSELASTLINE 输入的数值不正确 ！
+		GOTO INPUT_LOOP
+	ENDIF
+
+;道具の詳細を表示
+;ARG:0	道具ID
+@SHOW_PET_EXPLAIN_WIKI(ARG:0)
+
+;ほぼ原文のコピペ
+IF ARG:0 == 1
+	PRINTFORML 打倒敌人后、有时会（有敌人）重新站起来。这时是获得宠物的机会。
+	PRINTFORML 各项状态值取决于原种族、但会随机上下浮动。
+	PRINTFORML 辛苦得到的宠物也可能是个超级杂鱼。
+ELSEIF ARG:0 == 2
+	PRINTFORML 战斗中的宠物会使用基于种族的技能来辅助队伍（PT）。
+	PRINTFORML 但是、它们也经常什么都不做、所以不可过分依赖。
+	PRINTFORML
+	PRINTFORML 等级、饱腹度、好感度、屈服度会对行动概率及攻击的命中率·伤害产生修正。
+	PRINTFORML 另外、即使是同一种族、等级越高能使用的技能也越强力。
+	PRINTFORML 不过、行动概率高的宠物虽然方便、但宠物的行动也包含“强奸”。
+	PRINTFORML 必然地、“行动率高 = 被强奸的几率也高”。
+ELSEIF ARG:0 == 3
+	PRINTFORML 通过消耗战斗等途径获得的营养、可以进行道具生产或接受各种服务。
+	PRINTFORML 无论是生产还是服务、都包含了从有用到无用的各种项目。
+	PRINTFORML 先从宠物菜单里看看吧。
+	PRINTFORML 屈服度高的话效率也会上升、但如果是生产目的的宠物、请保持较低的屈服度。
+ELSEIF ARG:0 == 4
+	PRINTFORML 可以与宠物发生性行为、说白了就是做爱。
+	PRINTFORML 分为宠物主动献身、或是被宠物强奸两种。
+	PRINTFORML
+	PRINTFORML 献身可以在宠物菜单中进行。
+	PRINTFORML 强奸会在战斗中或移动时发生、但勤于喂食可以在一定程度上预防。
+	PRINTFORML 无论哪种方式、性行为都能回复宠物的饱腹度、并让接受方获得与其身体开发度相应的营养。
+	PRINTFORML 不过也存在身体开发、怀孕·寄生的风险、且屈服度会上升。并非全是好处。
+ELSEIF ARG:0 == 5
+	PRINTFORML 打倒敌人、与宠物性交、喂食。通过以上任一方式、宠物都能获得营养。
+	PRINTFORML 营养用于升阶、升级、道具生产等。
+	PRINTFORML 说白了就是经验值和金币。
+	PRINTFORML 可获得的营养会随着宠物等级·等级的提升而减少。请有计划地强化宠物。
+ELSEIF ARG:0 == 6
+	PRINTFORML 与宠物性交会使名为屈服度的状态值上升。它会随时间流逝而减少。
+	PRINTFORML 根据屈服度的高低、宠物会在各种意义上变得活跃、产生各种利弊。
+	PRINTFORML （请参考屈服度条目）
+	PRINTFORML
+	PRINTFORML 屈服度过高的角色、在阶段结束时必定会获得特质【宠物】。
+	PRINTFORML 【宠物】持有者的屈服度上限·下限会上升、自然减少变得极其缓慢。
+	PRINTFORML 此外将无法确认数值、部分信息会发生变化。
+	PRINTFORML 队伍内【宠物】获得者的数量越多、被袭击的几率也越高。
+ELSEIF ARG:0 == 7
+	PRINTFORML 战斗失败时、宠物偶尔会消失。屈服度高可以预防。
+ELSEIF ARG:0 == 8
+	PRINTFORML 相当于宠物的“格位”。通过消耗营养来提升。
+	PRINTFORML 会修正战斗中使用的技能、行动概率和被袭击概率的上限·下限、并对可获得的营养产生负修正。
+	PRINTFORML 是提升后收益很大的数值、但如果是道具生产目的的宠物（因为需要大量营养）、放着不管也行。
+ELSEIF ARG:0 == 9
+	PRINTFORML 如字面意思。通过消耗营养来提升。
+	PRINTFORML 提升后能强化各项状态值、但可获得的营养会减少。
+	PRINTFORML 是提升后收益很大的数值、但如果是道具生产目的的宠物（因为需要大量营养）、放着不管也行。
+ELSEIF ARG:0 == 10
+	PRINTFORML 指的是宠物的强度。
+	PRINTFORML 与主人的相同。
+ELSEIF ARG:0 == 11
+	PRINTFORML 指的是宠物的速度。
+	PRINTFORML 基本上与主人的相同。
+	PRINTFORML 不过、对宠物而言、它不仅修正行动速度、也修正攻击的命中率。
+ELSEIF ARG:0 == 12
+	PRINTFORML 指的是宠物的干劲。
+	PRINTFORML 会修正宠物的行动概率。
+	PRINTFORML 但行动概率会根据等级受到限制、尤其在低等级时效果甚微。
+ELSEIF ARG:0 == 13
+	PRINTFORML 指的是宠物的帅气度。
+	PRINTFORML 会修正宠物的暴击率。暴击出现时必定命中且造成三倍伤害。
+	PRINTFORML 期望值方面、战斗素质的修正更高。
+ELSEIF ARG:0 == 14
+	PRINTFORML 表示宠物的饱腹程度。
+	PRINTFORML 会修正行动率·命中率·攻击伤害、并对被袭击概率产生负修正。
+	PRINTFORML 通过喂食或与宠物性交来回复、随时间流逝而减少。当显示“饿—”时、可获得的营养变为1.5倍。
+ELSEIF ARG:0 == 15
+	PRINTFORML 隐藏状态值。
+	PRINTFORML 会修正行动率·命中率、并对被袭击概率产生负修正。30以下时、可获得的营养变为1.5倍。
+	PRINTFORML 通过与宠物性交来回复、战斗中宠物行动时会减少。不太需要注意。
+ELSEIF ARG:0 == 16
+	PRINTFORML 这不是宠物方的状态、而是饲主方的状态。指身体屈服于宠物的程度。
+	PRINTFORML 会修正行动率·攻击力·命中率·被袭击率·被袭击时的攻击力·与宠物性交时的怀孕率·营养的消耗效率。
+	PRINTFORML 另外、过高时将无法放弃宠物。
+	PRINTFORML 通常上限100、下限0、但【宠物】获得者的上限为150、下限为50。
+	PRINTFORML 提升后弊端较大、因此基本上保持较低值为好。
+ELSEIF ARG:0 == 17
+	PRINTFORML 模糊地显示当前的屈服度。如果看起来危险、请控制性行为。
+	PRINTFORML 在阶段结束时确定获得【宠物】的角色会显示心形标记。
+ELSEIF ARG:0 == 18
+	PRINTFORML 可以给宠物喂食。饲料是道具。
+	PRINTFORML 越珍贵的道具回复的饱腹度越多、有些还能获得特殊效果。
+	PRINTFORML 不过、有些道具无法用作饲料。
+ELSEIF ARG:0 == 19
+	PRINTFORML 与宠物做爱。
+	PRINTFORML 在营养或饱腹度的上升幅度上比喂食更大、但需注意屈服度的上升、身体的开发以及怀孕的可能性。
+	PRINTFORML 处于丧失状态的角色无法进行性行为。
+ELSEIF ARG:0 == 20
+	PRINTFORML 升阶、升级、道具生产等在此进行。
+ELSEIF ARG:0 == 21
+	PRINTFORML 可以给宠物改名。给它起个喜欢的名字吧。
+ELSEIF ARG:0 == 22
+	PRINTFORML 放弃宠物。根据屈服度高低可能会失败。
+ELSE
+	PRINTFORML 此项未实装
+ENDIF
+
+
+
+@PETMENU_NAME(ARG:0)
+#FUNCTIONS
+
+SELECTCASE ARG:0
+	CASE 1
+		RETURNF "使宠物成为伙伴的方法"
+	CASE 2
+		RETURNF "战斗中的宠物"
+	CASE 3
+		RETURNF "道具生产·各类服务"
+	CASE 4
+		RETURNF "与宠物的亲密行为"
+	CASE 5
+		RETURNF "获取营养值"
+	CASE 6
+		RETURNF "向宠物屈服"
+	CASE 7
+		RETURNF "宠物逃亡"
+	CASE 8
+		RETURNF "阶级"
+	CASE 9
+		RETURNF "等级"
+	CASE 10
+		RETURNF "战斗素质"
+	CASE 11
+		RETURNF "敏捷度"
+	CASE 12
+		RETURNF "干劲值"
+	CASE 13
+		RETURNF "帅气值"
+	CASE 14
+		RETURNF "饱腹度"
+	CASE 15
+		RETURNF "好感度"
+	CASE 16
+		RETURNF "屈服度"
+	CASE 17
+		RETURNF "队伍状态"
+	CASE 18
+		RETURNF "喂食"
+	CASE 19
+		RETURNF "奉献身体"
+	CASE 20
+		RETURNF "消耗营养值进行各种互动"
+	CASE 21
+		RETURNF "更改宠物名字"
+	CASE 22
+		RETURNF "与宠物告别"
+	CASEELSE
+		RETURNF "不存在的宠物项目"
+ENDSELECT

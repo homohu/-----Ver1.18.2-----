@@ -1,0 +1,74 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 456 性欲発散 (便乗して輪姦)
+; ------------------------------------------------------------------------------
+
+; ◆ X 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_456(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 輪姦に参加しない場合は汎用口上を表示しない
+	SIF GROUPMATCH(ARG:1, 30, 31)
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(1)%ばかり……　ずるい……　よぉ……\n　わらひも……　まぜ……てぇ……♥」\n"
+	ENDSELECT
+
+RETURN 1
+
+
+; ◆ 0 V, 対象キャラ丧失中
+@KOJO_27_0_SYSTEM_MESSAGE_456_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈♥　被内射的精液，搅得黏糊糊地起泡了ぅ……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我也ぉ……♥　我也要膣内射精ぅぅ……♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（从小穴流出精液……♥　太色情的%KOJO_27_0_CALLNAME_FROM_ID(ARG:3)%不好ぁ……♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(ARG:3)%……♥　我也、肉棒停不下来了ぉ……♥」\n"
+	ENDSELECT
+RETURN 1
+
+
+; ◆ 1 V, 対象キャラ拘束中
+@KOJO_27_0_SYSTEM_MESSAGE_456_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 0 V, 対象キャラ丧失中におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_456_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; ◆ 30 队伍成员ーによる行為後掃除
+@KOJO_27_0_SYSTEM_MESSAGE_456_30(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈……ぁ♪　刚射过的肉棒……ぉ♪　一跳一跳的ぅ……♪\n　来ぁ、要清理干净所以不许乱动ぇ♪」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好大的……ぁ……　一跳一跳、颤抖……てぇ……♪　色色的气味……もぉ……♪）\n（肉棒……♪　我……、在舔%KOJO_27_0_CALLNAME_FROM_ID(1)%的肉棒……♪）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这么……脏……　的话ぁ……　会被触手、抓住的よ……ぉ？」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d虽然嘴上抱怨，%CALLNAME:TARGET%却并非不情愿地舔着沾满精液的肉棒\n"
+	ENDSELECT
+RETURN 1
+
+
+; ◆ 31 队伍成员ーによる行為後侮蔑
+@KOJO_27_0_SYSTEM_MESSAGE_456_31(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（想要发泄性欲的话明明有很多对象……\n　为什么偏偏要对迷路的人做？）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（像笨蛋一样发情……\n　那样和触手的怪物有什么区别……）\n"
+	ENDSELECT
+RETURN 1
+

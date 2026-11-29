@@ -1,0 +1,102 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 16 同室に敵
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_16(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+#DIM ENEMY_COUNT
+
+	VARSET ENEMY_COUNT
+
+	; 同室に敵がいるかチェック
+	FOR LCOUNT, 0, FLAG:1
+		SIF FLAG:5 == DA:LCOUNT:4 && (DA:LCOUNT:0 != 18 || DA:LCOUNT:45 == 1)
+			ENEMY_COUNT++
+	NEXT
+
+	; 同室に敵は居ない
+	SIF ENEMY_COUNT == 0
+		RETURN 0
+
+	; 汎用口上
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这个房间、好像有色色的敌人♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「附近有敌人的话、总会竖起耳朵听呢」\n"
+	ENDSELECT
+
+	; 房间に4体以上の敵が居る(現在の所、同時出現数以上で設定)
+	IF ENEMY_COUNT >= 4
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个房间、充满了色色的气息♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（有很多敌人的房间…… 逃跑前被抓住的话……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「连我也尽量避免同时和大量敌人战斗」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这个房间敌人是不是太多了！？）\n"
+		ENDSELECT
+	ENDIF
+
+	; 结界房间に居る
+	IF FLAG:5 == FLAG:98
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				RETURN 0
+			ENDSELECT
+		ENDIF
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这么可爱的孩子在、因为结界不能袭击、敌人也真倒霉♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「结界里敌人进不来…… 但总有一天要出去……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「附近有敌人…… 结、结界张着所以没事吧……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然在安全的结界里…… 眼前就有敌人、没法安心」\n"
+		ENDSELECT
+
+	; 通常の房间に居る
+	ELSE
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				RETURN 0
+			ENDSELECT
+		ENDIF
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（发出大声的话、可能被附近的敌人袭击♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（同一个房间有敌人…… 被袭击的话、我……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（被附近的敌人发现怎么办……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我们发现了敌人、对方也可能发现了呢……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（同一个房间有敌人、心神不宁）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（注意不被附近的敌人发现、尽量小心……）\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

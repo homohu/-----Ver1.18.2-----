@@ -1,0 +1,3057 @@
+﻿; ■ 标志情报表示パッチ
+; こ的パッチでは以下的变数を使用しています
+; FLAG  550 标志情报表示 系统信息を表示する（0：表示しない　1：表示する）
+; CFLAG 750 标志情报表示 系统信息を表示する（0：表示しない　1：表示する）
+
+; ■ 标志情报一覧を表示
+; 口上を书く→仕様书を现る→ソースコードを现る　的ループがよく发生する的で防止に
+@SHOW_PRINT_MESSAGE_INFO (ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM  TEMP_REDRAW
+
+	; 初期値であれば何もせずに返回
+	SIF ARG:0 == 0
+		RETURN
+
+	CURRENTREDRAW
+	TEMP_REDRAW = RESULT
+	REDRAW 0
+	SETCOLOR 0x555555
+	DRAWLINEFORM =
+	PRINTFORM PRINT_MESSAGE标志情报表示　对象：
+	; 角色口上的表示
+	IF TARGET != -1
+		SETCOLOR CFLAG:700
+		PRINTFORM %CALLNAME:TARGET%　
+		SETCOLOR 0x555555
+
+		PRINTFORM 性格：
+
+		IF CFLAG:12 <= -40
+			PRINTFORM 超弱气
+		ELSEIF CFLAG:12 <= -20
+			PRINTFORM 弱气
+		ELSEIF CFLAG:12 <= 19
+			PRINTFORM 普通
+		ELSEIF CFLAG:12 <= 39
+			PRINTFORM 强气
+		ELSE
+			PRINTFORM 超强气
+		ENDIF
+
+		PRINTFORM ({CFLAG:12}),
+
+		SELECTCASE CFLAG:100
+		CASE 1
+			PRINTFORM 爱管闲事
+		CASE 2
+			PRINTFORM 活泼
+		CASE 3
+			PRINTFORM 顽固
+		CASE 4
+			PRINTFORM 积极
+		CASE 5
+			PRINTFORM 聪明
+		CASE 6
+			PRINTFORM 老成
+		CASE 7
+			PRINTFORM 幸运
+		CASE 8
+			PRINTFORM 辣妹
+		CASE 9
+			PRINTFORM 细心
+		CASE 10
+			PRINTFORM 热血
+		CASE 11
+			PRINTFORM 悠闲
+		CASE 12
+			PRINTFORM 消极
+		CASE 13
+			PRINTFORM 温柔
+		CASE 14
+			PRINTFORM 随性
+		CASEELSE
+			PRINTFORM 一般
+		ENDSELECT
+
+		PRINTFORML ({CFLAG:100})
+
+
+	; 系统信息的み的表示
+	ELSE
+		PRINTFORML 系统消息
+	ENDIF
+	PRINTFORML ARG:0={ARG:0}　ARG:1={ARG:1}　ARGS:0=%ARGS:0%　ARGS:1=%ARGS:1%　ARG:2={ARG:2}　ARG:3={ARG:3}　ARG:4={ARG:4}　ARG:5={ARG:5}　ARG:6={ARG:6}
+	DRAWLINEFORM -
+
+	; 状況ID分岐
+	SELECTCASE ARG:0
+	CASE 1
+		PRINTFORML ARG:0={ARG:0, 5}　友方的攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_ADD_SKILLNAME(ARG:1)%%SKILLNAME(ARG:1, TARGET)%)
+		; 行动内容によって引数が变化する的で分岐
+		SELECTCASE ARG:1
+		; 防御
+		CASE 1
+			PRINTFORML ARG:2={ARG:2, 5}　0：通常的防御　1：装备的子弹重载
+			IF ARG:2
+				PRINTFORML ARG:3={ARG:3, 5}　子弹重载した命令的命令ID (ID.{ARG:3}=%ITEMNAME:(ARG:3)%)
+			ELSE
+				PRINTFORML ARG:3={ARG:3, 5}　子弹重载した命令的命令ID (通常的防御时は0)
+			ENDIF
+			PRINTFORML 补充       　子弹重载的条件如下
+			PRINTFORML            　装备的消耗类武器剩余弹药为0、持有相应子弹、道具战斗LV2以上、在非拘束状态下防御
+			PRINTFORML            　装备1・装备2的剩余弹药为0、道具战斗LV3以上的话可以随时重载
+		; 命令使用
+		CASE 2
+			PRINTFORML ARG:2={ARG:2, 5}　命令ID (ID.{ARG:2}=%ITEMNAME:(ARG:2)%)
+			PRINTFORML ARG:3={ARG:3, 5}　使用对象角色的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		; 逃走
+		CASE 5
+			PRINTFORML ARG:2={ARG:2, 5}　逃走成功标志　0：失败　1：成功
+		; 强弾幕
+		CASE 12
+			PRINTFORML 补充       　指令ID.19 从灵击也能召唤出强弹幕口上判别请参照CFLAG:50
+		; 蓄力攻击
+		CASE 13
+			PRINTFORML ARG:2={ARG:2, 5}　0：溜め　1：击ち
+		; 拘束から的離脱
+		CASE 42
+			PRINTFORML ARG:2={ARG:2, 5}　丸吞标志　0：拘束　1：丸吞
+			PRINTFORML ARG:3={ARG:3, 5}　状況　0：脱出开始　1：绝顶失败　2：脱出成功　3：差一点脱出　4：脱出失败
+			PRINTFORML ARG:4={ARG:4, 5}　拘束敌人的ID (ID.{ARG:4}=%SAVESTR:(ARG:4)%)
+			PRINTFORML 补充       　战斗行动自己更生
+		; 己溜め
+		CASE 43
+			PRINTFORML ARG:2={ARG:2, 5}　状況　0：通常　1：绝顶脱己
+		; 放弃
+		CASE 44
+			PRINTFORML ARG:2={ARG:2, 5}　状況　0：放弃的瞬间　1：完全放弃
+			PRINTFORML ARG:3={ARG:3, 5}　敌人的种类 (%ENEMY_NAME(ARG:3)%)
+		; 装备命令を使う (61は呼び出されないハズだけれど一应)
+		CASE 60, 61
+			PRINTFORML ARG:2={ARG:2, 5}　命令ID (ID.{ARG:2}=%ITEMNAME:(ARG:2)%)
+			PRINTFORML ARG:3={ARG:3, 5}　状況　1：命令使用　2：命令效果发动
+		; 队友を襲う
+		CASE 73
+			PRINTFORML ARG:2={ARG:2, 5}　被袭击角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+			PRINTFORML ARG:3={ARG:3, 5}　状況　0：通常时　2：扶他时
+		; 抱きつかれた
+		CASE 95
+			PRINTFORML ARG:2={ARG:2, 5}　拥抱着的角色的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+			PRINTFORML ARG:3={ARG:3, 5}　状況　0：抱着　1：拔出　2：解放
+		; 拥抱着的
+		CASE 96
+			PRINTFORML ARG:2={ARG:2, 5}　抱きつかれた角色的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+			PRINTFORML ARG:3={ARG:3, 5}　状況　0：抱着　1：抱着(扶他)
+			PRINTFORML                  　2：抱着　3：抱着(扶他)
+		ENDSELECT
+	CASE 2
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的通常攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		SELECTCASE ARG:1
+		CASE 126, 137, 138, 139, 140, 145
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 3
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的衣服攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		SELECTCASE ARG:1
+		CASE 237, 238
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 4
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的性攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+	CASE 5
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的拘束攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　0：拘束　1：丸吞
+	CASE 6
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的寄生攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　0：通常的寄生攻击　1～：妊娠攻击(射精量)
+		PRINTFORML ARG:4={ARG:4, 5}　主要属性 (0：A　1：B　2：C　3：V)
+		PRINTFORML 补充       　特殊寄生·特殊妊娠的场合、被生的敌人成为与寄生主不同的种族
+		PRINTFORML            　※女王寄生→生下活藤蔓　等
+	CASE 7
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的的他攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 8
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的触手玩弄攻击 (发动时)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+	CASE 11
+		PRINTFORML ARG:0={ARG:0, 5}　友方的攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_ADD_SKILLNAME(ARG:1)%%SKILLNAME(ARG:1, TARGET)%)
+		PRINTFORML ARG:2={ARG:2, 5}　与伤害
+	CASE 12
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的通常攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　HP伤害
+		PRINTFORML ARG:3={ARG:3, 5}　CP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		SELECTCASE ARG:1
+		CASE 126, 137, 138, 139, 140, 145
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 13
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的衣服攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:3={ARG:3, 5}　CP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　EP伤害
+		PRINTFORML ARG:5={ARG:5, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		SELECTCASE ARG:1
+		CASE 237, 238
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 14
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的性攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:3={ARG:3, 5}　EP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		SELECTCASE ARG:1
+		CASE 685, 692
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 15
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的拘束攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：拘束　1：丸吞
+		PRINTFORML ARG:3={ARG:3, 5}　根据命中信息作特殊处理 (TFLAG:98)
+	CASE 16
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的寄生攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：通常的寄生攻击　1～：妊娠攻击(射精量)
+		PRINTFORML ARG:3={ARG:3, 5}　MP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		PRINTFORML 补充       　特殊寄生・特殊妊娠的场合、产まれる敌人は寄生主とは別的种族になる
+		PRINTFORML            　※女王寄生→生下活藤蔓　等
+	CASE 17
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的其他攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		SELECTCASE ARG:1
+		CASE 24
+			PRINTFORML ARG:3={ARG:3, 5}　状況　0：通常　1：队伍的誰かが拘束中
+		ENDSELECT
+	CASE 18
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的触手玩弄攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:3={ARG:3, 5}　MP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+	CASE 21
+		PRINTFORML ARG:0={ARG:0, 5}　友方的攻击 (回避)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_ADD_SKILLNAME(ARG:1)%%SKILLNAME(ARG:1, TARGET)%)
+	CASE 22
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的通常攻击 (回避)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+	CASE 23
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的衣服攻击 (回避)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+	CASE 24
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的性攻击 (回避)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+	CASE 25
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的拘束攻击 (回避)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+	CASE 26
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的寄生攻击 (回避)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+	CASE 27
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的其他攻击 (回避)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		SELECTCASE ARG:1
+		CASE 10 TO 17
+			PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		CASE 950 TO 953
+			PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		CASE 1300 TO 1306
+			PRINTFORML ARG:2={ARG:2, 5}　对象角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		ENDSELECT
+	CASE 31
+		PRINTFORML ARG:0={ARG:0, 5}　敌人被击破
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+	CASE 32
+		PRINTFORML ARG:0={ARG:0, 5}　HP变为0
+	CASE 33
+		PRINTFORML ARG:0={ARG:0, 5}　MP变为0
+	CASE 34
+		PRINTFORML ARG:0={ARG:0, 5}　EP变为0 (在绝顶的瞬间之前写出 绝顶的瞬间ARG:0=120)
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:2={ARG:2, 5}　计划用于分支情况 (现在没有分歧、总是0)
+	CASE 35
+		PRINTFORML ARG:0={ARG:0, 5}　CP减少
+		PRINTFORML ARG:1={ARG:1, 5}　破损强度　0：全裸　1：半裸　2：刚破一点
+	CASE 36
+		PRINTFORML ARG:0={ARG:0, 5}　使用了命令
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%ITEMNAME:(ARG:1)%)
+		IF ARG:2 != 0
+			PRINTFORML ARG:2={ARG:2, 5}　使用命令的角色的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		ELSE
+			PRINTFORML ARG:2={ARG:2, 5}　使用命令的角色的ID (ID==0的场合、对自己使用)
+		ENDIF
+	CASE 37
+		PRINTFORML ARG:0={ARG:0, 5}　被丸吞得动弹不得 (被丸吞的一方)
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+	CASE 38
+		PRINTFORML ARG:0={ARG:0, 5}　被丸吞得动弹不得 (行动的一方)
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+	CASE 39
+		PRINTFORML ARG:0={ARG:0, 5}　受到通常攻击而畏缩
+	CASE 40
+		PRINTFORML ARG:0={ARG:0, 5}　被寄生
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　根据命中信息作特殊处理 (TFLAG:98)
+	CASE 41
+		PRINTFORML ARG:0={ARG:0, 5}　被攻击
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　攻击的种类　0：友方的攻击　1：通常　2：衣服　3：性　4：拘束　5：寄生　6：其他
+		PRINTFORML                        　9：灵击　10：妖精呑噬者丸呑
+		PRINTFORML ARG:3={ARG:3, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+	CASE 42
+		PRINTFORML ARG:0={ARG:0, 5}　从敌人处脱出
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　解放的状況　1:自然解放　2:友方的攻击解放　3:灵击　4:自己脱出
+		PRINTFORML 补充       　自己或他人帮助逃脱成功 注意别与战斗行动导致的自力逃脱混淆
+	CASE 43
+		PRINTFORML ARG:0={ARG:0, 5}　经过了时间
+	CASE 44
+		PRINTFORML ARG:0={ARG:0, 5}　烟幕散了
+	CASE 45
+		PRINTFORML ARG:0={ARG:0, 5}　沙尘散了
+	CASE 46
+		PRINTFORML ARG:0={ARG:0, 5}　经过的裸体时间
+		PRINTFORML ARG:1={ARG:1, 5}　羞恥标志 0：不害羞　1：通常　2：害羞
+		PRINTFORML            　　　　　　 3：不害羞(战斗中记录)　4：通常(战斗中记录)　5：害羞(战斗中记录)
+		PRINTFORML            　　　　　　 6：不害羞(入浴时记录)　7：通常(入浴时记录)　8：害羞(入浴时记录)
+		PRINTFORML ARG:2={ARG:2, 5}　MP伤害
+		PRINTFORML 补充       　CP超过0时、不是全裸而是湿透
+		PRINTFORML            　洗澡的时候也同样用CP进行判定、不过、不是湿透而是个别口上发生的注意
+	CASE 47
+		PRINTFORML ARG:0={ARG:0, 5}　在重度污染房间里经过的时间
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:2={ARG:2, 5}　EP伤害
+	CASE 48
+		PRINTFORML ARG:0={ARG:0, 5}　回合结束时发生自慰
+	CASE 49
+		PRINTFORML ARG:0={ARG:0, 5}　继续睡眠
+	CASE 50
+		PRINTFORML ARG:0={ARG:0, 5}　反击中
+	CASE 51
+		PRINTFORML ARG:0={ARG:0, 5}　反击发动
+	CASE 52
+		PRINTFORML ARG:0={ARG:0, 5}　拘束级别提高
+		PRINTFORML ARG:1={ARG:1, 5}　拘束级别
+		PRINTFORML ARG:2={ARG:2, 5}　0：拘束　1：丸吞
+		PRINTFORML ARG:3={ARG:3, 5}　敌人ID (ID.{ARG:3}=%SAVESTR:(ARG:3)%)
+	CASE 53
+		PRINTFORML ARG:0={ARG:0, 5}　保持拘束级别MAX
+		PRINTFORML ARG:1={ARG:1, 5}　拘束级别
+		PRINTFORML ARG:2={ARG:2, 5}　0：拘束　1：丸吞
+		PRINTFORML ARG:3={ARG:3, 5}　敌人ID (ID.{ARG:3}=%SAVESTR:(ARG:3)%)
+	CASE 54
+		PRINTFORML ARG:0={ARG:0, 5}　战斗开始时
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常战斗　1：女王战　2：守护者战
+		PRINTFORML ARG:2={ARG:2, 5}　0：堕落的角色・女儿不存在　1：敌人有堕落的角色　2：敌人中有女儿
+		IF ARG:3 != 0
+			PRINTFORML ARG:3={ARG:3, 5}　母亲・堕落前角色的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		ELSE
+			PRINTFORML ARG:3={ARG:3, 5}　母亲・堕落前角色的ID (敌人是谁的女儿、不是堕落的角色的情况下)
+		ENDIF
+	CASE 55
+		PRINTFORML ARG:0={ARG:0, 5}　战斗から普通に逃跑的
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常战斗　1：女王战　2：守护者战
+	CASE 56
+		PRINTFORML ARG:0={ARG:0, 5}　战斗で败北
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常战斗　1：女王战　2：守护者战
+	CASE 57
+		PRINTFORML ARG:0={ARG:0, 5}　战斗で勝利
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常战斗　1：女王战　2：守护者战
+		PRINTFORML ARG:2={ARG:2, 5}　0：堕落的角色・女儿不存在　1：敌人有堕落的角色　2：敌人中有女儿
+		IF ARG:3 != 0
+			PRINTFORML ARG:3={ARG:3, 5}　母亲・堕落前角色的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		ELSE
+			PRINTFORML ARG:3={ARG:3, 5}　母亲・堕落前角色的ID (敌人是谁的女儿、不是堕落的角色的情况下)
+		ENDIF
+	CASE 58
+		PRINTFORML ARG:0={ARG:0, 5}　虽然遭到了拘束攻击、但因为有准备、所以解决了
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+	CASE 59
+		PRINTFORML ARG:0={ARG:0, 5}　战斗中被捕食
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+	CASE 60
+		PRINTFORML ARG:0={ARG:0, 5}　先制攻击・突袭发生
+		PRINTFORML ARG:2={ARG:2, 5}　1：先制攻击　2：敌人的突袭　3：敌人趁睡觉时突袭
+	CASE 61
+		PRINTFORML ARG:0={ARG:0, 5}　ARG:1 趁睡觉时突袭
+		PRINTFORML ARG:1={ARG:1, 5}　敌人种族ID (ID.{ARG:1}=%ENEMY_NAME(ARG:1)%)
+		IF ARG:2 != 0
+			PRINTFORML ARG:2={ARG:2, 5}　母亲・堕落前角色的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		ELSE
+			PRINTFORML ARG:2={ARG:2, 5}　母亲・堕落前角色的ID (敌人是谁的女儿、不是堕落的角色的情况下)
+		ENDIF
+	CASE 62
+		PRINTFORML ARG:0={ARG:0, 5}　抛弃同伴逃跑了
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常战斗　1：女王战　2：守护者战
+		PRINTFORML ARG:2={ARG:2, 5}　被抛弃的角色1的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		IF ARG:3 != 0
+			PRINTFORML ARG:3={ARG:3, 5}　被抛弃的角色2的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		ELSE
+			PRINTFORML ARG:3={ARG:3, 5}　被抛弃的角色2的ID (0的话被抛弃的角色只有一个人)
+		ENDIF
+		PRINTFORML ARG:4={ARG:4, 5}　0：队伍残留　1：队伍離脱
+	CASE 63
+		PRINTFORML ARG:0={ARG:0, 5}　被同伴抛弃逃跑了
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常战斗　1：女王战　2：守护者战
+		PRINTFORML ARG:2={ARG:2, 5}　逃跑的角色1的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		IF ARG:3 != 0
+			PRINTFORML ARG:3={ARG:3, 5}　逃跑的角色2的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		ELSE
+			PRINTFORML ARG:3={ARG:3, 5}　逃跑的角色2的ID (0なら逃跑的角色は一人だけ)
+		ENDIF
+		PRINTFORML ARG:4={ARG:4, 5}　0：队伍残留　1：队伍離脱
+	CASE 70
+		PRINTFORML ARG:0={ARG:0, 5}　屈服刻印入手
+		PRINTFORML ARG:1={ARG:1, 5}　屈服刻印的种类
+	CASE 101
+		PRINTFORML ARG:0={ARG:0, 5}　迷宮内和其他角色见面了
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　丧失角色标志 0：通常　1：丧失中
+	CASE 102
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：分别
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　丧失角色标志 0：通常　1：丧失中
+	CASE 103
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：杂谈
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　回复标志　0：回复しない　1：回复する
+	CASE 104
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：交换情报
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+	CASE 105
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：抢劫物品成功
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　命令ID (ID.{ARG:2}=%ITEMNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　丧失角色标志 0：通常　1：丧失中
+	CASE 106
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：抢劫物品失败
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　丧失角色标志 0：通常　1：丧失中
+	CASE 107
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：劝诱成功
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　丧失角色标志 0：通常　1：丧失中
+	CASE 108
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：劝诱失败
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+	CASE 109
+		PRINTFORML ARG:0={ARG:0, 5}　队伍加入
+		PRINTFORML 补充       　以共同战斗以外的路线进入队伍时的共通口上
+	CASE 110
+		PRINTFORML ARG:0={ARG:0, 5}　队伍脱离
+		PRINTFORML ARG:1={ARG:1, 5}　对象角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：确认　1：分别
+		PRINTFORML 补充       　与脱离角色不同、主人公也会被叫出来、请注意
+	CASE 111
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时反击：道具被拿走了
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　命令ID (ID.{ARG:2}=%ITEMNAME:(ARG:2)%)
+	CASE 112
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时反击：被攻击了
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+	CASE 113
+		PRINTFORML ARG:0={ARG:0, 5}　在探索中找到了物品
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%ITEMNAME:(ARG:1)%)
+	CASE 114
+		PRINTFORML ARG:0={ARG:0, 5}　开始睡觉
+		PRINTFORML ARG:1={ARG:1, 5}　0：无人守卫　1：队伍守卫　2：NPC守卫
+		IF ARG:2
+			PRINTFORML ARG:2={ARG:2, 5}　守卫的NPC的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		ELSE
+			PRINTFORML ARG:2={ARG:2, 5}　守卫的NPC的ID (如果为0就是无人守卫)
+		ENDIF
+	CASE 115
+		PRINTFORML ARG:0={ARG:0, 5}　开始在重度污染房屋睡觉
+	CASE 116
+		PRINTFORML ARG:0={ARG:0, 5}　重度污染房屋中睡眠
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:2={ARG:2, 5}　EP伤害
+	CASE 117
+		PRINTFORML ARG:0={ARG:0, 5}　睡眠时自慰发生
+	CASE 118
+		PRINTFORML ARG:0={ARG:0, 5}　自慰信息
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V　4：喝母乳　5：乳头奸
+		PRINTFORML ARG:2={ARG:2, 5}　0：使用道具　1：不使用道具
+	CASE 119
+		PRINTFORML ARG:0={ARG:0, 5}　自慰绝顶失败
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V
+	CASE 120
+		PRINTFORML ARG:0={ARG:0, 5}　绝顶的瞬间
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:2={ARG:2, 5}　MP伤害
+		PRINTFORML ARG:3      　绝顶的部位 各各部位有判定
+		PRINTFORML            　1：A(\@GETBIT(ARG:3, 1) ? ON # OFF\@)　2：B(\@GETBIT(ARG:3, 2) ? ON # OFF\@)　3：C(\@GETBIT(ARG:3, 3) ? ON # OFF\@)　4：V(\@GETBIT(ARG:3, 4) ? ON # OFF\@)　5：肌(\@GETBIT(ARG:3, 5) ? ON # OFF\@)　6：M(\@GETBIT(ARG:3, 6) ? ON # OFF\@)
+	CASE 121
+		PRINTFORML ARG:0={ARG:0, 5}　发情平息了
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M　99：自动回复
+	CASE 122
+		PRINTFORML ARG:0={ARG:0, 5}　战意丧失中绝顶
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+	CASE 123
+		PRINTFORML ARG:0={ARG:0, 5}　吮吸母乳
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　回复量
+	CASE 125
+		PRINTFORML ARG:0={ARG:0, 5}　寄生进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+	CASE 126
+		PRINTFORML ARG:0={ARG:0, 5}　妊娠进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+	CASE 127
+		PRINTFORML ARG:0={ARG:0, 5}　出产 (寄生)
+		PRINTFORML ARG:1={ARG:1, 5}　状況　0：出产开始　1：出产完成＋强制授乳　2：孩子离开了
+		PRINTFORML                 　 3：被房间的触手袭击了　4：观察员进行转播　5：喂奶时孩子笑了
+	CASE 129
+		PRINTFORML ARG:0={ARG:0, 5}　出产 (妊娠)
+		PRINTFORML ARG:1={ARG:1, 5}　状況　0：出产开始　1：出产完成＋强制授乳　2：孩子离开了
+		PRINTFORML                 　 3：被房间的触手袭击了　4：喂奶时孩子笑了
+		PRINTFORML ARG:2={ARG:2, 5}　孩子的种类　0：敌人　1：女儿
+	CASE 130
+		PRINTFORML ARG:0={ARG:0, 5}　房间的净化实行
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常的净化　1：净化己最大
+	CASE 131
+		PRINTFORML ARG:0={ARG:0, 5}　犯困中
+		PRINTFORML ARG:1={ARG:1, 5}　犯困
+	CASE 132
+		PRINTFORML ARG:0={ARG:0, 5}　向房间移动：突击
+	CASE 133
+		PRINTFORML ARG:0={ARG:0, 5}　向房间移动：慎重
+	CASE 134
+		PRINTFORML ARG:0={ARG:0, 5}　向房间移动：埋伏
+	CASE 135
+		PRINTFORML ARG:0={ARG:0, 5}　探索开始
+	CASE 136
+		PRINTFORML ARG:0={ARG:0, 5}　处女丧失
+		PRINTFORML ARG:1={ARG:1, 5}　丧失原因　0：敌人的攻击　1：自慰　2：出产　３：友方合意　４：友方强制　５：陷阱
+		PRINTFORML ARG:2={ARG:2, 5}　MP伤害
+		PRINTFORML ARG:3={ARG:3, 5}　0：丧失　1：丧失之前　2：避免了丧失 (ARG:1==0以外的场合都是0)
+		PRINTFORML                 　3：被敌人夺走了　4：没被敌人夺走
+	CASE 137
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：固定事件信息取得 提供侧口上
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　获得的情报 (探索事件ID)
+		PRINTFORML ARG:3={ARG:3, 5}　会话状況　0：杂谈　1：情报交换
+		PRINTFORML 补充       　ARG:2（取得的信息）不足100时、不是搜索事件ID
+		PRINTFORML            　注意这是被捕食的角色ID
+	CASE 138
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：抢劫物品开始
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　丧失角色标志 0：通常　1：丧失中
+	CASE 139
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：被抢劫
+		IF ARG:1 != 0
+			PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%ITEMNAME:(ARG:1)%)
+		ELSE
+			PRINTFORML ARG:1={ARG:1, 5}　命令ID (0的场合抢劫物品失败)
+		ENDIF
+		PRINTFORML 补充       　丢失的物品被盗检查CFLAG:29
+		PRINTFORML            　如果在酒里放药睡觉的话、检查CFLAG:25(CFLAG:29も标志が立つ的でCFLAG:25優先)
+	CASE 140
+		PRINTFORML ARG:0={ARG:0, 5}　劝说假如队伍
+		PRINTFORML ARG:1={ARG:1, 5}　状況　0：通常　1：共斗
+		PRINTFORML ARG:2={ARG:2, 5}　结果　0：失败　1：成功
+	CASE 141
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时反击：进行偷袭
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：本人　1：幻影怪
+	CASE 142
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时反击：被偷袭
+		PRINTFORML ARG:2={ARG:2, 5}　0：本人　1：幻影怪
+	CASE 143
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：对昏迷的角色使用苏醒药
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：使用了药　1：加入　2：拒绝加入
+	CASE 144
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：对昏迷的角色使用苏醒药 + 队伍扩张
+		PRINTFORML ARG:1={ARG:1, 5}　 0：醒过来后表示了感谢、离开了 (被拘束中不能行动)
+		PRINTFORML            　 1：醒来后希望加入　2：加入　3：拒绝加入
+		PRINTFORML            　 4：醒来后喝了收到的日本酒 (苏醒后限定)　5：有日本酒
+		PRINTFORML            　 6：挤奶 (强制)　7：挤奶 (同意)　8：好感度低、挤奶失败
+		PRINTFORML            　 9：扶他阴茎被折断
+		PRINTFORML            　10：强制射精开始　11：强制射精结束
+		PRINTFORML            　12：挤奶结束
+		PRINTFORML            　13：使用了魔法魔法拘束道具
+		PRINTFORML            　14：温柔的
+	CASE 145
+		PRINTFORML ARG:0={ARG:0, 5}　寄生进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 146
+		PRINTFORML ARG:0={ARG:0, 5}　妊娠进行中 (妊娠した本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　妊娠的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 147
+		PRINTFORML ARG:0={ARG:0, 5}　出产 (寄生)　出产本人以外的口上
+		PRINTFORML ARG:1={ARG:1, 5}　状況　0：出产开始　1：出产完成＋强制授乳　2：孩子离开了
+		PRINTFORML ARG:2={ARG:2, 5}　出产角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 148
+		PRINTFORML ARG:0={ARG:0, 5}　出产 (妊娠)　出产本人以外的口上
+		PRINTFORML ARG:1={ARG:1, 5}　状況　0：出产开始　1：出产完成＋强制授乳　2：孩子离开了
+		PRINTFORML ARG:2={ARG:2, 5}　出产角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　孩子的种类　0：敌人　1：女儿
+	CASE 149
+		PRINTFORML ARG:0={ARG:0, 5}　在房间中张开结界＋入浴
+	CASE 150
+		PRINTFORML ARG:0={ARG:0, 5}　捕食开始
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+	CASE 151
+		PRINTFORML ARG:0={ARG:0, 5}　被捕食
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：拘束　1：丸吞
+	CASE 152
+		PRINTFORML ARG:0={ARG:0, 5}　被捕食
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：拘束　1：丸吞
+	CASE 153
+		PRINTFORML ARG:0={ARG:0, 5}　保留发生
+	CASE 154
+		PRINTFORML ARG:0={ARG:0, 5}　休息一回合发生
+	CASE 155
+		PRINTFORML ARG:0={ARG:0, 5}　不死发生
+	CASE 156
+		PRINTFORML ARG:0={ARG:0, 5}　敌人升级
+		PRINTFORML ARG:1={ARG:1, 5}　敌人的种类 (%ENEMY_NAME(ARG:1)%)
+	CASE 157
+		PRINTFORML ARG:0={ARG:0, 5}　游戏结束
+		PRINTFORML ARG:1={ARG:1, 5}　敌人的种类 (%ENEMY_NAME(ARG:1)%)
+		SELECTCASE ARG:1
+		CASE 98
+			PRINTFORML ※「文本表現的残酷さ」設定によって内容が变化
+		ENDSELECT
+	CASE 158
+		PRINTFORML ARG:0={ARG:0, 5}　主人公复活
+		PRINTFORML ARG:1={ARG:1, 5}　0：在帮助下复活　1：被抛弃而复活
+	CASE 159
+		PRINTFORML ARG:0={ARG:0, 5}　游戏开始时
+		PRINTFORML 补充       　各种设定结束后、在地图显示之前对全角色执行
+		PRINTFORML            　请进行口头上独自的设定等
+	CASE 160
+		PRINTFORML ARG:0={ARG:0, 5}　地图表示时
+	CASE 161
+		PRINTFORML ARG:0={ARG:0, 5}　好感度低下时脱离队伍　离开的角色的口上
+		PRINTFORML ARG:1={ARG:1, 5}　离开的角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+	CASE 162
+		PRINTFORML ARG:0={ARG:0, 5}　好感度低下时脱离队伍　队伍中的口上
+		PRINTFORML ARG:1={ARG:1, 5}　离开的角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+	CASE 163
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：给予物品
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　命令ID (ID.{ARG:2}=%ITEMNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　0：本人　1：幻影怪
+	CASE 164
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：买物品
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　命令ID (ID.{ARG:2}=%ITEMNAME:(ARG:2)%)
+		PRINTFORML ARG:3={ARG:3, 5}　0：本人　1：幻影怪
+	CASE 165
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：固定事件情报取得　取得的人口上
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　获得的情报 (探索事件ID)
+		PRINTFORML ARG:3={ARG:3, 5}　会话状況　0：杂谈　1：情报交换
+		PRINTFORML 补充       　ARG:2(获得的情报)不足100时、不是搜索事件ID
+		PRINTFORML            　注意这是被捕食的角色ID
+	CASE 166
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：净化了丧失的角色
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+	CASE 167
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：在丧失中得到了净化
+	CASE 168
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：幻影怪被看穿
+		PRINTFORML ARG:1={ARG:1, 5}　遭遇角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:3, 5}　0：【觉】读心　1：主人公看穿　2：队友1看穿　3：队友2看穿
+		PRINTFORML            　4：注意到队友(孩子)的反应　5：注意到队友的反应
+		PRINTFORML 补充       　遭遇角色ID是妖怪对象的ID、实际上是幻影怪
+	CASE 169
+		PRINTFORML ARG:0={ARG:0, 5}　阶段结束时【觉】持有精神力消耗
+		PRINTFORML ARG:1={ARG:1, 5}　0：小消耗　1：大消耗
+		PRINTFORML 补充       　房间的污染度为重度污染时场合使用大消耗
+	CASE 200
+		PRINTFORML ARG:0={ARG:0, 5}　随机事件发生
+		SELECTCASE ARG:1
+		CASE 130
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：治愈泉水
+			PRINTFORML ARG:2={ARG:2, 5}　0：喝　1：不喝
+		CASE 131
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：发情泉水
+			PRINTFORML ARG:2={ARG:2, 5}　0：喝　1：不喝
+		CASE 132
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：修补衣物泉水
+			PRINTFORML ARG:2={ARG:2, 5}　0：喝　1：不喝
+		CASE 133
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：澄清的泉水
+			PRINTFORML ARG:2={ARG:2, 5}　0：喝　1：泡入泉水　2：什么也没做就走了
+			PRINTFORML            　3：队友を净化した　4：被净化后治愈丧失了　5：草药取得
+		CASE 134
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：白浊泉
+			PRINTFORML ARG:2={ARG:2, 5}　0：喝(MP全回复)　1：喝(犯困)　2：喝(发情)
+			PRINTFORML            　3：泡入泉水(速度增加)　4：泡入泉水(被寄生)　6：泡入泉水(扶他化)
+			PRINTFORML            　5：离开
+		CASE 135
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：不可思议的泉水
+			PRINTFORML ARG:2={ARG:2, 5}　0：喝(HP・MP・EP全回复)　1：泡入泉水(异常状态回复)　2：离开
+		CASE 136
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：史莱姆
+			PRINTFORML ARG:2={ARG:2, 5}　1：衣服被溶解　2：回避
+			PRINTFORML 补充       　衣服被溶解时、会随机粘上史莱姆服
+		CASE 137
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：壁触手
+			PRINTFORML ARG:2={ARG:2, 5}　1：被抓住　2：回避
+		CASE 138
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：落穴
+			PRINTFORML ARG:2={ARG:2, 5}　1：掉进去　2：回避　3：被寄生
+		CASE 139
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：桃色之风
+			PRINTFORML ARG:2={ARG:2, 5}　1：吸入　2：回避
+		CASE 140
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：存储袋
+			PRINTFORML ARG:2={ARG:2, 5}　0：打开　1：不打开
+		CASE 141
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：装水的存储袋
+			PRINTFORML ARG:2={ARG:2, 5}　0：打开　1：不打开
+			PRINTFORML                 　10～16：里面有敌人
+		CASE 142
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：蠕动~
+			PRINTFORML ARG:2={ARG:2, 5}　2：被袭击前　3：被袭击后　4：无视离去　5：4种完成
+			PRINTFORML ARG:3={ARG:3, 5}　部位　0：A　1：B　2：C　3：V
+		CASE 143
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：不可思议的气体
+			PRINTFORML ARG:2={ARG:2, 5}　1：困了　2：发情　3：自慰到停不下来
+			PRINTFORML            　4：情绪高涨(TP=MAX)　5：情绪低迷(TP=0)
+			PRINTFORML            　6：离开　7：昏迷
+		CASE 144
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：柔软的墙壁
+			PRINTFORML ARG:2={ARG:2, 5}　1：打破了墙壁　2：被墙壁吞了进去　3：离开
+		CASE 145
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：睡醒了
+			PRINTFORML ARG:2={ARG:2, 5}　1：睡意一扫而光　2：留下些药草
+		CASE 146
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫A
+		CASE 147
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫B
+			PRINTFORML ARG:2={ARG:2, 5}　1：被淫虫咬了一口
+		CASE 148
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫C
+			PRINTFORML ARG:2={ARG:2, 5}　0：被淫虫袭击(主人公以外)　1：被淫虫袭击(主人公)
+			PRINTFORML            　2：泡在淫虫的体液中发情了　3：扶他化
+		CASE 149
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫V
+		CASE 150
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：落石
+			PRINTFORML ARG:2={ARG:2, 5}　1：被卷入了落石中　2：回避
+		CASE 151
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：突袭
+		CASE 152
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫扶他化(随机房间)
+			PRINTFORML ARG:2={ARG:2, 5}　1：扶他化　2：已扶她化　3：避开淫虫
+		CASE 153
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫肌
+		CASE 154
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫M
+		CASE 160
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：自动售货机
+			SELECTCASE ARG:2
+			CASE 0
+				PRINTFORML ARG:2={ARG:2, 5}　0：发现了自动售货机
+			CASE 1
+				PRINTFORML ARG:2={ARG:2, 5}　1：修复衣物
+				PRINTFORML ARG:3={ARG:3, 5}　0：发现是拟态触手　1：触手服装着完成
+			CASE 2
+				PRINTFORML ARG:2={ARG:2, 5}　2：填饱肚子
+				PRINTFORML ARG:3={ARG:3, 5}　0：强制妊娠开始　1：妊娠完成
+			CASE 3
+				PRINTFORML ARG:2={ARG:2, 5}　3：想喝点东西
+				PRINTFORML ARG:3={ARG:3, 5}　0：触手液浴开始　1：触手液浴完成
+			CASE 4
+				PRINTFORML ARG:2={ARG:2, 5}　4：能力的强化　角色选择
+				PRINTFORML ARG:3={ARG:3, 5}　0：队友强化(主人公口上)　1：队友强化(队友口上)　2：主人公强化
+				PRINTFORML ARG:4={ARG:4, 5}　被强化角色的ID (ID.{ARG:4}=%CALLNAME:(ARG:4)%)
+			CASE 5
+				PRINTFORML ARG:2={ARG:2, 5}　5：能力强化开始
+				PRINTFORML ARG:3={ARG:3, 5}　部位　0：A　1：B　2：C　3：V　4：胸を小さくする
+				PRINTFORML 补充       　ARG:3==2的场合、想要武器（扶他化）开始的口上
+			CASE 6
+				PRINTFORML ARG:2={ARG:2, 5}　6：能力强化开始 回避率上升
+				PRINTFORML ARG:3={ARG:3, 5}　0：凌辱开始　1：凌辱完成(素質[小型体型]取得)
+			CASE 7
+				PRINTFORML ARG:2={ARG:2, 5}　7：想要武器的扶他化完成
+			CASE 8
+				PRINTFORML ARG:2={ARG:2, 5}　8：什么都不做就离开
+			ENDSELECT
+		CASE 161
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：亲昵
+			PRINTFORML ARG:2={ARG:2, 5}　发情标志　0：未发情　1：发情中
+			SELECTCASE ARG:2
+			CASE 0
+				PRINTFORML ARG:3={ARG:3, 5}　0：被袭击(顺从)　1：被袭击(被救出)　2：扒光袭击的角色
+			CASE 1
+				PRINTFORML ARG:3={ARG:3, 5}　0：袭击　1：被扒掉衣服自慰　2：合意
+			ENDSELECT
+			PRINTFORML 补充       　对象角色クタが主人公である场合、ARG:2は队伍队伍全員が发情していないと1にならない
+			PRINTFORML            　发情中であるにもかかわらず0になる可能性がある的で注意
+		CASE 170
+			PRINTFORML ARG:1={ARG:0, 5}　发生事件：黄瓜田
+			PRINTFORML ARG:2={ARG:1, 5}　1：吃　2：用下面的嘴吃　3：被迫吃
+		CASE 171
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：存储袋催眠兽陷阱
+			PRINTFORML ARG:2={ARG:2, 5}　0：打开　1：不打开
+			PRINTFORML                 　10～16：存储袋中藏有敌人
+		CASE 173
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：动物耳
+			PRINTFORML ARG:2={ARG:2, 5}　1：发情　2：动物耳取得　3：没吃就离开了　4：动物耳丧失　5：HP回复
+			PRINTFORML                 　6：动物耳和尾巴取得　7：动物耳和大量尾巴取得　8：尾巴丧失
+		CASE 174
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：媚药浴
+			PRINTFORML ARG:2={ARG:2, 5}　1：进去
+			PRINTFORML 补充       　落下を回避场合はARG:1=138的落穴事件が呼び出される
+		CASE 175
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：白浊浴
+			PRINTFORML ARG:2={ARG:2, 5}　1：进去
+			PRINTFORML 补充       　落下を回避场合はARG:1=138的落穴事件が呼び出される
+
+		CASE 176
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：壁尻史莱姆
+			PRINTFORML ARG:2={ARG:2, 5}　0：被害者是母乳体质　1：被害者是非母乳体质　2：侵犯被害者
+			PRINTFORML            　3：队友：让老子也加入吧（淫梦饼干）
+		CASE 177
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：淫虫扶他化(房间固定)
+			PRINTFORML ARG:2={ARG:2, 5}　1：扶他化　2：已扶他化　3：避开淫虫
+		CASE 178
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：亲昵(房间固定)
+			PRINTFORML ARG:2={ARG:2, 5}　发情标志　0：未发情　1：发情中
+			SELECTCASE ARG:2
+			CASE 0
+				PRINTFORML ARG:3={ARG:3, 5}　0：被袭击(顺从)　1：被袭击(被救出)　2：扒光袭击的角色
+			CASE 1
+				PRINTFORML ARG:3={ARG:3, 5}　0：袭击　1：被扒掉衣服自慰　2：合意
+			ENDSELECT
+			PRINTFORML 补充       　对象角色クタが主人公である场合、ARG:2は队伍队伍全員が发情していないと1にならない
+			PRINTFORML            　发情中であるにもかかわらず0になる可能性がある的で注意
+		CASE 179
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：婚礼现场
+			PRINTFORML ARG:2={ARG:2, 5}　1：结婚仪式之前　2：授予触手服婚纱　3：公开宣誓
+			PRINTFORML            　4：公开交合　5：花嫁素質取得　6：结婚仪式之后
+			PRINTFORML            　8：无視して離れた
+
+		CASE 180
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：替换
+			PRINTFORML 补充       　ARG:2的数値は用途不明
+		CASE 181
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：女体化魔法阵
+			PRINTFORML ARG:2={ARG:2, 5}　0：女体化　1：关闭　2：关闭
+		CASE 201
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：石碑
+			PRINTFORML ARG:2={ARG:2, 5}　0：不阅读　1：阅读
+		CASE 202
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：石版 红
+			PRINTFORML ARG:2={ARG:2, 5}　0：什么都没发现　1：念完了咒语
+			PRINTFORML            　2：放置出现的发光的漩涡　3：什么都不做就离开
+		CASE 203
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：石版 青
+			PRINTFORML ARG:2={ARG:2, 5}　0：什么都没发现　1：念完了咒语
+			PRINTFORML            　2：放置出现的发光的漩涡　3：什么都不做就离开
+		CASE 204
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：石版 黄
+			PRINTFORML ARG:2={ARG:2, 5}　0：什么都没发现　1：念完了咒语
+			PRINTFORML            　2：放置出现的发光的漩涡　3：什么都不做就离开
+		CASE 205
+			PRINTFORML ARG:1={ARG:1, 5}　发生事件：石版 绿
+			PRINTFORML ARG:2={ARG:2, 5}　0：什么都没发现　1：发现是不需要的石版
+		CASE 207
+			PRINTFORML ARG:1={ARG:1, 5}　统一语言词典
+		CASEELSE
+			PRINTFORML 没有发生的事件说明
+		ENDSELECT
+	CASE 201
+		PRINTFORML ARG:0={ARG:0, 5}　队伍分头行动
+		PRINTFORML ARG:1={ARG:1, 5}　0：跳过之前　1：跳过之后
+	CASE 202
+		PRINTFORML ARG:0={ARG:0, 5}　遺发现遗物
+		PRINTFORML ARG:1={ARG:1, 5}　发现角色的ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML 补充       　角色番号を现るならNO:(ARG:1)を现る事
+	CASE 203
+		PRINTFORML ARG:0={ARG:0, 5}　オープニング
+		PRINTFORML 补充       　ARG:0 159的口上より早い段階で表示されます
+		PRINTFORML            　主にストーリー的地的文改变的ために使う事を想定しています
+		PRINTFORML            　また、选择肢で表示するかどうか選べるため、飛ばされても問題ない内容はこっち、
+		PRINTFORML            　飛ばされたくない内容はARG:0 159に书いてください
+	CASE 204
+		PRINTFORML ARG:0={ARG:0, 5}　结束：以队友为诱饵逃跑(主人公口上)
+	CASE 205
+		PRINTFORML ARG:0={ARG:0, 5}　结束：以队友为诱饵逃跑(队友口上)
+	CASE 206
+		PRINTFORML ARG:0={ARG:0, 5}　结束：守护者击破(主人公口上)
+	CASE 207
+		PRINTFORML ARG:0={ARG:0, 5}　结束：守护者击破(队友口上)
+	CASE 208
+		PRINTFORML ARG:0={ARG:0, 5}　结束：传送门发现(主人公口上)
+	CASE 209
+		PRINTFORML ARG:0={ARG:0, 5}　结束：传送门发现(队友口上)
+	CASE 210
+		PRINTFORML ARG:0={ARG:0, 5}　结束：女王击破(主人公口上)
+	CASE 211
+		PRINTFORML ARG:0={ARG:0, 5}　结束：女王击破(队友口上)
+	CASE 212
+		PRINTFORML ARG:0={ARG:0, 5}　结束：独自女王击破
+	CASE 213
+		PRINTFORML ARG:0={ARG:0, 5}　传送门(光的漩涡)・迷宫主人房间传送
+	CASE 214
+		PRINTFORML ARG:0={ARG:0, 5}　传送门(光的漩涡)・触手巢穴传送
+
+	CASE 221
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴寄生产卵进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML 补充       　产卵游戏配置OFF时会变为尻穴出产
+	CASE 222
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴寄生产卵进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　被寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML 补充       　产卵游戏配置OFF时会变为尻穴出产
+	CASE 223
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴产卵
+		PRINTFORML ARG:1={ARG:1, 5}　0：产卵开始　1：产卵结束　2：卵回收　3：产卵体质入手　4：产卵时被触手袭击
+		PRINTFORML 补充       　产卵游戏配置OFF时会变为尻穴出产
+	CASE 224
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴产卵 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：产卵开始　1：产卵结束　2：卵回收
+		SIF ARG:1 == 0
+			PRINTFORML ARG:2={ARG:2, 5}　产卵角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 225
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴寄生出产进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+	CASE 226
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴寄生出产进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　被寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 227
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴寄生出产
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动　3：出产中触手に被袭击
+	CASE 228
+		PRINTFORML ARG:0={ARG:0, 5}　尻穴寄生出产 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动
+		SIF ARG:1 == 0
+			PRINTFORML ARG:2={ARG:2, 5}　出产角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 229
+		PRINTFORML ARG:0={ARG:0, 5}　结婚報告
+		PRINTFORML ARG:1={ARG:1, 5}　 0：来自主人公的报告　1：报告一方的反应
+	CASE 299
+		PRINTFORML ARG:0={ARG:0, 5}　EX开放（用于Extra·Phantasm）
+		PRINTFORML 补充       　ARG:0 159的口上より早い段階で表示されます
+		PRINTFORML            　主にストーリー的地的文改变的ために使う事を想定しています
+		PRINTFORML            　また、选择肢で表示するかどうか選べるため、飛ばされても問題ない内容はこっち、
+		PRINTFORML            　飛ばされたくない内容はARG:0 159に书いてください
+	CASE 400
+		PRINTFORML ARG:0={ARG:0, 5}　宠物的战斗行动
+	CASE 401
+		PRINTFORML ARG:0={ARG:0, 5}　宠物命令的下克上事件
+		PRINTFORML ARG:1={ARG:1, 5}　0：下克上失败　1：下克上失败后队伍的反应　2：重新建立主从关系
+		PRINTFORML            　3:连锁堕落事件开始（主人公視点）　4：连锁堕落事件开始（友方視点）
+		PRINTFORML            　5:连锁堕落事件中（主人公視点）　6：连锁堕落事件中（友方視点）
+	CASE 402
+		PRINTFORML ARG:0={ARG:0, 5}　素質【奴隶化】的调教
+		PRINTFORML ARG:1={ARG:1, 5}　 0：调教开始
+		PRINTFORML            　 1：男娘的尻穴开发　2：男娘的强制口交侍奉
+		PRINTFORML            　 3：扶他击剑　4：骑乘位
+		PRINTFORML            　 5：植物和树绳妖发情
+		PRINTFORML            　 6：动物和海鲜的凌辱妊娠
+		PRINTFORML            　 7：史莱姆调教开始
+		PRINTFORML            　 8：因史莱姆发情　 9：因史莱姆而减少EP
+		PRINTFORML            　10：瞄准喜欢的部位（泛用）
+		PRINTFORML            　11：侵食度增加（共用）
+	CASE 403
+		PRINTFORML ARG:0={ARG:0, 5}　想要驱逐宠物时的连锁堕落事件
+		PRINTFORML ARG:1={ARG:1, 5}　 0：在有两个正常的角色的状态下第一个人被抓住
+		PRINTFORML            　 1：在有两个正常角色的状态下看到一个人被抓的队伍成员（TALENT:140的有无改变立场）
+		PRINTFORML            　 2：一个正常一个堕落的情况下被抓捕
+		PRINTFORML            　 3：被抓住的两人
+		PRINTFORML            　 4：调教一人
+		PRINTFORML            　 5：在有二人被洗脑的状态下、下一个牺牲者的视角
+		PRINTFORML            　 6：队伍成员视角
+		PRINTFORML            　 7：调教二人
+		PRINTFORML            　 8：连锁堕落事件结束
+	CASE 414
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的性攻击 (命中) 男角色V攻击
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　9：M
+		PRINTFORML ARG:3={ARG:3, 5}　EP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+	CASE 415
+		PRINTFORML ARG:0={ARG:0, 5}　敌人的寄生攻击 (命中) 男角色V攻击
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：通常的寄生攻击　1～：妊娠攻击(射精量)
+		PRINTFORML ARG:3={ARG:3, 5}　MP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+	CASE 420
+		PRINTFORML ARG:0={ARG:0, 5}　绝顶时：具有淫乱素質的装饰文
+		PRINTFORML ARG:1={ARG:1, 5}　部位　0：A　1：B　2：C　3：V
+		PRINTFORML ARG:2={ARG:2, 5}　MP伤害
+		PRINTFORML 补充       　ARG:0 120 绝顶的瞬间 合并后废止
+	CASE 427
+		PRINTFORML ARG:0={ARG:0, 5}　出产时丰乳化
+		PRINTFORML ARG:1={ARG:1, 5}　 0：普乳化　1：巨乳化　2：爆乳化　3：母乳体质恶化　4：[母乳体质]恶化素質取得　5：贫乳化
+	CASE 430
+		PRINTFORML ARG:0={ARG:0, 5}　房间的净化失败
+		PRINTFORML ARG:1={ARG:1, 5}　0：触手暴走开始　1：净化完成　2：触手暴走中(主人公丧失中)　3：触手暴走中(队友丧失中)
+		PRINTFORML            　4：触手暴走中(队伍队伍通常)　5：净化自己最大的伤害
+		PRINTFORML            　6：触手暴走中(队伍队伍外丧失)　7：触手暴走中(队伍队伍外通常)
+	CASE 440
+		PRINTFORML ARG:0={ARG:0, 5}　触手衣服装着时
+		PRINTFORML ARG:1={ARG:1, 5}　 0：发觉　1：触手玩弄停止　2：剥离挑战　3：剥离失败
+		PRINTFORML            　 4：A开发开始　5：触手玩弄结束　6：性感开发结束　 7：A开发完成　8：B开发开始　9：B开发完成
+		PRINTFORML            　10：C开发开始　11：C开发完成　12：V开发开始　13：V开发完成
+		PRINTFORML            　14：放弃剥离　15：触手衣服装着完成　16：已经穿了了触手套装
+		PRINTFORML            　17：全身开发开始　18：全身开发完成([淫乱]取得)　19：全身开发完成(全感度上升)
+		PRINTFORML            　20：让其他角色穿上了触手套装　21：B开发时被乳头奸了
+	CASE 441
+		PRINTFORML ARG:0={ARG:0, 5}　触手衣服常驻时
+		PRINTFORML ARG:1={ARG:1, 5}　 0：睡眠中 RAND
+		PRINTFORML            　 1：A凌辱开始　2：A凌辱结束
+		PRINTFORML            　 3：B凌辱开始　4：B凌辱结束
+		PRINTFORML            　 5：C凌辱开始　6：C凌辱结束
+		PRINTFORML            　 7：V凌辱开始　8：V凌辱结束
+		PRINTFORML            　 9：通常时(通常时也有微伤害)　10：丧失中
+		PRINTFORML            　11：C凌辱结束(扶他)
+		PRINTFORML            　12：自体小穴内射精
+		PRINTFORML            　13：A貫通开始　14：A貫通结束
+		PRINTFORML            　15：触手电击开始　16：触手电击结束
+		PRINTFORML            　17：全身凌辱开始　18：全身凌辱结束
+		PRINTFORML            　19～26：乳头奸関連
+		PRINTFORML            　27：回合结束时EP伤害　28：触手衣服自我再生
+		PRINTFORML 补充       　A贯通是A灵敏度LV3以上+随机从A陵辱派生出来的
+	CASE 442
+		PRINTFORML ARG:0={ARG:0, 5}　触手衣服自慰时
+		PRINTFORML ARG:1={ARG:1, 5}　0～4：自慰中的定时管理、按顺序调用
+		PRINTFORML ARG:2={ARG:2, 5}　自慰时笑着
+	CASE 443
+		PRINTFORML ARG:0={ARG:0, 5}　史莱姆衣物装着时
+		PRINTFORML ARG:1={ARG:1, 5}　0：史莱姆事件发生发生　1：史莱姆系敌人倒下
+	CASE 444
+		PRINTFORML ARG:0={ARG:0, 5}　史莱姆衣物常驻时
+		PRINTFORML ARG:1={ARG:1, 5}　 0：A攻击　1：B攻击
+		PRINTFORML            　 2：乳腺开发开始　3：乳腺开发(母乳制造装置未完成)　4：乳腺开发(母乳制造装置)
+		PRINTFORML            　 5：乳肥大化开始　6：乳肥大化(サイズ限界)　7：精力增强开始　8：精力增强中　9：C攻击
+		PRINTFORML            　10：尿道玩弄(尿意增加)　11：服侵食(污秽增加)
+	CASE 445
+		PRINTFORML ARG:0={ARG:0, 5}　寄生侵食发生
+		PRINTFORML ARG:1={ARG:1, 5}　0：寄生时　1：侵食进行(再寄生侵蚀)
+		PRINTFORML ARG:2={ARG:2, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		PRINTFORML            　2：侵食进行(结束阶段初期)　3：侵食进行(结束阶段初期以外)
+		PRINTFORML            　4：污染房间睡眠　5：污染房间战斗　6：敌人的攻击的追加效果
+	CASE 446
+		PRINTFORML ARG:0={ARG:0, 5}　寄生侵食进行
+		PRINTFORML ARG:1={ARG:1, 5}　 0：A侵食　1：B侵食　2：C侵食　3：V侵食
+		PRINTFORML            　 4：A植入　5：B植入　6：C植入　7：V植入
+		PRINTFORML            　 8：自慰中毒恶化　9：触手中毒恶化
+		PRINTFORML            　11：百合中毒恶化　12：精液中毒恶化　13：M植入　14：强制EP1
+		PRINTFORML ARG:2={ARG:1, 5}　进行度
+	CASE 447
+		PRINTFORML ARG:0={ARG:0, 5}　堕落関連
+		PRINTFORML ARG:1={ARG:1, 5}　0：【淫魔】取得　1：【狂气】取得
+		PRINTFORML            　2：逃跑堕落(逃跑的一方)　3：逃跑堕落(被逃跑的一侧)　4：队伍外同房间角色堕落
+		SELECTCASE ARG:1
+		CASE 3, 4
+			PRINTFORML ARG:2={ARG:2, 5}　堕落角色的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		ENDSELECT
+	CASE 448
+		PRINTFORML ARG:0={ARG:0, 5}　触手放射器装填
+		PRINTFORML ARG:1={ARG:1, 5}　0：装填开始　1：装填完成
+		PRINTFORML ARG:2={ARG:2, 5}　装填残弾数
+	CASE 449
+		PRINTFORML ARG:0={ARG:0, 5}　露出癖取得
+		PRINTFORML ARG:1={ARG:1, 5}　露出癖芽生え確率（万分率）{CFLAG:167}
+	CASE 451
+		PRINTFORML ARG:0={ARG:0, 5}　扶他：射精
+	CASE 452
+		PRINTFORML ARG:0={ARG:0, 5}　扶他：萎了
+	CASE 453
+		PRINTFORML ARG:0={ARG:0, 5}　扶他：回合结束时发情
+	CASE 454
+		PRINTFORML ARG:0={ARG:0, 5}　扶他：触手定着　素質[扶他]取得
+	CASE 455
+		PRINTFORML ARG:0={ARG:0, 5}　性欲发散
+		PRINTFORML ARG:1={ARG:1, 5}　 0：V, 对象角色丧失中　 1：V, 对象角色拘束中　 2：V, 对象角色睡眠中
+		PRINTFORML            　 5：B, 对象角色丧失中　 6：B, 对象角色拘束中
+		PRINTFORML            　 7：B, 对象角色丧失中, 对象角色获得[巨乳]或[爆乳]
+		PRINTFORML            　 8：B, 对象角色拘束中, 对象角色获得[巨乳]或[爆乳]
+		PRINTFORML            　 9：B, 对象角色睡眠中
+		PRINTFORML            　10：A, 对象角色丧失中　11：A, 对象角色拘束中　12：A, 对象角色睡眠中
+		PRINTFORML            　15：M, 对象角色丧失中　16：M, 对象角色拘束中　17：M, 对象角色睡眠中
+		PRINTFORML            　21：NF, 对象角色丧失中　22：NF, 对象角色睡眠中　23：NF, 丧失・睡眠以外
+		PRINTFORML ARG:2={ARG:2, 5}　射精经验
+		PRINTFORML ARG:3={ARG:3, 5}　遭遇角色的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+	CASE 456
+		PRINTFORML ARG:0={ARG:0, 5}　性欲发散 (肉便器轮奸)
+		PRINTFORML ARG:1={ARG:1, 5}　 0：V, 对象角色丧失中
+		PRINTFORML            　 1：V, 对象角色拘束中
+		PRINTFORML            　 5：B, 对象角色丧失中
+		PRINTFORML            　 6：B, 对象角色拘束中
+		PRINTFORML            　10：A, 对象角色丧失中
+		PRINTFORML            　11：A, 对象角色拘束中
+		PRINTFORML            　15：M, 对象角色丧失中
+		PRINTFORML            　16：M, 对象角色拘束中
+		PRINTFORML            　30：队伍队伍性行为后清扫
+		PRINTFORML            　31：队伍队伍性行为后侮辱
+		PRINTFORML            　35：NF, 2个人袭击　同时
+		PRINTFORML            　36：NF, 3个人袭击　同时
+		PRINTFORML            　37：NF, 3个人袭击　的2人事后
+		PRINTFORML ARG:2={ARG:2, 5}　射精经验
+		IF ARG:3 != 0
+			PRINTFORML ARG:3={ARG:3, 5}　遭遇角色的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		ELSE
+			PRINTFORML ARG:3={ARG:3, 5}　遭遇角色的ID (行为后扫除・侮蔑的场合为0)
+		ENDIF
+		PRINTFORML 补充       　ARG:1==30 or 31 的行为后口上が呼び出される条件は
+		PRINTFORML            　『扶他パッチ設定 - 主人公的み』的設定と、队伍に主人公以外的扶他角色が居ない事
+		PRINTFORML            　ゲーム中に設定を变更しても、队伍队伍に扶他持ちが居る场合は呼び出されない
+	CASE 457
+		PRINTFORML ARG:0={ARG:0, 5}　发泄性欲(催眠中)
+		PRINTFORML ARG:1={ARG:1, 5}　部位 0：V　1：V(同意)　5：B　10：A　15：M
+		PRINTFORML            　55：NF, 1个人邀请　56：NF, 2个人邀请
+		PRINTFORML            　57：NF, 3个人邀请 2人侵犯、1个人射在乳房上、1人继续
+		PRINTFORML            　58：NF, 3个人邀请 2人侵犯、2人同时射在乳房上
+		PRINTFORML ARG:2={ARG:2, 5}　射精经验
+		PRINTFORML ARG:3={ARG:3, 5}　遭遇角色的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+	CASE 458
+		PRINTFORML ARG:0={ARG:0, 5}　为了发泄性欲而被侵犯
+		PRINTFORML ARG:1={ARG:1, 5}　部位 1：V　2：B　3：A　4：M
+		PRINTFORML 补充       　非丧失时的み呼び出される、丧失中にレイプされても无反应
+		PRINTFORML            　また、ARG:1的部位判定が通常的も的と違う的で注意
+	CASE 459
+		PRINTFORML ARG:0={ARG:0, 5}　扶他治疗（被治疗的侧口上）
+		PRINTFORML ARG:1={ARG:1, 5}　0：V　1：B　2：A　3：M　4：手淫
+		PRINTFORML            　 5：69　11：乳头奸　51：玉碎
+	CASE 460
+		PRINTFORML ARG:0={ARG:0, 5}　扶他榨精
+		PRINTFORML ARG:1={ARG:1, 5}　-1：被寄生触手强制按住　0：享受
+		PRINTFORML            　 1：V　2：B　3：A　4：M　5:触手
+	CASE 461
+		PRINTFORML ARG:0={ARG:0, 5}　扶他治疗(被治疗的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：V　1：B　2：A　3：M　4：手淫
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 462
+		PRINTFORML ARG:0={ARG:0, 5}　放置play(主人公口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：V　1：B　2：A　3：C　4：M　5：乳头奸
+	CASE 463
+		PRINTFORML ARG:0={ARG:0, 5}　放置play(被放置的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：V　1：B　2：A　3：C　4：M　5：乳头奸
+	CASE 464
+		PRINTFORML ARG:0={ARG:0, 5}　接吻
+		PRINTFORML ARG:1={ARG:1, 5}　主动的一方　被动的一方
+		PRINTFORML ARG:2={ARG:2, 5}　EP伤害
+		PRINTFORML ARG:3={ARG:3, 5}　对象角色的ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+	CASE 465
+		PRINTFORML ARG:0={ARG:0, 5}　碰巧的治疗
+		PRINTFORML ARG:1={ARG:1, 5}　0：足(治疗的一方)　1：足(被治疗的一方)
+		PRINTFORML              2：M(治疗的一方)　3：M(被治疗的一方)
+		PRINTFORML              4：手(治疗的一方)　5：手(被治疗的一方)
+		PRINTFORML              6：V(治疗的一方)　7：V(被治疗的一方)
+		PRINTFORML ARG:2={ARG:2, 5}　对象角色的ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML 补充       　ARG:2 对象角色的IDは被治疗的一方的み反映、治疗的一方は常に0
+	CASE 466
+		PRINTFORML ARG:0={ARG:0, 5}　勃起
+		PRINTFORML ARG:1={ARG:1, 5}　0：B勃起100％
+		PRINTFORML              1：C勃起100％（有阴茎）
+		PRINTFORML              2：C勃起100％（无阴茎）
+		PRINTFORML ARG:2={ARG:2, 5}　被敌人攻击的场合的ID、0的话发情
+		PRINTFORML ARG:3={ARG:3, 5}　勃起度上升量
+	CASE 467
+		PRINTFORML ARG:0={ARG:0, 5}　根据发情勃起进行（系统信息用）
+	CASE 468
+		PRINTFORML ARG:0={ARG:0, 5}　发情勃起进行B
+		PRINTFORML 补充       　勃起值MAX时不被调用的注意
+	CASE 469
+		PRINTFORML ARG:0={ARG:0, 5}　发情勃起进行C
+		PRINTFORML 补充       　勃起值MAX时不被调用的注意
+	CASE 470
+		PRINTFORML ARG:0={ARG:0, 5}　B勃起衰减
+		PRINTFORML ARG:1={ARG:1, 5}　0：0％　1：除以25％　2：除以50％　3：除以80％
+	CASE 471
+		PRINTFORML ARG:0={ARG:0, 5}　C勃起衰减
+		PRINTFORML ARG:1={ARG:1, 5}　0：0％　1：除以25％　2：除以50％　3：除以80％　4：除以120％　5：除以160％
+	CASE 472
+		PRINTFORML ARG:0={ARG:0, 5}　主人公队伍的淫趴
+		PRINTFORML ARG:1={ARG:1, 5}　0：起床后被强奸了　1：对0的主人公的反应　
+		PRINTFORML            　 2：起来了就会被轮奸　3：2后的主人公的反应　4：2的事后　5：4后的主人公的反应
+	CASE 473
+		PRINTFORML ARG:0={ARG:0, 5}　腹穴的伤的疼痛
+		PRINTFORML ARG:1={ARG:1, 5}　0：通常受到攻击变痛
+	CASE 474
+		PRINTFORML ARG:0={ARG:0, 5}　战斗素质漏出
+		PRINTFORML ARG:1={ARG:1, 5}　0：和母乳一起漏出　1：和精液一起漏出
+
+	CASE 500
+		PRINTFORML ARG:0={ARG:0, 5}　精液伤害
+	CASE 501
+		PRINTFORML ARG:0={ARG:0, 5}　陷没乳头勃起
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML 补充       　命令IDが渡される的は战斗中的み、非战斗中は常に0
+	CASE 502
+		PRINTFORML ARG:0={ARG:0, 5}　假酒
+		PRINTFORML ARG:1={ARG:1, 5}　0：开始喝假酒　1～6：强制飲酒(无害)　7：什么都没发生
+		PRINTFORML            　8：强制飲酒(V)＋犯困MAX　9：强制飲酒(A)＋犯困MAX
+	CASE 503
+		PRINTFORML ARG:0={ARG:0, 5}　使魔
+		PRINTFORML ARG:1={ARG:1, 5}　 0：睡眠中 B开发开始　1：睡眠时 拜托使魔监视的情况　2：睡眠中 B开发中
+		PRINTFORML            　 3：睡眠中性攻击B　4：睡眠中B开发(母乳)　5：睡眠中B开发(B感度)　6：睡眠时 现張り決定前
+		PRINTFORML            　 7：随机事件 使魔发现了陷阱
+		PRINTFORML            　 8：随机事件 使魔发现道具　9：睡眠中B开发(淫乳)
+		PRINTFORML            　10：战斗中 使魔的发情妨碍 前
+		PRINTFORML            　11：战斗中 使魔的发情妨碍 后
+		PRINTFORML 补充       　开始睡觉时、拜托使魔监视的情况 ARG:0==114(开始睡觉) 未调用
+	CASE 505
+		PRINTFORML ARG:0={ARG:0, 5}　胸部摇晃
+		PRINTFORML ARG:1={ARG:1, 5}　 0：B感觉LV1以下　1：B感觉LV2以上　2：CP50％未慢时追加伤害
+		PRINTFORML 补充       　素質[巨乳][爆乳][超乳]中的一种＋回避敌人攻击时发生的
+		PRINTFORML            　但是、在对送子鸟和不幸之鸟的男性根进行攻击的情况下没有判定
+	CASE 506
+		PRINTFORML ARG:0={ARG:0, 5}　尿意
+		PRINTFORML ARG:1={ARG:1, 5}　 0：携带厕所触手化
+		PRINTFORML            　3：　 8：袭击女性(性攻击B以外随机)　9：袭击女性(寄生攻击)
+		PRINTFORML            　3：　10：袭击女性(发情)　11：袭击女性(下着强奪)
+	CASE 507
+		PRINTFORML ARG:0={ARG:0, 5}　遭遇时会话：催眠 (被催眠的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：被催眠的一方　1：视奸(不同意)　2：视奸(同意)
+		PRINTFORML            　3：骂了一顿　4：踩踏
+	CASE 508
+		PRINTFORML ARG:0={ARG:0, 5}　触手绷带
+		PRINTFORML ARG:1={ARG:1, 5}　0：触手注意到绷带　1：触手绷带暴走
+	CASE 509
+		PRINTFORML ARG:0={ARG:0, 5}　膨乳病
+		PRINTFORML ARG:1={ARG:1, 5}　0～3：超乳化进行中　4：超乳化
+		PRINTFORML 补充       　阶段结束时、如果有[母乳制造装置]、超乳化就会进行
+	CASE 510
+		PRINTFORML ARG:0={ARG:0, 5}　胸围尺寸变化
+		PRINTFORML ARG:1={ARG:1, 5}　对象角色ID (ID.{ARG:1}=%CALLNAME:(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　变化前的尺寸 (-2:绝壁　-1:贫乳　0:普乳　1:巨乳　2:爆乳)
+		PRINTFORML ARG:3={ARG:3, 5}　变化后的尺寸 (-2:绝壁　-1:贫乳　0:普乳　1:巨乳　2:爆乳)
+		PRINTFORML ARG:4={ARG:4, 5}　理由 (0:其他　1:使用了道具　2:出产时丰乳化　3:自体贩卖机)
+		PRINTFORML ARG:5={ARG:5, 5}　使用道具的ID (ID.{ARG:5}=%ITEMNAME:(ARG:5)%)
+	CASE 511
+		PRINTFORML ARG:0={ARG:0, 5}　敌人图鉴
+		PRINTFORML ARG:1={ARG:1, 5}　敌人的种类 (%ENEMY_NAME(ARG:1)%)
+	CASE 512
+		PRINTFORML ARG:0={ARG:0, 5}　卵巢异常
+		PRINTFORML ARG:1={ARG:1, 5}　成长后的状态
+	CASE 513
+		PRINTFORML ARG:0={ARG:0, 5}　异常状态觉书
+		PRINTFORML ARG:1={ARG:1, 5}　异常状态的种类 (%DEBUFF_NAME(ARG:1)%)
+	CASE 514
+		PRINTFORML ARG:0={ARG:0, 5}　宠物関連
+		PRINTFORML ARG:1={ARG:1, 5}　0：宠物强奸　1：献出身体　2：喂食　3：宠物加入　4：驱逐宠物
+		SELECTCASE ARG:1
+		CASE 2
+			PRINTFORML ARG:2={ARG:1, 5}　项目的ID (ID.{ARG:2}=%ITEMNAME:(ARG:2)%)
+		CASE 4
+			PRINTFORML ARG:2={ARG:1, 5}　0：分别　1：取消
+		ENDSELECT
+	CASE 515
+		PRINTFORML ARG:0={ARG:0, 5}　状态图鉴
+		PRINTFORML ARG:1={ARG:1, 5}　状态的种类 (%STATUS_NAME(ARG:1)%)
+	CASE 516
+		PRINTFORML ARG:0={ARG:0, 5}　陷阱图鉴
+		PRINTFORML ARG:1={ARG:1, 5}　陷阱的种类 (%TRAP_NAME(ARG:1)%)
+	CASE 517
+		PRINTFORML ARG:0={ARG:0, 5}　媚药炸弹
+		PRINTFORML ARG:1={ARG:1, 5}　0：炸弹发动　1：发动结束
+	CASE 518
+		PRINTFORML ARG:0={ARG:0, 5}　B扩张
+		PRINTFORML ARG:1={ARG:1, 5}　0：【扩张乳腺】取得　1：【扩张乳腺+】取得　2：【扩张乳腺++】取得　3：【扩张乳腺+++】取得
+		PRINTFORML            　4：【扩张乳腺】NP　5：【扩张乳腺+】NP　6：【扩张乳腺++】NP　7：【扩张乳腺+++】NP
+	CASE 519
+		PRINTFORML ARG:0={ARG:0, 5}　骨折伤害
+	CASE 520
+		PRINTFORML ARG:0={ARG:0, 5}　捕掳制裁伤害
+	CASE 521
+		PRINTFORML ARG:0={ARG:0, 5}　乳首寄生产卵进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML 补充       　产卵选项OFF时进行乳头寄生出产
+	CASE 522
+		PRINTFORML ARG:0={ARG:0, 5}　乳首寄生产卵进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　被寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML 补充       　产卵选项OFF时进行乳头寄生出产
+	CASE 523
+		PRINTFORML ARG:0={ARG:0, 5}　乳首产卵
+		PRINTFORML ARG:1={ARG:1, 5}　0：产卵开始　1：产卵结束　2：卵回收　3：产卵体质入手　4：产卵时被触手袭击
+		PRINTFORML 补充       　产卵选项OFF时进行乳头寄生出产
+	CASE 524
+		PRINTFORML ARG:0={ARG:0, 5}　乳首产卵 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：产卵开始　1：产卵结束　2：卵回收
+		SIF ARG:1 == 0
+			PRINTFORML ARG:2={ARG:2, 5}　产卵角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 525
+		PRINTFORML ARG:0={ARG:0, 5}　乳首寄生出产进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+	CASE 526
+		PRINTFORML ARG:0={ARG:0, 5}　乳首寄生出产进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　被寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 527
+		PRINTFORML ARG:0={ARG:0, 5}　乳首寄生出产
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动　3：出产中触手に被袭击
+	CASE 528
+		PRINTFORML ARG:0={ARG:0, 5}　乳首寄生出产 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动
+		SIF ARG:1 == 0
+			PRINTFORML ARG:2={ARG:2, 5}　出产角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 529
+		PRINTFORML ARG:0={ARG:0, 5}　为发泄性欲的强奸 乳头奸 行为中
+		PRINTFORML ARG:1={ARG:1, 5}　0：1人侵犯た　1：輪姦
+		PRINTFORML 补充       　【超乳】以上所持地文变化
+	CASE 530
+		PRINTFORML ARG:0={ARG:0, 5}　为发泄性欲的强奸 乳头奸 射精
+		PRINTFORML ARG:1={ARG:1, 5}　0：仅限1人　1：2人同时　2：仅限1人、1人继续
+		PRINTFORML ARG:2={ARG:2, 5}　射精角色ID1 (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		SIF ARG:3 != 0
+			PRINTFORML ARG:3={ARG:3, 5}　射精角色ID2 (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		PRINTFORML 补充       　只有射精角色2人以上的情况ARG:3也有角色ID
+	CASE 531
+		PRINTFORML ARG:0={ARG:0, 5}　为发泄性欲的强奸 乳头奸 事后
+		PRINTFORML ARG:1={ARG:1, 5}　0：仅限1人　1：2人同时　2：仅限1人、1人继续
+		PRINTFORML ARG:2={ARG:2, 5}　射精角色ID1 (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		SIF ARG:3 != 0
+			PRINTFORML ARG:3={ARG:3, 5}　射精角色ID2 (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+		PRINTFORML 补充       　只有射精角色2人以上的情况ARG:3也有角色ID
+	CASE 532
+		PRINTFORML ARG:0={ARG:0, 5}　大量腔内射精
+		PRINTFORML ARG:1={ARG:1, 5}　敌人的种类 (%ENEMY_NAME(ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　根据命中信息作特殊处理 (TFLAG:98)
+	CASE 533
+		PRINTFORML ARG:0={ARG:0, 5}　精液浴
+	CASE 534
+		PRINTFORML ARG:0={ARG:0, 5}　女儿的种族图鉴
+	CASE 535
+		PRINTFORML ARG:0={ARG:0, 5}　复乳化
+		PRINTFORML ARG:1={ARG:0, 5}　复乳化的信息
+	CASE 541
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生产卵进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML 补充       　产卵选项OFF时进行c寄生出产
+	CASE 542
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生产卵进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　被寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+		PRINTFORML 补充       　产卵选项OFF时进行c寄生出产
+	CASE 543
+		PRINTFORML ARG:0={ARG:0, 5}　C产卵
+		PRINTFORML ARG:1={ARG:1, 5}　0：产卵开始　1：产卵结束　2：卵回收　3：产卵体质入手　4：产卵时被触手袭击
+		PRINTFORML 补充       　产卵选项OFF时进行c寄生出产
+	CASE 544
+		PRINTFORML ARG:0={ARG:0, 5}　C产卵 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：产卵开始　1：产卵结束　2：卵回收
+		SIF ARG:1 == 0
+			PRINTFORML ARG:2={ARG:2, 5}　产卵角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 545
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生出产进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+	CASE 546
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生出产进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　被寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 547
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生出产
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动　3：出产中触手に被袭击
+	CASE 548
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生出产 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动
+		SIF ARG:1 == 0
+			PRINTFORML ARG:2={ARG:2, 5}　出产角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 549
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生引起的射精妨碍
+		PRINTFORML ARG:1={ARG:1, 5}　敌人ID (ID.{ARG:1}=%SAVESTR:(ARG:1)%)
+	CASE 550
+		PRINTFORML ARG:0={ARG:0, 5}　C寄生引起的玉肥大化
+	CASE 551
+		PRINTFORML ARG:0={ARG:0, 5}　NPC的悲鸣
+		PRINTFORML ARG:1={ARG:1, 5}　0：NPC的悲鸣　1：听到悲鸣后主人公的反应
+		PRINTFORML ARG:2={ARG:2, 5}　NPC的位置
+		SIF ARG:1 == 1
+			PRINTFORML ARG:3={ARG:3, 5}　悲鸣的角色ID (ID.{ARG:3}=%CALLNAME:(ARG:3)%)
+	CASE 552
+		PRINTFORML ARG:0={ARG:0, 5}　C妊娠进行中
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+	CASE 553
+		PRINTFORML ARG:0={ARG:0, 5}　C妊娠进行中 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　剩余时间
+		PRINTFORML ARG:2={ARG:2, 5}　被寄生的角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 554
+		PRINTFORML ARG:0={ARG:0, 5}　C妊娠出产
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动　3：出产中触手に被袭击
+	CASE 555
+		PRINTFORML ARG:0={ARG:0, 5}　C妊娠出产 (被寄生本人以外的口上)
+		PRINTFORML ARG:1={ARG:1, 5}　0：出产开始　1：出产结束　2：孩子移动
+		SIF ARG:1 == 0
+			PRINTFORML ARG:2={ARG:2, 5}　出产角色ID (ID.{ARG:2}=%CALLNAME:(ARG:2)%)
+	CASE 1012
+		PRINTFORML ARG:0={ARG:0, 5}　恶堕的角色的通常攻击
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　HP伤害
+		PRINTFORML ARG:3={ARG:3, 5}　CP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		SELECTCASE ARG:1
+		CASE 126, 137, 138, 139, 140, 145
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 1013
+		PRINTFORML ARG:0={ARG:0, 5}　恶堕的角色的衣服攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:3={ARG:3, 5}　CP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　EP伤害
+		PRINTFORML ARG:5={ARG:5, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		SELECTCASE ARG:1
+		CASE 237, 238
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 1014
+		PRINTFORML ARG:0={ARG:0, 5}　恶堕的角色的性攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　部位　0：A　1：B　2：C　3：V　5：肌　9：M
+		PRINTFORML ARG:3={ARG:3, 5}　EP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		SELECTCASE ARG:1
+		CASE 685, 692
+			PRINTFORML ※命令
+		ENDSELECT
+	CASE 1015
+		PRINTFORML ARG:0={ARG:0, 5}　恶堕的角色的拘束攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：拘束　1：丸吞
+		PRINTFORML ARG:3={ARG:3, 5}　根据命中信息作特殊处理 (TFLAG:98)
+	CASE 1016
+		PRINTFORML ARG:0={ARG:0, 5}　恶堕的角色的寄生攻击 (命中)
+		PRINTFORML ARG:1={ARG:1, 5}　命令ID (ID.{ARG:1}=%SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:1)%)
+		PRINTFORML ARG:2={ARG:2, 5}　0：通常的寄生攻击　1～：妊娠攻击(射精量)
+		PRINTFORML ARG:3={ARG:3, 5}　MP伤害
+		PRINTFORML ARG:4={ARG:4, 5}　根据命中信息作特殊处理 (TFLAG:98)
+		PRINTFORML 补充       　特殊寄生・特殊妊娠的场合、产まれる敌人は寄生主とは別的种族になる
+		PRINTFORML            　※女王寄生→生下活藤蔓　等
+	CASE 1200
+		PRINTFORML ARG:0={ARG:0, 5}　随机事件发生（恶堕的）
+		PRINTFORML ARG:1={ARG:1, 5}　发生事件：结婚式场
+		PRINTFORML ARG:2={ARG:2, 5}　1：结婚仪式前　2：授予触手婚纱　3：公开宣誓
+		PRINTFORML            　4：公开交合　5：花嫁素質取得　6：结婚仪式后
+	CASE 1401
+		PRINTFORML ARG:0={ARG:0, 5}　宠物的下克上事件（恶堕的）
+		PRINTFORML ARG:1={ARG:1, 5}　0：下克上失败
+		PRINTFORML            　3:连锁堕落事件开始
+		PRINTFORML            　5:连锁堕落事件中
+		PRINTFORML 补充       　恶堕的角色はPETNAMEで出せる
+	CASE 1403
+		PRINTFORML ARG:0={ARG:0, 5}　宠物を追放しようとした场合的连锁堕落事件（恶堕的）
+		PRINTFORML ARG:1={ARG:1, 5}　 0：在有两个正常的角色的状态下第一个人被抓住
+		PRINTFORML            　 2：正常な角色が一人堕ちている角色が一人的状态で捕まる
+		PRINTFORML            　 4：调教一个人
+		PRINTFORML            　 5：二人的洗脳みがいる状态で次的犠牲者視点
+		PRINTFORML            　 7：5中调教二个人
+		PRINTFORML            　 8：连锁堕落事件结束
+		PRINTFORML 补充       　恶堕的角色はPETNAMEで出せる
+	;宠物周り
+	CASE 1514
+		PRINTFORML ARG:0={ARG:0, 5}　宠物関連
+		PRINTFORML ARG:1={ARG:1, 5}　0：宠物强奸　1：献出身体　2：喂食　3：宠物加入
+
+
+
+
+
+
+	CASEELSE
+		PRINTFORML 无说明
+	ENDSELECT
+
+	DRAWLINEFORM -
+	REDRAW TEMP_REDRAW
+	RESETCOLOR
+RETURN
+
+
+; ■ 友方的攻击 SKILLNAME装飾
+@SHOW_SYSTEM_MESSAGE_INFO_ADD_SKILLNAME (ARG:0)
+#FUNCTIONS
+	SELECTCASE ARG:0
+	CASE 10 TO 15
+		RETURNF "弾幕攻击　"
+	CASE 20 TO 25
+		RETURNF "消耗武器　"
+	CASE 30 TO 35
+		RETURNF "非消耗武器　"
+	CASE 45
+		RETURNF "什么都不做"
+	CASE 46
+		RETURNF "强制自慰"
+	CASE 54
+		RETURNF "A"
+	CASE 55
+		RETURNF "B"
+	CASE 56
+		RETURNF "C"
+	CASE 57
+		RETURNF "V"
+	CASE 58
+		RETURNF "其他"
+	CASE 60 TO 61
+		RETURNF "装备命令"
+	CASE 71 TO 86
+		RETURNF "催眠中命令　"
+	CASE 95
+		RETURNF "紧紧拥抱"
+	CASE 96
+		RETURNF "搂抱"
+	ENDSELECT
+RETURNF ""
+
+; ■ 敌人的攻击 命令一覧
+@SHOW_SYSTEM_MESSAGE_INFO_GET_ENEMY_ATTACK_COMMAND (ARG:0)
+#FUNCTIONS
+	SELECTCASE ARG:0
+
+	; □ 特殊な行动
+	CASE 0
+		RETURNF "什么都不做"
+	CASE 1
+		RETURNF "解放被拘束的角色"
+	CASE 2
+		RETURNF "使用道具"
+	CASE 3
+		RETURNF "拘束角色投掷"
+	CASE 4
+		RETURNF "拘束角色射出"
+	CASE 10
+		RETURNF "沙烟（沙虫用）"
+	CASE 11
+		RETURNF "烟幕（章鱼・大章鱼用）"
+	CASE 12
+		RETURNF "睡眠花粉・单体（曼陀罗花精用）"
+	CASE 13
+		RETURNF "发情花粉・单体（曼陀罗花精用）"
+	CASE 14
+		RETURNF "睡眠花粉・全体（树精用）"
+	CASE 15
+		RETURNF "发情花粉・全体（树精用）"
+	CASE 16
+		RETURNF "凝视（守护者用）发情＋强制自慰"
+	CASE 17
+		RETURNF "凝视（守护者用）强制气绝"
+	CASE 18
+		RETURNF "吸收效果　命中时HP恢复1成"
+	CASE 19
+		RETURNF "绝顶吸收　命中时HP恢复1成　对方绝顶时恢复2成"
+	CASE 20
+		RETURNF "自慰诱发　把对方的行动改写为自慰"
+	CASE 21
+		RETURNF "调情　下一次性攻击威力乘３倍"
+	CASE 22
+		RETURNF "全体催眠（催眠兽用）　全体无法行动"
+	CASE 23
+		RETURNF "回复的光　处女膜和HP回复　净化力和使独角兽的HP减少"
+	CASE 24
+		RETURNF "强制战斗结束"
+	CASE 25
+		RETURNF "单体催眠（小型催眠兽用）　使一个人无法行动"
+	CASE 26
+		RETURNF "全体自慰（九尾用）　发情"
+	CASE 27
+		RETURNF "卵幕（翻车鱼用）"
+	CASE 28
+		RETURNF "睡眠攻击・单体（翻车鱼用）　昏睡"
+	CASE 29
+		RETURNF "阳光普照　恢复最大HP的30%"
+	CASE 30
+		RETURNF "强制战斗结束（翻车鱼用）"
+	CASE 31
+		RETURNF "包围（猎犬用）　无法从战斗中逃脱"
+	CASE 32
+		RETURNF "劫持 强制袭击"
+	CASE 33
+		RETURNF "劫持 强制推导"
+	CASE 34
+		RETURNF "自我增殖"
+	CASE 35
+		RETURNF "自我回复"
+	CASE 36
+		RETURNF "臭气 随机赋予攻击发动状态"
+	CASE 37
+		RETURNF "YM中的你 观看自慰"
+	CASE 38
+		RETURNF "YM中的你 料理(回复)"
+	CASE 39
+		RETURNF "木乃伊 触手绷带"
+	CASE 40
+		RETURNF "迷幻的光 随机赋予攻击发动状态"
+	CASE 41
+		RETURNF "净化的光 用敌人HP和同伴的净化力回复HP·MP·EP·DP"
+	CASE 42
+		RETURNF "肉盾化"
+	CASE 43
+		RETURNF "自我回复(人型用)"
+	CASE 44
+		RETURNF "独角兽 恢复处女膜·丧失·HP·性攻击"
+	CASE 45
+		RETURNF "什么都不做"
+	CASE 46
+		RETURNF "催眠孢子"
+	CASE 47
+		RETURNF "发情孢子"
+
+	; □ 通常攻击
+	CASE 100
+		RETURNF "通常攻击　测试敌用"
+	CASE 101
+		RETURNF "通常攻击　女王本体　通常"
+	CASE 102
+		RETURNF "通常攻击　女王本体　重击"
+	CASE 103
+		RETURNF "通常攻击　女王本体　全体"
+	CASE 104
+		RETURNF "通常攻击　女王随从　通常"
+	CASE 105
+		RETURNF "通常攻击　女王随从　重击"
+	CASE 106
+		RETURNF "通常攻击　守护者　通常"
+	CASE 107
+		RETURNF "通常攻击　守护者　二段攻击"
+	CASE 108
+		RETURNF "通常攻击　守护者　全体"
+	CASE 109
+		RETURNF "通常攻击　生物工厂　通常"
+	CASE 110
+		RETURNF "通常攻击　生物工厂　重击"
+	CASE 111
+		RETURNF "通常攻击　活蔓藤　通常"
+	CASE 113
+		RETURNF "通常攻击　猩红蔓藤　通常"
+	CASE 114
+		RETURNF "通常攻击　猩红蔓藤　二段攻击"
+	CASE 115
+		RETURNF "通常攻击　蠕虫　通常"
+	CASE 116
+		RETURNF "通常攻击　蠕虫　重击"
+	CASE 117
+		RETURNF "通常攻击　沙虫　通常"
+	CASE 118
+		RETURNF "通常攻击　沙虫　重击"
+	CASE 119
+		RETURNF "通常攻击　章鱼　通常"
+	CASE 120
+		RETURNF "通常攻击　章鱼　吸收"
+	CASE 121
+		RETURNF "通常攻击　大章鱼　通常"
+	CASE 122
+		RETURNF "通常攻击　大章鱼　吸收"
+	CASE 123
+		RETURNF "通常攻击　海葵　通常"
+	CASE 124
+		RETURNF "通常攻击　海葵　重击"
+	CASE 125
+		RETURNF "通常攻击　红海葵　通常"
+	CASE 126
+		RETURNF "通常攻击　红海葵　吸收"
+	CASE 127
+		RETURNF "通常攻击　史莱姆　通常"
+	CASE 128
+		RETURNF "通常攻击　史莱姆　全体"
+	CASE 129
+		RETURNF "通常攻击　红史莱姆　通常"
+	CASE 130
+		RETURNF "通常攻击　红史莱姆　全体"
+	CASE 131
+		RETURNF "通常攻击　曼陀罗花精　通常"
+	CASE 132
+		RETURNF "通常攻击　曼陀罗花精　二段攻击"
+	CASE 133
+		RETURNF "通常攻击　树精　通常"
+	CASE 134
+		RETURNF "通常攻击　树精　二段攻击"
+	CASE 135
+		RETURNF "通常攻击　变形兽　通常"
+	CASE 136
+		RETURNF "通常攻击　变形兽　二段攻击"
+	CASE 137
+		RETURNF "通常攻击　幻影怪　通常"
+	CASE 138
+		RETURNF "通常攻击　幻影怪　二段攻击"
+	CASE 139
+		RETURNF "通常攻击　幻影怪　全体"
+	CASE 140
+		RETURNF "通常攻击　妖精呑噬者　吸收"
+	CASE 141
+		RETURNF "通常攻击　送子鸟　通常"
+	CASE 142
+		RETURNF "通常攻击　不幸之鸟　通常"
+	CASE 143
+		RETURNF "通常攻击　不幸之鸟　歼灭重击"
+	CASE 144
+		RETURNF "通常攻击　不幸之鸟　全体歼灭重击"
+	CASE 145
+		RETURNF "通常攻击　独角兽　拘束时通常攻击　根据残虐表示程度进行变化"
+	CASE 146
+		RETURNF "通常攻击　独角兽　通常"
+	CASE 147
+		RETURNF "通常攻击　拉米亚　通常"
+	CASE 148
+		RETURNF "通常攻击　宝箱怪　通常"
+	CASE 149
+		RETURNF "通常攻击　沃加诺伊　通常"
+	CASE 150
+		RETURNF "通常攻击　九尾　通常"
+	CASE 151
+		RETURNF "通常攻击　九尾　九段攻击"
+	CASE 152
+		RETURNF "通常攻击　九尾　重击"
+	CASE 153
+		RETURNF "通常攻击　九尾　全体"
+	CASE 154
+		RETURNF "通常攻击　翻车鱼　通常"
+	CASE 155
+		RETURNF "通常攻击　翻车鱼　通常"
+	CASE 156
+		RETURNF "通常攻击　猎犬　通常"
+	CASE 157
+		RETURNF "通常攻击　猎犬　全体"
+	CASE 158
+		RETURNF "通常攻击　男傀儡　通常"
+	CASE 159
+		RETURNF "通常攻击　男傀儡　重击"
+	CASE 160
+		RETURNF "通常攻击　水母　吸收"
+	CASE 161
+		RETURNF "通常攻击　活人偶　重击"
+	CASE 162
+		RETURNF "通常攻击　活人偶　重击全体"
+	CASE 163
+		RETURNF "通常攻击　Ｃ蛇·Ｃ巨蟒　全体"
+	CASE 164
+		RETURNF "通常攻击　YM中的你　全体"
+	CASE 165
+		RETURNF "通常攻击　YM中的你　通常"
+	CASE 167
+		RETURNF "通常攻击　凝胶射手　通常"
+	CASE 168
+		RETURNF "通常攻击　无根草　重击"
+	CASE 169
+		RETURNF "通常攻击　触手墙・山毛榉　通常"
+	CASE 170
+		RETURNF "通常攻击　机械大王乌贼　通常"
+	CASE 171
+		RETURNF "通常攻击　机械大王乌贼　多段"
+	CASE 172
+		RETURNF "通常攻击　机械大王乌贼　全体"
+	CASE 173
+		RETURNF "通常攻击　恶堕的角色　通常"
+	CASE 174
+		RETURNF "通常攻击　恶堕的角色　二段攻击"
+	CASE 175
+		RETURNF "通常攻击　恶堕的角色　全体"
+
+	CASE 182
+		RETURNF "通常攻击　眠粉菇　吸收"
+	CASE 183
+		RETURNF "通常攻击　鸡鸡怪　肌＋精液伤害"
+	CASE 184
+		RETURNF "通常攻击　猫又　通常"
+	CASE 185
+		RETURNF "通常攻击　鬼　通常"
+	CASE 186
+		RETURNF "通常攻击　大蚊子　通常"
+	CASE 187
+		RETURNF "通常攻击　大蚊子　吸收"
+	CASE 188
+		RETURNF "通常攻击　泛用　腹穴效果"
+	CASE 189
+		RETURNF "通常攻击　泛用　腹穴效果大"
+	CASE 190
+		RETURNF "通常攻击　泛用　拘束时"
+	CASE 191
+		RETURNF "通常攻击　泛用　拘束时腹穴をさらに追加"
+
+	; □ 衣服攻击
+	CASE 200
+		RETURNF "衣服攻击　测试敌用"
+	CASE 201
+		RETURNF "衣服攻击　女王本体　RAND"
+	CASE 204
+		RETURNF "衣服攻击　女王随从　RAND"
+	CASE 206
+		RETURNF "衣服攻击　守护者　RAND"
+	CASE 207
+		RETURNF "衣服攻击　守护者　全体RAND"
+	CASE 209
+		RETURNF "衣服攻击　生物工厂　RAND"
+	CASE 211
+		RETURNF "衣服攻击　活蔓藤　BV"
+	CASE 213
+		RETURNF "衣服攻击　猩红蔓藤　BV"
+	CASE 215
+		RETURNF "衣服攻击　蠕虫　AC"
+	CASE 217
+		RETURNF "衣服攻击　沙虫　AC"
+	CASE 219
+		RETURNF "衣服攻击　章鱼　BC"
+	CASE 221
+		RETURNF "衣服攻击　大章鱼　BC"
+	CASE 223
+		RETURNF "衣服攻击　海葵　AV"
+	CASE 225
+		RETURNF "衣服攻击　红海葵　AV"
+	CASE 227
+		RETURNF "衣服攻击　史莱姆　AB"
+	CASE 228
+		RETURNF "衣服攻击　史莱姆　全体AB"
+	CASE 229
+		RETURNF "衣服攻击　红史莱姆　二段AB"
+	CASE 230
+		RETURNF "衣服攻击　红史莱姆　全体AB"
+	CASE 231
+		RETURNF "衣服攻击　曼陀罗花精　CV"
+	CASE 233
+		RETURNF "衣服攻击　树精　CV"
+	CASE 235
+		RETURNF "衣服攻击　变形兽　RAND"
+	CASE 237
+		RETURNF "衣服攻击　幻影怪　RAND"
+	CASE 238
+		RETURNF "衣服攻击　幻影怪　全体RAND"
+	CASE 240
+		RETURNF "衣服攻击　独角兽　A"
+	CASE 242
+		RETURNF "衣服攻击　九尾　全体RAND"
+	CASE 244
+		RETURNF "衣服攻击　翻车鱼　BC"
+	CASE 245
+		RETURNF "衣服攻击　男傀儡　RAND"
+	CASE 246
+		RETURNF "衣服攻击　水母　BC"
+	CASE 247
+		RETURNF "衣服攻击　Ｃ蛇·Ｃ巨蟒　二段衣服攻击"
+	CASE 248
+		RETURNF "衣服攻击　Ｃ蛇·Ｃ巨蟒　下着を食いちぎる"
+	CASE 249
+		RETURNF "衣服攻击　Ｃ蛇·Ｃ巨蟒　全体"
+	CASE 250
+		RETURNF "衣服攻击　哥布林　RAND"
+	CASE 251
+		RETURNF "衣服攻击　YM中的你"
+	CASE 253
+		RETURNF "衣服攻击　凝胶射手　强单体"
+	CASE 254
+		RETURNF "衣服攻击　凝胶射手　弱单体"
+	CASE 255
+		RETURNF "衣服攻击　RAND"
+	CASE 256
+		RETURNF "衣服攻击　触手墙・山毛榉　V"
+	CASE 257
+		RETURNF "衣服攻击　机械大王乌贼　B"
+	CASE 258
+		RETURNF "衣服攻击　机械大王乌贼　C"
+	CASE 259
+		RETURNF "衣服攻击　恶堕的角色　RAND"
+	CASE 260
+		RETURNF "衣服攻击　恶堕的角色　全体RAND"
+	CASE 261
+		RETURNF "衣服攻击　触手姫　RAND"
+	CASE 262
+		RETURNF "衣服攻击　触手姫　全体RAND"
+	CASE 263
+		RETURNF "衣服攻击　史莱姆化　全体AB"
+	CASE 264
+		RETURNF "衣服攻击　猫又　C"
+
+	; □ 性攻击
+	CASE 300
+		RETURNF "性攻击　测试敌用"
+	CASE 301
+		RETURNF "性攻击　测试敌用"
+	CASE 302
+		RETURNF "性攻击　女王本体　A"
+	CASE 303
+		RETURNF "性攻击　女王本体　B"
+	CASE 304
+		RETURNF "性攻击　女王本体　C"
+	CASE 305
+		RETURNF "性攻击　女王本体　V+"
+	CASE 306
+		RETURNF "性攻击　女王本体　二段复合"
+	CASE 307
+		RETURNF "性攻击　女王随从　A+"
+	CASE 308
+		RETURNF "性攻击　女王随从　B"
+	CASE 309
+		RETURNF "性攻击　女王随从　C"
+	CASE 310
+		RETURNF "性攻击　女王随从　V"
+	CASE 311
+		RETURNF "性攻击　守护者　A"
+	CASE 312
+		RETURNF "性攻击　守护者　B+"
+	CASE 313
+		RETURNF "性攻击　守护者　C"
+	CASE 314
+		RETURNF "性攻击　守护者　V"
+	CASE 315
+		RETURNF "性攻击　守护者　二段复合"
+	CASE 316
+		RETURNF "性攻击　守护者　全体复合"
+	CASE 317
+		RETURNF "性攻击　生物工厂　A"
+	CASE 318
+		RETURNF "性攻击　生物工厂　B"
+	CASE 319
+		RETURNF "性攻击　生物工厂　C+"
+	CASE 320
+		RETURNF "性攻击　生物工厂　V"
+	CASE 322
+		RETURNF "性攻击　活蔓藤　B"
+	CASE 323
+		RETURNF "性攻击　活蔓藤　V+"
+	CASE 325
+		RETURNF "性攻击　猩红蔓藤　B"
+	CASE 326
+		RETURNF "性攻击　猩红蔓藤　V+"
+	CASE 328
+		RETURNF "性攻击　蠕虫　A"
+	CASE 329
+		RETURNF "性攻击　蠕虫　C+"
+	CASE 331
+		RETURNF "性攻击　沙虫　A"
+	CASE 332
+		RETURNF "性攻击　沙虫　C+"
+	CASE 334
+		RETURNF "性攻击　章鱼　B+"
+	CASE 335
+		RETURNF "性攻击　章鱼　C"
+	CASE 336
+		RETURNF "性攻击　章鱼　B吸收"
+	CASE 337
+		RETURNF "性攻击　章鱼　C吸收"
+	CASE 338
+		RETURNF "性攻击　大章鱼　B+"
+	CASE 339
+		RETURNF "性攻击　大章鱼　C"
+	CASE 340
+		RETURNF "性攻击　大章鱼　B吸收"
+	CASE 341
+		RETURNF "性攻击　大章鱼　C吸收"
+	CASE 342
+		RETURNF "性攻击　海葵　A"
+	CASE 343
+		RETURNF "性攻击　海葵　V+"
+	CASE 344
+		RETURNF "性攻击　海葵　复合"
+	CASE 346
+		RETURNF "性攻击　红海葵　A"
+	CASE 347
+		RETURNF "性攻击　红海葵　V+"
+	CASE 348
+		RETURNF "性攻击　红海葵　A吸收"
+	CASE 349
+		RETURNF "性攻击　红海葵　V吸收"
+	CASE 350
+		RETURNF "性攻击　红海葵　二段复合"
+	CASE 351
+		RETURNF "性攻击　史莱姆　A+"
+	CASE 352
+		RETURNF "性攻击　史莱姆　B"
+	CASE 353
+		RETURNF "性攻击　史莱姆　全体A"
+	CASE 354
+		RETURNF "性攻击　史莱姆　全体B"
+	CASE 355
+		RETURNF "性攻击　红史莱姆　A+"
+	CASE 356
+		RETURNF "性攻击　红史莱姆　B"
+	CASE 357
+		RETURNF "性攻击　红史莱姆　全体A"
+	CASE 358
+		RETURNF "性攻击　红史莱姆　全体B"
+	CASE 359
+		RETURNF "性攻击　曼陀罗花精　C+"
+	CASE 360
+		RETURNF "性攻击　曼陀罗花精　V"
+	CASE 361
+		RETURNF "性攻击　曼陀罗花精　复合＋自慰诱发"
+	CASE 363
+		RETURNF "性攻击　树精　C+"
+	CASE 364
+		RETURNF "性攻击　树精　V"
+	CASE 365
+		RETURNF "性攻击　树精　复合＋自慰诱发"
+	CASE 367
+		RETURNF "性攻击　变形兽　A+"
+	CASE 368
+		RETURNF "性攻击　变形兽　B"
+	CASE 369
+		RETURNF "性攻击　变形兽　C"
+	CASE 370
+		RETURNF "性攻击　变形兽　V"
+	CASE 371
+		RETURNF "性攻击　变形兽　复合"
+	CASE 373
+		RETURNF "性攻击　幻影怪　A+"
+	CASE 374
+		RETURNF "性攻击　幻影怪　B"
+	CASE 375
+		RETURNF "性攻击　幻影怪　C"
+	CASE 376
+		RETURNF "性攻击　幻影怪　V"
+	CASE 377
+		RETURNF "性攻击　幻影怪　三段复合"
+	CASE 379
+		RETURNF "性攻击　催眠兽　A"
+	CASE 380
+		RETURNF "性攻击　催眠兽　B+"
+	CASE 381
+		RETURNF "性攻击　催眠兽　C"
+	CASE 382
+		RETURNF "性攻击　催眠兽　V"
+	CASE 383
+		RETURNF "性攻击　催眠兽　二段复合"
+	CASE 384
+		RETURNF "性攻击　催眠兽　全体复合"
+	CASE 385
+		RETURNF "性攻击　催眠兽　全体B+"
+	CASE 386
+		RETURNF "性攻击　催眠兽　全体V"
+	CASE 387
+		RETURNF "性攻击　送子鸟　全体V"
+	CASE 388
+		RETURNF "性攻击　不幸之鸟　全体V"
+	CASE 390
+		RETURNF "性攻击　独角兽　A"
+	CASE 391
+		RETURNF "性攻击　独角兽　C"
+	CASE 392
+		RETURNF "性攻击　斯库拉　全体B"
+	CASE 394
+		RETURNF "性攻击　九尾　A"
+	CASE 395
+		RETURNF "性攻击　九尾　B吸收"
+	CASE 396
+		RETURNF "性攻击　九尾　C"
+	CASE 397
+		RETURNF "性攻击　九尾　V"
+	CASE 398
+		RETURNF "性攻击　男傀儡　A"
+	CASE 398
+		RETURNF "性攻击　男傀儡　B"
+	CASE 400
+		RETURNF "性攻击　男傀儡　C"
+	CASE 401
+		RETURNF "性攻击　男傀儡　V"
+	CASE 402
+		RETURNF "性攻击　水母　C吸收"
+	CASE 403
+		RETURNF "性攻击　阿米巴原蟲 B"
+	CASE 404
+		RETURNF "性攻击　活人偶　V全体"
+	CASE 405
+		RETURNF "性攻击　活人偶　A全体"
+	CASE 406
+		RETURNF "性攻击　Ｃ蛇·Ｃ巨蟒 C"
+	CASE 407
+		RETURNF "性攻击　Ｃ蛇·Ｃ巨蟒 C"
+	CASE 408
+		RETURNF "性攻击　Ｃ蛇·Ｃ巨蟒 C"
+	CASE 409
+		RETURNF "性攻击　Ｃ蛇·Ｃ巨蟒 AV"
+	CASE 410
+		RETURNF "性攻击　哥布林 RAND"
+	CASE 412
+		RETURNF "性攻击　无根草　V吸收"
+	CASE 413
+		RETURNF "性攻击　无根草　B吸收"
+	CASE 414
+		RETURNF "触手玩弄攻击　无根草　M吸收"
+	CASE 415
+		RETURNF "触手玩弄攻击　无根草　M吸收中"
+	CASE 416
+		RETURNF "性攻击　水晶元素　肌"
+	CASE 417
+		RETURNF "性攻击　水晶元素　RAND"
+	CASE 418
+		RETURNF "性攻击　触手墙・山毛榉　V"
+	CASE 419
+		RETURNF "性攻击　机械大王乌贼　V"
+	CASE 420
+		RETURNF "性攻击　机械大王乌贼　A"
+	CASE 421
+		RETURNF "性攻击　史莱姆化　全体肌"
+	CASE 422
+		RETURNF "性攻击　史莱姆化　全体B"
+
+	; □ 拘束攻击
+	CASE 500
+		RETURNF "拘束攻击　测试敌用"
+	CASE 501
+		RETURNF "拘束攻击　女王本体　丸呑"
+	CASE 502
+		RETURNF "拘束攻击　女王本体　全体丸呑"
+	CASE 503
+		RETURNF "拘束攻击　女王本体　二段丸呑"
+	CASE 504
+		RETURNF "拘束攻击　女王随从　拘束"
+	CASE 506
+		RETURNF "拘束攻击　守护者　拘束"
+	CASE 507
+		RETURNF "拘束攻击　守护者　全体拘束"
+	CASE 508
+		RETURNF "拘束攻击　守护者　二段拘束"
+	CASE 509
+		RETURNF "拘束攻击　生物工厂　丸呑"
+	CASE 511
+		RETURNF "拘束攻击　活蔓藤　拘束"
+	CASE 513
+		RETURNF "拘束攻击　猩红蔓藤　拘束"
+	CASE 515
+		RETURNF "拘束攻击　蠕虫　丸呑"
+	CASE 517
+		RETURNF "拘束攻击　沙虫　丸呑"
+	CASE 519
+		RETURNF "拘束攻击　章鱼　拘束"
+	CASE 521
+		RETURNF "拘束攻击　大章鱼　拘束"
+	CASE 523
+		RETURNF "拘束攻击　海葵　丸呑"
+	CASE 524
+		RETURNF "拘束攻击　海葵　二段丸呑"
+	CASE 525
+		RETURNF "拘束攻击　红海葵　丸呑"
+	CASE 526
+		RETURNF "拘束攻击　红海葵　三段丸呑"
+	CASE 527
+		RETURNF "拘束攻击　史莱姆　丸呑"
+	CASE 529
+		RETURNF "拘束攻击　红史莱姆　丸呑"
+	CASE 530
+		RETURNF "拘束攻击　红史莱姆　全体丸呑"
+	CASE 531
+		RETURNF "拘束攻击　曼陀罗花精　拘束"
+	CASE 533
+		RETURNF "拘束攻击　树精　拘束"
+	CASE 535
+		RETURNF "拘束攻击　变形兽　拘束"
+	CASE 537
+		RETURNF "拘束攻击　幻影怪　拘束"
+	CASE 538
+		RETURNF "拘束攻击　幻影怪　全体拘束"
+	CASE 540
+		RETURNF "拘束攻击　○○之女　拘束"
+	CASE 542
+		RETURNF "拘束攻击　催眠兽　拘束"
+	CASE 543
+		RETURNF "拘束攻击　催眠兽　全体拘束"
+	CASE 544
+		RETURNF "拘束攻击　妖精呑噬者　拘束"
+	CASE 545
+		RETURNF "拘束攻击　妖精呑噬者　丸呑 拘束中的丸呑在FLAG55中使用10作为其他框架"
+	CASE 546
+		RETURNF "拘束攻击　送子鸟　拘束"
+	CASE 547
+		RETURNF "拘束攻击　不幸之鸟　全体拘束"
+	CASE 548
+		RETURNF "拘束攻击　独角兽　拘束"
+	CASE 549
+		RETURNF "拘束攻击　拉米亚　拘束"
+	CASE 550
+		RETURNF "拘束攻击　宝箱怪　丸呑"
+	CASE 551
+		RETURNF "拘束攻击　沃加诺伊　丸呑"
+	CASE 552
+		RETURNF "拘束攻击　九尾　拘束"
+	CASE 553
+		RETURNF "拘束攻击　猎犬　拘束"
+	CASE 554
+		RETURNF "拘束攻击　男傀儡　拘束"
+	CASE 555
+		RETURNF "拘束攻击　水母　拘束"
+	CASE 556
+		RETURNF "拘束攻击　活人偶　全体拘束"
+	CASE 557
+		RETURNF "拘束攻击　黑毛猪　拘束"
+	CASE 558
+		RETURNF "拘束攻击　Ｃ蛇·Ｃ巨蟒　拘束"
+	CASE 559
+		RETURNF "拘束攻击　哥布林　拘束"
+	CASE 560
+		RETURNF "拘束攻击　YM中的你　拘束"
+	CASE 562
+		RETURNF "拘束攻击　凝胶射手　拘束"
+	CASE 563
+		RETURNF "拘束攻击　无根草　丸呑"
+	CASE 564
+		RETURNF "拘束攻击　拘束"
+	CASE 565
+		RETURNF "拘束攻击　触手墙　丸呑"
+	CASE 566
+		RETURNF "拘束攻击　山毛榉　全体丸呑"
+	CASE 567
+		RETURNF "拘束攻击　机械大王乌贼　拘束"
+	CASE 568
+		RETURNF "拘束攻击　恶堕的角色　拘束"
+	CASE 569
+		RETURNF "拘束攻击　触手姫　拘束(高难易度时は全体拘束)"
+	CASE 570
+		RETURNF "拘束攻击　曼陀罗花精化　拘束"
+	CASE 571
+		RETURNF "拘束攻击　史莱姆化　丸呑"
+	CASE 572
+		RETURNF "拘束攻击　眠粉菇　拘束"
+	CASE 573
+		RETURNF "拘束攻击　鸡鸡怪　拘束"
+	CASE 574
+		RETURNF "拘束攻击　鸡鸡怪　丸呑"
+
+	CASE 576
+		RETURNF "拘束攻击　猫又　拘束"
+	CASE 577
+		RETURNF "拘束攻击　抱脸虫　拘束"
+
+	CASE 600
+		RETURNF "性攻击(强)　测试敌用"
+	CASE 601
+		RETURNF "性攻击(强)　测试敌用"
+	CASE 602
+		RETURNF "性攻击(强)　女王本体　A"
+	CASE 603
+		RETURNF "性攻击(强)　女王本体　B"
+	CASE 604
+		RETURNF "性攻击(强)　女王本体　C"
+	CASE 605
+		RETURNF "性攻击(强)　女王本体　V+"
+	CASE 606
+		RETURNF "性攻击(强)　女王本体　二段复合"
+	CASE 607
+		RETURNF "性攻击(强)　女王随从　A+"
+	CASE 608
+		RETURNF "性攻击(强)　女王随从　B"
+	CASE 609
+		RETURNF "性攻击(强)　女王随从　C"
+	CASE 610
+		RETURNF "性攻击(强)　女王随从　V"
+	CASE 611
+		RETURNF "性攻击(强)　守护者　A"
+	CASE 612
+		RETURNF "性攻击(强)　守护者　B+"
+	CASE 613
+		RETURNF "性攻击(强)　守护者　C"
+	CASE 614
+		RETURNF "性攻击(强)　守护者　V"
+	CASE 615
+		RETURNF "性攻击(强)　守护者　二段复合"
+	CASE 617
+		RETURNF "性攻击(强)　生物工厂　A"
+	CASE 618
+		RETURNF "性攻击(强)　生物工厂　B"
+	CASE 619
+		RETURNF "性攻击(强)　生物工厂　C+"
+	CASE 620
+		RETURNF "性攻击(强)　生物工厂　V"
+	CASE 622
+		RETURNF "性攻击(强)　活蔓藤　B"
+	CASE 623
+		RETURNF "性攻击(强)　活蔓藤　V+"
+	CASE 625
+		RETURNF "性攻击(强)　猩红蔓藤　B"
+	CASE 626
+		RETURNF "性攻击(强)　猩红蔓藤　V+"
+	CASE 628
+		RETURNF "性攻击(强)　蠕虫　A"
+	CASE 629
+		RETURNF "性攻击(强)　蠕虫　C+"
+	CASE 631
+		RETURNF "性攻击(强)　沙虫　A"
+	CASE 632
+		RETURNF "性攻击(强)　沙虫　C+"
+	CASE 634
+		RETURNF "性攻击(强)　章鱼　B+"
+	CASE 635
+		RETURNF "性攻击(强)　章鱼　C"
+	CASE 636
+		RETURNF "性攻击(强)　章鱼　B吸收"
+	CASE 637
+		RETURNF "性攻击(强)　章鱼　C吸收"
+	CASE 638
+		RETURNF "性攻击(强)　大章鱼　B+"
+	CASE 639
+		RETURNF "性攻击(强)　大章鱼　C"
+	CASE 640
+		RETURNF "性攻击(强)　大章鱼　B吸收"
+	CASE 641
+		RETURNF "性攻击(强)　大章鱼　C吸收"
+	CASE 642
+		RETURNF "性攻击(强)　海葵　A"
+	CASE 643
+		RETURNF "性攻击(强)　海葵　V+"
+	CASE 644
+		RETURNF "性攻击(强)　海葵　复合"
+	CASE 646
+		RETURNF "性攻击(强)　红海葵　A"
+	CASE 647
+		RETURNF "性攻击(强)　红海葵　V+"
+	CASE 648
+		RETURNF "性攻击(强)　红海葵　A吸收"
+	CASE 649
+		RETURNF "性攻击(强)　红海葵　V吸收"
+	CASE 650
+		RETURNF "性攻击(强)　红海葵　二段复合"
+	CASE 651
+		RETURNF "性攻击(强)　史莱姆　A+"
+	CASE 652
+		RETURNF "性攻击(强)　史莱姆　B"
+	CASE 653
+		RETURNF "性攻击(强)　史莱姆　复合"
+	CASE 655
+		RETURNF "性攻击(强)　红史莱姆　A+"
+	CASE 656
+		RETURNF "性攻击(强)　红史莱姆　B"
+	CASE 657
+		RETURNF "性攻击(强)　红史莱姆　复合"
+	CASE 659
+		RETURNF "性攻击(强)　曼陀罗花精　C+"
+	CASE 660
+		RETURNF "性攻击(强)　曼陀罗花精　V"
+	CASE 661
+		RETURNF "性攻击(强)　曼陀罗花精　复合＋自慰诱发"
+	CASE 663
+		RETURNF "性攻击(强)　树精　C+"
+	CASE 664
+		RETURNF "性攻击(强)　树精　V"
+	CASE 665
+		RETURNF "性攻击(强)　树精　复合＋自慰诱发"
+	CASE 667
+		RETURNF "性攻击(强)　变形兽　A+"
+	CASE 668
+		RETURNF "性攻击(强)　变形兽　B"
+	CASE 669
+		RETURNF "性攻击(强)　变形兽　C"
+	CASE 670
+		RETURNF "性攻击(强)　变形兽　V"
+	CASE 671
+		RETURNF "性攻击(强)　变形兽　复合"
+	CASE 673
+		RETURNF "性攻击(强)　幻影怪　A+"
+	CASE 674
+		RETURNF "性攻击(强)　幻影怪　B"
+	CASE 675
+		RETURNF "性攻击(强)　幻影怪　C"
+	CASE 676
+		RETURNF "性攻击(强)　幻影怪　V"
+	CASE 677
+		RETURNF "性攻击(强)　幻影怪　三段复合"
+	CASE 679
+		RETURNF "性攻击(强)　催眠兽　A"
+	CASE 680
+		RETURNF "性攻击(强)　催眠兽　B+"
+	CASE 681
+		RETURNF "性攻击(强)　催眠兽　C"
+	CASE 682
+		RETURNF "性攻击(强)　催眠兽　V"
+	CASE 683
+		RETURNF "性攻击(强)　催眠兽　二段复合"
+	CASE 684
+		RETURNF "性攻击(强)　妖精呑噬者　V吸收"
+	CASE 685
+		RETURNF "性攻击(强)　妖精呑噬者　B吸收"
+	CASE 687
+		RETURNF "性攻击(强)　独角兽　A+"
+	CASE 688
+		RETURNF "性攻击(强)　独角兽　V+"
+	CASE 689
+		RETURNF "性攻击(强)　独角兽　复合"
+	CASE 690
+		RETURNF "性攻击(强)　沃加诺伊　A"
+	CASE 691
+		RETURNF "性攻击(强)　沃加诺伊　三段A"
+	CASE 692
+		RETURNF "性攻击(强)　沃加诺伊　A"
+	CASE 693
+		RETURNF "性攻击(强)　九尾　A"
+	CASE 694
+		RETURNF "性攻击(强)　九尾　B吸收"
+	CASE 695
+		RETURNF "性攻击(强)　九尾　C"
+	CASE 696
+		RETURNF "性攻击(强)　九尾　复合"
+	CASE 697
+		RETURNF "性攻击(强)　猎犬　A"
+	CASE 698
+		RETURNF "性攻击(强)　猎犬　V+"
+	CASE 699
+		RETURNF "性攻击(强)　猎犬　三段复合"
+	CASE 700
+		RETURNF "性攻击(强)　男傀儡　A"
+	CASE 701
+		RETURNF "性攻击(强)　男傀儡　复合"
+	CASE 702
+		RETURNF "性攻击(强)　男傀儡　复合"
+	CASE 703
+		RETURNF "性攻击(强)　男傀儡　V"
+	CASE 704
+		RETURNF "性攻击(强)　男傀儡　复合"
+	CASE 705
+		RETURNF "性攻击(强)　男傀儡　复合"
+	CASE 706
+		RETURNF "性攻击(强)　水母　CB吸收"
+	CASE 707
+		RETURNF "性攻击(强)　水母　AV吸收"
+	CASE 708
+		RETURNF "性攻击(强)　活人偶　A"
+	CASE 709
+		RETURNF "性攻击(强)　活人偶　V"
+	CASE 710
+		RETURNF "性攻击(强)　活人偶　复合"
+	CASE 711
+		RETURNF "性攻击(强)　黑毛猪　A"
+	CASE 712
+		RETURNF "性攻击(强)　黑毛猪　V"
+	CASE 713
+		RETURNF "性攻击(强)　黑毛猪　AV复合"
+	CASE 714
+		RETURNF "性攻击(强)　c蛇　C NP追加"
+	CASE 715
+		RETURNF "性攻击(强)　c蛇　C NP吸收"
+	CASE 716
+		RETURNF "性攻击(强)　c蛇　B"
+	CASE 717
+		RETURNF "性攻击(强)　c蛇　AV复合"
+	CASE 718
+		RETURNF "性攻击(强)　哥布林　RAND"
+	CASE 719
+		RETURNF "性攻击(强)　哥布林　V复合"
+	CASE 720
+		RETURNF "性攻击(强)　哥布林　复合　妊娠效果增强"
+	CASE 721
+		RETURNF "性攻击(强)　YM中的你　BCV复合"
+	CASE 722
+		RETURNF "性攻击(强)　YM中的你　AB复合"
+	CASE 731
+		RETURNF "性攻击(强)　魅魔　C"
+	CASE 732
+		RETURNF "性攻击(强)　魅魔　C 扶他时威力激增"
+	CASE 733
+		RETURNF "性攻击(强)　水晶元素　肌"
+	CASE 734
+		RETURNF "性攻击(强)　水晶元素　RAND"
+	CASE 735
+		RETURNF "性攻击(强)　触手墙　V"
+	CASE 736
+		RETURNF "性攻击(强)　触手墙　A"
+	CASE 737
+		RETURNF "性攻击(强)　触手墙　AV复合"
+	CASE 738
+		RETURNF "性攻击(强)　山毛榉　V"
+	CASE 739
+		RETURNF "性攻击(强)　山毛榉　A"
+	CASE 740
+		RETURNF "性攻击(强)　山毛榉　AV复合"
+	CASE 741
+		RETURNF "性攻击(强)　机械大王乌贼　V"
+	CASE 742
+		RETURNF "性攻击(强)　机械大王乌贼　A"
+	CASE 743
+		RETURNF "性攻击(强)　机械大王乌贼　B"
+	CASE 744
+		RETURNF "性攻击(强)　机械大王乌贼　C"
+	CASE 745
+		RETURNF "性攻击(强)　机械大王乌贼　C"
+	CASE 746
+		RETURNF "性攻击(强)　触手姫　A+"
+	CASE 747
+		RETURNF "性攻击(强)　触手姫　B"
+	CASE 748
+		RETURNF "性攻击(强)　触手姫　V"
+	CASE 749
+		RETURNF "性攻击(强)　触手姫　三段复合"
+	CASE 750
+		RETURNF "性攻击(强)　史莱姆化　A+"
+	CASE 751
+		RETURNF "性攻击(强)　史莱姆化　B"
+	CASE 752
+		RETURNF "性攻击(强)　史莱姆化　复合"
+	CASE 753
+		RETURNF "性攻击(强)　史莱姆化　C 扶他时威力激增"
+	CASE 754
+		RETURNF "性攻击(强)　拉米亚化　AV复合"
+	CASE 755
+		RETURNF "性攻击(强)　拉米亚化　B"
+	CASE 756
+		RETURNF "性攻击(强)　眠粉菇　B吸收"
+	CASE 757
+		RETURNF "性攻击(强)　眠粉菇　C吸收"
+	CASE 758
+		RETURNF "性攻击(强)　鸡鸡怪　M"
+	CASE 759
+		RETURNF "性攻击(强)　勃起鸡鸡怪　复合"
+
+	CASE 763
+		RETURNF "性攻击(强)　猫又　A"
+	CASE 764
+		RETURNF "性攻击(强)　猫又　C"
+	CASE 765
+		RETURNF "性攻击(强)　猫又　AC"
+	CASE 766
+		RETURNF "性攻击(强)　颶風藤　B　丰乳化时B感度增大"
+	CASE 767
+		RETURNF "性攻击(强)　接吻魔 M"
+	CASE 768
+		RETURNF "性攻击(强)　接吻魔 M催眠"
+	CASE 769
+		RETURNF "性攻击(强)　接吻魔 M调情"
+	CASE 770
+		RETURNF "性攻击(强)　接吻魔 M 真心之吻"
+
+	; □ 寄生攻击
+	CASE 800
+		RETURNF "寄生攻击　测试敌用"
+	CASE 801
+		RETURNF "寄生攻击　女王本体　特殊寄生"
+	CASE 802
+		RETURNF "寄生攻击　女王本体　特殊妊娠"
+	CASE 804
+		RETURNF "寄生攻击　女王随从　特殊寄生"
+	CASE 806
+		RETURNF "寄生攻击　守护者　特殊寄生"
+	CASE 807
+		RETURNF "寄生攻击　守护者　特殊寄生　高威力低寄生率"
+	CASE 809
+		RETURNF "寄生攻击　生物工厂　特殊寄生"
+	CASE 811
+		RETURNF "寄生攻击　活蔓藤　寄生"
+	CASE 813
+		RETURNF "寄生攻击　猩红蔓藤　寄生"
+	CASE 815
+		RETURNF "寄生攻击　蠕虫　寄生"
+	CASE 817
+		RETURNF "寄生攻击　沙虫　寄生"
+	CASE 819
+		RETURNF "寄生攻击　章鱼　妊娠"
+	CASE 821
+		RETURNF "寄生攻击　大章鱼　妊娠"
+	CASE 823
+		RETURNF "寄生攻击　海葵　妊娠"
+	CASE 824
+		RETURNF "寄生攻击　海葵　妊娠　低威力大量射精"
+	CASE 825
+		RETURNF "寄生攻击　红海葵　妊娠"
+	CASE 826
+		RETURNF "寄生攻击　红海葵　妊娠　低威力大量射精"
+	CASE 827
+		RETURNF "寄生攻击　史莱姆　寄生"
+	CASE 828
+		RETURNF "寄生攻击　史莱姆　寄生　高威力低寄生率"
+	CASE 829
+		RETURNF "寄生攻击　红史莱姆　寄生"
+	CASE 830
+		RETURNF "寄生攻击　红史莱姆　寄生　高威力低寄生率"
+	CASE 831
+		RETURNF "寄生攻击　曼陀罗花精　妊娠"
+	CASE 832
+		RETURNF "寄生攻击　曼陀罗花精　二段妊娠"
+	CASE 833
+		RETURNF "寄生攻击　树精　妊娠"
+	CASE 834
+		RETURNF "寄生攻击　树精　三段妊娠"
+	CASE 835
+		RETURNF "寄生攻击　变形兽　特殊妊娠"
+	CASE 837
+		RETURNF "寄生攻击　幻影怪　特殊妊娠"
+	CASE 838
+		RETURNF "寄生攻击　幻影怪　特殊妊娠　低威力大量射精"
+	CASE 840
+		RETURNF "寄生攻击　催眠兽　特殊寄生　高威力低寄生率"
+	CASE 841
+		RETURNF "寄生攻击　妖精呑噬者　寄生"
+	CASE 842
+		RETURNF "寄生攻击　送子鸟　妊娠"
+	CASE 843
+		RETURNF "寄生攻击　送子鸟　妊娠　低威力大量射精"
+	CASE 844
+		RETURNF "寄生攻击　送子鸟　妊娠　高威力超大量射精"
+	CASE 845
+		RETURNF "寄生攻击　送子鸟　低威力二段妊娠"
+	CASE 846
+		RETURNF "寄生攻击　送子鸟　高威力三段妊娠"
+	CASE 847
+		RETURNF "寄生攻击　送子鸟　高威力十段妊娠"
+	CASE 848
+		RETURNF "寄生攻击　不幸之鸟　寄生"
+	CASE 849
+		RETURNF "寄生攻击　不幸之鸟　寄生　高威力高寄生率"
+	CASE 850
+		RETURNF "寄生攻击　不幸之鸟　寄生　超高威力寄生率100%"
+	CASE 851
+		RETURNF "寄生攻击　不幸之鸟　妊娠　オーバーキル大量射精"
+	CASE 852
+		RETURNF "寄生攻击　独角兽　寄生"
+	CASE 853
+		RETURNF "寄生攻击　九尾　妊娠"
+	CASE 854
+		RETURNF "寄生攻击　猎犬　妊娠"
+	CASE 855
+		RETURNF "寄生攻击　男傀儡　妊娠"
+	CASE 856
+		RETURNF "寄生攻击　男傀儡　三段妊娠"
+	CASE 857
+		RETURNF "寄生攻击　水母　寄生"
+	CASE 858
+		RETURNF "寄生攻击　活人偶　妊娠"
+	CASE 859
+		RETURNF "寄生攻击　黑毛猪　高威力三段妊娠"
+	CASE 860
+		RETURNF "寄生攻击　哥布林　低威力三段妊娠"
+	CASE 861
+		RETURNF "寄生攻击　YM中的你　妊娠"
+	CASE 862
+		RETURNF "寄生攻击　水晶元素　妊娠"
+	CASE 863
+		RETURNF "寄生攻击　触手墙　妊娠"
+	CASE 864
+		RETURNF "寄生攻击　机械大王乌贼　妊娠"
+	CASE 865
+		RETURNF "寄生攻击　触手姫　特殊寄生"
+	CASE 866
+		RETURNF "寄生攻击　曼陀罗花精化　特殊妊娠"
+	CASE 867
+		RETURNF "寄生攻击　曼陀罗花精化　三段特殊妊娠"
+	CASE 868
+		RETURNF "寄生攻击　史莱姆化　特殊寄生"
+	CASE 869
+		RETURNF "寄生攻击　史莱姆化　寄生　高威力低確率"
+	CASE 870
+		RETURNF "寄生攻击　猫又　妊娠"
+
+	; □ パッチ追加行動
+	CASE 950
+		RETURNF "污染攻击　添加污垢"
+	CASE 951
+		RETURNF "污染攻击　添加污垢"
+	CASE 952
+		RETURNF "污染攻击　添加污垢"
+	CASE 953
+		RETURNF "触手玩弄攻击　添加污垢"
+	CASE 954
+		RETURNF "妊娠催眠（催眠兽用）　寄生＋乳腺开发"
+	CASE 955
+		RETURNF "污染攻击强　眠粉菇"
+	CASE 956
+		RETURNF "性攻击(强)　沙蝴蝶　B"
+	CASE 957
+		RETURNF "乳腺开发（沙蝴蝶用）"
+	CASE 958
+		RETURNF "性攻击　沙蝴蝶　V"
+	CASE 959
+		RETURNF "寄生攻击　沙蝴蝶　寄生"
+	CASE 960
+		RETURNF "寄生攻击　沙蝴蝶　妊娠"
+	CASE 961
+		RETURNF "性攻击(强)　丝灵　RAND＋自慰诱发"
+
+	CASE 962
+		RETURNF "性攻击　丝灵　全体三段复合　扶他化"
+	CASE 963
+		RETURNF "拘束攻击　丝灵　拘束"
+	CASE 964
+		RETURNF "性攻击(强)　丝灵　三段复合"
+	CASE 965
+		RETURNF "拉近（修格斯細胞用）　强制前進"
+	CASE 966
+		RETURNF "性攻击(强)　修格斯細胞　三段B"
+	CASE 967
+		RETURNF "性攻击(强)　修格斯細胞　复合"
+	CASE 968
+		RETURNF "调情　修格斯細胞　次ターン性攻击威力３倍"
+	CASE 969
+		RETURNF "拘束攻击　修格斯細胞　全体丸呑"
+	CASE 971
+		RETURNF "性攻击(强)　鹰身女妖　二段A"
+	CASE 972
+		RETURNF "性攻击(强)　鹰身女妖　二段B"
+	CASE 973
+		RETURNF "性攻击(强)　鹰身女妖　二段C"
+	CASE 974
+		RETURNF "通常攻击　鹰身女妖　通常＋性攻击B"
+	CASE 975
+		RETURNF "通常攻击　鹰身女妖　通常＋性攻击C"
+	CASE 978
+		RETURNF "性攻击　女性触手　亲吻弱"
+	CASE 979
+		RETURNF "性攻击　女性触手　亲吻强"
+	CASE 980
+		RETURNF "性攻击　女性触手　发情亲吻"
+	CASE 981
+		RETURNF "性攻击　女性触手　吸收亲吻"
+	CASE 982
+		RETURNF "触手玩弄攻击　植物or树绳妖　M攻击"
+	CASE 983
+		RETURNF "触手玩弄攻击　植物or树绳妖　M攻击中"
+	CASE 984
+		RETURNF "触手玩弄攻击　植物or树绳妖　M攻击强"
+	CASE 985
+		RETURNF "性攻击　泛用　口攻"
+	CASE 986
+		RETURNF "强制接吻+玩弄胸部　泛用"
+	CASE 987
+		RETURNF "强制交合　泛用"
+	CASE 988
+		RETURNF "3P　幻影怪"
+	CASE 989
+		RETURNF "催眠百合　催眠兽or小型催眠兽"
+	CASE 990
+		RETURNF "性攻击　泛用　舔足"
+	CASE 991
+		RETURNF "性攻击　泛用　舔手首"
+	CASE 992
+		RETURNF "性攻击　泛用　舔首"
+	CASE 993
+		RETURNF "性攻击　泛用　舔脑袋"
+	CASE 994
+		RETURNF "性攻击　泛用　舔耳朵"
+	CASE 995
+		RETURNF "性攻击　泛用　舔肚脐"
+	CASE 996
+		RETURNF "性攻击　丸呑　攻击足"
+	CASE 997
+		RETURNF "性攻击　丸呑　足+背中"
+	CASE 998
+		RETURNF "性攻击　泛用　锁骨"
+	CASE 999
+		RETURNF "性攻击　黑暗之眼　M"
+	CASE 1000
+		RETURNF "寄生攻击　产卵泛用　A"
+	CASE 1001
+		RETURNF "寄生攻击　女性系　A"
+	CASE 1002
+		RETURNF "寄生攻击　植物系　A"
+	CASE 1003
+		RETURNF "寄生攻击　鹰身女妖　A"
+	CASE 1004
+		RETURNF "寄生攻击　白色史莱姆　妊娠　出产促进"
+	CASE 1005
+		RETURNF "性攻击　泛用　相互插入　V"
+	CASE 1006
+		RETURNF "寄生攻击　泛用　相互妊娠　V"
+	CASE 1007
+		RETURNF "性攻击　泛用　相互插入　A"
+	CASE 1008
+		RETURNF "寄生攻击　泛用　相互寄生　A"
+	CASE 1009
+		RETURNF "寄生攻击　泛用　相互寄生　V"
+	CASE 1010
+		RETURNF "寄生攻击　植物系　C"
+	CASE 1011
+		RETURNF "寄生攻击　海产形　C"
+	CASE 1012
+		RETURNF "寄生攻击　泛用　C"
+	CASE 1013
+		RETURNF "性攻击　泛用　背后挑逗 A"
+	CASE 1014
+		RETURNF "性攻击　泛用　背后挑逗 V"
+	CASE 1015
+		RETURNF "性攻击　泛用　背后挑逗 AV"
+	CASE 1016
+		RETURNF "触手玩弄攻击　泛用　强制口交"
+	CASE 1017
+		RETURNF "触手玩弄攻击　泛用　深喉"
+	CASE 1018
+		RETURNF "性攻击　泛用　捏屁股"
+	CASE 1019
+		RETURNF "性攻击　泛用　骑乘位"
+	CASE 1020
+		RETURNF "特殊攻击　泛用　腔内放尿"
+	CASE 1021
+		RETURNF "性攻击　泛用　捏屁股"
+	CASE 1022
+		RETURNF "性攻击　泛用　吸血鬼之吻"
+	CASE 1023
+		RETURNF "性攻击　触手　C　根据配置派生尿道玩弄orC妊娠"
+	CASE 1024
+		RETURNF "性攻击　女性　C　根据配置派生尿道玩弄orC妊娠"
+	CASE 1025
+		RETURNF "性攻击　海产　C　根据配置派生尿道玩弄orC妊娠"
+	CASE 1026
+		RETURNF "性攻击　史莱姆　C　根据配置派生尿道玩弄orC妊娠"
+	CASE 1027
+		RETURNF "性攻击　女郎蜘蛛　玩弄肌肤"
+	CASE 1028
+		RETURNF "性攻击　女郎蜘蛛　舐肛"
+	CASE 1029
+		RETURNF "特殊攻击　泛用　脑奸"
+	CASE 1030
+		RETURNF "性攻击　泛用　双龙入洞"
+	CASE 1031
+		RETURNF "拘束攻击　フール　拘束"
+	CASE 1032
+		RETURNF "性攻击　泛用　玩弄阴蒂"
+
+	CASE 1037
+		RETURNF "特殊攻击　大蚊子　发情液"
+	CASE 1038
+		RETURNF "特殊攻击　大蚊子　脑奸"
+	CASE 1039
+		RETURNF "寄生攻击　大蚊子　A寄生"
+	CASE 1040
+		RETURNF "性攻击　大蚊子　舐肛"
+	CASE 1041
+		RETURNF "拘束攻击　大蚊子　V吸收"
+	CASE 1042
+		RETURNF "性攻击　女性泛用　男性向A开发"
+	CASE 1043
+		RETURNF "性攻击　触手泛用　男性向A开发"
+	CASE 1044
+		RETURNF "性攻击　触手泛用　男性向A开发"
+	CASE 1045
+		RETURNF "性攻击　触手泛用　男性向A开发"
+	CASE 1046
+		RETURNF "性攻击　触手泛用　男性向A开发"
+	CASE 1047
+		RETURNF "性攻击　触手泛用　男性向A开发"
+	CASE 1048
+		RETURNF "性攻击　史莱姆泛用　男性向A开发"
+	CASE 1049
+		RETURNF "性攻击　史莱姆泛用　男性向A开发"
+	CASE 1050
+		RETURNF "性攻击　史莱姆泛用　男性向A开发"
+	CASE 1051
+		RETURNF "特殊攻击　泛用　傀儡化"
+
+	CASE 1201
+		RETURNF "性攻击　泛用触手系　乳头奸"
+	CASE 1202
+		RETURNF "寄生攻击　泛用触手系　B"
+	CASE 1203
+		RETURNF "性攻击　章鱼・乌贼系　乳头奸"
+	CASE 1204
+		RETURNF "寄生攻击　章鱼・乌贼系　B"
+	CASE 1205
+		RETURNF "性攻击　藤蔓系　乳头奸"
+	CASE 1206
+		RETURNF "寄生攻击　藤蔓系　B"
+	CASE 1207
+		RETURNF "性攻击　史莱姆系　乳头奸"
+	CASE 1208
+		RETURNF "寄生攻击　史莱姆系　B"
+	CASE 1209
+		RETURNF "性攻击　人形系　乳头奸"
+
+	CASE 1300
+		RETURNF "丝　速度降低"
+	CASE 1301
+		RETURNF "黑暗　命中降低"
+	CASE 1302
+		RETURNF "创伤　回避降低"
+	CASE 1303
+		RETURNF "吹雪　回避降低"
+	CASE 1304
+		RETURNF "刺眼的光　命中降低"
+	CASE 1305
+		RETURNF "狂气的瞳　命中・回避降低"
+	CASE 1306
+		RETURNF "不稳"
+	CASE 1307
+		RETURNF "最大EP降低"
+	CASE 1308
+		RETURNF "援军"
+	CASE 1309
+		RETURNF "战斗经验降低"
+	CASE 1310
+		RETURNF "犯困追加"
+	CASE 1311
+		RETURNF "悲鸣"
+	CASE 1312
+		RETURNF "幻觉"
+	CASE 1314
+		RETURNF "树绳妖　烧焦"
+	CASE 1315
+		RETURNF "树绳妖　烧焦"
+	CASE 1317
+		RETURNF "双头鳗　衰弱毒"
+	CASE 1318
+		RETURNF "射精EP伤害"
+	CASE 1319
+		RETURNF "空腹催眠"
+	CASE 1867
+		RETURNF "通常攻击　原型吸尘器"
+	CASE 1868
+		RETURNF "性攻击　原型吸尘器"
+	CASE 1869
+		RETURNF "衣服攻击　原型吸尘器"
+	CASE 1870
+		RETURNF "性攻击　原型吸尘器"
+	CASE 1871
+		RETURNF "拘束攻击　原型吸尘器"
+	CASE 1872
+		RETURNF "性攻击　原型吸尘器"
+	CASE 1873
+		RETURNF "根触手　B吸收"
+	CASE 1874
+		RETURNF "性攻击　沙蝴蝶　V"
+	CASE 1875
+		RETURNF "性攻击　沙蝴蝶　V"
+	CASE 1876
+		RETURNF "衣服攻击　沙蝴蝶　BC"
+	CASE 1877
+		RETURNF "通常攻击　沙蝴蝶　通常"
+	CASE 1878
+		RETURNF "性攻击　食人植物等　复合"
+	CASE 1879
+		RETURNF "寄生攻击　食人箱　特殊寄生"
+	CASE 1880
+		RETURNF "性攻击　食人箱　V+"
+	CASE 1881
+		RETURNF "性攻击　食人箱　C"
+	CASE 1882
+		RETURNF "性攻击　食人箱　A"
+	CASE 1883
+		RETURNF "性攻击　食人箱　B+"
+	CASE 1884
+		RETURNF "性攻击　神秘人偶　复合"
+	CASE 1885
+		RETURNF "性攻击　拉米亚　B"
+	CASE 1886
+		RETURNF "衣服攻击　烟雾怪　全体AB"
+	CASE 1887
+		RETURNF "性攻击　拉米亚　B+"
+	CASE 1888
+		RETURNF "性攻击　拉米亚　C"
+	CASE 1889
+		RETURNF "性攻击　拉米亚　C+"
+	CASE 1890
+		RETURNF "性攻击　魅魔　复合"
+	CASE 1891
+		RETURNF "性攻击　魅魔　V"
+	CASE 1892
+		RETURNF "性攻击　魅魔　C"
+	CASE 1893
+		RETURNF "性攻击　魅魔　B"
+	CASE 1894
+		RETURNF "性攻击　魅魔　C"
+	CASE 1895
+		RETURNF "性攻击　魅魔　V"
+	CASE 1896
+		RETURNF "性攻击　魅魔　B"
+	CASE 1897
+		RETURNF "性攻击　魅魔　C"
+	CASE 1898
+		RETURNF "性攻击　魅魔　V"
+	CASE 1899
+		RETURNF "性攻击　魅魔　B"
+	CASE 1900
+		RETURNF "丝　速度降低"
+	CASE 1901
+		RETURNF "黑暗　命中降低"
+	CASE 1902
+		RETURNF "创伤　回避降低"
+	CASE 1903
+		RETURNF "吹雪　回避降低"
+	CASE 1904
+		RETURNF "耀眼的光　命中降低"
+	CASE 1905
+		RETURNF "狂气的瞳　命中・回避降低"
+	CASE 1906
+		RETURNF "通常攻击　鹰身女妖　通常"
+	CASE 1907
+		RETURNF "衣服攻击　鹰身女妖　BC"
+	CASE 1908
+		RETURNF "衣服攻击　火炎　AB"
+	CASE 1909
+		RETURNF "衣服攻击　火炎　BV"
+	CASE 1910
+		RETURNF "性攻击　雪女　V"
+	CASE 1911
+		RETURNF "性攻击　丝灵　C"
+	CASE 1912
+		RETURNF "地震　不稳效果"
+	CASE 1913
+		RETURNF "如果穿触手套装角色的CP是0的话、强制穿着触手套装"
+	CASE 1914
+		RETURNF "援军"
+	CASE 1915
+		RETURNF "犯困追加"
+	CASE 1916
+		RETURNF "哥布林　胆怯效果"
+	CASE 1917
+		RETURNF "幻觉"
+	CASE 1918
+		RETURNF "悲鸣　胆怯效果"
+	CASE 1919
+		RETURNF "原型吸尘器　特殊攻击"
+
+	CASE 2103
+		RETURNF "通常攻击　树绳妖"
+	CASE 2200
+		RETURNF "衣服攻击　鹰身女妖"
+	CASE 2201
+		RETURNF "衣服攻击　小型催眠兽"
+	CASE 2202
+		RETURNF "衣服攻击　猎犬"
+	CASE 2203
+		RETURNF "衣服攻击　树绳妖"
+	CASE 2204
+		RETURNF "衣服攻击　双头鰻"
+	CASE 2205
+		RETURNF "衣服攻击　双头鰻"
+	CASE 2300
+		RETURNF "性攻击　鹰身女妖"
+	CASE 2301
+		RETURNF "性攻击　树绳妖"
+	CASE 2302
+		RETURNF "性攻击　失去阴茎系的特殊处理"
+	CASE 2303
+		RETURNF "性攻击　沙蝴蝶"
+	CASE 2500
+		RETURNF "拘束攻击　树绳妖"
+	CASE 2501
+		RETURNF "拘束攻击　树绳妖"
+	CASE 2502
+		RETURNF "拘束攻击　双头鰻"
+	CASE 2503
+		RETURNF "拘束攻击　牛乳罐"
+	CASE 2504
+		RETURNF "拘束攻击　德爾塔蛞蝓"
+	CASE 2505
+		RETURNF "拘束攻击　雪女"
+	CASE 2600
+		RETURNF "性攻击(强)　树绳妖"
+	CASE 2601
+		RETURNF "性攻击(强)　双头鰻"
+	CASE 2800
+		RETURNF "寄生攻击　树绳妖"
+	CASE 2801
+		RETURNF "寄生攻击　双头鰻"
+
+	CASE 2805
+		RETURNF "寄生攻击　红史莱姆"
+	CASE 2808
+		RETURNF "寄生攻击　女郎蜘蛛　妊娠"
+	CASE 2959
+		RETURNF "特殊攻击　斯库拉　龙宫的烟　C"
+	CASE 2961
+		RETURNF "特殊攻击　女郎蜘蛛　黏着之丝"
+
+	CASEELSE
+		RETURNF "没有攻击命令的说明"
+	ENDSELECT
+RETURNF ""

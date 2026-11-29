@@ -1,0 +1,47 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 65 蝴蝶梦丸
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_113_65(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	; 出来るだけ専用信息を見せたいので、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这药我好像见过……\n　在这种噩梦般的地方追加噩梦什么的，想都不愿意想」\n"
+	ENDSELECT
+
+	; キャラクター対応 追加口上
+	FOR LCOUNT, 1, CHARANUM
+		; 自分と娘は除外
+		IF !(NO:LCOUNT == NO:(TARGET) || CFLAG:LCOUNT:104 != 0)
+
+			; PTに居る
+			IF IN_PT(NO:LCOUNT)
+
+				SELECTCASE NO:LCOUNT
+				; 永琳
+				CASE 29
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d看着力竭的%CALLNAME:(GET_ID_FROM_NO(NO:LCOUNT))%，%CALLNAME:TARGET%轻轻叹了口气……\n"
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「那个师父这个……　没什么……」\n"
+					ENDIF
+				ENDSELECT
+
+			; PTに居ない
+			ELSE
+
+			ENDIF
+		ENDIF
+	NEXT
+RETURN 1

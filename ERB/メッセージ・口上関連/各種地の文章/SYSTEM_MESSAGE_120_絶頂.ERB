@@ -1,0 +1,157 @@
+﻿;=================================================
+;絶頂の瞬間
+;ARG:0 信息ID
+;ARG:1 部位(0:A 1:B 2:C 3:V 5:肌 9:M)
+;ARGS:0 対象キャラのCALLNAME（TARGET）
+;ARGS:1 未定義
+;ARG:2 MPダメージ量(負数で回復)
+;ARG:3 ビット桁 1:A 2:B 3:C 4:V 5:肌 6:M にそれぞれ絶頂済み部位フラグ
+;ARG:4 未定義
+;ARG:5 未定義
+;ARG:6 未定義
+;=================================================
+@SYSTEM_MESSAGE_120(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIMS CALLWORD, 2
+
+	VARSET CALLWORD
+
+	;絶頂部位の呼び方を設定
+	SELECTCASE ARG:1
+	CASE 0
+		CALLWORD:0 = 尻穴
+	CASE 1
+		CALLWORD:0 = 胸
+	CASE 2
+		IF GET_PENIS(TARGET) & 4
+			CALLWORD:0 = 阴茎
+		ELSEIF GET_PENIS(TARGET)
+			CALLWORD:0 = 扶他阴茎
+		ELSE
+			CALLWORD:0 = 阴核
+		ENDIF
+	CASE 3
+		CALLWORD:0 = 牝穴
+	CASE 5
+		CALLWORD:0 = 肌
+	CASE 9
+		CALLWORD:0 = 口
+	ENDSELECT
+
+	;絶頂済み部位の呼び方を設定
+	SIF GETBIT(ARG:3, 1)
+		CALLWORD:1 = %CALLWORD:1%尻穴・
+	SIF GETBIT(ARG:3, 2)
+		CALLWORD:1 = %CALLWORD:1%胸・
+	IF GETBIT(ARG:3, 3)
+		IF GET_PENIS(TARGET) & 4
+			CALLWORD:1 = %CALLWORD:1%阴茎・
+		ELSEIF GET_PENIS(TARGET)
+			CALLWORD:1 = %CALLWORD:1%拟态阴茎・
+		ELSE
+			CALLWORD:1 = %CALLWORD:1%阴核・
+		ENDIF
+	ENDIF
+	SIF GETBIT(ARG:3, 4)
+		CALLWORD:1 = %CALLWORD:1%小穴・
+	SIF GETBIT(ARG:3, 5)
+		CALLWORD:1 = %CALLWORD:1%肌・
+	SIF GETBIT(ARG:3, 6)
+		CALLWORD:1 = %CALLWORD:1%口・
+	STRLENSU CALLWORD:1
+	SUBSTRINGU CALLWORD:1, 0, RESULT - 1
+	CALLWORD:1 = %RESULTS%
+
+	;連続絶頂
+	{
+	IF (ARG:1 == 0 && GETBIT(ARG:3, 1)) ||
+	   (ARG:1 == 1 && GETBIT(ARG:3, 2)) ||
+	   (ARG:1 == 2 && GETBIT(ARG:3, 3)) ||
+	   (ARG:1 == 3 && GETBIT(ARG:3, 4)) ||
+	   (ARG:1 == 5 && GETBIT(ARG:3, 5)) ||
+	   (ARG:1 == 9 && GETBIT(ARG:3, 6))
+	}
+		PRINTDATA
+			DATAFORM %CALLWORD:0%绝顶了、
+			DATAFORM %CALLWORD:0%因绝顶而痉挛着、
+			DATAFORM 及其敏感的%CALLWORD:0%痉挛着绝顶了、
+		ENDDATA
+		PRINTDATAL
+			DATAFORM 但还没能休息、下一种快感立马袭来！
+			DATAFORM 快感被毫不留情的打入体内！
+			DATAFORM 更强的快感涌上心头！
+		ENDDATA
+
+	;多重絶頂
+	ELSEIF ARG:3 && CFLAG:99 != 0
+		PRINTDATA
+			DATAFORM %CALLWORD:1%的余韵尚未消散之际、
+			DATAFORM %CALLWORD:1%绝顶着、
+			DATAFORM 连续绝顶的%CALLWORD:1%的感官变得越发敏感、
+		ENDDATA
+		PRINTFORMD %CALLNAME:TARGET%的%CALLWORD:0%
+		PRINTDATAL
+			DATAFORM 被甜蜜的麻痹感所支配！
+			DATAFORM 屈服于快感！
+			DATAFORM 到达了极限！
+		ENDDATA
+	ENDIF
+
+	;絶頂部位に対応した淫乱素質持ちの場合装飾文
+	IF TALENT:(75 + ARG:1) && (ARG:1 >= 0 && ARG:1 <= 3)
+		;感觉LV別地の文
+		IF ABL:(6 + ARG:1) <= 1
+			PRINTFORM 被毫无慈悲改造的
+		ELSEIF ABL:(6 + ARG:1) == 2
+			PRINTFORM 持续传来淫荡地疼痛的
+		ELSE
+			PRINTFORM 被开发好的
+		ENDIF
+
+		;部位別地の文
+		SELECTCASE ARG:1
+		CASE 0
+			PRINTFORM 屁股洞传来的快感让眼前一片空白
+		CASE 1
+			PRINTFORM 胸大大的凸起
+		CASE 2
+			IF GET_PENIS(TARGET) & 4
+				PRINTFORM 阴茎忍受着不可能忍受的刺激
+			ELSEIF GET_PENIS(TARGET)
+				PRINTFORM 扶他化的身体疯狂的颤动着
+			ELSE
+				PRINTFORM 阴核忍受着不可能忍受的刺激
+			ENDIF
+		CASE 3
+			PRINTFORM 牝穴沉溺在快感之中
+		ENDSELECT
+	ENDIF
+
+	;◆淫乱系素質補正によるMP回復文
+	IF ARG:2 < 0
+		LOCAL:12 = ARG:2 * -1
+		PRINTFORM %ARGS:0%精神受到了打击！ (MP
+		SETCOLOR 0x70FF70
+		PRINTFORM +{LOCAL:12}
+		RESETCOLOR
+		PRINTFORML )
+
+		;感觉LV別地の文
+		IF ABL:(6 + ARG:1) <= 1
+			PRINTFORML %ARGS:0%对屈服于快乐的身体感到愕然、控制不住的发出甜蜜的声音…
+		ELSEIF ABL:(6 + ARG:1) == 2
+			PRINTFORML 堕落到快要绝顶中毒的%ARGS:0%、发出追求快乐的放荡的声音…
+		ELSE
+			PRINTFORML %ARGS:0%完全接受了给予的快乐、发出愉悦的声音…
+		ENDIF
+		PRINTFORML %ARGS:0%的精神恢复了！
+	ELSE
+		PRINTFORM %ARGS:0%精神受到了打击！ (MP
+		SETCOLOR 0x70FF70
+		PRINTFORM -{ARG:2}
+		RESETCOLOR
+		PRINTFORML )
+	ENDIF
+
+
+;=================================================
+

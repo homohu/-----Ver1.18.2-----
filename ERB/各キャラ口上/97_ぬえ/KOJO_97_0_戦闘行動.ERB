@@ -1,0 +1,1323 @@
+﻿;使う方の战斗行動ファイルのXXをキャラのNoに置き換え、使わない战斗行動ファイルを削除する
+;ARG:0 == 1の管理
+@BATTLE_MIKATA_KOUDOU_HATUDOU_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	IF ARG:1 < 10
+        CALL BATTLE_MIKATA_KOUDOU_SONOTA_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 35
+        CALL BATTLE_MIKATA_KOUDOU_KOUGEKI_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 54
+        CALL BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 59
+        CALL BATTLE_MIKATA_KOUDOU_ONEDARI_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 62
+        CALL BATTLE_MIKATA_KOUDOU_SOUBI_USE_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 90
+        CALL BATTLE_MIKATA_KOUDOU_SAIMIN_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 100
+        CALL BATTLE_MIKATA_KOUDOU_RAPE_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_SONOTA_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+	SELECTCASE ARG:1
+		;防御
+		CASE 1
+			;身を守る
+			IF ARG:2 == 0
+				;苗床で寄生中
+				IF CFLAG:801 && (CFLAG:22 || CFLAG:36 >= 2)
+                    CALL SPLIT_HEARTW_K97("「乱动的话好像会生出来呢。别打哦♥」")
+				;苗床非妊娠
+				ELSEIF CFLAG:801
+                    CALL SPLIT_HEARTW_K97("「必须积蓄体力。为了多怀孕…♥」")
+				;发情
+				ELSEIF CFLAG:28
+					;服全壊
+					IF BASE:3 == 0
+                        PRINTFORMDW 然而鵺的秘所毫无防备地流着涎水……
+					;衣服がまだ半分以上残存
+					ELSE
+                        CALL SPLIT_HEARTW_K97("「肚子好烫♥　能防住吗……」")
+					ENDIF
+				;其他
+				ELSE
+					IF RAND:2 == 0
+                        CALL SPLIT_HEARTW_K97("「趁现在尽情得意吧！」")
+					ELSE
+                        CALL SPLIT_HEARTW_K97("「不能露出破绽…」")
+					ENDIF
+				ENDIF
+				;リロードフラグ洗浄
+				SIF CFLAG:805 == 5
+					CFLAG:805 = 0
+			;リロード
+			ELSEIF ARG:2 == 1
+				;リロード二刀流
+				IF CFLAG:805 == 5
+					CFLAG:805 = 0
+				;一回目
+				ELSE
+                    CALL SPLIT_HEARTW_K97("「下一发装填哟——嘿哟——」")
+					CFLAG:805 = 5
+				ENDIF
+			ENDIF
+		;道具
+		;※あとで詳細に分岐させる
+		CASE 2
+            PRINTDATADL
+                DATAFORM 「有备无患！」
+                DATAFORM 「一点一滴收集的就是在这种时候派上用场呢」
+                DATAFORM 「不是正体不明的道具哦！」
+			ENDDATA
+		;前進
+		CASE 3
+			;苗床
+			IF CFLAG:801
+                CALL SPLIT_HEARTL_K97("「我来当诱饵…诱饵、诱饵…啊哈哈♥♥」")
+                PRINTFORMDW 鵺以空洞的眼神向前迈步…
+			;发情
+			ELSEIF CFLAG:28
+                CALL SPLIT_HEARTW_K97("「正体不明少女的搭档、你们能胜任吗♥」")
+			;其他
+			ELSE
+                CALL SPLIT_HEARTW_K97("「被这种家伙舔舐真让人火大、上前去揍飞它们」")
+			ENDIF
+		;後退
+		CASE 4
+			;苗床
+			IF CFLAG:801
+                CALL SPLIT_HEARTL_K97("「这边也请过来、追过来试试。虽然可能是陷阱♥」")
+                PRINTFORMDW 鵺展示着扩张的秘所拉开距离
+			;发情
+			ELSEIF CFLAG:28
+                CALL SPLIT_HEARTW_K97("「不离开的话。身体好热……。」")
+			;其他
+			ELSE
+                CALL SPLIT_HEARTW_K97("「哎呀、不太喜欢被近距离盯着看」")
+			ENDIF
+		;逃走
+		CASE 5
+	ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_KOUGEKI_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+SELECTCASE ARG:1
+;攻击系
+;鵺酱の決め台詞は頻度多めで
+	;弱、中弾幕
+	CASE 10,11
+		;苗床
+		IF CFLAG:801
+			SELECTCASE RAND:4
+				CASE 0
+                    CALL SPLIT_HEARTW_K97("「这种程度都受不了的话、就不让你侵犯我哦♥」")
+				CASE 1
+                    CALL SPLIT_HEARTW_K97("「插鸡巴前的轻微运动♥」")
+				CASE 2
+                    CALL SPLIT_HEARTW_K97("「想要强壮的子种呢。杂鱼可不要♥」")
+				CASE 3
+                    CALL SPLIT_HEARTW_K97("「快——点、狠狠侵犯我吧嗯♥」")
+			ENDSELECT
+		;发情
+		ELSEIF CFLAG:28
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+                    DATAFORM 「必须……好好瞄准…。身体好热。但是……」
+                    DATAFORM 「哈啊、嗯……、这种程度的话……、冷静下来……。」
+                    DATAFORM 「哈…想发射弹幕的话…、那里会摩擦到」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+                    DATAFORM 「必须……好好瞄准…。身体好热。但是……」
+                    DATAFORM 「哈啊、嗯……、这种程度的话……、冷静下来……。」
+                    DATAFORM 「哈…想发射弹幕的话…、那里会摩擦到」
+				ENDDATA
+			ENDIF
+		;其他
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+                    DATAFORM 「小试牛刀」
+                    DATAFORM 「用UFO直接撞你吧」
+                    DATAFORM 「对你这种家伙这就够了」
+                    DATAFORM 「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+                    DATAFORM 「小试牛刀」
+                    DATAFORM 「用UFO直接撞你吧」
+                    DATAFORM 「对你这种家伙这就够了」
+                    DATAFORM 「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」
+				ENDDATA
+			ENDIF
+		ENDIF
+	;強弾幕
+	CASE 12
+		;苗床
+		IF CFLAG:801
+			SELECTCASE RAND:4
+				CASE 0
+                    CALL SPLIT_HEARTW_K97("「这种程度都受不了的话、就不让你侵犯我哦♥」")
+				CASE 1
+                    CALL SPLIT_HEARTW_K97("「生气了？请多多回礼♥」")
+				CASE 2
+                    CALL SPLIT_HEARTW_K97("「想要强壮的子种呢。杂鱼可不要♥")
+				CASE 3
+                    CALL SPLIT_HEARTW_K97("「可不会让你白嫖♥　拿出干劲来呀」")
+			ENDSELECT
+		;发情
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:4
+				CASE 0
+                    CALL SPLIT_HEARTW_K97("「这个…！才不会输给性欲呢♥」")
+				CASE 1
+                    CALL SPLIT_HEARTW_K97("「呼、呼、快点把这些家伙打飞……♥」")
+				CASE 2
+                    CALL SPLIT_HEARTW_K97("「原理不明的妖怪玉啊啊♥」")
+				CASE 3
+                    CALL SPLIT_HEARTW_K97("「弹幕高潮♥」、我在说什么啊！「弹幕奇美拉」！快点、打倒这些家伙……自慰♥」")
+			ENDSELECT
+		;其他
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+                    DATAFORM 「大意的话会死哦！「原理不明的妖怪玉」！！」
+                    DATAFORM 「看外表就小看我？去死吧！」
+                    DATAFORM 「吃大玉试试？」
+                    DATAFORM 「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+                    DATAFORM 「大意的话会死哦！「原理不明的妖怪玉」！！」
+                    DATAFORM 「看外表就小看我？去死吧！」
+                    DATAFORM 「吃大玉试试？」
+                    DATAFORM 「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」
+				ENDDATA
+			ENDIF
+		ENDIF
+	;溜め撃ち
+	CASE 13
+		;溜め
+		IF CFLAG:31 == 2
+			;苗床
+			IF CFLAG:801
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTL_K97("「啊——、蓄力的时候破绽百出呢、现在被攻击就糟了呢♥」")
+                        PRINTFORMDW 鵺故意露出破绽引诱着触手…
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「要出真本事了哦？　可以吗？　不快点强奸鵺酱吗？」")
+					CASE 2
+                        CALL SPLIT_HEARTL_K97("「啊、啊♥　积蓄魔力的话、小穴会变得舒服♥　这样没法战斗♥」")
+                        PRINTFORMDW 苗床堕落的鵺身体连集中都成问题…
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				;衣服有り
+				IF RAND:2 == 0 && BASE:3 == MAXBASE:3
+                    CALL SPLIT_HEARTL_K97("「啊啊、不要啊啊♥　集中、必须集中……」")
+                    PRINTFORMDW 完全勃起的阴核和乳头因衣物摩擦发情，扰乱着鵺的集中……
+				ELSE
+					SELECTCASE RAND:4
+						CASE 0
+                            CALL SPLIT_HEARTW_K97("「力量…、积蓄的话、身体也热……♥　呜咕呜♥」")
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("（不要、湿了…必须快点发射…）")
+                            PRINTFORMDW 发情的鵺身体越来越敏感……
+						CASE 2
+                            CALL SPLIT_HEARTW_K97("「提高魔力的话敏感度也一起…♥　这很麻烦呢♥」")
+						CASE 3
+                            CALL SPLIT_HEARTL_K97("「集中……必须集中……♥、我插进来怎么办！」")
+                            PRINTFORMDW 鵺切断对淫荡蠕动的触手的视线积蓄着魔力……
+					ENDSELECT
+				ENDIF
+			;其他
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTDATAL
+                        DATAFORM 「文特拉、文特拉……。UFO快来……」
+                        DATAFORM 「时间越长正体越不明。你还能坚持多久呢」
+                        DATAFORM 「让你听听鵺的鸣叫声」
+                        DATAFORM 「大妖怪的力量、想看呢」
+					ENDDATA
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTDATAW
+                        DATAFORM 「文特拉、文特拉……。UFO快来……」
+                        DATAFORM 「时间越长正体越不明。你还能坚持多久呢」
+                        DATAFORM 「让你听听鵺的鸣叫声」
+                        DATAFORM 「大妖怪的力量、想看呢」
+					ENDDATA
+				ENDIF
+			ENDIF
+		;発射
+		ELSE
+			;苗床
+			IF CFLAG:801
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「「源三位赖政之弓」！！比那家伙还弱的家伙、才不让它侵犯我」")
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「来吧、「平安的暗云」！那么、还有站着的精力充沛的家伙吗～」")
+					CASE 2
+                        CALL SPLIT_HEARTW_K97("「还要着急吗？　快点打倒你这种家伙、去找更强的雄性♥")
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				SELECTCASE RAND:4
+					CASE 0
+                        CALL SPLIT_HEARTL_K97("「吃我一击！…呼、一口气释放积蓄的东西真爽快……♥」")
+                        PRINTFORMDW 从鵺的秘所垂下浓稠的爱液……
+					CASE 1
+                        CALL SPLIT_HEARTL_K97("「呜…呀啊、魔力暴走了……嘻呜…♥」")
+                        PRINTFORMDW 鵺释放积蓄的魔力的同时似乎轻微高潮了…
+					CASE 2
+                            CALL SPLIT_HEARTL_K97("「平安的暗云」……、哈啊嗯……呼呜」")
+                        PRINTFORMDW 发射完弹幕的鵺啪地坐倒在地轻微颤抖着身体……
+					CASE 3
+                        CALL SPLIT_HEARTL_K97("「平安的暗阴核♥」不是、「平安的暗云」！嗯嗯♥」")
+				ENDSELECT
+			;其他
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTDATAL
+                        DATAFORM 「来吧！「忿怒的红UFO袭来」！！」
+                        DATAFORM 「去吧、「哀愁的蓝UFO袭来」！」
+                        DATAFORM 「好了准备完毕！「义心的绿UFO袭来」」
+                        DATAFORM 「对你这种杂鱼来说太浪费了、「恐怖的虹色UFO袭来」！」
+                        DATAFORM 「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」
+					ENDDATA
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTDATAW
+                        DATAFORM 「来吧！「忿怒的红UFO袭来」！！」
+                        DATAFORM 「去吧、「哀愁的蓝UFO袭来」！」
+                        DATAFORM 「好了准备完毕！「义心的绿UFO袭来」」
+                        DATAFORM 「对你这种杂鱼来说太浪费了、「恐怖的虹色UFO袭来」！」
+                        DATAFORM 「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」
+					ENDDATA
+				ENDIF
+			ENDIF
+		ENDIF
+	;ばらまき弾
+	CASE 14
+			;苗床
+			IF CFLAG:801
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「「红小穴蓝小穴♥」穿过来到鵺小穴这边♥」")
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「姿态不明的鸡巴♥」不是、「姿态不明的空鱼」！啊啊、想要好多哦♥」")
+					CASE 2
+                        CALL SPLIT_HEARTW_K97("「姿态不明的空鱼」呜嗯♥　相当…不错呢♥」")
+                        PRINTFORMDW 鵺的股间似乎有什么在噼里啪啦跳动着……
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「呜…♥　身体变成这样要控制这么多魔力很困难呢…」")
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「全部泼洒出来吧♥」")
+					CASE 2
+                        CALL SPLIT_HEARTW_K97("「姿态不明的鸡巴♥」……不对、「姿态不明的空鱼」！啊啊、想要好多哦♥」")
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「红披风和蓝披风、想要哪个？两个都给你哦！」")
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「轨道不明的鬼火」　怎么样？已经动不了了吧」")
+					CASE 2
+                        CALL SPLIT_HEARTW_K97("「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」")
+				ENDSELECT
+			ENDIF
+
+	;贯通弹、乱れ打ち
+	CASE 15, 24
+			;苗床
+			IF CFLAG:801
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「自己把弹幕打在那里可能会舒服♥　不觉得是个好主意吗？」")
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「想要极粗的呢♥」")
+					CASE 2
+                        CALL SPLIT_HEARTW_K97("「快点♥　推倒强奸我♥　这种只是玩耍呀♥」")
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				SELECTCASE RAND:2
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「自己把弹幕打在那里…♥　…我在想什么啊我！」")
+					CASE 1
+                        CALL SPLIT_HEARTL_K97("「哈…哈…、冷静下来……、…去吧！」")
+                        PRINTFORMDW 鵺抑制着粗重的喘息发射了激光…
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「一起贯穿你们！用「源三位赖政之弓」！！」")
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「怪力线照射！UFO的话什么都能做到哦！」")
+					CASE 2
+                        CALL SPLIT_HEARTW_K97("「在正体不明的飞行物体（弹幕）面前颤抖而死吧！！」")
+				ENDSELECT
+			ENDIF
+
+	;非消耗武器
+	CASE 30 to 34
+			;苗床
+			IF CFLAG:801
+				;木棍
+				IF TFLAG:67 == 10
+                    CALL SPLIT_HEARTW_K97("「粗粗的好棒♥」")
+				ELSE
+                    CALL SPLIT_HEARTW_K97("「用这个在小穴里抽插的话我可能没问题♥」")
+				ENDIF
+			;发情
+			ELSEIF CFLAG:28
+				;木棍
+				IF TFLAG:67 == 10
+                    CALL SPLIT_HEARTW_K97("「这个、能进去吗……♥　我在说什么啊我！」")
+				;魔法棒
+				ELSEIF TFLAG:67 == 13
+                    CALL SPLIT_HEARTW_K97("「用这个手杖自慰的话可能会舒服……」")
+				;其他
+				ELSE
+                    CALL SPLIT_HEARTL_K97("「呼…呼…♥」")
+                    PRINTFORMDW 鵺吐着甜美的气息拼命挥舞着武器！
+			ENDIF
+		;发情してない
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    CALL SPLIT_HEARTW_K97("「我居然成了退治怪物的一方呢」")
+				CASE 1
+                    CALL SPLIT_HEARTW_K97("「别靠近我！」")
+				CASE 2
+                    CALL SPLIT_HEARTW_K97("「哟、哈！这种程度的武器使用很轻松呢！」")
+			ENDSELECT
+		ENDIF
+ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE ARG:1
+		;拘束離脱
+		CASE 42
+			;コマンド使用時
+			IF ARG:3 == 0
+				;絶頂中
+				IF CFLAG:35 != 0
+					;苗床
+					IF CFLAG:801
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「哦吼哦哦♥♥　嘻嗯嗯♥♥」")
+                                PRINTFORMDW 沉溺于绝顶的鵺虚弱地扭动着身体……
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「必、必须逃跑！又要、被怀孕、被生产了♥」")
+                                PRINTFORMDW 与话语相反鵺明显很兴奋……
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「必须逃跑……逃跑……逃跑了……要做什么来着……？明明这么舒服♥」")
+                                PRINTFORMDW 笼罩脑袋的桃色迷雾让鵺的行动变得含糊……
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「呜唔…嗯♥　这次一定要…」")
+                                PRINTFORMDW 鵺抑制着全身爬行的绝顶感用力…
+							CASE 1
+                                CALL SPLIT_HEARTW_K97("「嘻、腰、碎了……必须站起来……」")
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「不……哈嘻……、又、被高潮了……被这种家伙……」")
+                                PRINTFORMDW 不得不品尝的绝顶削减着鵺的自尊
+						ENDSELECT
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTDATAL
+                            DATAFORM 「被关在黑暗狭窄的地方饶了我吧！」
+                            DATAFORM 「吃鵺什么的只会吃坏肚子！放——开——我！」
+                            DATAFORM 「吃我也不好吃的！所以放开我！」
+                            DATAFORM 「这个……以为能压制大妖怪鵺大人……」
+						ENDDATA
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTDATAW
+                            DATAFORM 「被关在黑暗狭窄的地方饶了我吧！」
+                            DATAFORM 「吃鵺什么的只会吃坏肚子！放——开——我！」
+                            DATAFORM 「吃我也不好吃的！所以放开我！」
+                            DATAFORM 「这个……以为能压制大妖怪鵺大人……」
+						ENDDATA
+					ENDIF
+				ENDIF
+			;絶頂により離脱失敗
+			ELSEIF ARG:3 == 1
+				;苗床
+				IF CFLAG:801
+					SELECTCASE RAND:4
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「啊嘻…嘻呜♥　我、我在做什么…哦哦嗯♥♥」")
+                            PRINTFORMDW 鵺的手臂无意识地抚弄着自己的性感带！
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「必、必须逃…？从这么舒服的东西逃跑没必要吧♥」")
+                            PRINTFORMDW 鵺浮现淫荡的笑容沉溺于触手之海……
+						CASE 2
+                            CALL SPLIT_HEARTL_K97("「高潮太多…♥、已经、不需要力气了♥♥」")
+                            PRINTFORMDW 鵺的身体只是因绝顶颤抖完全不想动…
+						CASE 3
+                            CALL SPLIT_HEARTL_K97("「那么拼命想抓住我……。可爱的家伙♥」")
+                            PRINTFORMDW 放弃脱出的鵺将身体委身于周围蠕动的触手……
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+                            CALL SPLIT_HEARTW_K97("「啊啊、不行了……、使不上力」")
+						CASE 1
+                            CALL SPLIT_HEARTW_K97("「不、不要、放开我！！已经、不要再高潮了！」")
+						CASE 2
+                            CALL SPLIT_HEARTL_K97("「知道…嘻呀…、挣扎不了……、已…、要去了啊啊啊♥」")
+                            PRINTFORMDW 鵺绝顶后狼狈地抽搐的肢体继续被玩弄……
+					ENDSELECT
+				ENDIF
+			;結果脱出成功
+			;丸呑／拘束の別は気が向いたら
+			ELSEIF ARG:3 == 2
+				;苗床
+				IF CFLAG:801
+					SELECTCASE RAND:2
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「下次去接收谁家的种子呢♥」")
+                            PRINTFORMDW 浑身粘液向触手投去目光舔着嘴唇…
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「喂喂、因为手下留情就松懈、好好按住我呀！」")
+                            PRINTFORMDW 鵺似乎没被侵犯够一脸不满…
+					ENDSELECT
+				;发情
+				ELSEIF CFLAG:28
+					SELECTCASE  RAND:2
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「各种汁液湿透了……。但是这个气味让人受不了♥♥」")
+                            PRINTFORMDW 鵺以陶醉的表情嗅着缠绕身体的性之气味…
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「终于出来了但脑袋晕乎乎的…。稍微休息一下……」")
+                            PRINTFORMDW 濡湿鵺股间的好像不只是触手的粘液……
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE  RAND:3
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「呜呜、可恶……虽然逃掉了但气味去不掉啊…」")
+                            PRINTFORMDW 鵺对缠绕身体的腐臭皱起眉头…
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「来吧、稍微触碰到我正体的家伙都埋葬掉恢复正体不明吧」")
+                            PRINTFORMDW 脱出拘束的鵺为制裁凌辱者整顿态势
+						CASE 2
+                            CALL SPLIT_HEARTL_K97("「不能让这种杂鱼揭露我的正体呢。必须彻底消灭」")
+                            PRINTFORMDW 鵺以充满浓密杀气的眼神瞪着对方
+						ENDSELECT
+				ENDIF
+			;結果拘束レベルダウン
+			ELSEIF ARG:3 == 3
+				;发情
+				IF CFLAG:28
+                    CALL SPLIT_HEARTW_K97("「再一点、再一点、就能去了…♥」")
+				;其他
+				ELSE
+                    CALL SPLIT_HEARTW_K97("「再一点就能逃掉了、可恶、啊嗯……」")
+				ENDIF
+			;結果脱出失敗
+			ELSEIF ARG:3 == 4
+				;苗床
+				IF CFLAG:801
+					SELECTCASE RAND:2
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「呀啊、逃不掉。嘛本来也没打算逃♥」")
+                            PRINTFORMDW 鵺沉溺于触手之海陶醉着…
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「稍微抵抗一下会更燃烧吧？　来、认真的播种拜托了…♥」")
+                            PRINTFORMDW 被触手拖拽进去的鵺发自内心地高兴…
+					ENDSELECT
+				;发情
+				ELSEIF CFLAG:28
+					SELECTCASE  RAND:3
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「呜呜、逃不掉…、稍微休息一下吧……」")
+                            CALL SPLIT_HEARTW_K97("「舒服的事就是舒服、再享受一下也行吧……♥」")
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「哈啊、哈啊、哈啊、哈啊♥」")
+                            CALL SPLIT_HEARTW_K97("「痛苦……不是、是身体发热呢……」")
+						CASE 2
+                            CALL SPLIT_HEARTL_K97("「好像无论如何都想让我做苗床呢」")
+                            CALL SPLIT_HEARTW_K97("「热烈的追求我并不讨厌…」")
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE  RAND:3
+						CASE 0
+                            CALL SPLIT_HEARTW_K97("「啊啊真是的！从内部咬破你们！」")
+						CASE 1
+                            CALL SPLIT_HEARTW_K97("「输给人类小姑娘、最近一直在输呢…」")
+						CASE 2
+                            CALL SPLIT_HEARTW_K97("「不、我应该相当有实力才对？这些家伙到底怎么回事！？」")
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;蓄力
+		CASE 43
+			;コマンド使用時
+			IF ARG:2 == 0
+				IF FLAG:AUTOMODE
+                    PRINTDATAL
+                        DATAFORM 「积蓄力量……」
+                        DATAFORM 「察觉的时候已经晚了哦」
+                        DATAFORM 「你的命也所剩无几了！」
+					ENDDATA
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTDATAW
+                        DATAFORM 「积蓄力量……」
+                        DATAFORM 「察觉的时候已经晚了哦」
+                        DATAFORM 「你的命也所剩无几了！」
+					ENDDATA
+				ENDIF
+			ENDIF
+		;放弃
+		CASE 44
+			;コマンド使用時
+			IF ARG:2 == 0
+				;やっぱりこれを入れないと
+                CALL SPLIT_HEARTW_K97("「我可能要在这里结束了……」")
+				;苗床
+				IF CFLAG:801
+					;寄生されてる
+					IF CFLAG:22 || CFLAG:36 >= 2
+                        CALL SPLIT_HEARTL_K97("「这…样、怀着孩子的状态怎么战斗啊呜呜♥♥」")
+                        CALL SPLIT_HEARTW_K97("「更多、更多让我怀孕♥　让鵺的肚子正体不明吧♥」")
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「子宫好热、想要子种…♥　已经、什么都想不了了！」")
+                                CALL SPLIT_HEARTW_K97("「把我的身体弄得乱七八糟吧♥」")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「小穴的深处、想要被填满…♥　用粗大的触手、用浓稠的精液诶♥♥」")
+                                PRINTFORMDW 鵺从眼中飞出爱心向触手走去……
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「阴蒂和乳头一直硬邦邦的那里也一直疼痛……用这种身体怎么战斗啊！」")
+                                CALL SPLIT_HEARTL_K97("「我已经变成触手的新娘了！要负责哦！」")
+                                PRINTFORMDW 鵺以错乱的样子投身而出……
+						ENDSELECT
+					ENDIF
+				;发情
+				ELSEIF CFLAG:28
+                    CALL SPLIT_HEARTL_K97("（啊…咦、我在做什么…？要向怪物投降吗……？）")
+                    CALL SPLIT_HEARTW_K97("（对手很强、身体也发热。没办法呢……♥）")
+				;其他
+				ELSE
+                    CALL SPLIT_HEARTL_K97("「哈——、已经投降了——、随你喜欢吧？」")
+                    CALL SPLIT_HEARTW_K97("（趁破绽逃出去……鵺是永久不灭的哟！）")
+				ENDIF
+			ENDIF
+		;何もしない
+		;ひるみ、睡眠、丧失時。多分それぞれで処理したほうが齟齬が出ない
+		CASE 45
+
+		;强制自慰
+		;发情レベル4以上で自慰確定　
+		;敵の攻击による强制自慰の処理はどうなっているんだろうか
+		CASE 46
+			;催眠
+			IF CFLAG:43
+				;肉体操作
+				IF FLAG:526 == 0
+					SELECTCASE RAND:2
+					CASE 1
+                        CALL SPLIT_HEARTL_K97("「呜啊、手擅自……异形之手什么的连玩笑都算不上！」")
+                        PRINTFORMDW 与意志相反鵺的手伸向秘所……
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「这…个…　我竟然被夺取了身体控制权……」")
+					ENDSELECT
+				;感情操作
+				ELSEIF FLAG:526 == 1
+                    CALL SPLIT_HEARTW_K97("「给别人看自慰什么的太不像话了……但如果是你的请求……」")
+				;認識操作
+				ELSE
+					SELECTCASE RAND:2
+					CASE 1
+                        CALL SPLIT_HEARTL_K97("「催眠对我没用的！我知道自慰就能解开！」")
+                        PRINTFORMDW 鵺响亮地发出咕啾咕啾的水声、一脸认真地拼命自慰着……
+					CASE 0
+                        CALL SPLIT_HEARTL_K97("「是要我自慰把小穴弄湿吧？」")
+                        CALL SPLIT_HEARTW_K97("「是是、那种事小菜一碟。看、看、看啊♥」")
+					ENDSELECT
+				ENDIF
+			;もはや自慰狂い
+			ELSEIF CFLAG:28 >= 4 && ABL:10 >= 3
+                CALL SPLIT_HEARTL_K97("「哈♥　哈♥　嘻～～♥　自慰、自慰好舒服♥♥")
+                CALL SPLIT_HEARTW_K97("　鵺要表演自慰秀了♥　鵺酱的正体是自慰狂的不知羞耻妖怪要暴露了呜♥」")
+                PRINTFORMDW 鵺如白痴般以融化的表情激烈地抚弄着股间！
+			;苗床
+			ELSEIF CFLAG:801
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTL_K97("「小穴♥　想要♥　别让我着急用粗大的插进来吧～呜♥」")
+                        PRINTFORMDW 鵺大大张开腿搅动着秘所像是引诱触手们的劣情……
+					CASE 1
+                        CALL SPLIT_HEARTL_K97("「鵺诶诶嗯♥　喜欢自慰♥　虽然喜欢、但好寂寞哦♥」")
+                        PRINTFORMDW 已经只是自己安慰无法满足鵺的肉欲了……
+					CASE 2
+                        CALL SPLIT_HEARTL_K97("「呜唔、你们这些家伙、那种东西…♥　嗯哈啊…粗大的鸡巴♥　想吃、想被插♥」")
+                        PRINTFORMDW 鵺以沾满粘液淫荡发光的触手为配菜沉溺于自慰……
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				SELECTCASE RAND:3
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("「不…啊啊♥　手、擅自♥　想要舒服的♥」")
+					CASE 1
+                        CALL SPLIT_HEARTL_K97("「这种情况下怎么可能自己安慰……怎么可能……」")
+                        CALL SPLIT_HEARTW_K97("「嗯嗯嗯、不行……！除了自慰什么都想不了♥」")
+					CASE 2
+                        CALL SPLIT_HEARTW_K97("「这♥　样♥　无法违抗肉欲♥　要自慰了呜呜♥」")
+				ENDSELECT
+			;其他
+			ELSE
+                CALL SPLIT_HEARTW_K97("「呜……总之必须平息……」")
+			ENDIF
+		;V以外のガードは一括。A=50 B=51 C=52
+		CASE 50 to 52
+			;苗床
+			IF CFLAG:801
+                CALL SPLIT_HEARTW_K97("「这里不行哦…♥　你们想侵犯的是我的子宫吧…♥」")
+			;其他
+			ELSE
+                CALL SPLIT_HEARTW_K97("「现在被责罚这里的话……！」")
+			ENDIF
+		;挿入ガード
+		CASE 53
+			;苗床
+			IF CFLAG:801
+                CALL SPLIT_HEARTL_K97("「小穴不行哟♥　这里被抽插的话脑袋会一片空白坏掉的♥」")
+                PRINTFORMDW 要守护已经扩张到能放入拳头的膣口似乎很困难…
+			;发情
+			ELSEIF CFLAG:28
+                CALL SPLIT_HEARTL_K97("「嘻呀♥　啊呼♥　只有这里、必须守住、不然会堕落…♥」")
+                CALL SPLIT_HEARTW_K97("「啊啊……但是这么疼痛……想要诶诶……♥」")
+			;其他
+			ELSE
+                CALL SPLIT_HEARTW_K97("「怎么可能被这种杂鱼插入！」")
+			ENDIF
+	ENDSELECT
+RETURN
+
+;おねだり
+@BATTLE_MIKATA_KOUDOU_ONEDARI_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;苗床か淫乱
+	IF CFLAG:801 || TALENT:74
+		;現在寄生され中
+		IF CFLAG:22 || CFLAG:36 >= 3
+			SELECTCASE RAND:3
+				CASE 0
+                    CALL SPLIT_HEARTL_K97("「明明肚子里有宝宝小穴的疼痛却停不下来呜♥」")
+                    CALL SPLIT_HEARTW_K97("「鵺的正体是贪婪淫乱妖怪♥　更多浓稠的子种汁给我吧…♥」")
+				CASE 1
+                    CALL SPLIT_HEARTL_K97("「看啊看啊♥　鵺的小穴、变得这么能扩张了诶♥♥」")
+                    CALL SPLIT_HEARTW_K97("「如果松松垮垮的小穴可以的话请给我很多触手♥　十根也行……一百根也行♥♥♥」")
+				CASE 2
+                    PRINTFORMDL 鵺以M字开腿持续溢出蜜汁的秘裂暴露出来、不仅是身体连心灵都在向触手谄媚……
+                    CALL SPLIT_HEARTW_K97("「我的子宫、还能装哦…♥　嘻嘿嘿嘿嘿、别小瞧大妖怪哦♥」")
+				CASE 3
+                    CALL SPLIT_HEARTL_K97("「肚子里的宝宝想要触手精液呜♥　子宫在咚咚敲门呜♥」")
+                    CALL SPLIT_HEARTW_K97("「无法违抗……♥　小穴特别想要浓牛奶变得受不了了诶♥」")
+			ENDSELECT
+		;危险日
+		ELSEIF CFLAG:159 == 2
+			SELECTCASE RAND:3
+				CASE 0
+                    CALL SPLIT_HEARTL_K97("「怀孕确定危险日小穴　插进来吧啊啊啊♥」")
+                    CALL SPLIT_HEARTW_K97("　饱满的卵子出来了……♥　快点给我诶诶诶♥」")
+				CASE 1
+                    CALL SPLIT_HEARTL_K97("「哈　啊嘿　啊嘻诶♥　鸡巴　装满精液的播种鸡巴♥」")
+                    CALL SPLIT_HEARTW_K97("「想要♥　给等待强奸的淫乱卵子播种♥　想要煮得浓稠的诶♥")
+				CASE 2
+                    CALL SPLIT_HEARTL_K97("「现在膣内射精的话会怀孕的……。危险日小穴变成等待妊娠状态了呜呜♥」")
+                    CALL SPLIT_HEARTW_K97("「但是想要！给我基因♥　性爱用小穴、想让触手做成孕袋哦哦哦♥♥」")
+				CASE 3
+                    CALL SPLIT_HEARTL_K97("「肚子　好热……　子宫想要怀孕」")
+                    CALL SPLIT_HEARTW_K97("「请赐予着床率100%的苗床用小穴、触手大人的精液吧诶诶……♥♥」")
+			ENDSELECT
+		;コブクロ空いてますよ
+		ELSE
+			SELECTCASE ARG:1
+				;Aおねだり
+				CASE 54
+					SELECTCASE RAND:4
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「用肛门怀♥孕♥　能做到吗～」")
+                            CALL SPLIT_HEARTW_K97("「嘻嘿嘿♪不挑战一下吗？给正体不明菊穴播种吧诶♥」")
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「呜嗯　已经不行了♥　菊穴疼痛变得湿漉漉了呜♥」")
+                            CALL SPLIT_HEARTW_K97("「屁股、现在马上搅弄诶诶♥　用滚烫的触手精液调教肛门诶♥」")
+						CASE 2
+                            PRINTFORMDL 鵺用自己的手掰开臀肉时噗啊……地发出粘着性声音肉之蔷薇开花了
+                            CALL SPLIT_HEARTW_K97("「啊哈……我的屁股、变得这么松垮了♥　当然、会给粗大的吧？」")
+						CASE 3
+                            CALL SPLIT_HEARTL_K97("「看、看这个菊穴飞机杯♥　在这里撸鸡巴噗咻噗咻的话会很舒服哦♪」")
+                            CALL SPLIT_HEARTW_K97("「所以……给我粗大的吧诶♥♥　搅弄菊穴吧拜托了♪」")
+					ENDSELECT
+				;Bおねだり
+				CASE 55
+					;母乳体质
+					IF TALENT:130
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「啊啊、触手鸡巴让乳房发情了♥」")
+                                CALL SPLIT_HEARTW_K97("「奶汁渗出来了哦……♥啊啊好浪费♥」")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「奶汁满满的乳房、喜欢玩弄吧？」")
+                                CALL SPLIT_HEARTW_K97("「啊嗯♥　兴奋得漏出来了♥　真空榨乳拜托了♥」")
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「呼呼、正体不明的母乳♥　好奇是什么味道吧？」")
+                                CALL SPLIT_HEARTW_K97("「不用客气哦、啊、条件是多多玩弄乳头让我高潮♥」")
+						ENDSELECT
+					;母乳出ない
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「已经不行了……♥　除了被玩弄乳房什么都想不了了♥」")
+                                CALL SPLIT_HEARTW_K97("「在乳沟、乳头、哪里都可以摩擦♥　和鵺酱的柔软乳房做爱吧♥」")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「嗯呼、乳交、给你做吧？」")
+                                CALL SPLIT_HEARTW_K97("「用乳房软绵绵包裹的同时用舌头轻舔、榨取好多精液哦♥」")
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「哈、哈啊嗯♥　乳头、好热……」")
+                                CALL SPLIT_HEARTW_K97("「给我看那么色情的东西、是要强奸我的乳房吧？快点、给我吧！」")
+						ENDSELECT
+					ENDIF
+				;Cおねだり
+				CASE 56
+					;扶他
+					IF CFLAG:42 || TALENT:121
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「鸡巴硬邦邦♥　血液都流到鸡巴上什么都想不了了♥」")
+                                CALL SPLIT_HEARTW_K97("「呐、那个像飞机杯一样的触手啊、当然是会噗啾噗啾撸鸡巴的吧？给我♥」")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「啊啊……哈啊♥　鸡巴对精液的气味有反应了呜呜呜♥」")
+                                CALL SPLIT_HEARTW_K97("「自己撸也可以、但眼前有更舒服的东西呢……♥」")
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「嘛、输了♥　想要被玩弄鸡巴向触手屈服了……」")
+                                CALL SPLIT_HEARTW_K97("「快点、鸡巴、玩弄鸡巴♥♥　已经只能想鸡巴高潮的事了♥♥」")
+						ENDSELECT
+					;扶他じゃない
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「看呀、这个鼓鼓的豆子。碰的话会弹开吧♥」")
+                                CALL SPLIT_HEARTW_K97("「好啊、弄得乱七八糟。不、拜托了……♥　想要阴蒂高潮♥」")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「我、本来这边就敏感呢」")
+                                CALL SPLIT_HEARTW_K97("「被你们开发得疼痛停不下来了♥　要负责哦♥」")
+							CASE 2
+                                PRINTFORMDL 鵺以通红充血颤抖的阴核用手扶着，像撒娇一样挺出腰……
+                                CALL SPLIT_HEARTW_K97("「这里、玩弄这里♥　让我阴蒂真正高潮♥」")
+						ENDSELECT
+					ENDIF
+				;Vおねだり
+				CASE 57
+					SELECTCASE RAND:4
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「被散发着那么浓烈的雄性气味……♥　怎么可能违抗呢呜呜♥♥」")
+                            CALL SPLIT_HEARTW_K97("「用特浓触手精液让我着床高潮吧♥　快点、小穴快点呜呜♥」")
+						CASE 1
+                            CALL SPLIT_HEARTL_K97("「变成触手饵食的鵺的小穴请啾啾地玩弄吧诶诶♥♥")
+                            CALL SPLIT_HEARTW_K97("「脑袋和小穴都已经融化了……♥　给我♥　给我♥」")
+						CASE 2
+                            PRINTFORMDL 鵺从上面的嘴和下面的嘴都滴滴答答地流着涎水，向雄性的象征投去火热的视线
+                            CALL SPLIT_HEARTW_K97("「哈——♥　哈啊——♥　子宫……、好寂寞……。给我子种吧……♥」")
+						CASE 3
+                            CALL SPLIT_HEARTL_K97("「是这边吧…？你们想弄得乱七八糟、噗噗注入臭汁的是这边吧♥」")
+                            CALL SPLIT_HEARTW_K97("「我的苗床袋、一秒也不想让它空着呢……♥♥」")
+					ENDSELECT
+				;其他おねだり
+				CASE 58
+					SELECTCASE RAND:3
+						CASE 0
+                            CALL SPLIT_HEARTL_K97("「已经哪里都好让我舒服吧、拜托了拜托了♥」")
+                            CALL SPLIT_HEARTW_K97("「让我彻底高潮吧♥　呼呼、对你们来说不用多说吧♥」")
+						CASE 1
+                            PRINTFORMDL 鵺以融化般的表情强调着发情的突起，妖媚地扭动腰……
+                            CALL SPLIT_HEARTW_K97("「嗯呼♥　怎么样、鵺的索鸡巴蛇舞♥　哪里都可以哦♥」")
+						CASE 2
+                            CALL SPLIT_HEARTL_K97("「是哪里呢～？硬邦邦的乳头？湿漉漉的肛门？还是说果然、是·小·穴？」")
+                            CALL SPLIT_HEARTW_K97("「啊嗯、等不及了～♥　哪里都好快点插翻我♥」")
+					ENDSELECT
+			ENDSELECT
+		ENDIF
+	;发情中
+	ELSEIF CFLAG:28
+		;触手中毒2以上
+		IF ABL:11 >=2
+			SELECTCASE ARG:1
+				;Aおねだり
+				CASE 54
+                    CALL SPLIT_HEARTL_K97("「看啊……♥　已经、菊穴完全松开了♥")
+                    CALL SPLIT_HEARTW_K97("　不插点什么进去的话要变得奇怪了♥♥」")
+				;Bおねだり
+				CASE 55
+                    CALL SPLIT_HEARTW_K97("「乳头硬邦邦的、好热、好难受♥　能给我涂上那粘液吗♥」")
+				;Cおねだり
+				CASE 56
+                    CALL SPLIT_HEARTW_K97("「呐♥　呐♥　这个敏感勃起阴蒂酱的疼痛、你能止住吗…？」")
+				;Vおねだり
+				CASE 57
+                    CALL SPLIT_HEARTW_K97("「未确认少女的未知小穴、想被慢慢仔细调查呢♥♥」")
+				;其他おねだり
+				CASE 58
+                    CALL SPLIT_HEARTW_K97("「想要、想要哟呜♥　用那滑溜溜的、湿漉漉的…♥♥」")
+			ENDSELECT
+		;发情中そのた
+		ELSE
+			SELECTCASE ARG:1
+				;Aおねだり
+				CASE 54
+                    CALL SPLIT_HEARTW_K97("「现在的话……用屁股洞应该能尽情舒服♥」")
+				;Bおねだり
+				CASE 55
+                    CALL SPLIT_HEARTW_K97("「呜、啊……♥　这个、乳头、不听话了……♥」")
+				;Cおねだり
+				CASE 56
+                    CALL SPLIT_HEARTW_K97("(为什么呢……。脑袋像蒙着雾……、咦、我在做什么呢……♥)")
+				;Vおねだり
+				CASE 57
+                    CALL SPLIT_HEARTW_K97("「那里这么湿的话没法战斗呢…♥　稍微吸一下试试？」")
+				;其他おねだり
+				CASE 58
+                    CALL SPLIT_HEARTL_K97("「向这种怪物索求什么的……屈辱呢、但是……♥」")
+                    PRINTFORMDW 自己的痴态让鵺的兴奋越来越高涨……
+			ENDSELECT
+		ENDIF
+	;发情中でない
+	ELSE
+		;苗床で現在寄生中でなくVおねだり
+		IF CFLAG:801 >= 100 && CFLAG:22 == 0 && CFLAG:50 == 57
+			SELECTCASE RAND:3
+				CASE 2
+                    CALL SPLIT_HEARTL_K97("「想注入、这边吧？」")
+                    CALL SPLIT_HEARTW_K97("「被怀孕生产了很多次的肥厚小穴♥　是你们的专用哦♥」")
+				CASE 1
+                    CALL SPLIT_HEARTL_K97("「怪物繁殖用索求小穴在这边哦诶♥」")
+                    CALL SPLIT_HEARTW_K97("「用粗大的搅弄……想要浓稠的biu——地射出来♥」")
+				CASE 0
+                    CALL SPLIT_HEARTL_K97("「看、鵺酱的子宫、要射穿的话现在是机会哦♥」")
+                    PRINTFORMDW 鵺以两根手指挑衅地扩张膣口向触手索求着……
+			ENDSELECT
+		;触手中毒2以上
+		ELSEIF ABL:11 >=2
+			SELECTCASE ARG:1
+				;Aおねだり
+				CASE 54
+                    CALL SPLIT_HEARTL_K97("「呜呜、啊啊……、这边、想让这边舒服！」")
+                    CALL SPLIT_HEARTW_K97("「知道了用滑溜溜的触手抽插肛门会超级舒服♥」")
+				;Bおねだり
+				CASE 55
+                    CALL SPLIT_HEARTW_K97("「我的乳头、被弄奇怪的责任要负哦……♥♥」")
+				;Cおねだり
+				CASE 56
+                    CALL SPLIT_HEARTW_K97("「呼呼…知道吗？鵺的弱点是变得硬邦邦的\@ CFLAG:42 || TALENT:121 ? 鸡巴 # 豆子 \@……♥」")
+				;Vおねだり
+				CASE 57
+                    CALL SPLIT_HEARTW_K97("「试试未知的交配？会生出什么样的怪物很感兴趣呢♥」")
+				;其他おねだり
+				CASE 58
+                    CALL SPLIT_HEARTW_K97("「那么想做下流的事的话……稍微陪你一下吧♥」")
+			ENDSELECT
+		;其他
+		ELSE
+			;体力半分以下
+			IF BASE:0 <= MAXBASE:0/2
+				SELECTCASE RAND:2
+					CASE 0
+                        CALL SPLIT_HEARTW_K97("（体力有点不妙呢……。暂时在这里吸引注意力……）")
+					CASE 1
+                        CALL SPLIT_HEARTW_K97("「嗯呼……负伤妖怪的邀请、你有勇气接受吗？」")
+				ENDSELECT
+			ELSE
+				SELECTCASE ARG:1
+					;Aおねだり
+					CASE 54
+                        CALL SPLIT_HEARTW_K97("（趁大意的时候用背后的触手……）")
+					;Bおねだり
+					CASE 55
+                        CALL SPLIT_HEARTW_K97("（把被胸部吸引注意力的家伙吞掉吧）")
+					;Cおねだり
+					CASE 56
+                        CALL SPLIT_HEARTW_K97("（这边很敏感……有点糟糕？）")
+					;Vおねだり
+					CASE 57
+                        CALL SPLIT_HEARTW_K97("「这边、要试试吗？里面可能满是牙齿哦？」")
+					;其他おねだり
+					CASE 58
+						;队友有り
+						IF FLAG:10
+                            CALL SPLIT_HEARTW_K97("「我来当诱饵这期间你们去退治吧。没关系、吸引注意力我很习惯」")
+						;単独行動
+						ELSE
+                            CALL SPLIT_HEARTW_K97("「正体不明妖怪的邀请、你有勇气接受吗？」")
+						ENDIF
+				ENDSELECT
+			ENDIF
+		ENDIF
+	ENDIF
+
+
+RETURN
+
+
+;装備品使用。一応区分しているが恐らく現状ぶっちぎりの死に口上
+@BATTLE_MIKATA_KOUDOU_SOUBI_USE_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		;ARG:2は道具IDに対応する
+		SELECTCASE ARG:2
+			;ボム
+			CASE 20 TO 23
+                CALL SPLIT_HEARTW_K97("「这家伙、不会炸弹无效吧？」")
+			;風
+			CASE 25
+
+			;以下、現状では何も起きない
+			CASE 26
+
+			CASE 27
+
+			CASE 32, 36
+
+			CASEELSE
+		ENDSELECT
+RETURN
+
+;催眠系行動。亲吻以降は特定条件で平常でも使用可能。
+;FLAG:426で分岐　0=拘束・肉体操作系 1=发情・感情操作系 2= 無意識・認識操作系
+;催眠強度 CFLAG:43
+@BATTLE_MIKATA_KOUDOU_SAIMIN_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;平常行動
+		CASE 71
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                PRINTFORMDL 触手在鵺的手臂和背上爬行
+                CALL SPLIT_HEARTW_K97("「平时就在玩弄触手、确实是这样但是……」")
+			;发情・感情操作系、地の文が変わる
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTL_K97("「诶……等、突然亲吻什么的怎么了啊！？")
+                CALL SPLIT_HEARTW_K97("「那种事……我不习惯嘛……」")
+			;無意識・認識操作系
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+                        CALL SPLIT_HEARTL_K97("「嘻嘿嘿、把星珍惜的宝塔偷来了。～那么怎么办呢？」")
+                        PRINTFORMDW 鵺用手掌揉捏着触手块笑嘻嘻……
+					CASE 1
+                        CALL SPLIT_HEARTL_K97("「如果种下正体不明的种子我的正体就不会被任何人知道。没有这个可不行♪」")
+                        PRINTFORMDW 鵺将触手啪嗒啪嗒贴在身上……
+				ENDSELECT
+			ENDIF
+		;72　催眠自慰は46　强制自慰と共用
+		;队友を襲う
+		CASE 73
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                CALL SPLIT_HEARTL_K97("「不、不对……。这不是我的意思而是身体擅自……」")
+                CALL SPLIT_HEARTW_K97("「嘻呀♥　你也挺有兴致…。但这正中敌人下怀！」")
+			;发情・感情操作系、
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTL_K97("「怎么了？我们是恋人吧。")
+                CALL SPLIT_HEARTW_K97("　来、到变成正体不明为止交合吧……♥」")
+			;無意識・認識操作系
+			ELSE
+                CALL SPLIT_HEARTL_K97("「可恶、可恶♥　为什么高潮了这么多次催眠还不解除♥」")
+                PRINTFORMDW 鵺以认真的表情向%ARGS:1%撞击着腰…
+			ENDIF
+		;着替える
+		CASE 74
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                CALL SPLIT_HEARTL_K97("（嘻呀♥　身体擅自……、好恶心！）")
+                PRINTFORMDW 被催眠的鵺身体机械地让触手缠绕在身上…
+			;发情・感情操作系、
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTL_K97("「哎呀、这个很时尚呢。是现在的流行吗？」")
+                PRINTFORMDW 鵺将类似海星的触手生物贴在乳头和阴核上装模作样……
+			;無意識・認識操作系
+			ELSE
+                CALL SPLIT_HEARTL_K97("「呜哇！为什么我穿着这么脏的布！？」")
+                CALL SPLIT_HEARTW_K97("「快点穿上触手变得舒服吧…♥」")
+			ENDIF
+		;催眠逃げる
+		CASE 75
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                CALL SPLIT_HEARTL_K97("「啊……咦、以为逃掉了…。可恶、明明是怪物却装佛祖……」")
+			;发情・感情操作系、
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTL_K97("「哈啊…哈啊、呼——、出了好多汗！！」")
+                CALL SPLIT_HEARTW_K97("「运动完后马上做爱？真是没办法的家伙呢…♥」")
+			;無意識・認識操作系
+			ELSE
+                CALL SPLIT_HEARTL_K97("「好、逃掉了！」")
+                CALL SPLIT_HEARTW_K97("「正好有看起来会强奸我的触手……。在这里休息吧」")
+			ENDIF
+		;安眠
+		CASE 76
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                CALL SPLIT_HEARTL_K97("（不不不、我在做什么？现在不是能睡觉的情况吧！）")
+                PRINTFORMDW 鵺的身体擅自行动、收集触手做寝床……
+			;发情・感情操作系、
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTL_K97("「呼呼……咕呜……。睡觉的时候毫无防备被做什么都无法抵抗呢♥」")
+                PRINTFORMDW 躺下的鵺像期待什么一样半睁着眼偷瞄触手…
+			;無意識・認識操作系
+			ELSE
+                CALL SPLIT_HEARTL_K97("「黑暗适度湿润、而且温暖。最棒的床呢」")
+                PRINTFORMDW 鵺在细触手蠕动的床上躺下……
+			ENDIF
+		;踏む
+		CASE 80
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                CALL SPLIT_HEARTL_K97("「身体能动了！趁现在攻击！」")
+                PRINTFORMDW 想一口气踩扁的鵺但身体无法进一步行动、变成了以舒服的强度被脚底爱抚的姿势
+			;发情・感情操作系、
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTL_K97("「嗯嗯嗯嗯♥　脚底有酥酥麻麻的感触啊啊啊♥」")
+                CALL SPLIT_HEARTW_K97("「这个、会成瘾的呢♥　嘿、嘿！」")
+			;無意識・認識操作系
+			ELSE
+                CALL SPLIT_HEARTL_K97("「原来如此、要打倒触手用脚踩就行了呢」")
+                CALL SPLIT_HEARTW_K97("「暴露弱点真是愚蠢！快点退治给你看！」")
+			ENDIF
+		;ビンタ
+		CASE 81
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                CALL SPLIT_HEARTL_K97("「啊——…、耳光可以打但其他不行？难以揣测意图呢」")
+                CALL SPLIT_HEARTW_K97("「嘛这些家伙的想法理解了也没意义吧」")
+			;发情・感情操作系、
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTL_K97("「这个窝囊废！再拿出点干劲来！！」")
+                CALL SPLIT_HEARTL_K97("「呼……那么、惩罚结束了接下来轮到你们了……♥」")
+                PRINTFORMDW 鵺将湿透的秘裂向触手挺出……
+			;無意識・認識操作系
+			ELSE
+                CALL SPLIT_HEARTL_K97("「嘻哈哈！欺负弱小可怜的触手真开心」")
+                CALL SPLIT_HEARTW_K97("「越打这个弱触手之后被强奸得越惨所以更棒了吧♪」")
+			ENDIF
+		;折る
+		CASE 82
+			;拘束・肉体操作系
+			IF FLAG:526 == 0
+                CALL SPLIT_HEARTW_K97("「自己诱导我们这样做？到底在想什么这些家伙……」")
+			;发情・感情操作系、
+			ELSEIF FLAG:526 == 1
+                CALL SPLIT_HEARTW_K97("「那里不行～♥　还是说想要被惩罚呢？」")
+			;無意識・認識操作系
+			ELSE
+                CALL SPLIT_HEARTW_K97("「为什么白莲突然说踩触手？嘛随便做做吧～」")
+			ENDIF
+		; 触手中毒2以上 + 精液中毒2以上で亲吻・手淫が非催眠でも使用可能
+		;亲吻
+		CASE 83
+			;催眠
+			IF CFLAG:43
+				;拘束・肉体操作系
+				IF FLAG:526 == 0
+					;催眠深度中以上
+					IF CFLAG:43 >= 2
+                        CALL SPLIT_HEARTL_K97("（咦……、明明应该讨厌的…脑袋一片空白……♥）")
+                        PRINTFORMDW 记住触手亲吻的鵺的舌头就那样黏糊糊地缠绕在一起……
+					;催眠浅い
+					ELSE
+                        CALL SPLIT_HEARTL_K97("「呜诶诶……好脏……、嘻…嘻诶诶诶诶诶！！」")
+                        PRINTFORMDW 嘴唇爬行的可怕触感让鵺颤抖身体……
+					ENDIF
+				;发情・感情操作系、
+				ELSEIF FLAG:526 == 1
+                    CALL SPLIT_HEARTL_K97("「嗯呜…啾♥　啾呜…♥　非常……心跳加速……♥」")
+                    PRINTFORMDW 鵺闭着眼睛热心地与触手交缠舌头……
+				;無意識・認識操作系
+				ELSE
+                    CALL SPLIT_HEARTL_K97("「嗯噗…啾噗噗啾…奇怪呢、突然变老实了？　在瞄准什么？　啾咻咻咻……」")
+                    PRINTFORMDW 鵺保持临战态势被触手蹂躏嘴唇……
+				ENDIF
+			;催眠にかかっていないけれど自発的に
+			ELSE
+				;苗床
+				IF CFLAG:801
+                    CALL SPLIT_HEARTL_K97("「噗呼、噗嘿♥　啊嗯、这次是要让嘴巴怀孕吗♥」")
+                    CALL SPLIT_HEARTW_K97("「只是亲吻就变得湿漉漉的发情小穴也陪陪我哦…♥」")
+				;发情
+				ELSEIF CFLAG:28
+                    CALL SPLIT_HEARTL_K97("「嗯♥　咕啾♥　嗯啾♥　啾噗呜♥」")
+                    PRINTFORMDW 鵺不顾涎水和白浊溢出任由触手随心所欲蹂躏口腔……
+				;其他　とはいってもかなり開発されてる
+				ELSE
+                    CALL SPLIT_HEARTW_K97("「如果只是被玷污嘴巴的话那再好不过了……」")
+				ENDIF
+			ENDIF
+		;手淫
+		CASE 84
+			;催眠
+			IF CFLAG:43
+				;拘束・肉体操作系
+				IF FLAG:526 == 0
+                    CALL SPLIT_HEARTL_K97 ("（不要不要不要啊！明明不想碰这种的！！）")
+                    PRINTFORMDW 与意志相反鵺的手指以巧妙的技术继续玩弄触手……
+				;发情・感情操作系、
+				ELSEIF FLAG:526 == 1
+                    CALL SPLIT_HEARTW_K97("「嘻嘿嘿、你喜欢这样吧♥」")
+				;無意識・認識操作系
+				ELSE
+                    CALL SPLIT_HEARTL_K97("「好、下一个。继续上。还要让多少根射精才行？」")
+                    PRINTFORMDW 不顾头和脸都沾满白浊、鵺接连让触手射精
+				ENDIF
+			;催眠にかかっていないけれど自発的に
+			ELSE
+				;苗床
+				IF CFLAG:801
+                    CALL SPLIT_HEARTL_K97("「诶——、要射的话想射在小穴里呢——」")
+                    CALL SPLIT_HEARTW_K97("「啊啊好浪费、饱满浓稠的精液白白射掉了……」")
+				;发情
+				ELSEIF CFLAG:28
+                    CALL SPLIT_HEARTL_K97("「啊、那个……手擅自……嘻呜嗯♥」")
+                    CALL SPLIT_HEARTW_K97("「啊哈…♥　被泼洒也不错呢……♥」")
+				;其他　とはいってもかなり開発されてる
+				ELSE
+                    CALL SPLIT_HEARTW_K97("「这些家伙的目的是性欲处理吧。那么先下手为强用手来做的话……」")
+				ENDIF
+			ENDIF
+		; 触手中毒3以上 + 精液中毒3以上でフェラ・パイズリが非催眠でも使用可能
+		;フェラ
+		CASE 85
+			;催眠
+			IF CFLAG:43
+				;拘束・肉体操作系
+				IF FLAG:526 == 0
+                    CALL SPLIT_HEARTL_K97 ("（呜咕……、咕、恶诶诶诶！！这咕啊啊啊啊！！！！）")
+                    PRINTFORMDW 连试图吐出异物的呕吐反射都被操控、允许触手侵入喉咙深处……
+				;发情・感情操作系、
+				ELSEIF FLAG:526 == 1
+                    CALL SPLIT_HEARTL_K97("「啾噜…啾咻…♥　噗哈啊♥　好好吃啊♥」")
+                    CALL SPLIT_HEARTW_K97("「还能射吧…？那么再来一碗♪　啊——嗯♥」")
+				;無意識・認識操作系
+				ELSE
+                    CALL SPLIT_HEARTL_K97("「呐猯藏、听说一直舔这个会有极品酒出来是真的吗？」")
+                    CALL SPLIT_HEARTW_K97("「咦、猯藏去哪了呢……。嘛算了、啊呜……啾噜……啾……」")
+				ENDIF
+			;催眠にかかっていないけれど自発的に
+			ELSE
+				;苗床
+				IF CFLAG:801
+                    CALL SPLIT_HEARTL_K97("「啾噗呜♥　啾♥　啾咻咻咻咻咻～♥")
+                    CALL SPLIT_HEARTL_K97("　诶嘿♥　胃袋也会怀孕吗…♥」")
+                    PRINTFORMDW 鵺让逆流的白色从鼻子也溢出热心地继续吸吮触手……
+				;发情
+				ELSEIF CFLAG:28
+                    CALL SPLIT_HEARTL_K97("（虽然想着必须停下……想要精液♥　想让肚子满满的♥）")
+                    PRINTFORMDW 鵺左右摇着屁股向触手狼吞虎咽……
+				;其他　とはいってもかなり開発されてる
+				ELSE
+                    CALL SPLIT_HEARTW_K97("（只是喝的话没什么害处吧……啾噜♥）")
+				ENDIF
+			ENDIF
+		;パイズリ
+		CASE 86
+			;催眠
+			IF CFLAG:43
+				;拘束・肉体操作系
+				IF FLAG:526 == 0
+					;服が半分以上残っている
+					IF BASE:3 > MAXBASE:3 / 2
+                        CALL SPLIT_HEARTL_K97("「嘻啊啊……更加恶心了……」")
+                        PRINTFORMDW 从衣服下摆侵入的触手发出声音蠕动着……
+					;服が半壊
+					ELSE
+                        CALL SPLIT_HEARTL_K97("「呜……这种无意义的行为……」")
+                        PRINTFORMDW 鵺露出不甘的表情……
+					ENDIF
+				;发情・感情操作系、
+				ELSEIF FLAG:526 == 1
+                    CALL SPLIT_HEARTW_K97("「啊哈♥　用我的乳房让你舒服真开心♥」")
+				;無意識・認識操作系
+				ELSE
+                    CALL SPLIT_HEARTL_K97("「白莲教我的。这样用乳房榨取就能退治这家伙呢」")
+                    CALL SPLIT_HEARTW_K97("「嘻呜……射了诶……。真顽固呢、这个、这个！」")
+				ENDIF
+			;催眠にかかっていないけれど自発的に
+			ELSE
+				;苗床
+				IF CFLAG:801
+                    CALL SPLIT_HEARTL_K97("「啊哈啊♥　舒服吧♥　脸和 胸、都黏糊糊的了♥」")
+                    CALL SPLIT_HEARTW_K97("「啊♥　啊♥　奶头被抓住了♥　齁哦哦哦♥」")
+				;发情
+				ELSEIF CFLAG:28
+                    CALL SPLIT_HEARTL_K97("「触手なんだから手なづけられれば便利よね。んしょ、んしょ……♥」")
+                    PRINTFORMDW 鵺は火照る乳頭を冷やすかのように触手の粘液を塗りたくった……
+				;其他　とはいってもかなり開発されてる
+				ELSE
+                    PRINTFORMDL じっと触手を見つめていた鵺はおもむろに胸で奉仕し始めた！
+                    CALL SPLIT_HEARTW_K97("「こう……、しなければいけないような気が……♥　んっ、なんでだろう……♥」")
+				ENDIF
+			ENDIF
+	ENDSELECT
+RETURN
+
+;战斗時发情して味方を襲うor发情した队友に襲われる
+;NO:(ARG:2)で対象キャラ確認可能
+@BATTLE_MIKATA_KOUDOU_RAPE_97_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;襲われる　この口上を言う角色捕まっている時は口上なしで解除
+		CASE 95
+			SELECTCASE ARG:3
+				;自力脱出
+				CASE 1
+				;襲っている奴が拘束・丸呑・战意丧失・发情したことによる解除
+				CASE 2
+
+				;襲われる
+				CASEELSE
+
+			ENDSELECT
+		;襲う
+		CASE 96
+			SELECTCASE ARG:3
+				;扶他襲撃開始
+				CASE 3
+
+				;百合襲撃開始
+				CASE 2
+
+				;なんか継続系ってぜんぜん出ないんだよな……
+				;襲撃継続（扶他）
+				CASE 1
+
+				;襲撃継続
+				CASEELSE
+
+			ENDSELECT
+
+	ENDSELECT
+
+RETURN

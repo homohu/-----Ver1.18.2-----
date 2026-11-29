@@ -1,0 +1,863 @@
+﻿
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;現在の素質を表示
+;ARG:0	対象角色ID
+;ARG:1	素質のみ表示
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@SHOW_TALENT_LIST(ARG:0, ARG:1 = 0)
+#DIM LCOUNT,3	;ループ用
+
+;LOCAL
+;0	表示素質数
+
+
+LOCAL = 0
+FOR LCOUNT, 0, 300
+
+	RESULTS =
+	CALL PERSONAL_TALENT(ARG, LCOUNT)
+	LOCALS = %RESULTS%
+
+	;表示できる素質があれば表示
+	IF LOCALS != ""
+		IF ARG:1 == 0
+			PRINTFORM %LOCALS:0,16,LEFT%
+			CALL SHOW_TALENT_EXPLAIN(LCOUNT, TALENT:(ARG):(LCOUNT))
+			PRINTL
+		ELSE
+			;図鑑のキャラ説明などでは改行と説明を抜く
+			PRINTFORM %LOCALS:0%
+			SIF (LOCAL % 6) == 5
+				PRINTL
+		ENDIF
+		LOCAL++
+	ENDIF
+NEXT
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;素質名＿キャラの状态等を考慮する場合
+;ARG:0	角色ID
+;ARG:1	素質ID
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@PERSONAL_TALENT(ARG:0, ARG:1)
+;特殊な条件はこっちで
+;表示されない場合の条件を入れる
+
+RESULTS =
+
+
+;超乳の表示には设置の許可が必要
+SIF ARG:1 == 158 && FLAG:521 >= 1
+	RETURN
+;超超乳の表示には设置の許可が必要
+SIF ARG:1 == 222 && FLAG:521 >= 1
+	RETURN
+;接地乳房の表示には设置の許可が必要
+SIF ARG:1 == 223 && FLAG:521 >= 1
+	RETURN
+
+
+;排卵异常を表示するには设置の許可が必要
+SIF ARG:1 == 137 && FLAG:535 == 0
+	RETURN
+
+;扩张乳腺を表示するには设置の許可が必要
+SIF ARG:1 == 162 && FLAG:507 < 1
+	RETURN
+
+;扶他系素質の表示には[扶他]が必要
+SIF ARG:1 >= 170 && ARG:1 <= 188 && GET_PENIS(ARG:0) < 1
+	RETURN
+
+CALL TALENT_NAME(ARG:1, TALENT:(ARG):(ARG:1))
+RETURN
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;素質名＿値によって名前が変わるタイプの素質に対応する場合
+;ARG:0	素質ID
+;ARG:1	素質値（値によって名前が変わる物があるので）
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@TALENT_NAME(ARG:0, ARG:1)
+;※ここでは引数以外の値（特殊な条件）等は参照しない
+
+IF ARG:1 == 0
+	RESULTS =
+	RETURN
+ENDIF
+
+LOCALS =
+SELECTCASE ARG
+
+	;体型
+	CASE 100
+		IF ARG:1 == 2
+			LOCALS = [小人体型]
+		ELSEIF ARG:1 == 1
+			LOCALS = [小型体型]
+		ENDIF
+
+	;各部位感度
+	CASE 101 TO 106
+		;部位
+		IF ARG == 101
+			LOCALS = [Ａ
+		ELSEIF ARG == 102
+			LOCALS = [Ｂ
+		ELSEIF ARG == 103
+			LOCALS = [Ｃ
+		ELSEIF ARG == 104
+			LOCALS = [Ｖ
+		ELSEIF ARG == 105
+			LOCALS = [肌
+		ELSEIF ARG == 106
+			LOCALS = [Ｍ
+		ENDIF
+		;感度
+		IF ARG:1 <= -1
+			LOCALS += "钝感]"
+		ELSEIF ARG:1 == 1
+			LOCALS += "敏感]"
+		ELSEIF ARG:1 == 2
+			LOCALS += "过敏]"
+		ELSEIF ARG:1 >= 3
+			LOCALS += "异常过敏]"
+		ENDIF
+
+	;动物耳朵
+	CASE 124
+		LOCALS = [动物耳朵
+		IF ARG:1 >= 2
+			LOCALS += "★]"
+		ELSE
+			LOCALS += "]"
+		ENDIF
+	;母乳体质
+	CASE 130
+		LOCALS = [母乳
+		IF ARG:1 == 1
+			LOCALS += "体质]"
+		ELSEIF ARG:1 == 2
+			LOCALS += "分泌过多]"
+		ELSEIF ARG:1 == 3
+			LOCALS += "异常分泌]"
+		ELSEIF ARG:1 == 4
+			LOCALS += "制造装置]"
+		ELSEIF ARG:1 == 5
+			LOCALS += "间歇泉]"
+		ELSEIF ARG:1 >= 6
+			LOCALS += "活火山]"
+		ENDIF
+
+
+	;排卵异常
+	CASE 137
+		IF ARG:1 == -2
+			LOCALS = [封印卵巢]
+		ELSEIF ARG:1 == -1
+			LOCALS = [未熟卵巢]
+		ELSEIF ARG:1 == 1
+			LOCALS = [活化卵巢]
+		ELSEIF ARG:1 == 2
+			LOCALS = [异常排卵巢]
+		ELSEIF ARG:1 == 3
+			LOCALS = [肥大化卵巢]
+		ELSEIF ARG:1 == 4
+			LOCALS = [苗床卵巢]
+		ELSEIF ARG:1 == 5
+			LOCALS = [妻子苗床卵巢]
+		ENDIF
+
+	;宠物
+	CASE 140
+		IF ARG:1 == 1
+			LOCALS = [宠物]
+		ELSEIF ARG:1 == 2
+			LOCALS = [花嫁]
+		ELSEIF ARG:1 == 3
+			LOCALS = [奴隶化]
+		ENDIF
+
+	;超乳
+	CASE 158
+		LOCALS = [超乳
+		IF ARG:1 == 1
+			LOCALS += "]"
+		ELSEIF ARG:1 >= 2
+			LOCALS += "+" + TOSTR(ARG:1-1) + "]"
+		ENDIF
+
+
+	;浄化知识
+	CASE 160
+		IF ARG:1 == 1
+			LOCALS = [浄化
+		ELSEIF ARG:1 == 2
+			LOCALS = [结界
+		ENDIF
+		LOCALS += "知识]"
+
+
+	;体术熟练度
+	CASE 161
+		IF ARG:1 == 1
+			LOCALS = [体术
+		ELSEIF ARG:1 == 2
+			LOCALS = [剣术
+		ENDIF
+		LOCALS += "熟练度]"
+
+
+	;扩张乳腺
+	CASE 162
+		LOCALS = [扩张乳腺
+		IF ARG:1 == 1
+			LOCALS += "]"
+		ELSEIF ARG:1 >= 2
+			LOCALS += "+" + TOSTR(ARG:1-1) + "]"
+		ENDIF
+
+
+	;术式知识
+	CASE 164
+		IF ARG:1 == 1
+			LOCALS = [波動感知]
+		ELSEIF ARG:1 == 2
+			LOCALS = [术式知识]
+		ENDIF
+
+
+	;神気
+	CASE 168
+		IF ARG:1 == 1
+			LOCALS = [神气]
+		ELSEIF ARG:1 == 2
+			LOCALS = [神的血]
+		ENDIF
+
+
+	;------ここから、扶他系素質※[扶他]时のみ有効-----
+	;杆子长度
+	CASE 170
+		IF ARG:1 == -1
+			LOCALS = [短小]
+		ELSEIF ARG:1 == 1
+			LOCALS = [巨根]
+		ELSEIF ARG:1 == 2
+			LOCALS = [爆根]
+		ELSEIF ARG:1 == 3
+			LOCALS = [超巨根]
+		ENDIF
+
+
+	;精力
+	CASE 172
+		IF ARG:1 == -1
+			LOCALS = [精力薄弱]
+		ELSEIF ARG:1 == 1
+			LOCALS = [绝伦]
+		ELSEIF ARG:1 == 2
+			LOCALS = [超绝伦]
+		ENDIF
+
+
+	;包茎
+	CASE 173
+		IF ARG:1 == 1
+			LOCALS = [剥落]
+		ELSEIF ARG:1 == 2
+			LOCALS = [假性包茎]
+		ELSEIF ARG:1 == 3
+			LOCALS = [真性包茎]
+		ENDIF
+
+
+	;先天的
+	CASE 176
+		IF ARG:1 == 1
+			LOCALS = [先天的扶他]
+		ELSEIF ARG:1 == 2
+			LOCALS = [后天的扶他]
+		ENDIF
+	;早漏
+	CASE 178
+		IF ARG:1 == -1
+			LOCALS = [迟泄]
+		ELSEIF ARG:1 == 1
+			LOCALS = [早泄]
+		ENDIF
+
+	;玉
+	CASE 180
+		IF ARG:1 == 1
+			LOCALS = [有玉]
+		ELSEIF ARG:1 == 2
+			LOCALS = [巨玉]
+		ELSEIF ARG:1 == 3
+			LOCALS = [爆玉]
+		ELSEIF ARG:1 == 4
+			LOCALS = [超巨玉]
+		ELSEIF ARG:1 == 11
+			LOCALS = [片玉]
+		ELSEIF ARG:1 == 12
+			LOCALS = [片巨玉]
+		ELSEIF ARG:1 == 13
+			LOCALS = [片爆玉]
+		ELSEIF ARG:1 == 14
+			LOCALS = [超片巨玉]
+		ENDIF
+
+	;毛
+	CASE 181
+		IF ARG:1 == 1
+			LOCALS = [毛玉]
+		ELSEIF ARG:1 == 2
+			LOCALS = [刚毛玉]
+		ENDIF
+
+
+	;液量
+	CASE 185
+		IF ARG:1 == -1
+			LOCALS = [少量射精]
+		ELSEIF ARG:1 == 1
+			LOCALS = [大量射精]
+		ELSEIF ARG:1 == 2
+			LOCALS = [超大量射精]
+		ENDIF
+
+	;浓度
+	CASE 186
+		IF ARG:1 == -1
+			LOCALS = [精液稀薄]
+		ELSEIF ARG:1 == 1
+			LOCALS = [精液浓厚]
+		ELSEIF ARG:1 == 2
+			LOCALS = [精液特浓]
+		ENDIF
+	;-----ここまで、扶他系素質-----
+	;羽毛
+	CASE 213
+		IF ARG:1 == 1
+			LOCALS = [羽毛]
+		ELSEIF ARG:1 == 2
+			LOCALS = [翅膀]
+		ENDIF
+	;尾巴
+	CASE 215
+		IF (ARG:1 % 10) == 1
+			LOCALS = [尾巴
+		ELSEIF (ARG:1 % 10) == 2
+			LOCALS = [毛绒尾巴
+		ENDIF
+		IF ARG:1 >= 10
+			LOCALS += "★]"
+		ELSE
+			LOCALS += "]"
+		ENDIF
+	;母乳粘度
+	CASE 220
+		IF ARG:1 == 1
+			LOCALS = [滑润的母乳]
+		ELSEIF ARG:1 == 2
+			LOCALS = [黏稠的母乳]
+		ELSEIF ARG:1 == 3
+			LOCALS = [粘母乳]
+		ELSEIF ARG:1 == 4
+			LOCALS = [粘腻的母乳]
+		ELSEIF ARG:1 == 5
+			LOCALS = [特浓母乳]
+		ELSEIF ARG:1 >= 6
+			LOCALS = [超特浓母乳]
+		ENDIF
+	;超超乳
+	CASE 222
+		LOCALS = [超超乳
+		IF ARG:1 == 1
+			LOCALS += "]"
+		ELSEIF ARG:1 >= 2
+			LOCALS += "+" + TOSTR(ARG:1-1) + "]"
+		ENDIF
+	;接地乳房
+	CASE 223
+		LOCALS = [接地乳房
+		IF ARG:1 == 1
+			LOCALS += "]"
+		ELSEIF ARG:1 >= 2
+			LOCALS += "+" + TOSTR(ARG:1-1) + "]"
+		ENDIF
+	;复乳
+	CASE 230
+		LOCALS = [复乳
+		IF ARG:1 == 1
+			LOCALS += "]"
+		ELSEIF ARG:1 == 2
+			LOCALS += " Lv2]"
+		ELSEIF ARG:1 >= 3
+			LOCALS += " Lv3]"
+		ENDIF
+
+	CASEELSE
+		LOCALS = [%TALENTNAME:(ARG)%]
+
+ENDSELECT
+
+RESULTS = %LOCALS%
+RETURN
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;素質の詳細を表示
+;ARG:0	素質ID
+;ARG:1	素質の強さ（感度で利用）
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@SHOW_TALENT_EXPLAIN(ARG:0, ARG:1)
+
+;一部の説明はわざと省略
+SELECTCASE ARG:0
+	CASE 0
+		PRINTFORM 在受到V攻击时丧失、损失大量MP
+	CASE 10
+		PRINTFORM 在受到敌人攻击时TP容易下降
+	CASE 11
+		PRINTFORM 在受到敌人攻击时TP容易上升　很难邀请同伴
+	CASE 12
+		PRINTFORM 减少受到寄生攻击时的MP伤害
+	CASE 13
+		PRINTFORM 会更容易邀请同伴
+	CASE 14
+		PRINTFORM 战斗开始时的TP稍微变低
+	CASE 15
+		PRINTFORM 受到性攻击时TP容易上升　很难邀请同伴
+	CASE 16
+		PRINTFORM 回避率变高　很难邀请同伴
+	CASE 17
+		PRINTFORM 受到性攻击时减轻MP伤害
+	CASE 18
+		PRINTFORM 邀请同伴的时候友好度会有很大的影响
+	CASE 20
+		PRINTFORM 很难发生自慰
+	CASE 21
+		PRINTFORM 同伴丧失斗志时     TP没有变化
+	CASE 22
+		PRINTFORM 在各种各样的场合TP变化量变小
+	CASE 23
+		PRINTFORM 探索的成功率上升
+	CASE 24
+		PRINTFORM 弱弹幕·弱攻击的命中率上升
+	CASE 25
+		PRINTFORM HP为0时TP不下降
+	CASE 26
+		PRINTFORM 在自己被拘留的时候和伙伴丧失战意的时候     TP变为0
+	CASE 27
+		PRINTFORM 各种敏感、中毒的能力很难提高
+	CASE 28
+		PRINTFORM 战斗开始时出现在前面的状态
+	CASE 30
+		PRINTFORM 受到V属性攻击时、TP容易下降
+	CASE 31
+		PRINTFORM 受到V属性攻击时、TP不发生变化
+	CASE 32
+		PRINTFORM 在自己绝顶的时候TP不变化、而且可以减轻绝顶伤害
+	CASE 33
+		PRINTFORM 受到衣服攻击时、TP不会下降　全裸时TP上升
+	CASE 34
+		PRINTFORM 容易脱离敌人的拘束、并且在拘束中TP容易上升
+	CASE 35
+		PRINTFORM 全裸的时候、命中率上升 MP自动减少2倍
+	CASE 36
+		PRINTFORM 全裸的时候MP自动减少
+	CASE 40
+		PRINTFORM HP伤害增加1成、TP也变得容易变化
+	CASE 41
+		PRINTFORM HP伤害减少1成
+	CASE 42
+		PRINTFORM 受到A・V属性攻击时的EP伤害增加、MP伤害减轻
+	CASE 43
+		PRINTFORM 减少受到A・V属性攻击时的EP伤害
+	CASE 50
+		PRINTFORM 弾幕战斗・道具战斗容易上升
+	CASE 51
+		PRINTFORM 气息探查・危机回避容易上升、弾幕战斗・道具战斗不易上升
+	CASE 52
+		PRINTFORM 话术容易上升
+	CASE 53
+		PRINTFORM 消耗武器的攻击力上升
+	CASE 54
+		PRINTFORM 受到M属性攻击时互相追加伤害
+	CASE 55
+		PRINTFORM 搜索时得到回复道具的概率会上升
+	CASE 56
+		PRINTFORM 睡眠・发情的概率会下降
+	CASE 57
+		IF FLAG:521 == 0
+			PRINTFORM NP容易积存、容易流出爱液。
+		ELSE
+			PRINTFORM NP容易积存、也更敏感。
+		ENDIF
+	CASE 60
+		PRINTFORM 自慰的更频繁
+	CASE 62
+		PRINTFORM 丸呑与拘束中TP不会下降
+	CASE 63
+		PRINTFORM 即使走到前面、友好度也不会下降、回避率也不会下降
+	CASE 70
+		PRINTFORM 在受到性攻击时TP容易上升
+	CASE 71
+		PRINTFORM 各种感度很难提高
+	CASE 72
+		PRINTFORM 各种中毒能力容易上升
+	;恶堕　種族が値として入っている
+	CASE 73
+		PRINTFORM 有过堕落的经历
+	;◆淫乱系素質
+	CASE 74
+		PRINTFORM 这是输给快乐、堕落为荡妇的烙印
+	CASE 75
+		PRINTFORM 出口兼入口
+	CASE 76
+		IF FLAG:507 > 0
+			PRINTFORM 乳晕色情的肥大起来、乳头长得又粗又长
+		ELSE
+			PRINTFORM 乳晕像贴出来一样肥大、乳头又粗又长
+		ENDIF
+	CASE 77
+		PRINTFORM 长得太长的淫核完全暴露了出来、是弱点
+	CASE 78
+		PRINTFORM 一个无论投入多少精力都不会得到满足的可怜肉洞
+	CASE 79
+		PRINTFORM 只是一个吻、身体就会不住的发抖
+	;◆◆
+	;通吃追加
+	CASE 81
+		PRINTFORM 容易引起百合中毒、和女性型触手很搭
+	;觉追加
+	CASE 94
+		PRINTFORM 虽然可以判断相遇对象的真伪、但是在污染率高的房间里会消耗掉
+
+	CASE 100
+		PRINTFORM 回避率上升　受到A・V属性攻击时MP增加
+	CASE 101 TO 106
+		IF ARG:1 <= -1
+			PRINTFORM 受到对应的属性攻击时伤害减小
+		ELSEIF ARG:1 == 1
+			PRINTFORM 受到对应的属性攻击时伤害增加
+		ELSEIF ARG:1 == 2
+			PRINTFORM 受到对应的属性攻击时伤害大量增加
+		;◆异常过敏
+		ELSEIF ARG:1 >= 3
+			PRINTFORM 受到对应的属性攻击时伤害极大量增加
+		;◆◆
+		ENDIF
+	;◆绝壁・爆乳実装
+	CASE 107
+		PRINTFORM 几乎没有奶子 但为什么不能让感度增加呢
+	CASE 108
+		IF FLAG:507 > 0
+			PRINTFORM 长到身体极限的胸      长着巨大乳晕和极粗的乳头 色情的下垂巨大乳房
+		ELSE
+			PRINTFORM 一对丰盈到无法装在衣服里的色情胸部
+		ENDIF
+	;◆◆
+	CASE 109
+		PRINTFORM 受到B属性攻击时伤害增加、TP容易上升
+	CASE 110
+		PRINTFORM 单手无法遮住的胸部     受到B属性攻击时减轻伤害
+	CASE 111
+		PRINTFORM 随时间推移、自动回复量将提升
+	CASE 112
+		PRINTFORM 随时间推移、自动回复量将下降　在遭遇夜袭时会立即醒来
+	CASE 114
+		PRINTFORM 随时间推移、自动回复量在夜晚大幅下降、在早上大幅上升
+	CASE 115
+		PRINTFORM 随时间推移、自动回复量在白天大幅上升
+	CASE 116
+		PRINTFORM 随时间推移、自动回复量在晚上大幅上升
+	CASE 117
+		PRINTFORM 战斗结束时所有人HP少量恢复　健康的话会强化一部分的属性
+	CASE 118
+		PRINTFORM 战斗结束时所有人MP少量恢复　健康的话会强化一部分的属性
+	;不可思议之根追加
+	CASE 120
+		PRINTFORM 射精中毒容易上升、扶他很难治好、但是对射精有耐性
+	CASE 121
+		PRINTFORM 你可以是扶他、也可以是女性
+	CASE 122
+		PRINTFORM 是男的。V系无效、有男性器官、不会百合中毒
+	;疯狂追加
+	CASE 123
+		PRINTFORM 完全熟悉迷宫的空气
+	CASE 124
+		PRINTFORM 根据气息探查和危机回避的水平能回避战斗、但皮肤损伤增加
+	;◆禁断的知识追加
+	CASE 125
+		PRINTFORM 我有禁断的知识……但也只是有。光这玩意是屁用没有的
+	;◆◆
+	CASE 127
+		PRINTFORM 对射精稍微有耐性      射精时的惩罚减轻
+	CASE 128
+		PRINTFORM 除了一部分敌人对手以外、即使被捕食也会当场复活
+	CASE 130
+		IF ARG:1 == 1
+			PRINTFORM 胸部绝顶时的MP伤害增加、回复对方的HP
+		ELSEIF ARG:1 == 2
+			PRINTFORM 胸部绝顶时的MP伤害大量增加、回复对方的HP
+		ELSEIF ARG:1 == 3
+			PRINTFORM 胸部绝顶时的MP伤害极大量增加、回复对方的HP
+		ELSEIF ARG:1 == 4
+			PRINTFORM 变成了一个经常制造母乳的牛奶机
+		ELSEIF ARG:1 == 5
+			PRINTFORM 热热的母乳涌出的样子就像间歇泉一样
+		ELSEIF ARG:1 >= 6
+			PRINTFORM 灼热的母乳喷出的样子就像火山爆发一样
+		ENDIF
+	CASE 132
+		PRINTFORM 受到寄生攻击的时候、被寄生的概率会下降
+	CASE 135
+		PRINTFORM 生蛋的体质、产卵时的惩罚减轻
+	CASE 136
+		PRINTFORM 习惯了产卵的肉体、产卵时的惩罚减轻、产卵攻击的成功率提升
+	CASE 137
+		IF ARG:1 == -2
+			PRINTFORM 少女的卵巢被封印、排卵被抑制
+		ELSEIF ARG:1 == -1
+			PRINTFORM 少女的幼卵巢因为没有经历首次排卵而不会怀孕、但是迷宫里可是充满了成年的经验呢
+		ELSEIF ARG:1 == 1
+			PRINTFORM 少女的卵巢习惯排卵、活跃中
+		ELSEIF ARG:1 == 2
+			PRINTFORM 持续被玩弄排卵间隔变短的卵巢       在迷宫中是很好的目标
+		ELSEIF ARG:1 == 3
+			PRINTFORM 肥大的卵巢等待着播种的快乐
+		ELSEIF ARG:1 == 4
+			PRINTFORM 感受到受精快乐而肥大的卵巢经常排卵      等待受精
+		ELSEIF ARG:1 >= 5
+			PRINTFORM 成为迷宫妻子的少女的卵巢、已经不是少女的东西了
+		ENDIF
+	CASE 139
+		PRINTFORM 可以改变自己胸部的大小和体型
+	CASE 140
+		PRINTFORM 肉体已经对对主人效忠
+		IF ARG:1 == 2
+			PRINTFORM  发誓会跟随主人一辈子
+		ELSEIF ARG:1 == 3
+			PRINTFORM  甚至没有自由意志、精神也屈服了
+		ENDIF
+	CASE 149
+		PRINTFORM 在宠物相关方面受到各种各样的加成
+	CASE 150
+		PRINTFORM 除了一部分敌人、即使被捕食也要过一段时间才能复活
+	CASE 151
+		PRINTFORM 弹幕攻击的时候、可以射击火焰属性的弹幕
+	CASE 152
+		PRINTFORM 受到寄生攻击时、TP容易下降
+	CASE 153
+		PRINTFORM 全裸以外的状态结束战斗时    CP会稍稍回复
+	CASE 154
+		PRINTFORM 睡觉时很容易注意到敌人
+	CASE 155
+		PRINTFORM 受到性攻击和寄生攻击的时候、TP容易下降
+	;◆淫魔追加
+	;従来の説明は恶堕へ移行
+	CASE 156
+		PRINTFORM 对性行为不厌恶反而追求快乐
+	;◆◆
+	CASE 157
+		PRINTFORM 是你的心和身体属于触手的证明
+	;超乳を細分化
+	CASE 158
+		IF FLAG:507 < 1
+			IF ARG:1 <= 1
+				PRINTFORM 超越极限成长的乳房　乳晕也开始肥大
+			ELSEIF ARG:1 <= 2
+				PRINTFORM 超越极限成长的乳房　乳晕更加肥大
+			ELSEIF ARG:1 <= 3
+				PRINTFORM 早已是极限的成熟乳房　乳晕也已经到了极限
+			ELSE
+				PRINTFORM 已经是长到走路很辛苦的乳房了
+			ENDIF
+		ELSE
+			IF ARG:1 <= 1
+				PRINTFORM 母乳堆积过多、早就超过了人的极限、极端肥大的乳房
+			ELSEIF ARG:1 <= 2
+				PRINTFORM 肥大的乳房、连双手都无法抱住、储备了很多母乳、和奶桶一样
+			ELSEIF ARG:1 <= 3
+				PRINTFORM 从变成牛奶罐的双乳中、像间歇泉一样的白色蜜汁会持续迸发吧。
+			ELSE
+				PRINTFORM 从乳槽滚滚涌出的母乳被献给触手、成为了苗床的养料了吧。
+			ENDIF
+		ENDIF
+	CASE 159
+		PRINTFORM 直到绝顶为止B减少伤害
+	;浄化知识、结界知识追加
+	CASE 160
+		IF ARG:1 == 1
+			PRINTFORM 进行净化时、可以缓和避免触手暴走的条件　身体不好的话就不能发挥作用
+		ELSEIF ARG:1 == 2
+			PRINTFORM 净化时的触手暴走回避及结界使用的条件被缓和　身体不好的话就不能发挥作用
+		ENDIF
+	;体术、剣术
+	CASE 161
+		IF ARG:1 == 1
+			PRINTFORM 非消耗性武器攻击时、会根据战斗素质进行修正
+		ELSEIF ARG:1 == 2
+			PRINTFORM 用剑攻击时、根据战斗素质进行修正
+		ENDIF
+	;扩张乳腺
+	CASE 162
+		IF ARG:1 == 1
+			PRINTFORM 像橡胶一样柔软伸展的猥亵的乳头和乳腺　乳奸发生率↑　乳奸时伤害↑
+		ELSEIF ARG:1 == 2
+			PRINTFORM 像橡胶一样柔软伸展的猥亵的乳头和乳腺　乳奸发生率↑↑　乳奸时伤害↑↑
+		ELSEIF ARG:1 >= 3
+			PRINTFORM 发达到可以称为乳小穴孔的巨大乳头和乳腺     成为了触手们出入的淫秽的肉壶
+		ENDIF
+	;鹰眼
+	CASE 163
+		PRINTFORM 特别精通使用飞道具的战斗。
+	;术式知识
+	CASE 164
+		PRINTFORM 魔法阵的陷阱回避率上升。
+	CASE 165
+		IF ARG:1 == 1
+			PRINTFORM 曾经是伪娘、如今连身体也被彻底改造成了女性
+		ELSEIF ARG:1 == 2
+			PRINTFORM 曾经是女性、如今连身体也被彻底改造成了男娘
+		ENDIF
+	CASE 166
+		PRINTFORM 能力值上下波动、初期素质和能力随机取得。
+	CASE 167
+		PRINTFORM 全裸的话MP会恢复。
+	CASE 168
+		PRINTFORM EPCP伤害减少    ABCVM感度越增加效果越少
+	CASE 170
+		IF ARG:1 <= -1
+			PRINTFORM 像孩子一样小的小鸡鸡。既可爱又无情
+		ELSEIF ARG:1 == 1
+			PRINTFORM 比成年男性大的肉棒   对触手们来说也是很好的玩具
+		ELSEIF ARG:1 == 2
+			PRINTFORM 勃起时反翘至能遮蔽肚脐的硕大阳具、无论如何都引人注目、令少女蒙羞
+		ELSEIF ARG:1 >= 3
+			PRINTFORM 能被抱住的大小的阴茎      已经是只为了得到快乐的器官了
+		ENDIF
+	CASE 171
+		PRINTFORM 它有与大小不相称的粗细
+	CASE 172
+		IF ARG:1 <= -1
+			PRINTFORM 是马上就筋疲力尽的废物。最重要的是、在迷宫里很快就能恢复精神吧
+		ELSEIF ARG:1 == 1
+			PRINTFORM 阳痿
+		ELSEIF ARG:1 >= 2
+			PRINTFORM 不会萎靡。总是等待着心情舒畅的事精力旺盛的肉棒
+		ENDIF
+	CASE 173
+		IF ARG:1 == 1
+			PRINTFORM 龟头露出了、但是剩下的部分被皮覆盖了
+		ELSEIF ARG:1 == 2
+			PRINTFORM 如果你把柔软的包皮剥下来、敏感的龟头就会毫无防备地露出来
+		ELSEIF ARG:1 >= 3
+			PRINTFORM 在这个迷宫里有很多人有着非常可爱的包皮
+		ENDIF
+	CASE 174
+		PRINTFORM 阴茎的新陈代谢好像太好了、就算洗了也不知什么时候脏了
+	CASE 175
+		PRINTFORM 它总是散发着强烈的臭味
+	CASE 176
+		IF ARG:1 == 1
+			PRINTFORM 体质。从出生开始身体的一部分
+		ELSEIF ARG:1 == 2
+			PRINTFORM 寄生・魔法・药品・森林里的蘑菇等。本来不应该有的器官
+		ENDIF
+	CASE 177
+		PRINTFORM 是一根让人感受到力量的黑竿
+	CASE 178
+		IF ARG:1 <= -1
+			PRINTFORM 是射精很慢的阴茎。但是灵敏度低是另一回事。
+		ELSEIF ARG:1 == 1
+			PRINTFORM 这是一根很容易将白浊液排出的竿。
+		ENDIF
+	CASE 180
+		IF ARG:1 == 1
+			PRINTFORM 阴茎下悬挂着一个睾丸
+		ELSEIF ARG:1 == 2
+			PRINTFORM 大蛋蛋、摸着跟鸡蛋一样
+		ELSEIF ARG:1 == 3
+			PRINTFORM 巨大的蛋蛋。装载着大量的精液
+		ELSEIF ARG:1 >= 4
+			PRINTFORM 特大的蛋蛋。里面熬煮着性欲
+		ENDIF
+	CASE 181
+		IF ARG:1 == 1
+			PRINTFORM 睾丸有一层薄薄的毛
+		ELSEIF ARG:1 == 2
+			PRINTFORM 睾丸满是毛。恶心
+		ENDIF
+	CASE 185
+		IF ARG:1 <= -1
+			PRINTFORM 拼命也只能挤出一点点精液。太他妈少了吧
+		ELSEIF ARG:1 == 1
+			PRINTFORM 充分流出的精液穿过尿道的感觉对少女来说如同毒药
+		ELSEIF ARG:1 >= 2
+			PRINTFORM 射精射得到处都是精液。会觉得很舒服
+		ENDIF
+	CASE 186
+		IF ARG:1 <= -1
+			PRINTFORM 和水一样稀薄的精液
+		ELSEIF ARG:1 == 1
+			PRINTFORM 像果冻一样浓厚的精液中有健康的精虫
+		ELSEIF ARG:1 >= 2
+			PRINTFORM 像刚捣好的年糕一样浓重的精块    说明了少女潜藏的繁殖欲的强度
+		ENDIF
+	CASE 187
+		PRINTFORM 热得快要烫伤的热乎乎的冒着热气的精液
+	CASE 188
+		PRINTFORM 有点黄。不知道为什么给人不干净的印象
+	CASE 200
+		PRINTFORM 这个游戏被这个人控制着
+	CASE 202
+		PRINTFORM 没有左臂、它不见了
+	CASE 213
+		IF ARG:1 == 1
+			PRINTFORM 根据皮肤灵敏度修正回避、敏感的话减少
+		ELSEIF ARG:1 == 2
+			PRINTFORM 根据皮肤敏感度修正回避和拘束逃脱率、敏感的话减少
+		ENDIF
+	CASE 214
+		PRINTFORM 是人外的证明
+	CASE 215
+		IF ARG:1 == 1 || ARG:1 == 11
+			PRINTFORM 根据肌肤敏感度对A・V属性攻击的EP对伤害修正、敏感的话减少
+		ELSEIF ARG:1 == 2 || ARG:1 == 12
+			PRINTFORM 根据肌肤敏感度对A・V属性攻击的EP对伤害修正、敏感的话减少 提高PT睡眠效率
+		ENDIF
+		;母乳の粘り気
+	CASE 220
+		IF ARG:1 == 1
+			PRINTFORM 普通的母乳
+		ELSEIF ARG:1 == 2
+			PRINTFORM 有些浓稠的母乳
+		ELSEIF ARG:1 == 3
+			PRINTFORM 又浓又黏的母乳
+		ELSEIF ARG:1 == 4
+			PRINTFORM 像炼乳一样浓稠的母乳
+		ELSEIF ARG:1 == 5
+			PRINTFORM 混合了半固体的相当浓的母乳
+		ELSEIF ARG:1 >= 6
+			PRINTFORM 全部都是酸奶状的极浓的母乳
+		ENDIF
+
+	;超超乳
+	CASE 222
+		PRINTFORM 已经是步行出现障碍的肥大的严重胸部了。乳晕膨胀到了极限
+	;接地乳房
+	CASE 223
+		PRINTFORM 乳房已经肥大到碰到地面了。现在光是乳晕就看起来像胸部
+	;复乳
+	CASE 230
+		IF ARG:1 == 1
+			PRINTFORM 多对乳房。左右有2对乳房
+		ELSEIF ARG:1 == 2
+			PRINTFORM 多对乳房。左右有3对乳房
+		ELSEIF ARG:1 >= 3
+			PRINTFORM 多对乳房。左右有4对乳房
+		ENDIF
+	CASEELSE
+		PRINTFORM 这个素质的说明未实装
+ENDSELECT
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡

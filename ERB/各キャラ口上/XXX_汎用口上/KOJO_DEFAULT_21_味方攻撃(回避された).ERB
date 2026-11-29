@@ -1,0 +1,150 @@
+﻿
+
+; ////////////////////////////
+; / ARG:0   21    味方の攻击(回避)
+; / ARG:1         コマンドID
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_21(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;絶頂、烟幕、沙烟中の攻击は、よけられて当然だろうから、リターンで。
+IF CFLAG:35 || CFLAG:26 || CFLAG:27
+
+	RETURN 0
+
+ENDIF
+
+;だんだんと喋らなくなる
+IF BASE:1 < 300 && RAND:3 > 0
+	RETURN 0
+ENDIF
+
+;余裕がない時
+IF BASE:1 < 500
+    CALL ADD_RAND_MESSAGE, @"「咕，这种时候！」"
+ENDIF
+
+
+    CALL ADD_RAND_MESSAGE, @"「呜，阴影里……」"
+    CALL ADD_RAND_MESSAGE, @"「地形碍事……」"
+    CALL ADD_RAND_MESSAGE, @"「没想到会抵消！」"
+    CALL ADD_RAND_MESSAGE, @"「什么时候到射程外了！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「相当快……」"
+
+    CALL ADD_RAND_MESSAGE, @"「可惜！」"
+    CALL ADD_RAND_MESSAGE, @"「这样能让对方大意就好了……」"
+
+;だんだんと喋らなくなる
+IF BASE:1 < 300
+	RETURN 1
+ENDIF
+
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_爱管闲事
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「咕，这样更费工夫！」"
+        CALL ADD_RAND_MESSAGE, @"「那么，用到下次为止！」"
+        CALL ADD_RAND_MESSAGE, @"「这个迷宫，果然有什么不对劲……」"
+        CALL ADD_RAND_MESSAGE, @"「躲开的话就打不中吧！」"
+        CALL ADD_RAND_MESSAGE, @"「这也是，这个迷宫的力量……」"
+        CALL ADD_RAND_MESSAGE, @"「……别得意忘形！」"
+        CALL ADD_RAND_MESSAGE, @"「……瘴气之衣吗！？」"
+
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「不用逃也行，只是一点痛而已」"
+        CALL ADD_RAND_MESSAGE, @"「躲开的话就打不中吧！」"
+        CALL ADD_RAND_MESSAGE, @"「……咦？」"
+        CALL ADD_RAND_MESSAGE, @"「……为什么！？」"
+        CALL ADD_RAND_MESSAGE, @"「……为什么！？」"
+        CALL ADD_RAND_MESSAGE, @"「……别得意忘形！」"
+        CALL ADD_RAND_MESSAGE, @"「啊～，真是的，急死人了！」"
+        CALL ADD_RAND_MESSAGE, @"「真是的，火大！」"
+	CASE 性格_沉默
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「那么，用到下次为止！」"
+        CALL ADD_RAND_MESSAGE, @"「这个迷宫，果然有什么不对劲……」"
+        CALL ADD_RAND_MESSAGE, @"「这也是，这个迷宫的力量……」"
+        CALL ADD_RAND_MESSAGE, @"「我也还远远不够呢……」"
+        CALL ADD_RAND_MESSAGE, @"「咕！锻炼不足吗……」"
+	CASE 性格_积极
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「那么，用到下次为止！」"
+        CALL ADD_RAND_MESSAGE, @"「这个迷宫，果然有什么不对劲……」"
+        CALL ADD_RAND_MESSAGE, @"「这也是，这个迷宫的力量……」"
+        CALL ADD_RAND_MESSAGE, @"「果然棘手……」"
+        CALL ADD_RAND_MESSAGE, @"「……别得意忘形！」"
+        CALL ADD_RAND_MESSAGE, @"「咕！得更多锻炼……」"
+
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「再冷静一点攻击比较好呢……」"
+        CALL ADD_RAND_MESSAGE, @"「这个迷宫，果然有什么不对劲……」"
+        CALL ADD_RAND_MESSAGE, @"「这也是，这个迷宫的力量……」"
+        CALL ADD_RAND_MESSAGE, @"「……瘴气之衣吗！？」"
+	CASE 性格_老成
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「下次怎么办……」"
+        CALL ADD_RAND_MESSAGE, @"「怎么会！？　为什么！？」"
+        CALL ADD_RAND_MESSAGE, @"「这也是，这个迷宫的力量……」"
+        CALL ADD_RAND_MESSAGE, @"「果然棘手……」"
+
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「躲开的话就打不中吧！」"
+        CALL ADD_RAND_MESSAGE, @"「……咦？」"
+        CALL ADD_RAND_MESSAGE, @"「……为什么！？」"
+        CALL ADD_RAND_MESSAGE, @"「……为什么！？」"
+        CALL ADD_RAND_MESSAGE, @"「我也还远远不够呢……」"
+        CALL ADD_RAND_MESSAGE, @"「干吧！……但是，危机之后，一定！」"
+
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「请不要逃呀——」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「那么，用到下次为止！」"
+        CALL ADD_RAND_MESSAGE, @"「这个迷宫，果然有什么不对劲……」"
+        CALL ADD_RAND_MESSAGE, @"「这也是，这个迷宫的力量……」"
+        CALL ADD_RAND_MESSAGE, @"「……瘴气之衣吗！？」"
+
+	CASE 性格_热血
+
+        CALL ADD_RAND_MESSAGE, @"「那么，用到下次为止！」"
+        CALL ADD_RAND_MESSAGE, @"「咕，打偏了……！！」"
+        CALL ADD_RAND_MESSAGE, @"「干吧！……但是，危机之后，一定！」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「真是的，好好打中呀！！」"
+        CALL ADD_RAND_MESSAGE, @"「咕，这样更费工夫！」"
+        CALL ADD_RAND_MESSAGE, @"「躲开的话就打不中吧！」"
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「我也还远远不够呢……」"
+        CALL ADD_RAND_MESSAGE, @"「啊啊，多么乱七八糟的动作……」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「下次怎么办……」"
+        CALL ADD_RAND_MESSAGE, @"「怎么会！？　为什么！？」"
+        CALL ADD_RAND_MESSAGE, @"「果然棘手……」"
+
+	CASE 性格_温柔
+
+        CALL ADD_RAND_MESSAGE, @"「果然棘手……」"
+        CALL ADD_RAND_MESSAGE, @"「打偏了！？　……不，被躲开了呢」"
+        CALL ADD_RAND_MESSAGE, @"「下次怎么办……」"
+        CALL ADD_RAND_MESSAGE, @"「怎么会！？　为什么！？」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「躲开的话就打不中吧！」"
+        CALL ADD_RAND_MESSAGE, @"「咕，这样更费工夫！」"
+        CALL ADD_RAND_MESSAGE, @"「下次一定……！」"
+        CALL ADD_RAND_MESSAGE, @"「……别得意忘形！」"
+        CALL ADD_RAND_MESSAGE, @"「啊真是的，急死人了！」"
+        CALL ADD_RAND_MESSAGE, @"「真是的，火大！」"
+        CALL ADD_RAND_MESSAGE, @"「不能在这种地方磨蹭！」"
+	ENDSELECT
+
+
+
+
+RETURN 1
+

@@ -1,0 +1,130 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0978 女性触手 亲吻弱
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_978(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; M感觉で分岐
+	SELECTCASE ABL:15
+	CASE 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（明明很温柔、却很淫荡的亲吻……♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要欺负我的嘴唇……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「同性的嘴唇也毫不客气呢……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（放松的话连嘴里都要被责罚了）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜、这家伙想做什么……）\n"
+		ENDSELECT
+
+		; 亲吻魔所持なら追加口上
+		IF TALENT:79
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊♥ 那种像吊胃口一样的亲吻♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（温柔的亲吻♥ 脑袋里噼里啪啦的♥）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（为什么只是被亲吻、就这么舒服……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（因为有感觉了、嘴唇不要……）\n"
+			ENDSELECT
+		ENDIF
+
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（只用亲吻脑袋里就要融化了……♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（女孩子之间在亲吻……明明…… 脑袋里发麻……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不行…… 明明是女孩子之间……）\n"
+		ENDSELECT
+
+		; 亲吻魔所持なら追加口上
+		IF TALENT:79
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哈——♥ 哈——♥ 更多亲吻♥♥ 我、最喜欢这个了……♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯♥ 嗯嗯嗯♥ 啾……♥ 亲吻、不行……♥ 嗯呜♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的嘴唇、只用亲吻就有感觉了……♥）\n"
+			ENDSELECT
+		ENDIF
+
+	CASE 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（那样做的话、嘴唇会发麻的♥）\n"
+		CASE "发情"
+		CASEELSE
+		ENDSELECT
+
+		; 亲吻魔所持なら追加口上
+		IF TALENT:79
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+			CASE "发情"
+			CASEELSE
+			ENDSELECT
+		ENDIF
+
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（嘴巴……更多欺负我……♥♥ 用亲吻让脑髓融化……♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（有感觉了♥ 只是、亲吻而已♥♥ 亲吻……♥♥ 亲吻……♥♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要……♥ 嘴巴不行♥ 会变得舒服的♥）\n"
+		ENDSELECT
+
+		; 亲吻魔所持なら追加口上
+		IF TALENT:79
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这个最棒了……♥♥ 能只用亲吻就高潮的变态太好了……♥♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（用嘴巴高潮的方法……♥ 一旦学会了……♥ 已经不行……了♥）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊……♥ 亲吻高潮……♥ 想就这样亲吻高潮……♥♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「亲吻……是……不行……♥ 嘴巴……♥ 嘻……♥\n　啾……♥ 啊啊……♥♥ 啾♥ 啾呜♥ 好舒服……♥……♥♥」\n"
+			ENDSELECT
+		ENDIF
+	ENDSELECT
+
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

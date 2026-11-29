@@ -1,0 +1,3723 @@
+﻿[SKIPSTART]
+IF GETBIT (CFLAG:800,1)
+	SELECTCASE RAND:2
+		CASE 0
+		CASE 1
+	ENDSELECT
+ELSEIF GETBIT (CFLAG:800,2)
+	SELECTCASE RAND:2
+		CASE 0
+		CASE 1
+	ENDSELECT
+ELSE
+	SELECTCASE RAND:2
+		CASE 0
+		CASE 1
+	ENDSELECT
+ENDIF
+[SKIPEND]
+;使う方の战斗行動ファイルの31をキャラのNoに置き換え、使わない战斗行動ファイルを削除する
+;ARG:0 == 1の管理
+@BATTLE_MIKATA_KOUDOU_HATUDOU_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	IF ARG:1 < 10
+		CALL BATTLE_MIKATA_KOUDOU_SONOTA_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 35
+		CALL BATTLE_MIKATA_KOUDOU_KOUGEKI_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 54
+		CALL BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 59
+		CALL BATTLE_MIKATA_KOUDOU_ONEDARI_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 62
+		CALL BATTLE_MIKATA_KOUDOU_SOUBI_USE_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 90
+		CALL BATTLE_MIKATA_KOUDOU_SAIMIN_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 100
+		CALL BATTLE_MIKATA_KOUDOU_RAPE_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_SONOTA_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE ARG:1
+		;防御
+		CASE 1
+			;身を守る
+			IF ARG:2 == 0
+				IF MAXBASE:MP/4 >= BASE:MP || CFLAG:20
+					IF GETBIT (CFLAG:800,1)
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「已经不要了」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 嘟囔着泄气话，蜷缩起身体的妹红让辉夜皱起了眉头
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 嘟囔着泄气话，蜷缩起身体的妹红让辉夜皱起了眉头
+								ENDIF
+							CASE 1
+                                PRINTFORML 「住手，这样的已经」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对只想蜷缩身体保护自己的妹红，辉夜用怜惜的眼神注视着
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对只想蜷缩身体保护自己的妹红，辉夜用怜惜的眼神注视着
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「……、已经、不要了……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「……、已经、不要了……」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「已经、住手吧……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「已经、住手吧……」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ELSEIF MAXBASE:HP/4 >= BASE:HP
+					IF GETBIT (CFLAG:800,1)
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「可恶、随便你笑吧笨蛋」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对优先保护自身的妹红，辉夜用轻视的表情注视着
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对优先保护自身的妹红，辉夜用轻视的表情注视着
+								ENDIF
+							CASE 1
+                                PRINTFORML 「只要有体力，这种程度」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对拼命保护自己的妹红，辉夜浮现出笑容
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对拼命保护自己的妹红，辉夜浮现出笑容
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「哈啊哈啊……、舍弃一条手臂吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「哈啊哈啊……、舍弃一条手臂吧」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「只要能动，些许伤势……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「只要能动，些许伤势……」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ELSE
+					IF GETBIT (CFLAG:800,1)
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「现在不是看得开心的时候吧！」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对笑嘻嘻的辉夜抛出话语，妹红保护着自己
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对笑嘻嘻的辉夜抛出话语，妹红保护着自己
+								ENDIF
+							CASE 1
+                                PRINTFORML 「你别光看着这边！！」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对辉夜大声怒吼着，妹红巩固了防御
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对辉夜大声怒吼着，妹红巩固了防御
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「防守虽然我不擅长，但也没办法了」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「防守虽然我不擅长，但也没办法了」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「咕、现在转入防守吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「咕、现在转入防守吧」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ENDIF
+				;リロードフラグ洗浄
+				SIF CFLAG:805 == 5
+					CFLAG:805 = 0
+			;リロード
+			ELSEIF ARG:2 == 1
+				;リロード二刀流
+				IF CFLAG:805 == 5
+					CFLAG:805 = 0
+				;一回目
+				ELSE
+					CFLAG:805 = 5
+				ENDIF
+
+			ENDIF
+		;道具
+		CASE 2
+			SELECTCASE ARG:2
+				CASE 50 TO 53
+					IF ARG:3 == 31
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「不稍微恢复一下不行」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「不稍微恢复一下不行」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「不一口气喝下去不行」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「不一口气喝下去不行」
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「虽然给你很让人火大」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对不情愿地扔过去的妹红，辉夜笑着道谢
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对不情愿地扔过去的妹红，辉夜笑着道谢
+								ENDIF
+							CASE 1
+                                PRINTFORML 「只有现在，你死了会很麻烦的」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对带刺的话语，辉夜轻笑着接过
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对带刺的话语，辉夜轻笑着接过
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 26
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音，没事吧？　用这个！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音，没事吧？　用这个！」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音快用这个！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音快用这个！」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「给」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「给」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「用这个」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「用这个」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				CASE 54
+					IF ARG:3 == 31
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「不快换衣服不行」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「不快换衣服不行」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「先披上羽毛织吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「先披上羽毛织吧」
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「给你，把那贫瘠的身体遮起来」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对妹红的话，红着脸抱怨着的辉夜迅速穿上了衣服
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对妹红的话，红着脸抱怨着的辉夜迅速穿上了衣服
+								ENDIF
+							CASE 1
+                                PRINTFORML 「因为你的裸体我一点也不想看」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 一边抱怨着不要小看倾城美姬，瞪着妹红的辉夜穿上了衣服
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 一边抱怨着不要小看倾城美姬，瞪着妹红的辉夜穿上了衣服
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 26
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音，不介意的话用这个」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音，不介意的话用这个」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「给，替换的衣服」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「给，替换的衣服」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「给」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「给」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「用这个」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「用这个」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				CASE 55
+					IF ARG:3 == 31
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「稍微、冷静一下比较好」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「稍微、冷静一下比较好」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「嗯……、稍微冷静下来了」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「嗯……、稍微冷静下来了」
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「你喝了、我觉得也没效果吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 一边红着脸抱怨着，辉夜吞下了药
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 一边红着脸抱怨着，辉夜吞下了药
+								ENDIF
+							CASE 1
+                                PRINTFORML 「变得像永琳一样冷静如何？　嘛、大概不可能吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对那样的挖苦撅起嘴唇，辉夜咽下了含在口中的药
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对那样的挖苦撅起嘴唇，辉夜咽下了含在口中的药
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 26
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音，这样至少能冷静一点」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音，这样至少能冷静一点」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「没事的，慧音。这样、至少能轻松一点」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「没事的，慧音。这样、至少能轻松一点」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「给」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「给」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「用这个」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「用这个」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				CASE 56
+					IF ARG:3 == 31
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「不想用……。但是、迫不得已啊」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「不想用……。但是、迫不得已啊」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「这种东西、明明不需要的」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「这种东西、明明不需要的」
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「辉夜、给你好东西哦」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对咧嘴笑着扔过来的妹红，辉夜疑惑地吞下了它
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对咧嘴笑着扔过来的妹红，辉夜疑惑地吞下了它
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「把这个也喝了」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「把这个也喝了」
+								ENDIF
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对这样说着递过来的东西，辉夜歪着小脑袋吞下了
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对这样说着递过来的东西，辉夜歪着小脑袋吞下了
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 26
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「对不起、慧音」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「对不起、慧音」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「抱歉、慧音」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「抱歉、慧音」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「给」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「给」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「用这个」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「用这个」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				CASE 57
+					IF ARG:3 == 31
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「如果有这个的话」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「如果有这个的话」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「这样、总能想办法」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「这样、总能想办法」
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「给你太浪费了但没办法呢」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 妹红一脸非常不情愿的样子，扔给了辉夜
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 妹红一脸非常不情愿的样子，扔给了辉夜
+								ENDIF
+							CASE 1
+                                PRINTFORML 「没办法让你用、心怀感激吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对那句话，笑眯眯的辉夜投来了骂声
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对那句话，笑眯眯的辉夜投来了骂声
+								ENDIF
+						ENDSELECT
+					ELSEIF ARG:3 == 26
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音。用这个」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音。用这个」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音、给。这样就没问题了」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音、给。这样就没问题了」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「给」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「给」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「用这个」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「用这个」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				CASE 58
+					IF !CFLAG:(ARG:3):29
+                        PRINTFORML 一边说着明明有意识太浪费了，%CALLNAME:(ARG:3)%吞了下去
+					ELSE
+                        PRINTFORML 对含在口中却不咽下的%CALLNAME:(ARG:3)%，妹红以口对口的方式让她咽下
+						IF ARG:3 == 30
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORML 「啊—、恶心死了」
+									IF FLAG:AUTOMODE
+                                        PRINTFORMDL 与一脸不情愿的妹红相反，辉夜染红了脸颊
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMDW 与一脸不情愿的妹红相反，辉夜染红了脸颊
+									ENDIF
+								CASE 1
+                                    PRINTFORML 「真的很不愉快」
+									IF FLAG:AUTOMODE
+                                        PRINTFORMDL 对回说但我愉快的辉夜，妹红叹了口气
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMDW 对回说但我愉快的辉夜，妹红叹了口气
+									ENDIF
+							ENDSELECT
+						ELSEIF ARG:3 == 26
+							SELECTCASE RAND:2
+								CASE 0
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「没事吧？　已经好了？」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「没事吧？　已经好了？」
+									ENDIF
+								CASE 1
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「慧音、没事的、醒了吗？」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「慧音、没事的、醒了吗？」
+									ENDIF
+							ENDSELECT
+						ELSE
+							SELECTCASE RAND:2
+								CASE 0
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「抱歉呢」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「抱歉呢」
+									ENDIF
+								CASE 1
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「对不起」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「对不起」
+									ENDIF
+							ENDSELECT
+						ENDIF
+					ENDIF
+				CASE 59
+					IF !FLAG:10
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「虽然依赖道具不是我的兴趣」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「虽然依赖道具不是我的兴趣」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「但不先重整态势不行」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「但不先重整态势不行」
+								ENDIF
+						ENDSELECT
+					ELSE
+						IF FLAG:11 && (CFLAG:(FLAG:11):20 || CFLAG:(FLAG:11):21 || CFLAG:(FLAG:11):29)
+							IF NO:(FLAG:11) == 30
+                                PRINTFORML 「活该、……如果没坏掉的话、会救你的」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 虚幻地微笑着的辉夜的身影，消失在烟雾中
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 虚幻地微笑着的辉夜的身影，消失在烟雾中
+								ENDIF
+							ELSEIF NO:(FLAG:11) == 26
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「对不起慧音……、一定会来救你的」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「对不起慧音……、一定会来救你的」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「……对不起」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「……对不起」
+								ENDIF
+							ENDIF
+						ELSEIF FLAG:10 && (CFLAG:(FLAG:10):20 || CFLAG:(FLAG:10):21 || CFLAG:(FLAG:10):29)
+							IF NO:(FLAG:10) == 30
+                                PRINTFORML 「活该、……如果没坏掉的话、会救你的」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 虚幻地微笑着的辉夜的身影，消失在烟雾中
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 虚幻地微笑着的辉夜的身影，消失在烟雾中
+								ENDIF
+							ELSEIF NO:(FLAG:10) == 26
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「对不起慧音……、一定会来救你的」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「对不起慧音……、一定会来救你的」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「……对不起」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「……对不起」
+								ENDIF
+							ENDIF
+						ELSE
+							IF FLAG:11
+								IF NO:(FLAG:11) == 30
+                                    PRINTFORML 「切、你也一起被烟卷走就好了」
+									IF FLAG:AUTOMODE
+                                        PRINTFORMDL 想着哪有这么巧的事，妹红浮现出苦笑
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMDW 想着哪有这么巧的事，妹红浮现出苦笑
+									ENDIF
+								ELSEIF NO:(FLAG:11) == 26
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「慧音、走吧」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「慧音、走吧」
+									ENDIF
+								ELSE
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「没事的」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「没事的」
+									ENDIF
+								ENDIF
+							ELSE
+								IF NO:(FLAG:10) == 30
+                                    PRINTFORML 「为什么你也跟着来了啊」
+									IF FLAG:AUTOMODE
+                                        PRINTFORMDL 对说着同一个队伍嘛笑嘻嘻的辉夜，只是叹了口气
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMDW 对说着同一个队伍嘛笑嘻嘻的辉夜，只是叹了口气
+									ENDIF
+								ELSEIF NO:(FLAG:10) == 26
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「快点走吧、慧音」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「快点走吧、慧音」
+									ENDIF
+								ELSE
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「辛苦了」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「辛苦了」
+									ENDIF
+								ENDIF
+							ENDIF
+						ENDIF
+					ENDIF
+			ENDSELECT
+		;前進
+		CASE 3
+			IF GETBIT (CFLAG:800,1)
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「我出面了、心怀感激吧」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对带刺的话语，辉夜笑嘻嘻的
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对带刺的话语，辉夜笑嘻嘻的
+						ENDIF
+					CASE 1
+                        PRINTFORML 「你也到前面来啊」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对一边向前一边低语的妹红，辉夜苦笑着说别对深闺公主提无理要求
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对一边向前一边低语的妹红，辉夜苦笑着说别对深闺公主提无理要求
+						ENDIF
+				ENDSELECT
+			ELSEIF GETBIT (CFLAG:800,2)
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「慧音退后」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「慧音退后」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「我上前」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「我上前」
+						ENDIF
+				ENDSELECT
+			ELSEIF FLAG:10
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「退后」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「退后」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「交给我」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「交给我」
+						ENDIF
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「我来搞定」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「我来搞定」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「烧掉你们哦」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「烧掉你们哦」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		;後退
+		CASE 4
+			IF GETBIT (CFLAG:800,1)
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「笑什么笑」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对后退的妹红，笑嘻嘻的辉夜什么也不回答
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对后退的妹红，笑嘻嘻的辉夜什么也不回答
+						ENDIF
+					CASE 1
+                        PRINTFORML 「切、这次该你上了吧」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对低语着说玩笑只开在脸上就够了的辉夜，狠狠地瞪了一眼
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对低语着说玩笑只开在脸上就够了的辉夜，狠狠地瞪了一眼
+						ENDIF
+				ENDSELECT
+			ELSEIF GETBIT (CFLAG:800,2)
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「对不起慧音、稍微退后一下」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「对不起慧音、稍微退后一下」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「抱歉慧音、稍微退后一点」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「抱歉慧音、稍微退后一点」
+						ENDIF
+				ENDSELECT
+			ELSEIF FLAG:10
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「抱歉呢」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「抱歉呢」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「对不起」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「对不起」
+						ENDIF
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这里暂时后退吧」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这里暂时后退吧」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「果然、不退一点的话不妙」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「果然、不退一点的话不妙」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		;逃走
+		CASE 5
+			IF ARG:2 == 0
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「切！　因为拖油瓶没能逃掉不是吗」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 一边说着别把自己撇清一边抱怨着，看到辉夜摆好了架势
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 一边说着别把自己撇清一边抱怨着，看到辉夜摆好了架势
+							ENDIF
+						CASE 1
+                            PRINTFORML 「太慢了！　没能逃掉吧！」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对回说太慢的是你吧的辉夜，瞪了一眼
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对回说太慢的是你吧的辉夜，瞪了一眼
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音先走！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音先走！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「切！　不许对慧音出手！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「切！　不许对慧音出手！」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「切、没能逃掉吗」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「切、没能逃掉吗」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咕、就差一点了」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咕、就差一点了」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSEIF ARG:2 == 1
+				IF FLAG:11 && (CFLAG:(FLAG:11):20 || CFLAG:(FLAG:11):21 || CFLAG:(FLAG:11):29)
+					IF NO:(FLAG:11) == 30
+                        PRINTFORML 「活该、……如果没坏掉的话、会救你的」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对虚幻地微笑着的辉夜，背过身跑了起来
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对虚幻地微笑着的辉夜，背过身跑了起来
+						ENDIF
+					ELSEIF NO:(FLAG:11) == 26
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「对不起慧音……、一定会来救你的」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「对不起慧音……、一定会来救你的」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「……对不起」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「……对不起」
+						ENDIF
+					ENDIF
+				ELSEIF FLAG:10 && (CFLAG:(FLAG:10):20 || CFLAG:(FLAG:10):21 || CFLAG:(FLAG:10):29)
+					IF NO:(FLAG:10) == 30
+                        PRINTFORML 「活该、……如果没坏掉的话、会救你的」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对虚幻地微笑着的辉夜，背过身跑了起来
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对虚幻地微笑着的辉夜，背过身跑了起来
+						ENDIF
+					ELSEIF NO:(FLAG:10) == 26
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「对不起慧音……、一定会来救你的」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「对不起慧音……、一定会来救你的」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「……对不起」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「……对不起」
+						ENDIF
+					ENDIF
+				ENDIF
+			ENDIF
+	ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_KOUGEKI_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;攻击系
+	;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+	IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+		SELECTCASE ARG:1
+			;弾幕・消耗武器
+			;弱、節約
+			CASE 10, 20, 23
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORM 「哈啊……哈啊……、至少、削减……一点」
+
+					CASE 1
+                        PRINTFORM 「嗯、咕……被干掉、怎么可能」
+					CASE 2
+                        PRINTFORM 「这种程度、但是、效果、还是有的吧」
+				ENDSELECT
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+                    PRINTFORM 「聚集起来……快点、快、点……」
+				ELSE
+                    PRINTFORM 「燃烧殆尽吧……、拜托了」
+				ENDIF
+			;贯通弹
+			CASE 15
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「一起、燃烧殆尽吧……」
+					CASE 1
+                        PRINTFORM 「全部烧掉、给你们看……」
+				ENDSELECT
+			;乱れ打ち
+			CASE 24
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「一起、粉碎吧……」
+					CASE 1
+                        PRINTFORM 「全部、坏掉吧……！」
+				ENDSELECT
+			;非消耗武器
+			;弱攻击、中攻击、強攻击
+			CASE 30, 31, 32
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORM 「好、重……」
+					CASE 1
+                        PRINTFORM 「咕呜……」
+					CASE 2
+                        PRINTFORM 「切、断吧！」
+				ENDSELECT
+			;下段狙い、急所狙い
+			CASE 33, 34
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORM 「接招……」
+					CASE 1
+                        PRINTFORM 「哈啊哈啊……、哈！」
+					CASE 2
+                        PRINTFORM 「咕……、那里！」
+				ENDSELECT
+			;其他
+			CASEELSE
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORM 「你这」
+					CASE 1
+                        PRINTFORM 「去死吧」
+					CASE 2
+                        PRINTFORM 「咕」
+					CASE 3
+                        PRINTFORM 「哈啊」
+				ENDSELECT
+		ENDSELECT
+		IF GETBIT (CFLAG:800,1)
+            PRINT 
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 对担心地斜眼看过来的辉夜，装作没注意到
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 对担心地斜眼看过来的辉夜，装作没注意到
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 无视辉夜担心的表情，妹红瞪向了敌人
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 无视辉夜担心的表情，妹红瞪向了敌人
+					ENDIF
+			ENDSELECT
+		ELSEIF GETBIT (CFLAG:800,2)
+            PRINT 
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 对慧音担忧的视线，勉强浮出笑容
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 对慧音担忧的视线，勉强浮出笑容
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 对用眼神询问没事吧的慧音，妹红隐藏痛苦点了点头
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 对用眼神询问没事吧的慧音，妹红隐藏痛苦点了点头
+					ENDIF
+			ENDSELECT
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTFORM 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORM 
+			ENDIF
+		ENDIF
+	ELSE
+		SELECTCASE ARG:1
+			;弾幕・消耗武器
+			;弱、節約
+			CASE 10, 20, 23
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORM 「来折磨你们吧！」
+					CASE 1
+                        PRINTFORM 「弱小的就够了」
+					CASE 2
+                        PRINTFORM 「认真什么的、没必要呢」
+				ENDSELECT
+			;中
+			CASE 11, 21
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORM 「吃这个吧！」
+					CASE 1
+                        PRINTFORM 「快点去死吧！」
+					CASE 2
+                        PRINTFORM 「消失吧！」
+					CASE 3
+                        PRINTFORM 「烦死了！」
+				ENDSELECT
+			;強
+			CASE 12, 22
+				;拘束状态で強弾幕。つまり、霊撃
+				IF (CFLAG:10 || CFLAG:20) && ARG:1 == 12
+                    PRINTFORM 「……离远点！！」
+				ELSE
+					IF RAND:3 == 0
+                        PRINTFORM 「这样、就结束吧！！」
+					ELSEIF RAND:2 == 0
+                        PRINTFORM 「消失吧！！」
+					ELSE
+                        PRINTFORM 「快点去死吧！！」
+					ENDIF
+				ENDIF
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORM 「吸……呼……」
+						CASE 1
+                            PRINTFORM 「聚集吧……、聚集吧……」
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORM 「燃烧殆尽吧哦哦哦！！」
+						CASE 1
+                            PRINTFORM 「烧掉你们！！」
+					ENDSELECT
+				ENDIF
+			;ばら撒き弾
+			CASE 14
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「没有逃路哦」
+					CASE 1
+                        PRINTFORM 「看招看招看招」
+				ENDSELECT
+			;贯通弹
+			CASE 15
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「一起烧掉你们！」
+					CASE 1
+                        PRINTFORM 「一起消失吧！」
+				ENDSELECT
+			;乱れ打ち
+			CASE 24
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「吃我连打吧！」
+					CASE 1
+                        PRINTFORM 「一起吃吧！」
+				ENDSELECT
+			;一点集中
+			CASE 25
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「去死去死去死！」
+					CASE 1
+                        PRINTFORM 「消失吧消失吧消失吧！」
+				ENDSELECT
+			;ここから非消耗
+			;弱攻击
+			CASE 30
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORM 「这个我也很擅长呢」
+					CASE 1
+                        PRINTFORM 「这样的如何」
+					CASE 2
+                        PRINTFORM 「躲得掉吗？」
+				ENDSELECT
+			;中攻击
+			CASE 31
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORM 「不会让你逃的」
+					CASE 1
+                        PRINTFORM 「快点吃吧」
+					CASE 2
+                        PRINTFORM 「这样如何」
+				ENDSELECT
+			;強攻击
+			CASE 32
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「快点去死吧！」
+					CASE 1
+                        PRINTFORM 「这样、就结束吧！」
+				ENDSELECT
+			;下段狙い
+			CASE 33
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「脚下空虚哦！」
+					CASE 1
+                        PRINTFORM 「这样就不能动了吧！」
+				ENDSELECT
+			;急所狙い
+			CASE 34
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORM 「那里！！」
+					CASE 1
+                        PRINTFORM 「去死吧！！」
+				ENDSELECT
+			ENDSELECT
+			IF GETBIT (CFLAG:800,1)
+                PRINT 
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对妹红的样子浮现出笑容，辉夜将目光投向触手
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对妹红的样子浮现出笑容，辉夜将目光投向触手
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对说着这才是妹红的辉夜，斜眼瞪了一眼
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对说着这才是妹红的辉夜，斜眼瞪了一眼
+						ENDIF
+				ENDSELECT
+			ELSEIF GETBIT (CFLAG:800,2)
+                PRINT 
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 瞥了一眼这边的慧音，微微浮现出松了口气的表情
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 瞥了一眼这边的慧音，微微浮现出松了口气的表情
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对妹红的样子，慧音的嘴角微微绽开
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对妹红的样子，慧音的嘴角微微绽开
+						ENDIF
+				ENDSELECT
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+			ENDIF
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE ARG:1
+
+		;拘束離脱
+		CASE 42
+			;コマンド使用時
+			IF ARG:3 == 0
+				IF ARG:2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「被吃掉怎么受得了！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「被吃掉怎么受得了！」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「这个！　放开！　放开我！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「这个！　放开！　放开我！」
+					ENDIF
+				ENDIF
+			ELSEIF ARG:3 == 1
+                PRINTFORML 「嗯呜……、力气、流失、……啊呼」
+				IF GETBIT (CFLAG:800,1)
+					IF ARG:2
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 妹红的手微微露出又被吞没的光景让辉夜变了脸色
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 妹红的手微微露出又被吞没的光景让辉夜变了脸色
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对浑身颤抖被拉进去的妹红，辉夜红了脸
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对浑身颤抖被拉进去的妹红，辉夜红了脸
+						ENDIF
+					ENDIF
+				ELSEIF GETBIT (CFLAG:800,2)
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 对妹红的样子，慧音红了脸
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 对妹红的样子，慧音红了脸
+					ENDIF
+				ENDIF
+			ELSEIF ARG:3 == 2
+                PRINTFORML 「快点放开！！」
+				IF GETBIT (CFLAG:800,1)
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 妹红被解放后，辉夜浮现出安心的表情
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 妹红被解放后，辉夜浮现出安心的表情
+					ENDIF
+				ELSEIF GETBIT (CFLAG:800,2)
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 慧音、为妹红被解放而高兴
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 慧音、为妹红被解放而高兴
+					ENDIF
+				ENDIF
+			ELSEIF ARG:3 == 3
+                PRINTFORML 「切！　还没、不肯放开吗！」
+				IF GETBIT (CFLAG:800,1)
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 再多加把劲啊，辉夜不负责任地喊着
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 再多加把劲啊，辉夜不负责任地喊着
+					ENDIF
+				ELSEIF GETBIT (CFLAG:800,2)
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 慧音担心地看着
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 慧音担心地看着
+					ENDIF
+				ENDIF
+			ELSEIF ARG:3 == 4
+                PRINTFORML 「可恶！　放开我放开我说啊！」
+				IF GETBIT (CFLAG:800,1)
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 要不要救她呢，辉夜悠闲地低语着
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 要不要救她呢，辉夜悠闲地低语着
+					ENDIF
+				ELSEIF GETBIT (CFLAG:800,2)
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 对想伸手帮忙的慧音，妹红慌忙摇了摇头
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 对想伸手帮忙的慧音，妹红慌忙摇了摇头
+					ENDIF
+				ENDIF
+			ENDIF
+		;蓄力
+		CASE 43
+			;コマンド使用時
+			IF ARG:2 == 0
+                PRINTFORML 「吸……呼……、吸……」
+			ELSEIF ARG:2 == 1
+                PRINTFORML 「呼啊、嗯……不行……力气、流失、……嗯咕」
+			ENDIF
+		;放弃
+		CASE 44
+			;コマンド使用時
+			IF ARG:2 == 0
+                PRINTFORML 「……哈、哈哈」
+                PRINTFORMDL 已经无力反抗、意识到这一点，妹红从身体中抽出了力气
+				IF FLAG:11
+					IF NO:(FLAG:11) == 31 || NO:(FLAG:10) == 31
+                        PRINTFORMDL 同样被触手玩弄的辉夜，浮现出染上放弃的笑容
+					ELSEIF NO:(FLAG:11) == 26 || NO:(FLAG:10) == 26
+                        PRINTFORMDL 被触手蹂躏的慧音，拼命喊着快逃
+					ENDIF
+				ELSEIF FLAG:10
+					IF NO:(FLAG:10) == 31
+                        PRINTFORMDL 同样被触手玩弄的辉夜，浮现出染上放弃的笑容
+					ELSEIF NO:(FLAG:10) == 26
+                        PRINTFORMDL 被触手蹂躏的慧音，拼命喊着快逃
+					ENDIF
+				ENDIF
+                PRINTFORML 「反正、死不了的……、那么、随你们喜欢吧」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 对已经不再表现出反抗意志的妹红，触手们蜂拥而至
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 对已经不再表现出反抗意志的妹红，触手们蜂拥而至
+				ENDIF
+			ENDIF
+		;何もしない
+		CASE 45
+			IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「哈……哈……、好热……呜……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对微微颤抖身体什么都不做的妹红，辉夜浮现出困惑
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对微微颤抖身体什么都不做的妹红，辉夜浮现出困惑
+							ENDIF
+						CASE 1
+                            PRINTFORML 「嗯……呼啊……嗯咕……不……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对任由快乐摆布、动弹不得的妹红，咬着嘴唇的辉夜注视着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对任由快乐摆布、动弹不得的妹红，咬着嘴唇的辉夜注视着
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……慧……音？　……嗯」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……慧……音？　……嗯」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……没、事吧……慧、音？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……没、事吧……慧、音？」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哈啊哈啊……嗯咕……哈啊……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哈啊哈啊……嗯咕……哈啊……」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呼呼……嗯呜……呼啊……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呼呼……嗯呜……呼啊……」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「……哈啊哈啊……咕」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对一脸疲惫什么都不做的妹红，辉夜投来不可思议的视线
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对一脸疲惫什么都不做的妹红，辉夜投来不可思议的视线
+							ENDIF
+						CASE 1
+                            PRINTFORML 「咕……咕呜……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对调整呼吸的妹红，辉夜不耐烦地看着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对调整呼吸的妹红，辉夜不耐烦地看着
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「对不起、慧音……、稍微动不了」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「对不起、慧音……、稍微动不了」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音……、稍微、等一下……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音……、稍微、等一下……」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哈啊哈啊……嗯咕……哈啊……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哈啊哈啊……嗯咕……哈啊……」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呼呼……嗯呜……呼啊……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呼呼……嗯呜……呼啊……」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;强制自慰
+		CASE 46
+			IF CFLAG:43
+				IF FLAG:526 == 1
+					IF GETBIT (CFLAG:800,1)
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「……嗯、这里好热好难受呢……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「……嗯、这里好热好难受呢……」
+								ENDIF
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 对一边低语一边开始自慰的妹红，辉夜红了脸
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 对一边低语一边开始自慰的妹红，辉夜红了脸
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「我的H的样子、那么想看吗？　那好吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「我的H的样子、那么想看吗？　那好吧」
+								ENDIF
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 无视咽着口水注视的辉夜，妹红开始自慰
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 无视咽着口水注视的辉夜，妹红开始自慰
+								ENDIF
+						ENDSELECT
+					ELSEIF GETBIT (CFLAG:800,2)
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「嗯……、想看自慰吗？　好啊、看吧。慧音也一起」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「嗯……、想看自慰吗？　好啊、看吧。慧音也一起」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音也一起做吧……、很舒服的哦」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音也一起做吧……、很舒服的哦」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「嗯、呼啊、忍不住了。好想自慰啊」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「嗯、呼啊、忍不住了。好想自慰啊」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「忍、忍不住了呀。自慰吧、不忍住的话」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「忍、忍不住了呀。自慰吧、不忍住的话」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF GETBIT (CFLAG:800,1)
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「呵呵、那么想看？　好啊、看着也行」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对窃笑着开始自慰的妹红，辉夜害羞地移开了视线
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对窃笑着开始自慰的妹红，辉夜害羞地移开了视线
+								ENDIF
+							CASE 1
+                                PRINTFORML 「嗯、呵呵、那么想看的话就让你们看。嗯、一起做吧？」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 被投以笑容的辉夜，红着脸低下了头
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 被投以笑容的辉夜，红着脸低下了头
+								ENDIF
+						ENDSELECT
+					ELSEIF GETBIT (CFLAG:800,2)
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音也一起做吧、想互相展示呢」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音也一起做吧、想互相展示呢」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音的自慰也、让我看吧。我的也会展示给你看的」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音的自慰也、让我看吧。我的也会展示给你看的」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「嗯、好想变得舒服啊。一个人做、有点无聊呢」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「嗯、好想变得舒服啊。一个人做、有点无聊呢」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「啊啊、谁来让我舒服一下吧。……切、一个人做吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「啊啊、谁来让我舒服一下吧。……切、一个人做吧」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ELSE
+					IF GETBIT (CFLAG:800,1)
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「嗯、辉夜也想做吗？　还是说辉夜想和我做？」
+                                PRINTFORML （为什么、会做这种事……、明明讨厌辉夜……）
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 用空洞的眼神笑着，妹红向辉夜展示自慰
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 用空洞的眼神笑着，妹红向辉夜展示自慰
+								ENDIF
+							CASE 1
+                                PRINTFORML 「辉夜、嗯……、因为辉夜不帮我做、所以才自己做的哦」
+                                PRINTFORML （不对！　我对辉夜什么的完全没有想法！）
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对妹红的话，辉夜眼睛闪烁着光芒
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对妹红的话，辉夜眼睛闪烁着光芒
+								ENDIF
+						ENDSELECT
+					ELSEIF GETBIT (CFLAG:800,2)
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「慧音、看、我H的地方全部看吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （拜托、不要看慧音！　这样的、不要！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （拜托、不要看慧音！　这样的、不要！）
+								ENDIF
+							CASE 1
+                                PRINTFORML 「慧音、慧音、慧音、全部、全部展示给你看、慧音也展示给我吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （慧音的……、不对！　不是说这种话的时候！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （慧音的……、不对！　不是说这种话的时候！）
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「哈啊哈啊、好热啊、好想变得舒服啊」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （！　为、为什么身体擅自这样！？）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （！　为、为什么身体擅自这样！？）
+								ENDIF
+							CASE 1
+                                PRINTFORML 「好想玩弄小穴咕啾咕啾的！」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （不要！　明明不要、为什么身体！？）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （不要！　明明不要、为什么身体！？）
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「哈啊哈啊……好热、身体好热……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「哈啊哈啊……好热、身体好热……」
+				ENDIF
+			ENDIF
+		;ガード
+		CASE 50 TO 53
+			IF GETBIT (CFLAG:800,1)
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「咕……、放开我！」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对拼命扭动身体的妹红，辉夜咽着口水
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对拼命扭动身体的妹红，辉夜咽着口水
+						ENDIF
+					CASE 1
+                        PRINTFORML 「住手、那里住手啊！」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 对试图躲避触手攻击的妹红，辉夜投来了不温不火的声援
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 对试图躲避触手攻击的妹红，辉夜投来了不温不火的声援
+						ENDIF
+				ENDSELECT
+			ELSEIF GETBIT (CFLAG:800,2)
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这个！　呀！　慧音别看！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这个！　呀！　慧音别看！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「住手！　！？　慧音、别看这边！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「住手！　！？　慧音、别看这边！」
+						ENDIF
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「咕！　被碰到怎么受得了！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「咕！　被碰到怎么受得了！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这个！　恶心死了！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这个！　恶心死了！」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		;胸ガード
+		;CASE 51
+		;Cガード
+		;CASE 52
+		;挿入ガード
+		;CASE 53
+	ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_ONEDARI_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;Aおねだり
+		CASE 54
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+			IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「好热的、屁股热得受不了、拜托插进来、把粗粗的插进这里来」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 自己掰开臀瓣、暴露出尻穴的妹红，让辉夜染红了脸颊
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 自己掰开臀瓣、暴露出尻穴的妹红，让辉夜染红了脸颊
+							ENDIF
+						CASE 1
+                            PRINTFORML 「拜托、在这里咕啾咕啾的……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对一边用手指玩弄自己菊穴一边发出啼声的妹红，辉夜痛苦地看着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对一边用手指玩弄自己菊穴一边发出啼声的妹红，辉夜痛苦地看着
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊哈、让屁股舒服起来……、慧音也可以、的」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊哈、让屁股舒服起来……、慧音也可以、的」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音也好触手也好都可以哦、玩弄屁股……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音也好触手也好都可以哦、玩弄屁股……」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯、屁股、屁股好热的！　拜托、给我！　把粗粗的插进屁股里！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯、屁股、屁股好热的！　拜托、给我！　把粗粗的插进屁股里！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「插进屁股里、好热的、硬硬的、插进来吧……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「插进屁股里、好热的、硬硬的、插进来吧……」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「……随你们、喜欢吧」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 无视辉夜的困惑，妹红自己撅起了屁股
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 无视辉夜的困惑，妹红自己撅起了屁股
+							ENDIF
+						CASE 1
+                            PRINTFORML 「……只要我、忍住的话」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 插入辉夜与触手之间暴露出了尻穴
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 插入辉夜与触手之间暴露出了尻穴
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音退后……、能吃的话就吃吃看」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音退后……、能吃的话就吃吃看」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音在后面。……这边更美味哦」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音在后面。……这边更美味哦」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……不是希望的、没办法……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……不是希望的、没办法……」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯……、没办法、嘛」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯……、没办法、嘛」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;Bおねだり
+		CASE 55
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+			IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「哈啊哈啊、胸部、摸摸。拜托让我舒服起来」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对摇晃身体摇动着乳房的妹红，辉夜不愉快地看着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对摇晃身体摇动着乳房的妹红，辉夜不愉快地看着
+							ENDIF
+						CASE 1
+                            PRINTFORML 「嗯……乳头变得硬硬的、拜托吸一吸、揉一揉吧」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对妹红淫猥的举止，红着脸的辉夜静静注视
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对妹红淫猥的举止，红着脸的辉夜静静注视
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「摸摸胸部……、慧音也可以的、拜托、求求你们了……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「摸摸胸部……、慧音也可以的、拜托、求求你们了……」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「乳头、吸一吸、舔一舔、咬一咬、揉一揉……、慧音、拜托、慧音……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「乳头、吸一吸、舔一舔、咬一咬、揉一揉……、慧音、拜托、慧音……」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯、胸部、胸部摸摸、胸部摸摸吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯、胸部、胸部摸摸、胸部摸摸吧」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「乳头、好热的、硬硬的好痒、拜托更多、更多做吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「乳头、好热的、硬硬的好痒、拜托更多、更多做吧」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「……你的话、做不到吧」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对辉夜不快地皱眉视而不见，妹红强调着乳房
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对辉夜不快地皱眉视而不见，妹红强调着乳房
+							ENDIF
+						CASE 1
+                            PRINTFORML 「你更适合做吧……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对像强调乳头一般在胸上放手添着的妹红，辉夜咧嘴笑着旁观
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对像强调乳头一般在胸上放手添着的妹红，辉夜咧嘴笑着旁观
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音退后。……来、胸什么的随你们喜欢」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音退后。……来、胸什么的随你们喜欢」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音不用做。……嗯、玩弄乳头吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音不用做。……嗯、玩弄乳头吧」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……不要、明明……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……不要、明明……」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咕、为什么会这样……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咕、为什么会这样……」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;Cおねだり
+		CASE 56
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時＋扶他時
+			IF (CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11) && (CFLAG:42 || TALENT:121)
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+							GETFONT
+                            PRINTFORM 「哈—、哈—
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 小鸡鸡好热的
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 拜托、撸一撸！　让我射出来吧
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                            PRINTFORML 」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对嘴角流着涎水、挺出假阳具的妹红，辉夜咽着口水
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对嘴角流着涎水、挺出假阳具的妹红，辉夜咽着口水
+							ENDIF
+						CASE 1
+							GETFONT
+                            PRINTFORM 「嗯！　拜托、拜托了
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 小鸡鸡、让我舒服起来
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                            PRINTFORML 」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对扭动着腰、摇晃着假阳具的妹红，辉夜只是红着脸
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对扭动着腰、摇晃着假阳具的妹红，辉夜只是红着脸
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							GETFONT
+                            PRINTFORM 「哈啊哈啊
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 小鸡鸡、好想舒服起来
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                            PRINTFORM 也想让慧音、舒服起来
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+						CASE 1
+							GETFONT
+                            PRINTFORM 「嗯嗯！！　不、好热的
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 小鸡鸡、好热的
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                            PRINTFORM 慧音、……拜托让我射出来吧
+							CALL HEARTCB(0xD02830,3 , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							GETFONT
+                            PRINTFORM 「嗯呜、小鸡鸡、好热的
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 好热的
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+						CASE 1
+							GETFONT
+                            PRINTFORM 「拜托了
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 小鸡鸡、撸一撸……、让我舒服起来吧
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+			ELSEIF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+							GETFONT
+                            PRINTFORM 「嗯
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 拜托！　玩弄这里
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 好热的、阴核好热的
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                            PRINTFORML 」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对哭喊着、挺出腰的妹红，辉夜只是红了脸
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对哭喊着、挺出腰的妹红，辉夜只是红了脸
+							ENDIF
+						CASE 1
+							GETFONT
+                            PRINTFORM 「嗯啾
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 好热的、好热的
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                            PRINTFORM 拜托、拜托玩弄我、玩弄阴核
+							CALL HEARTCB(0xD02830,3 , RESULTS:0)
+                            PRINTFORML 」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 辉夜用迷离的眼神、羡慕地看着扭动腰的妹红
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 辉夜用迷离的眼神、羡慕地看着扭动腰的妹红
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							GETFONT
+                            PRINTFORM 「好热的
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 慧音
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                            PRINTFORM 拜托了
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+						CASE 1
+							GETFONT
+                            PRINTFORM 「哈啊哈啊、好热的
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 慧音、好热的
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							GETFONT
+                            PRINTFORM 「哈啊哈啊
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 忍、不住、了
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+						CASE 1
+							GETFONT
+                            PRINTFORM 「玩弄我、拜托玩弄我
+							CALL HEARTCB(0xD02830,2 , RESULTS:0)
+							IF FLAG:AUTOMODE
+                                PRINTFORML 」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「咕、不、不要、好热、好热的……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对嘴角流着涎水挺出腰的妹红，辉夜低语说自己来做
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对嘴角流着涎水挺出腰的妹红，辉夜低语说自己来做
+							ENDIF
+						CASE 1
+                            PRINTFORML 「别看、辉夜、别看……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对一边吐露软弱一边等待爱抚的妹红，辉夜羡慕地看着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对一边吐露软弱一边等待爱抚的妹红，辉夜羡慕地看着
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音、拜托退后、求求你了」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音、拜托退后、求求你了」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不许对慧音出手……、对我的话、做什么都可以」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不许对慧音出手……、对我的话、做什么都可以」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「只要我、忍、住的话……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「只要我、忍、住的话……」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「这样、可以了吧？　只有我就够了吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「这样、可以了吧？　只有我就够了吧」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;Vおねだり
+		CASE 57
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+			IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「哈啊哈啊……嗯、插进这里……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对微微染红脸颊的妹红，辉夜浮现出不高兴的表情
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对微微染红脸颊的妹红，辉夜浮现出不高兴的表情
+							ENDIF
+						CASE 1
+                            PRINTFORML 「嗯、咕呜……、哈啊……嗯、这里、给我」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对眼含泪光低语的妹红，辉夜不耐烦地瞪着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对眼含泪光低语的妹红，辉夜不耐烦地瞪着
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……想要这里。……也想让慧音做」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……想要这里。……也想让慧音做」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「到这里、来……、慧音也、做」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「到这里、来……、慧音也、做」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯呜……、想要、这里」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯呜……、想要、这里」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……这里、给我」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……这里、给我」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「……哈啊。来、随你们喜欢吧」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对不情愿地露出秘处的妹红，不知为何辉夜咽着口水
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对不情愿地露出秘处的妹红，不知为何辉夜咽着口水
+							ENDIF
+						CASE 1
+                            PRINTFORML 「哼、这种事你那边更适合做吧」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 狠狠瞪了辉夜一眼的妹红，不情愿地暴露出了秘处
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 狠狠瞪了辉夜一眼的妹红，不情愿地暴露出了秘处
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不许对慧音出手……、对我做什么都没关系」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不许对慧音出手……、对我做什么都没关系」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「拜托、慧音退后」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「拜托、慧音退后」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……随你们喜欢吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……随你们喜欢吧」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「反正、不会舒服的」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「反正、不会舒服的」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;其他おねだり
+		CASE 58
+			;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+			IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「哈啊哈啊……、什么都好、随便怎样……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对那样低语的妹红，辉夜浮现出不耐烦的表情
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对那样低语的妹红，辉夜浮现出不耐烦的表情
+							ENDIF
+						CASE 1
+                            PRINTFORML 「嗯咕……哈啊……嗯……、拜托、让我舒服起来……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对含泪低语的妹红，辉夜一副看不顺眼的样子瞪着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对含泪低语的妹红，辉夜一副看不顺眼的样子瞪着
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……想让我舒服起来、……慧音也可以的」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……想让我舒服起来、……慧音也可以的」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「拜托让我舒服起来、慧音帮我做也可以的……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「拜托让我舒服起来、慧音帮我做也可以的……」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯……、让我舒服起来、拜托」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯……、让我舒服起来、拜托」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……什么也不做、让我舒服起来吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……什么也不做、让我舒服起来吧」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「……为什么、我要遭这种罪……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对一边抱怨一边从身体中抽出力气的妹红，辉夜浮现出笑容
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对一边抱怨一边从身体中抽出力气的妹红，辉夜浮现出笑容
+							ENDIF
+						CASE 1
+                            PRINTFORML 「……这次、你来做吧」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 含泪瞪着辉夜，妹红将身体交给了触手
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 含泪瞪着辉夜，妹红将身体交给了触手
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音、退后。来、我更有吃头哦」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音、退后。来、我更有吃头哦」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「能吃的话吃吃看。慧音退后」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「能吃的话吃吃看。慧音退后」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……哈啊……、随你们喜欢吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……哈啊……、随你们喜欢吧」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……呼、随你们便吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……呼、随你们便吧」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+	ENDSELECT
+RETURN
+
+
+;装備品使用。一応区分しているが恐らく現状ぶっちぎりの死に口上
+@BATTLE_MIKATA_KOUDOU_SOUBI_USE_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		;ARG:2は道具IDに対応する
+		SELECTCASE ARG:2
+			;ボム
+			CASE 20 TO 23
+
+			;風
+			CASE 25
+
+			;以下、現状では何も起きない
+			CASE 26
+
+			CASE 27
+
+			CASE 32, 36
+
+			CASEELSE
+		ENDSELECT
+RETURN
+
+;催眠系行動。亲吻以降は特定条件で平常でも使用可能。
+@BATTLE_MIKATA_KOUDOU_SAIMIN_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;平常行動
+		CASE 71
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「嗯、呵呵、喜欢这样的吗？　好啊、再多做给你看」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对空洞眼神的妹红将唇压向触手，辉夜羡慕地看着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对空洞眼神的妹红将唇压向触手，辉夜羡慕地看着
+							ENDIF
+						CASE 1
+                            PRINTFORML 「呵呵、被这样亲吻就高兴什么的、真可爱呢」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对嘴角浮出笑容的妹红，辉夜微微浮出泪水
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对嘴角浮出笑容的妹红，辉夜微微浮出泪水
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯、真可爱呢、为这种事就高兴、啊、慧音也加入吗？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯、真可爱呢、为这种事就高兴、啊、慧音也加入吗？」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呵呵、来、这样做就行了吧？　慧音也一起如何？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呵呵、来、这样做就行了吧？　慧音也一起如何？」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呵呵、怎样、舒服吗？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呵呵、怎样、舒服吗？」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「真可爱呢、真的、可爱」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「真可爱呢、真的、可爱」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「……啊—、没有迷路的人吗」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对空洞表情低语的妹红，辉夜惊讶地看着
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对空洞表情低语的妹红，辉夜惊讶地看着
+							ENDIF
+						CASE 1
+                            PRINTFORML 「啊啊、差不多是竹笋出来的季节了呢……」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对看着地上生出的触手低语的妹红，辉夜脸色发青
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对看着地上生出的触手低语的妹红，辉夜脸色发青
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「慧音、今天寺子屋怎么了？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「慧音、今天寺子屋怎么了？」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊、慧音。一起去采竹笋吗？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊、慧音。一起去采竹笋吗？」
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「……嗯—、啊、不做那个不行……、嗯—、那个？　是什么来着」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「……嗯—、啊、不做那个不行……、嗯—、那个？　是什么来着」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊—、竹笋要去涩……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊—、竹笋要去涩……」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「……嗯、去钓鱼吧」
+                            PRINTFORML （不对、现在不是做这种事的时候、为什么会这样）
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对妹红握着并不存在的竹竿的姿势，辉夜浮现出混乱的表情
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对妹红握着并不存在的竹竿的姿势，辉夜浮现出混乱的表情
+							ENDIF
+						CASE 1
+                            PRINTFORML 「嗯、今天感觉也不错呢」
+                            PRINTFORML （明明什么都没有、在做什么啊、我）
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 对像过家家一样搅拌着看不见的锅的妹红，辉夜呆然地眺望
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 对像过家家一样搅拌着看不见的锅的妹红，辉夜呆然地眺望
+							ENDIF
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「哈哈、慧音也喝吗？　很好喝的哦、这酒」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （在说什么啊、明明没喝酒！　慧音救救我！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （在说什么啊、明明没喝酒！　慧音救救我！）
+							ENDIF
+						CASE 1
+                            PRINTFORML 「慧音、一起吃饭吧？　今天是竹笋饭哦」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （别用那种眼神看我慧音。不是我的意志、不是想做这种事！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （别用那种眼神看我慧音。不是我的意志、不是想做这种事！）
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「嗯、呵呵、今天天气也不错呢」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （只有天花板、明明只有天花板、为什么会这样想！？）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （只有天花板、明明只有天花板、为什么会这样想！？）
+							ENDIF
+						CASE 1
+                            PRINTFORML 「哈哈、月亮真美呢。赏月酒也不错呢」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （不要！　这不是我会做的事吧！　可恶！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （不要！　这不是我会做的事吧！　可恶！）
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;催眠自慰
+		CASE 72
+		;队友を襲う
+		CASE 73
+			IF FLAG:526 == 1
+				IF CFLAG:42 || TALENT:121
+					IF NO:(ARG:2) == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「是你不好、因为长了这么H的小穴」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对从背后压上来在耳边低语的妹红，辉夜满脸通红
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对从背后压上来在耳边低语的妹红，辉夜满脸通红
+								ENDIF
+							CASE 1
+                                PRINTFORML 「长了这样的身体就是在诱惑吧、来把鸡鸡插进去哦」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 一边低语着客气的话，辉夜却浮现出开心的笑容从身体中抽出了力气
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 一边低语着客气的话，辉夜却浮现出开心的笑容从身体中抽出了力气
+								ENDIF
+						ENDSELECT
+					ELSEIF NO:(ARG:2) == 26
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音、想要啊。慧音的全部、拜托都给我」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音、想要啊。慧音的全部、拜托都给我」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音的小穴、和我的鸡鸡正好合适哦」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音的小穴、和我的鸡鸡正好合适哦」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「呵呵、用我的鸡鸡让你舒服起来」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「呵呵、用我的鸡鸡让你舒服起来」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「%ARGS:1%的小穴、汤汁满溢呢、那么想要吗？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「%ARGS:1%的小穴、汤汁满溢呢、那么想要吗？」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ELSE
+					IF NO:(ARG:2) == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「哈—哈—、小穴好难受、拜托辉夜、一起舒服起来吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 将满脸通红的辉夜推倒、摩擦着秘处
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 将满脸通红的辉夜推倒、摩擦着秘处
+								ENDIF
+							CASE 1
+                                PRINTFORML 「辉夜、辉夜辉夜！」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对染红脸颊从身体中抽出力气的辉夜的秘处，拼命将自己的压上去的妹红
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对染红脸颊从身体中抽出力气的辉夜的秘处，拼命将自己的压上去的妹红
+								ENDIF
+						ENDSELECT
+					ELSEIF NO:(ARG:2) == 26
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「喜欢慧音、因为喜欢所以可以的吧。摩擦小穴、慧音也动起来吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「喜欢慧音、因为喜欢所以可以的吧。摩擦小穴、慧音也动起来吧」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「慧音、拜托慧音也舒服起来、摩擦小穴、好舒服的」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「慧音、拜托慧音也舒服起来、摩擦小穴、好舒服的」
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「%ARGS:1%也一起舒服起来吧、来摩擦小穴很舒服的吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「%ARGS:1%也一起舒服起来吧、来摩擦小穴很舒服的吧」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「小穴好热的、%ARGS:1%也一起呢」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「小穴好热的、%ARGS:1%也一起呢」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				GETFONT
+				IF CFLAG:42 || TALENT:121
+					IF NO:(ARG:2) == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORM 「辉夜、来做舒服的事吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 用小穴和鸡鸡咕啾咕啾的做给你看
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 眼神迷离嘴角流着唾液的妹红、抱住呆然的辉夜、就那样推倒
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 眼神迷离嘴角流着唾液的妹红、抱住呆然的辉夜、就那样推倒
+								ENDIF
+                                PRINTFORM 「因为最喜欢了
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 会爱到肚子深处给你看的
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对耳边低语的妹红，辉夜浮现出开心的表情
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对耳边低语的妹红，辉夜浮现出开心的表情
+								ENDIF
+							CASE 1
+                                PRINTFORM 「辉夜
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 辉夜
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 辉夜
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 让我插进去让我把鸡鸡插进小穴里
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对因困惑而动不了的辉夜、将硬挺挺立的假阳具压上去的妹红
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对因困惑而动不了的辉夜、将硬挺挺立的假阳具压上去的妹红
+								ENDIF
+                                PRINTFORM 「已经忍不住了
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 辉夜也会让你舒服起来的
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对含泪叫喊的妹红，辉夜浮现出笑容抱紧了她
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对含泪叫喊的妹红，辉夜浮现出笑容抱紧了她
+								ENDIF
+						ENDSELECT
+					ELSEIF NO:(ARG:2) == 26
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORM 「慧音
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 可以的吧、像平常一样做
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 喜欢你哦、慧音
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对因困惑而身体僵硬的慧音、眼神迷离低语着妹红开始动起了腰
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对因困惑而身体僵硬的慧音、眼神迷离低语着妹红开始动起了腰
+								ENDIF
+							CASE 1
+                                PRINTFORM 「慧音、看很舒服的吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 我也、很舒服
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 所以、更多
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 更多
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对一边撒娇低语一边开始扭腰的妹红，慧音微微扭动了身体
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对一边撒娇低语一边开始扭腰的妹红，慧音微微扭动了身体
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORM 「哈—哈—
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM %ARGS:1%也一起舒服起来吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+							CASE 1
+                                PRINTFORM 「哈啊哈啊
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 哈啊、嗯呜
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 让你、舒服起来
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM %ARGS:1%也、舒服、的吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+						ENDSELECT
+					ENDIF
+				ELSE
+					IF NO:(ARG:2) == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORM 「辉夜、来摩擦小穴咕啾咕啾的吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 小穴好难受、好难受的
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对压着腰的妹红，辉夜也开始摇起了腰
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对压着腰的妹红，辉夜也开始摇起了腰
+								ENDIF
+                                PRINTFORM 「啊哈
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 是啊
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 辉夜也喜欢H的嘛
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对开始发出甜美声音的辉夜，妹红也吐出舌头只顾喘息
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对开始发出甜美声音的辉夜，妹红也吐出舌头只顾喘息
+								ENDIF
+							CASE 1
+                                PRINTFORM 「辉夜的小穴、滑溜溜的好舒服
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 所以更多、更多
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 将脸埋入困惑的辉夜胸口、用撒娇的声音低语的妹红
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 将脸埋入困惑的辉夜胸口、用撒娇的声音低语的妹红
+								ENDIF
+                                PRINTFORM 「呐辉夜也、很舒服的吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 所以、动起来
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 辉夜也动起来吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对含泪注视的妹红的身姿，辉夜也开始动起了腰
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对含泪注视的妹红的身姿，辉夜也开始动起了腰
+								ENDIF
+						ENDSELECT
+					ELSEIF NO:(ARG:2) == 26
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORM 「慧音
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 一起舒服起来吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 想和慧音摩擦小穴咕啾咕啾的
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对开心低语的妹红，慧音浮现出困扰般的笑容
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对开心低语的妹红，慧音浮现出困扰般的笑容
+								ENDIF
+							CASE 1
+                                PRINTFORM 「慧音
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 慧音
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 最喜欢了
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对完全融化表情的扭动腰的妹红，慧音轻轻抱紧了她
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对完全融化表情的扭动腰的妹红，慧音轻轻抱紧了她
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORM 「%ARGS:1%
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 一起、舒服起来吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 摩擦小穴咕啾咕啾的舒服起来吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+							CASE 1
+                                PRINTFORM 「%ARGS:1%也、很舒服的吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 所以做吧
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORM 
+								CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                PRINTFORML 」
+						ENDSELECT
+					ENDIF
+				ENDIF
+			ELSE
+				IF CFLAG:42 || TALENT:121
+					IF NO:(ARG:2) == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「呵呵、辉夜的小穴、很舒服哦。我的鸡鸡怎样？」
+                                PRINTFORML （不要！　这种事对辉夜什么的！！）
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对浮现笑容的妹红，辉夜也开心地笑了
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对浮现笑容的妹红，辉夜也开心地笑了
+								ENDIF
+							CASE 1
+                                PRINTFORML 「嗯、舒服吗？　是吗、我也很舒服哦」
+                                PRINTFORML （这个！　放开我！　放开我！！　为什么不听我说的话！！）
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对假阳具感受到的膣腔感觉、浮现笑容的妹红向辉夜落下了吻
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对假阳具感受到的膣腔感觉、浮现笑容的妹红向辉夜落下了吻
+								ENDIF
+						ENDSELECT
+					ELSEIF NO:(ARG:2) == 26
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「慧音很舒服的吧？　呵呵、我也很舒服哦」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （对不起慧音对不起慧音对不起慧音……）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （对不起慧音对不起慧音对不起慧音……）
+								ENDIF
+							CASE 1
+                                PRINTFORML 「慧音的小穴很舒服、我的鸡鸡也很舒服吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （不要不要不要！　明明不想做伤害慧音的事！！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （不要不要不要！　明明不想做伤害慧音的事！！）
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「呵呵、%ARGS:1%的小穴紧紧收缩着、那么好吗？」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （可恶！　这样的、明明不想做的）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （可恶！　这样的、明明不想做的）
+								ENDIF
+							CASE 1
+                                PRINTFORML 「%ARGS:1%也很舒服的吧、我的鸡鸡。来更多动动腰」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （！！　为什么、擅自动起来啊这身体！！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （！！　为什么、擅自动起来啊这身体！！）
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ELSE
+					IF NO:(ARG:2) == 30
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「呵呵、辉夜的小穴、很舒服。那边也是吧」
+                                PRINTFORML （不要不要不要！　和辉夜什么的这种的！）
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对妹红的话、点了点头辉夜开始摇起了腰
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对妹红的话、点了点头辉夜开始摇起了腰
+								ENDIF
+							CASE 1
+                                PRINTFORML 「辉夜、那么喜欢和我做吗？　我也很开心哦」
+                                PRINTFORML （不对！　这种事、不想做！　明明不想做的！！）
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 对染红脸颊点头的辉夜，妹红压上唇动起了腰
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 对染红脸颊点头的辉夜，妹红压上唇动起了腰
+								ENDIF
+						ENDSELECT
+					ELSEIF NO:(ARG:2) == 26
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「慧音、一起舒服起来吧？　来摩擦给你看」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （对不起慧音对不起慧音对不起慧音……）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （对不起慧音对不起慧音对不起慧音……）
+								ENDIF
+							CASE 1
+                                PRINTFORML 「摩擦慧音的小穴很舒服。慧音也很舒服吧」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （不要不要不要！　明明不想做伤害慧音的事！！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （不要不要不要！　明明不想做伤害慧音的事！！）
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「呵呵、%ARGS:1%、舒服吗？」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （！　为什么会这样！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （！　为什么会这样！）
+								ENDIF
+							CASE 1
+                                PRINTFORML 「%ARGS:1%很可爱很舒服哦」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （不对！　不想说这种话的！！）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （不对！　不想说这种话的！！）
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ENDIF
+			ENDIF
+		;着替える
+		CASE 74
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;催眠逃げる
+		CASE 75
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;安眠
+		CASE 76
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;踏む
+		CASE 80
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;ビンタ
+		CASE 81
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;折る
+		CASE 82
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;亲吻
+		CASE 83
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;手淫
+		CASE 84
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;フェラ
+		CASE 85
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;パイズリ
+		CASE 86
+			IF FLAG:526 == 1
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSEIF FLAG:526 == 2
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ELSE
+				IF GETBIT (CFLAG:800,1)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSEIF GETBIT (CFLAG:800,2)
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						CASE 1
+					ENDSELECT
+				ENDIF
+			ENDIF
+	ENDSELECT
+RETURN
+
+;战斗時发情して味方を襲うor发情した队友に襲われる
+;NO:(ARG:2)で対象キャラ確認可能
+@BATTLE_MIKATA_KOUDOU_RAPE_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;襲われる　この口上を言う角色捕まっている時は口上なしで解除
+		CASE 95
+			SELECTCASE ARG:3
+				;自力脱出
+				CASE 1
+				;襲っている奴が拘束・丸呑・战意丧失・发情したことによる解除
+				CASE 2
+
+				;襲われる
+				CASEELSE
+
+			ENDSELECT
+		;襲う
+		CASE 96
+			SELECTCASE ARG:3
+				;扶他襲撃開始
+				CASE 3
+
+				;百合襲撃開始
+				CASE 2
+
+				;なんか継続系ってぜんぜん出ないんだよな……
+				;襲撃継続（扶他）
+				CASE 1
+
+				;襲撃継続
+				CASEELSE
+
+			ENDSELECT
+
+	ENDSELECT
+
+RETURN

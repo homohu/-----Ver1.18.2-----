@@ -1,0 +1,402 @@
+﻿;使う方の战斗行動ファイルのXXをキャラのNoに置き換え、使わない战斗行動ファイルを削除する
+;ARG:0 == 1の管理
+@BATTLE_MIKATA_KOUDOU_HATUDOU_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	IF ARG:1 < 10
+		CALL BATTLE_MIKATA_KOUDOU_SONOTA_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 35
+		CALL BATTLE_MIKATA_KOUDOU_KOUGEKI_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 54
+		CALL BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 59
+		CALL BATTLE_MIKATA_KOUDOU_ONEDARI_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 62
+		CALL BATTLE_MIKATA_KOUDOU_SOUBI_USE_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 90
+		CALL BATTLE_MIKATA_KOUDOU_SAIMIN_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 100
+		CALL BATTLE_MIKATA_KOUDOU_RAPE_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_SONOTA_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+	SELECTCASE ARG:1
+		;防御
+		CASE 1
+			;身を守る
+			IF ARG:2 == 0
+
+
+				;リロードフラグ洗浄
+				SIF CFLAG:805 == 5
+					CFLAG:805 = 0
+			;リロード
+			ELSEIF ARG:2 == 1
+				;リロード二刀流
+				IF CFLAG:805 == 5
+					CFLAG:805 = 0
+				;一回目
+				ELSE
+					CFLAG:805 = 5
+				ENDIF
+
+			ENDIF
+		;道具
+		CASE 2
+		;前進
+		CASE 3
+		;後退
+		CASE 4
+		;逃走
+		CASE 5
+	ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_KOUGEKI_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;攻击系
+	;发情時・MP1/4時・HP0時・妊娠時・朦胧時
+	IF CFLAG:28 || MAXBASE:MP/4 >= BASE:MP || BASE:HP <= 0 || CFLAG:36 >= 3 || FLAG:7 >= 11
+		SELECTCASE ARG:1
+			;弾幕・消耗武器
+			;弱、節約
+			CASE 10, 20, 23
+				SELECTCASE RAND:3
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+					CASE 2
+					;	PRINTFORMW
+				ENDSELECT
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;贯通弹、乱れ打ち
+			CASE 15, 24
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			;非消耗武器
+			;弱攻击、中攻击、強攻击
+			CASE 30, 31, 32
+				SELECTCASE RAND:3
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+					CASE 2
+					;	PRINTFORMW
+				ENDSELECT
+			;下段狙い、急所狙い
+			CASE 33, 34
+				SELECTCASE RAND:3
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+					CASE 2
+					;	PRINTFORMW
+				ENDSELECT
+			;其他
+			CASEELSE
+				SELECTCASE RAND:4
+					CASE 0
+					;	PRINTFORMW 「
+					CASE 1
+					;	PRINTFORMW 「
+					CASE 2
+					;	PRINTFORMW 「
+					CASE 3
+					;	PRINTFORMW 「
+				ENDSELECT
+		ENDSELECT
+	ELSE
+		SELECTCASE ARG:1
+			;弾幕・消耗武器
+			;弱、節約
+			CASE 10, 20, 23
+				SELECTCASE RAND:3
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW 「
+					CASE 2
+					;	PRINTFORMW 「
+				ENDSELECT
+			;中
+			CASE 11, 21
+				SELECTCASE RAND:4
+					CASE 0
+					;	PRINTFORMW 「
+					CASE 1
+					;	PRINTFORMW 「
+					CASE 2
+					;	PRINTFORMW 「
+					CASE 3
+					;	PRINTFORMW 「
+				ENDSELECT
+			;強
+			CASE 12, 22
+				;拘束状态で強弾幕。つまり、霊撃
+				IF (CFLAG:10 || CFLAG:20) && ARG:1 == 12
+				;	PRINTFORMW 「
+				ELSE
+					IF RAND:3 == 0
+					;	PRINTFORMW 「
+					ELSEIF RAND:2 == 0
+					;	PRINTFORMW 「
+					ELSE
+					;	PRINTFORMW 「
+					ENDIF
+				ENDIF
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+					SELECTCASE RAND:2
+						CASE 0
+						;	PRINTFORMW 「
+						CASE 1
+						;	PRINTFORMW 「
+						ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+						;	PRINTFORMW 「
+						CASE 1
+						;	PRINTFORMW 「
+						ENDSELECT
+				ENDIF
+			;ばら撒き弾
+			CASE 14
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			;贯通弹
+			CASE 15
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			;乱れ打ち
+			CASE 24
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			;一点集中
+			CASE 25
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			;ここから非消耗
+			;弱攻击
+			CASE 30
+				SELECTCASE RAND:3
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+					CASE 2
+					;	PRINTFORMW
+				ENDSELECT
+			;中攻击
+			CASE 31
+				SELECTCASE RAND:3
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+					CASE 2
+					;	PRINTFORMW
+				ENDSELECT
+			;強攻击
+			CASE 32
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			;下段狙い
+			CASE 33
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			;急所狙い
+			CASE 34
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASE 1
+					;	PRINTFORMW
+				ENDSELECT
+			ENDSELECT
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE ARG:1
+
+		;拘束離脱
+		CASE 42
+			;コマンド使用時
+			IF ARG:3 == 0
+
+			ENDIF
+		;蓄力
+		CASE 43
+			;コマンド使用時
+			IF ARG:2 == 0
+
+			ENDIF
+		;放弃
+		CASE 44
+			;コマンド使用時
+			IF ARG:2 == 0
+
+			ENDIF
+		;何もしない
+		CASE 45
+		;强制自慰
+		CASE 46
+		;お尻ガード
+		CASE 50
+		;胸ガード
+		CASE 51
+		;Cガード
+		CASE 52
+		;挿入ガード
+		CASE 53
+	ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_ONEDARI_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;Aおねだり
+		CASE 54
+		;Bおねだり
+		CASE 55
+		;Cおねだり
+		CASE 56
+		;Vおねだり
+		CASE 57
+		;其他おねだり
+		CASE 58
+	ENDSELECT
+RETURN
+
+
+;装備品使用。一応区分しているが恐らく現状ぶっちぎりの死に口上
+@BATTLE_MIKATA_KOUDOU_SOUBI_USE_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		;ARG:2は道具IDに対応する
+		SELECTCASE ARG:2
+			;ボム
+			CASE 20 TO 23
+
+			;風
+			CASE 25
+
+			;以下、現状では何も起きない
+			CASE 26
+
+			CASE 27
+
+			CASE 32, 36
+
+			CASEELSE
+		ENDSELECT
+RETURN
+
+;催眠系行動。亲吻以降は特定条件で平常でも使用可能。
+@BATTLE_MIKATA_KOUDOU_SAIMIN_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;平常行動
+		CASE 71
+		;72　催眠自慰は46　强制自慰と共用
+		;队友を襲う
+		CASE 73
+		;着替える
+		CASE 74
+		;催眠逃げる
+		CASE 75
+		;安眠
+		CASE 76
+		;踏む
+		CASE 80
+		;ビンタ
+		CASE 81
+		;折る
+		CASE 82
+		;亲吻
+		CASE 83
+		;手淫
+		CASE 84
+		;フェラ
+		CASE 85
+		;パイズリ
+		CASE 86
+
+	ENDSELECT
+RETURN
+
+;战斗時发情して味方を襲うor发情した队友に襲われる
+;NO:(ARG:2)で対象キャラ確認可能
+@BATTLE_MIKATA_KOUDOU_RAPE_XX_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;襲われる　この口上を言う角色捕まっている時は口上なしで解除
+		CASE 95
+			SELECTCASE ARG:3
+				;自力脱出
+				CASE 1
+				;襲っている奴が拘束・丸呑・战意丧失・发情したことによる解除
+				CASE 2
+
+				;襲われる
+				CASEELSE
+
+			ENDSELECT
+		;襲う
+		CASE 96
+			SELECTCASE ARG:3
+				;扶他襲撃開始
+				CASE 3
+
+				;百合襲撃開始
+				CASE 2
+
+				;なんか継続系ってぜんぜん出ないんだよな……
+				;襲撃継続（扶他）
+				CASE 1
+
+				;襲撃継続
+				CASEELSE
+
+			ENDSELECT
+
+	ENDSELECT
+
+RETURN

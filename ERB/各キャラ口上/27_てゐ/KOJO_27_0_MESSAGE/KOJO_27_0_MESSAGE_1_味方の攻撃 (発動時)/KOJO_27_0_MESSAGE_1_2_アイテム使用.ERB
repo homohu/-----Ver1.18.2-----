@@ -1,0 +1,37 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 2 道具使用
+; ------------------------------------------------------------------------------
+
+; □ 54 替换的衣物
+@KOJO_27_0_SYSTEM_MESSAGE_1_2_54(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 自分が着替える
+	IF ARG:3 == TARGET
+
+	; 他キャラに替换的衣物を使う
+	ELSE
+		; 服状态による口上分岐
+		; 裸だった
+		IF BASE:(ARG:3):3 == 0
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(ARG:3)%！　穿上这个！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「有替换的衣服，裸着可不太好」\n"
+			ENDSELECT
+
+		; 新品だった
+		ELSEIF BASE:(ARG:3):3 == MAXBASE:(ARG:3):3
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(ARG:3)%穿这边的衣服更合适吧？」\n"
+			ENDSELECT
+
+		; 破れていた
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「穿稍微像样点的衣服比较好哦」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1

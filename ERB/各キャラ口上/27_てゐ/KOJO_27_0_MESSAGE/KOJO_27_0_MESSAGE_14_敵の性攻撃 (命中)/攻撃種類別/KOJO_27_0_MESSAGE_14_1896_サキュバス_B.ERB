@@ -1,0 +1,67 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 1896 魅魔 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_1896(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 汎用口上
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊……♥ 那种、像吊胃口一样……♥\n　更多♥ 用力吸……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「同性对手的责罚方式很懂行呢♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜、你是袭击异性的生物吧……」\n"
+	ENDSELECT
+
+	; 宠物に身体を捧げているなら追加口上
+	IF TEMP_FLAG:1
+		; 宠物系素質未所持
+		IF !TALENT:140
+			; [母乳体质] 非所持時 追加口上
+			IF !TALENT:130
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「看啊看啊♥ 淫魔、是从色色的前端吸取精气的吧♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「饭…什么的、我的胸里可没有奶哦……」\n"
+				ENDSELECT
+
+			; [母乳体质] 所持時 追加口上
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「想喝奶的话、得更用力吸才行♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…… 明明是色色的舔法、胸部却胀起来了……」\n"
+				ENDSELECT
+			ENDIF
+
+		; 宠物系素質所持
+		ELSEIF TALENT:140
+			; 汎用口上
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸部♥ 胸部好舒服♥ 主人……♥♥」\n"
+
+			; [花嫁]所持時 追加口上
+			IF TALENT:140 == 2
+
+			; [奴隶化]所持時 追加口上
+			ELSEIF TALENT:140 == 3
+                CALL KOJO_27_0_ADD_MESSAGE , @"「奴仆……♥ 不知羞耻的奴仆乳首♥ 请随意欺负……♥♥」\n"
+			ENDIF
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 追加地の文側で\nするので口上側は\nで終わること
+RETURN 1

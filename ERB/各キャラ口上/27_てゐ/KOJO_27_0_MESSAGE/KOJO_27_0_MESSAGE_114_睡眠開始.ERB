@@ -1,0 +1,168 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 114 睡眠開始
+; ------------------------------------------------------------------------------
+
+; □ X 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_114(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中なら何も喋らずに返回
+	SIF CFLAG:29
+		RETURN 0
+
+	; 房间の污染度で分岐
+	; 清浄
+	IF FLAG:(50 + FLAG:5) < 10
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「只有这么干净的地方，睡觉时被袭击什么的应该不用期待吧……」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在这里应该能安心休息……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「能休息的时候休息，是健康的秘诀呢~」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「房间很干净，再有被子就好了呢~」\n"
+		ENDSELECT
+
+	; 通常
+	ELSEIF FLAG:(50 + FLAG:5) < 40
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「希望睡觉的时候有奇怪的东西来袭击♪」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「趁能睡的时候先睡下吧」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好想念平时的被子呢~」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「希望睡觉的时候不要有奇怪的东西来袭击……」\n"
+		ENDSELECT
+
+	; 軽度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 70
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「睡觉的时候被袭击了怎么办♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「睡觉前稍微打扫一下会不会更好呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想在稍微好一点的地方睡呢~」\n"
+		ENDSELECT
+
+	; 中度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 100
+		SELECTCASE KOJO_MODE
+		CASE " 淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为了舒服的性爱，休息的时候就要好好休息呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想睡觉前打扫，但休息优先……　没办法呢……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……　地板黏糊糊的好恶心……」\n"
+		ENDSELECT
+
+	; 重度污染
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE " 淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明必须快点睡，周围淫靡的气息太多了啦♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「糟糕的房间……　竟然要在这种地方睡觉呢……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在这种地方睡的话反而会累吧……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 0 見張り無し
+@KOJO_27_0_SYSTEM_MESSAGE_114_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中なら何も喋らずに返回
+	SIF CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「毫无防备地睡觉什么的，被袭击了也没法抱怨♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想更安心地休息呢~」\n"
+	ENDSELECT
+
+	; 房间の污染度で追加口上
+	; 清浄
+	IF FLAG:(50 + FLAG:5) < 10
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「房间很干净，没有看守也没问题吧」\n"
+		ENDSELECT
+
+	; 通常
+	ELSEIF FLAG:(50 + FLAG:5) < 40
+
+	; 軽度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 70
+
+	; 中度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 100
+
+	; 重度污染
+	ELSE
+
+	ENDIF
+RETURN 1
+
+
+; □ 1 PTで見張り
+@KOJO_27_0_SYSTEM_MESSAGE_114_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中なら何も喋らずに返回
+	SIF CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（如果看守偷懒的话，大家可能会一起被袭击呢♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那，轮到我的时候叫醒我哦」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 2 NPCが見張り
+@KOJO_27_0_SYSTEM_MESSAGE_114_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM CHARA_ID
+
+	CHARA_ID = ARG:2
+
+	; 丧失中なら何も喋らずに返回
+	SIF CFLAG:29
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不好意思呢，拜托你这种事」\n"
+	ENDSELECT
+
+	; 好感度による追加口上
+	; 好感度:低
+	IF CFLAG:CHARA_ID:5 < 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（拜托%KOJO_27_0_CALLNAME_FROM_ID(CHARA_ID)%看守，但也就比没有好一点\n　最坏的情况下会丢下我逃跑吧）\n"
+		ENDSELECT
+
+	; 好感度:警戒
+	ELSEIF CFLAG:CHARA_ID:5 < 50
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（虽然在同一个房间姑且拜托了，但%KOJO_27_0_CALLNAME_FROM_ID(CHARA_ID)%完全不可信）\n"
+		ENDSELECT
+
+	; 好感度:通常
+	ELSEIF CFLAG:CHARA_ID:5 < 200
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「谢谢你听我的突然请求，帮大忙了」\n"
+		ENDSELECT
+
+	; 好感度:高
+	ELSEIF CFLAG:CHARA_ID:5 >= 200
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真的，%KOJO_27_0_CALLNAME_FROM_ID(CHARA_ID)%真温柔呢\n　敌人来了告诉我哦，马上就会醒的」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

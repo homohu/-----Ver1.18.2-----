@@ -1,0 +1,24 @@
+﻿;捕掳制裁ダメージ
+;肉盾時、自力で脱出しようとすると制裁され痛めつけられる
+@SYSTEM_MESSAGE_520(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	PRINTFORML
+	PRINTFORML 对于想要甩掉触手而胡闹的%ARGS:0%、%ARGS:1%进行了毫不留情的制裁！
+	PRINTFORML %ARGS:0%的脖子上缠绕着触手、被勒紧到骨折的边缘、一边弯得紧紧的、一边为了寻求氧气而喘息
+IF FLAG:AUTOMODE
+    PRINTFORML 被鳞片覆盖的触手侵入到其口内、从内侧咯吱咯吱地削着气管！！
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  被鳞片覆盖的触手侵入到其口内、从内侧咯吱咯吱地削着气管！！
+ENDIF
+
+	;骨折していた場合更にエスカレート(文本のみ、ダメージ自体は同じ)
+	IF CFLAG:201 > 0
+		PRINTFORML 此外、%ARGS:1%强行拉住缠绕在%ARGS:0%手臂上的触手、使因骨折而疼痛肿胀的患部疼痛！
+IF FLAG:AUTOMODE
+    PRINTFORML %ARGS:0%因剧痛而苦闷、但是喉咙被压碎不能发出悲鸣！
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  %ARGS:0%因剧痛而苦闷、但是喉咙被压碎不能发出悲鸣！
+ENDIF
+
+	ENDIF

@@ -1,0 +1,39 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 17 妊娠・月経
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_17(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; ステータス表示関数が状态確認に便利なので利用する
+	; 寄生・妊娠時は取得した文字色から進行度が得られる
+	; チェック済みなので妊娠や寄生でのバリデーション不要
+	CALL PRINT_CONDITION_4(TARGET)
+	SELECTCASE RESULTS
+	CASE "寄生"
+
+	CASE "妊娠"
+
+	CASE "危险日"
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「今天被袭击的话可能会怀上宝宝♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊…… 大概今天是做了H就糟糕的日子……）\n"
+		ENDSELECT
+
+	CASE "排卵"
+
+	CASE "月経"
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（女孩子的日子来了♥ 我的身体、在准备造宝宝♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好困…… 时间感觉不清楚、但知道今天是那个日子……）\n"
+		ENDSELECT
+
+	CASEELSE
+		RETURN 0
+	ENDSELECT
+
+RETURN 1

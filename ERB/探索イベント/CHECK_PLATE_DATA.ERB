@@ -1,0 +1,103 @@
+﻿;石版チェック
+@CHECK_PLATE_DATA
+;LOCAL
+;0	LOOP
+;1	答えあわせ（0：間違い　1：正解）
+
+LOCAL:1 = 0
+
+SELECTCASE FLAG:40
+	CASE 0
+		IF FLAG:41 == 1 && FLAG:42 == 2 && FLAG:43 == 3
+			LOCAL:1 = 1
+		ENDIF
+	CASE 1
+		IF FLAG:41 == 1 && FLAG:42 == 3 && FLAG:43 == 2
+			LOCAL:1 = 1
+		ENDIF
+	CASE 2
+		IF FLAG:41 == 2 && FLAG:42 == 1 && FLAG:43 == 3
+			LOCAL:1 = 1
+		ENDIF
+	CASE 3
+		IF FLAG:41 == 2 && FLAG:42 == 3 && FLAG:43 == 1
+			LOCAL:1 = 1
+		ENDIF
+	CASE 4
+		IF FLAG:41 == 3 && FLAG:42 == 1 && FLAG:43 == 2
+			LOCAL:1 = 1
+		ENDIF
+	CASEELSE
+		IF FLAG:41 == 3 && FLAG:42 == 2 && FLAG:43 == 1
+			LOCAL:1 = 1
+		ENDIF
+ENDSELECT
+
+;答えあわせが終わったらフラグリセット
+FLAG:41 = 0
+FLAG:42 = 0
+FLAG:43 = 0
+
+
+PRINTFORMW 念完咒语的%CALLNAME:1%%TACHI()%面前出现了闪耀的漩涡！
+PRINTFORML 要跳入漩涡中吗？
+CALL ASK_YN
+IF RESULT == 0
+	IF LOCAL:1 || FLAG:999
+		;正解の場合かEXモードの場合
+		CALL GAMEOVER(3)
+	ELSE
+		;間違いの場合
+		PRINTFORMW 那块石板上写的东西是真的吗…
+		PRINTFORMW 虽然抱着这样的疑问、但%CALLNAME:1%%TACHI()%依旧跳入了漩涡中！
+		PRINTFORML
+		IF RAND:3 == 0
+			;ボス房间に飛ばされる
+			PRINTFORML %CALLNAME:1%%TACHI()%睁开眼睛后、一只巨大的怪物站在房间中
+			PRINTFORML 似乎是因为咒语的顺序念错了、被传送到了这个迷宫的老大所在的房间…
+			PRINTFORML 幸好还没被发现、赶紧逃跑吧…
+			LOCAL:2 = DA:1:4
+			FLAG:5 = LOCAL:2
+			FLAG:(600 + FLAG:5) = 1
+			FOR LOCAL:0, 0, 3
+				IF GET_MEMBER(LOCAL:0)
+					CALL PRINT_MESSAGE(GET_MEMBER(LOCAL:0), 213, 0, CALLNAME:1)
+					CFLAG:(GET_MEMBER(LOCAL:0)):4 = LOCAL:2
+					CFLAG:(GET_MEMBER(LOCAL:0)):13 = LOCAL:2
+					CFLAG:(GET_MEMBER(LOCAL:0)):14 = LOCAL:2
+				ENDIF
+			NEXT
+		ELSE
+			;触手の巣に飛ばされる
+			PRINTFORML 全身被一种奇妙的感觉覆盖、%CALLNAME:1%%TACHI()%睁开了眼睛
+			PRINTFORML 似乎是因为咒语的顺序念错了、被传送到了有大量触手的房间…
+			PRINTFORML 面对突然出现的大餐、触手们一齐拥向了%CALLNAME:1%%TACHI()%！
+			LOCAL:2 = RAND:30 + 1
+			FLAG:5 = LOCAL:2
+			FLAG:(600 + FLAG:5) = 1
+			FOR LOCAL:0, 0, 3
+				IF GET_MEMBER(LOCAL:0)
+					CALL PRINT_MESSAGE(GET_MEMBER(LOCAL:0), 214, 0, CALLNAME:1)
+					LOCAL:5 = 7 + RAND:3 + RAND:3
+					FOR LOCAL:1, 0, LOCAL:5
+						LOCAL:6 = RAND:4
+						IF LOCAL:6 == 3
+							CALL LOST_VIRGIN(GET_MEMBER(LOCAL:0), 1, 4)
+						ENDIF
+						CALL EXTASY(GET_MEMBER(LOCAL:0), LOCAL:6, 50 + RAND:50, 100)
+					NEXT
+					CFLAG:(GET_MEMBER(LOCAL:0)):4 = LOCAL:2
+					CFLAG:(GET_MEMBER(LOCAL:0)):13 = LOCAL:2
+					CFLAG:(GET_MEMBER(LOCAL:0)):14 = LOCAL:2
+					WAIT
+				ENDIF
+			NEXT
+			PRINTFORML 在经过一番凌辱后、%CALLNAME:1%%TACHI()%终于逃出了这个地方！
+		ENDIF
+		WAIT
+	ENDIF
+	RETURN 0
+ENDIF
+
+RETURN 1
+

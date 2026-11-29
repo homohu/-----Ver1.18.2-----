@@ -1,0 +1,83 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0373 幻影怪 A+
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_373(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜、在摸哪里啊…哦……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不、不要… 脚在发抖……）\n"
+	ENDSELECT
+
+	; CP参照で地の文が変化 裸なら追加口上
+	IF BASE:3 <= 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（什么这孩子…！？ 屁股、玩弄得太…熟练了……！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「指、指…… 拔出来啊……」\n"
+		ENDSELECT
+	ENDIF
+
+	; 攻击角色自分の娘なら追加口上
+	; 現在攻击を行っている敵を把握する為の情報はないので敵の名前で判別する
+	; "CALLNAME:TARGET + の娘" なら自分の娘として扱う
+	; 他のキャラに同名の名前を付けられると判別が不可能になるけれど、そうそう無い可能性なので考えない
+	IF ARGS:1 == CALLNAME:TARGET + "の娘"
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「妈妈…♥ 玩弄屁股做色色的事的女儿……、生出来了呢…♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「别做那种事……\n　听话啊…… 你是我的女儿吧……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要…！？ 妈妈的屁股碰了也不开心吧！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「对、对母亲的屁股做什么啊！？」\n"
+		ENDSELECT
+
+		; CP参照で地の文が変化 裸なら追加口上
+		IF BASE:3 <= 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的屁股…♥ 被女儿的涎水弄得滑溜溜…♥♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我…… 被自己的女儿玩弄屁股有感觉了……♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（不要这孩子…！？ 我的屁股…… 知道让我舒服的地方……！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（屁股…被挖弄… 声音要出来了… 会被自己的女儿听到色色的声音……）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「为什么我的孩子、要做这种变态的事！？」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

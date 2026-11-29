@@ -1,0 +1,347 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 前回情報参照 118 自慰
+; ------------------------------------------------------------------------------
+
+; □ 0 通常絶頂
+; ◆ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 基本的に部位別等の下位関数から呼び出される為、優先口上指定は行わない
+	; 汎用口上と、それ以外両方で優先指定されていると片方が消えてしまう為
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・放弃
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 战意丧失中
+	IF CFLAG:29
+		SELECTCASE KOJO_MODE
+		; 淫乱, 发情
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊…♥ 啊啊…♥ 好舒服～♥\n　喜欢…♥ 自慰…好喜欢啊…」\n"
+		CASEELSE
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"（呜啊！？ 啊啊啊啊啊！？ 这是怎么回事！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（身体被操控…被迫舒服…怎么会这样！？）\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呃嘿嘿♪ 我是喜欢被人看着高潮的、自慰小兔子♪」\n（！？嘴巴！？嘴巴不听话了！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（被看着…我在高潮的样子…被看着……）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%CALLNAME:TARGET%…最喜欢自慰了… 变成变态母狗…好幸福…」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d尖叫着达到绝顶，同时%CALLNAME:TARGET%没有停止给予快感的手\d\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 寸止め・誘発中
+	IF CFLAG:820
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的身体…！？ 怎么回事啊…！？ 本来只是想轻轻去一次就完事的…♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我…忍不住了… 在敌方面前自慰…去了♥ 傻乎乎地去了呜呜♥ 高潮个不停啊♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 啊♥♥ 要要要去去了♥ 要坏掉了♥ 回不去了呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么♥ 为什么自慰这么舒服啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜啊啊啊啊♥ 这样高潮♥ 太丢人了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「停不下来♥ 停不下来♥ 停不下来啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥ 别看♥ 别看啊♥♥\n　呜呜♥ 好舒服♥ 被看也好舒服♥ 别看啊♥♥」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被超越想象的快感侵袭的%CALLNAME:TARGET%，泪流满面地展现着淫乱的高潮脸…\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d兴奋无法抑制的%CALLNAME:TARGET%，虽然已经绝顶却继续自慰！\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d无法抑制肉欲的%CALLNAME:TARGET%，喜悦地继续自慰，反复达到绝顶…\d\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈…♥ 舒服…好舒服啊…♥」\n"
+
+		; 部位別 追加口上
+		SELECTCASE ARG:1
+		CASE 2
+			; 扶他時
+			IF GET_PENIS(TARGET)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「小鸡鸡♥ 肉棒♥ 要射精了♥ 要出来了♥♥」\n"
+			ENDIF
+		ENDSELECT
+
+	CASE "发情"
+		; 媚药发情時
+		IF CFLAG:28 != 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好舒服啊…快点，停下来…！）\n"
+			CALL KOJO_27_0_FIX_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @" 「…！？ ——♥ ——♥♥」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被强制发情的%CALLNAME:TARGET%，以全身融化的快感不断绝顶！\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（什…什么啊这个…！？ 身体…被弄得很奇怪…比平时敏感好几倍…！）\n"
+
+		; 累積发情時
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这样继续下去的话…我会变傻的…」\n"
+		ENDIF
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊…啊… 哈…… 啊……\n　我在这种时候在做什么啊……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊…啊… 自己弄着…就去了…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「……！ …嗯嗯！ …嗯呼！！\n　这样应该能让燥热的身体…稍微好一些…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…！ 虽然不情愿…但比起被讨厌的人强行侵犯，要好上一百倍…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这不是为了舒服的自慰啊♥ 舒服的感觉…快点停下来吧…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好…好奇怪…啊啊啊啊啊…♥\n　自…慰…好舒服啊…」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 0 通常絶頂
+; ◆ 部位別
+; ◇ 0 A
+@KOJO_27_0_SYSTEM_MESSAGE_120_0_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 前回情報参照 + 優先指定口上では明示的に汎用口上を呼び出す必要がある
+	CALL KOJO_27_0_SYSTEM_MESSAGE_120_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・放弃
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 战意丧失中
+	IF CFLAG:29
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…在去了… 抠着屁眼…我，现在在去…」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的认真自慰…有没有用淫荡的表情…达到绝顶呢…）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一边展现着因绝顶而颤抖的后穴，一边呆呆地浮着笑容…\d\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 0 通常絶頂
+; 部位別
+; ◇ 1 B
+@KOJO_27_0_SYSTEM_MESSAGE_120_1_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 前回情報参照 + 優先指定口上では明示的に汎用口上を呼び出す必要がある
+	CALL KOJO_27_0_SYSTEM_MESSAGE_120_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・放弃
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 战意丧失中
+	IF CFLAG:29
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…在去了… 揉着乳头…我，现在在去…」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的认真自慰…有没有用淫荡的表情…达到绝顶呢…）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一边展现着因绝顶而抽动的乳头，一边呆呆地浮着笑容…\d\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 0 通常絶頂
+; 部位別
+; ◇ 2 C
+@KOJO_27_0_SYSTEM_MESSAGE_120_2_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 前回情報参照 + 優先指定口上では明示的に汎用口上を呼び出す必要がある
+	CALL KOJO_27_0_SYSTEM_MESSAGE_120_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・放弃
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 战意丧失中
+	IF CFLAG:29
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+			CASE 2
+				IF GET_PENIS(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「…在去了… 撸着肉棒…我，现在在去…」\n"
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「…在去了… 揉着阴蒂…我，现在在去…」\n"
+				ENDIF
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的认真自慰…有没有用淫荡的表情…达到绝顶呢…）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+				IF GET_PENIS(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%在射精前以雌性的绝顶迎来，展现着震颤的阴茎…\d\n"
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%展现着主张绝顶的阴蒂…\d\n"
+				ENDIF
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 0 通常絶頂
+; 部位別
+; ◇ 3 V
+@KOJO_27_0_SYSTEM_MESSAGE_120_3_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 前回情報参照 + 優先指定口上では明示的に汎用口上を呼び出す必要がある
+	CALL KOJO_27_0_SYSTEM_MESSAGE_120_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・放弃
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 战意丧失中
+	IF CFLAG:29
+		RETURN 0
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…在去了… 搅动着小穴…我，现在在去…」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的认真自慰…有没有用淫荡的表情…达到绝顶呢…）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%展现着因绝顶而湿漉漉的雌穴，一边呆呆地浮着笑容…\d\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 1 大人的玩具
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_118_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 前回情報参照 + 優先指定口上では明示的に汎用口上を呼び出す必要がある
+	; まだなにもないので 通常自慰で代用
+	CALL KOJO_27_0_SYSTEM_MESSAGE_120_PREV_118_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE()
+RETURN RESULT
+

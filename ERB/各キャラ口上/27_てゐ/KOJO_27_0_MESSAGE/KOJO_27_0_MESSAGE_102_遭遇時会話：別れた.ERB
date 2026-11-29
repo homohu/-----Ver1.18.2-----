@@ -1,0 +1,100 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 102 遭遇時会話：別れた
+; ------------------------------------------------------------------------------
+
+; □ 通常
+@KOJO_27_0_SYSTEM_MESSAGE_102_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「如果有我喜欢的孩子在的话，下次见面时告诉我哦♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「虽然觉得应该没事，但万一也有可能　要小心点哦」\n"
+	ENDSELECT
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 永琳
+	CASE 29
+        CALL KOJO_27_0_ADD_MESSAGE , @"（在公主大人看不见的地方很可怕呢，师父……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（把她一个人丢在那里，总觉得也挺可怕的……）\n"
+	; 辉夜
+	CASE 30
+        CALL KOJO_27_0_ADD_MESSAGE , @"「请尽量做到不死哦~，大概死了会很麻烦的」\n"
+	; 妹红
+	CASE 31
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不死之身在这种时候真是轻松呢」\n"
+	; 梅蒂欣
+	CASE 33
+        CALL KOJO_27_0_ADD_MESSAGE , @"「如果有不错的毒请告诉我\n　卖给同样迷路的人就能大赚一笔了」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 丧失中
+@KOJO_27_0_SYSTEM_MESSAGE_102_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「全部放弃的话就能轻松了哦，像我一样\n　那么，加油哦♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（我迟早也会……　变成那个样子吧……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不好意思，现在没有余力带你走呢」\n"
+	ENDSELECT
+
+
+	; 好感度別、追加口上
+	; 好感度:低
+	IF CFLAG:(ARG:1):5 < 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「就那样倒在那里的话会被侵犯个够呢♪　当诱饵更有用哦♪」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「算了，反正%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%也没什么用」\n"
+		ENDSELECT
+
+	; 好感度:警戒
+	ELSEIF CFLAG:(ARG:1):5 < 50
+		SELECTCASE KOJO_MODE
+		CASEELSE
+		ENDSELECT
+
+	; 好感度:通常
+	ELSEIF CFLAG:(ARG:1):5 < 200
+		SELECTCASE KOJO_MODE
+		CASEELSE
+		ENDSELECT
+
+	; 好感度:高
+	ELSEIF CFLAG:(ARG:1):5 >= 200
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……　好想带你走啊，%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%……」\n"
+		ENDSELECT
+	ENDIF
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 铃仙
+	CASE 28
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好想想办法把你带回去，但没有余力啊……　%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%……）\n"
+	; 永琳
+	CASE 29
+        CALL KOJO_27_0_ADD_MESSAGE , @"「师、师父倒下了真是出乎意料呢……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「反正她很快就会复活吧，反正不会死，而且是师父嘛」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不带她走的话后果很可怕，但没有余力啊……」\n"
+	; 辉夜
+	CASE 30
+        CALL KOJO_27_0_ADD_MESSAGE , @"（反正公主大人应该没事吧，不会死嘛…）\n"
+	; 妹红
+	CASE 31
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这、这种事已经习惯了对吧……　那待会见……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯，放着不管她迟早会恢复的吧？　大概……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「跟公主大人打完变成这样经常能看到，应该没事吧……」\n"
+	; 梅蒂欣
+	CASE 33
+        CALL KOJO_27_0_ADD_MESSAGE , @"（是毒用完了吗？　但我不知道补充毒的方法，也没办法……）\n"
+	ENDSELECT
+RETURN 1

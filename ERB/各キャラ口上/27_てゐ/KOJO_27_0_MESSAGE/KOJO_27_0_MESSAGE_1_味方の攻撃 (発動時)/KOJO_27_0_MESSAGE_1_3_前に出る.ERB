@@ -1,0 +1,31 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 3 前に出る
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_1_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 队伍成员ーがいる
+	IF GET_MEMBER_SUM() > 1
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「交给我吧！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（保持安全距离的同时，尽量靠近……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不知怎么就冲到前面了，这不是诱饵角色吗！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「鬼先生这边～　快看快看，在这里哦」\n"
+		ENDSELECT
+
+	; ひとりだよ
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（总之靠近了，但可能有点草率……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不快点解决可不行呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「攻击是最好的防御呢，快速上咯！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「稍微让攻击容易命中一点……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

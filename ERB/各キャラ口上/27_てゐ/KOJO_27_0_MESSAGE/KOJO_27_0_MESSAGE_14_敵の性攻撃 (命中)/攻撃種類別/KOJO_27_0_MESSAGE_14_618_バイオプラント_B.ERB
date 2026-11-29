@@ -1,0 +1,53 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0618 生物工厂 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_618(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要坏掉…♥ 胸部要坏掉……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被涂了什么……♥ 乳首的敏感度、好厉害……♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「胸♥ 我的胸♥ 变得好厉害……♥♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d胸部被触手完全覆盖责罚看不见、更加煽动了%CALLNAME:TARGET%的兴奋！\d\n"
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊！ 不要啊啊啊！ 对我的胸部、在做什么啊！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（糟、乳首……！？ 被涂了什么……！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（胸……！？ 要变奇怪了、要变奇怪了！？）\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d胸部被触手完全覆盖责罚看不见、更加煽动了%CALLNAME:TARGET%的恐惧！\d\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

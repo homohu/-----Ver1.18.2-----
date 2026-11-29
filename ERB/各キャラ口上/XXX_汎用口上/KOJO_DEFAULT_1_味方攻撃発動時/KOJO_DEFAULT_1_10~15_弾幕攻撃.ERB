@@ -1,0 +1,356 @@
+﻿
+;基本行動なる弾幕攻击の口上
+;弱、中、強、溜め(溜めターンと撃つターンの二つ)、ばらまき、貫通の７種類
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   10    コマンドID(弾幕攻击 弱攻击)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_10(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「稍微轻一点吧」"
+    CALL ADD_RAND_MESSAGE, @"「好好瞄准……」"
+    CALL ADD_RAND_MESSAGE, @"「轻轻牵制……！」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「多打几下总会中的！」"
+        CALL ADD_RAND_MESSAGE, @"「轻轻扭一下！」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「就算弱也要确实命中的攻击」"
+        CALL ADD_RAND_MESSAGE, @"「兼做拖延准确地」"
+        CALL ADD_RAND_MESSAGE, @"「来来，这边哦　能躲开吗」"
+        CALL ADD_RAND_MESSAGE, @"「细小的攻击也会慢慢见效的」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「让我一点一点削掉你」"
+        CALL ADD_RAND_MESSAGE, @"「这个攻击怎么样，很难躲吧」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"（就算弱的攻击，打中了也会胆怯……）"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「别因为这种程度就倒下，会扫兴的」"
+        CALL ADD_RAND_MESSAGE, @"「算是威吓吧」"
+	ENDSELECT
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   11    コマンドID(弾幕攻击 中攻击)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_11(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 汎用口上
+    CALL ADD_RAND_MESSAGE, @"「威力不是很强但是……」"
+    CALL ADD_RAND_MESSAGE, @"「我的弹幕，接招吧！」"
+    CALL ADD_RAND_MESSAGE, @"「不做的话，就会被做……！」"
+
+	; 性格別追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「别躲呀！」"
+        CALL ADD_RAND_MESSAGE, @"「看招——！」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「攻击和命中，平衡很重要」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「嘿！！」"
+        CALL ADD_RAND_MESSAGE, @"「打、打中吧！！」"
+        CALL ADD_RAND_MESSAGE, @"「这种程度的弹幕我也……！」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「就这样吧」"
+	ENDSELECT
+
+
+
+
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   12    コマンドID(弾幕攻击 強攻击)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_12(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 霊撃も強攻击口上が呼び出される　●りばーすは霊撃の登録番号が違うので、ここは通らない。ここは触手宮用
+	IF CFLAG:50 == 19
+        CALL ADD_RAND_MESSAGE, @"「有点累但是……呜！！」"
+
+	; 通常の強攻击
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「这样怎么样！！」"
+        CALL ADD_RAND_MESSAGE, @"「相当……强地！」"
+        CALL ADD_RAND_MESSAGE, @"「这样……诶！」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「看招！！」"
+            CALL ADD_RAND_MESSAGE, @"「这个很痛的哦！！」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「威力是有但难打中是难点」"
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「打中了会痛的哦！」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「全力以赴！　觉悟吧！」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「强、强力攻击！」"
+            CALL ADD_RAND_MESSAGE, @"「这样……　怎么样……！」"
+            CALL ADD_RAND_MESSAGE, @"「好、好好打中！」"
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「没打算让你长期受苦」"
+            CALL ADD_RAND_MESSAGE, @"「痛的话对不起！」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「给你厉害的，好好来接招」"
+            CALL ADD_RAND_MESSAGE, @"「打中了会痛的哦！」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   13    コマンドID(弾幕攻击 溜め撃ち)
+; / ARG:2    0    0:溜め 1:撃ち
+; / ARGS:0        自分の名前
+
+;溜めターンの口上と、撃ったターンの口上がある
+
+;溜めターン
+@KOJO_DEFAULT_1_13_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「积蓄力量……」"
+    CALL ADD_RAND_MESSAGE, @"「嘶——……哈——……」"
+
+    CALL ADD_RAND_MESSAGE, @"「有点危险但是……」"
+    CALL ADD_RAND_MESSAGE, @"「为了一口气解决……」"
+    CALL ADD_RAND_MESSAGE, @"「连障碍物一起……」"
+
+    CALL ADD_RAND_MESSAGE, @"「连地形一起粉碎……」"
+    CALL ADD_RAND_MESSAGE, @"「这个攻击的话，就算躲在阴影里也能穿透……」"
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「让你看看我的绝招！！」"
+        CALL ADD_RAND_MESSAGE, @"「可没法手下留情了！！」"
+        CALL ADD_RAND_MESSAGE, @"「哈啊啊啊啊啊……！」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「比起细小的攻击大招更好呢」"
+
+
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「哈啊啊啊啊啊……！」"
+	CASE 性格_热血
+
+        CALL ADD_RAND_MESSAGE, @"「哈啊啊啊啊啊……！」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「稍等一下，马上把你吹飞」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"（别被发现……悄悄积蓄……）"
+	ENDSELECT
+RETURN 1
+
+
+;撃つターン
+@KOJO_DEFAULT_1_13_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「接招吧！」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「给我消失吧诶诶诶诶诶！！！」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「认真上了，觉悟吧！」"
+        CALL ADD_RAND_MESSAGE, @"「这个攻击，能撑住吗？」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「全力……！！」"
+        CALL ADD_RAND_MESSAGE, @"「用尽全力……！」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「浑身一击，打中了会怎样我可不管哦！」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"（请不要打偏……！）"
+	ENDSELECT
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   14    コマンドID(弾幕　回避率低下　ばらまき)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_14(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+        CALL ADD_RAND_MESSAGE, @"「不会轻易被干掉的……」"
+        CALL ADD_RAND_MESSAGE, @"「能好好被骗到就好了……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+
+
+		CASE 性格_爱管闲事
+
+            CALL ADD_RAND_MESSAGE, @"「不会让你随心所欲的！」"
+            CALL ADD_RAND_MESSAGE, @"「让敌人停下来，之后……！」"
+            CALL ADD_RAND_MESSAGE, @"「这样暂时老实点吧！」"
+
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「不会让你随心所欲的！」"
+
+
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「不会让你随心所欲的！」"
+            CALL ADD_RAND_MESSAGE, @"「这样暂时老实点吧！」"
+            CALL ADD_RAND_MESSAGE, @"「让你看看经验的差距！」"
+
+		CASE 性格_积极
+
+            CALL ADD_RAND_MESSAGE, @"「不会让你随心所欲的！」"
+            CALL ADD_RAND_MESSAGE, @"「让敌人停下来，之后……！」"
+		CASE 性格_聪明
+
+            CALL ADD_RAND_MESSAGE, @"「这样暂时老实点吧！」"
+            CALL ADD_RAND_MESSAGE, @"「考虑两步、三步之后……」"
+            CALL ADD_RAND_MESSAGE, @"「既然不知道敌人的生命力，应该做好长期战的准备……」"
+            CALL ADD_RAND_MESSAGE, @"「没有破绽就制造破绽……」"
+            CALL ADD_RAND_MESSAGE, @"「不要急躁，等待好机会……」"
+            CALL ADD_RAND_MESSAGE, @"「这里用假弹幕……」"
+            CALL ADD_RAND_MESSAGE, @"「净化札的浮游机雷。」"
+            CALL ADD_RAND_MESSAGE, @"「低速弹和高速弹的时间差……」"
+            CALL ADD_RAND_MESSAGE, @"「能用毒的不止你们。」"
+            CALL ADD_RAND_MESSAGE, @"「原来如此。下次改变攻击方式吧」"
+
+		CASE 性格_老成
+
+            CALL ADD_RAND_MESSAGE, @"「让敌人停下来，之后……！」"
+            CALL ADD_RAND_MESSAGE, @"「不好好逼到绝境的话……」"
+            CALL ADD_RAND_MESSAGE, @"「虽然知道该怎么做……」"
+
+		CASE 性格_幸运
+
+            CALL ADD_RAND_MESSAGE, @"「布置这么多，应该能行！」"
+
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「请不要那么躲着我」"
+            CALL ADD_RAND_MESSAGE, @"「这样下次应该能更开心」"
+            CALL ADD_RAND_MESSAGE, @"「做上标记了呢」"
+            CALL ADD_RAND_MESSAGE, @"「这样就是保持状态了」"
+
+		CASE 性格_细心
+
+            CALL ADD_RAND_MESSAGE, @"「这样暂时老实点吧！」"
+            CALL ADD_RAND_MESSAGE, @"「考虑两步、三步之后……」"
+            CALL ADD_RAND_MESSAGE, @"「既然不知道敌人的生命力，应该做好长期战的准备……」"
+            CALL ADD_RAND_MESSAGE, @"「没有破绽就制造破绽……」"
+            CALL ADD_RAND_MESSAGE, @"「不要急躁，等待好机会……」"
+            CALL ADD_RAND_MESSAGE, @"「这里用假弹幕……」"
+            CALL ADD_RAND_MESSAGE, @"「净化札的浮游机雷。」"
+            CALL ADD_RAND_MESSAGE, @"「低速弹和高速弹的时间差……」"
+            CALL ADD_RAND_MESSAGE, @"「能用毒的不止你们。」"
+
+            CALL ADD_RAND_MESSAGE, @"「原来如此。下次改变攻击方式吧」"
+		CASE 性格_热血
+
+            CALL ADD_RAND_MESSAGE, @"「不会让你随心所欲的！」"
+            CALL ADD_RAND_MESSAGE, @"「这样暂时老实点吧！」"
+		CASE 性格_悠闲
+
+            CALL ADD_RAND_MESSAGE, @"「不要急躁，等待好机会……」"
+		CASE 性格_消极
+
+            CALL ADD_RAND_MESSAGE, @"「请不要再动了！」"
+            CALL ADD_RAND_MESSAGE, @"「不好好逼到绝境的话……」"
+            CALL ADD_RAND_MESSAGE, @"「虽然知道该怎么做……」"
+
+		CASE 性格_温柔
+
+            CALL ADD_RAND_MESSAGE, @"「请不要再动了！」"
+            CALL ADD_RAND_MESSAGE, @"「虽然知道该怎么做……」"
+            CALL ADD_RAND_MESSAGE, @"「不好好逼到绝境的话……」"
+		CASE 性格_随性
+
+            CALL ADD_RAND_MESSAGE, @"「吵吵闹闹的真烦人！接招吧！」"
+            CALL ADD_RAND_MESSAGE, @"「窜来窜去真碍眼！」"
+
+		ENDSELECT
+
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   15    コマンドID(弾幕　全体攻击　貫通)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_15(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+        CALL ADD_RAND_MESSAGE, @"「得布置更多弹幕……」"
+        CALL ADD_RAND_MESSAGE, @"「全力以赴！」"
+        CALL ADD_RAND_MESSAGE, @"「这里不改变节奏的话！」"
+        CALL ADD_RAND_MESSAGE, @"「不能再让你为所欲为了！」"
+
+        CALL ADD_RAND_MESSAGE, @"「在这里一口气打倒敌人的话……！」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+
+            CALL ADD_RAND_MESSAGE, @"「给我……适可而止……！」"
+            CALL ADD_RAND_MESSAGE, @"「被干了……怎……么……可……能……算……了……！」"
+            CALL ADD_RAND_MESSAGE, @"「给我消失吧诶诶诶！」"
+            CALL ADD_RAND_MESSAGE, @"「贯穿吧诶诶诶！」"
+            CALL ADD_RAND_MESSAGE, @"「去吧诶诶诶！」"
+
+            CALL ADD_RAND_MESSAGE, @"「咆哮吧！我的弹幕！」"
+		CASE 性格_积极
+            CALL ADD_RAND_MESSAGE, @"「可能赢不了……但是，不能放弃！」"
+            CALL ADD_RAND_MESSAGE, @"「有缺口就填补。不管有多少漏洞，我都不会放弃！」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「激光…现在的我打得出来吗」"
+
+		CASE 性格_老成
+            CALL ADD_RAND_MESSAGE, @"「不知道能不能成功……」"
+
+		CASE 性格_幸运
+
+
+		CASE 性格_辣妹
+
+            CALL ADD_RAND_MESSAGE, @"「呵呵。无论何时看这种攻击，都让人陶醉呢」"
+            CALL ADD_RAND_MESSAGE, @"「看，出来好多呢」"
+            CALL ADD_RAND_MESSAGE, @"「怎么办？好像停不下来释放」"
+            CALL ADD_RAND_MESSAGE, @"「贯穿到深处了」"
+
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「激光…现在的我打得出来吗」"
+
+		CASE 性格_热血
+
+            CALL ADD_RAND_MESSAGE, @"「给我……适可而止……！」"
+            CALL ADD_RAND_MESSAGE, @"「被干了……怎……么……可……能……算……了……！」"
+            CALL ADD_RAND_MESSAGE, @"「给我消失吧诶诶诶！」"
+            CALL ADD_RAND_MESSAGE, @"「横扫一切！」"
+            CALL ADD_RAND_MESSAGE, @"「贯穿吧诶诶诶！」"
+
+            CALL ADD_RAND_MESSAGE, @"「去吧诶诶诶！」"
+
+            CALL ADD_RAND_MESSAGE, @"「咆哮吧！我的弹幕！」"
+
+
+		CASE 性格_悠闲
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「不知道能不能成功……」"
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「不知道能不能成功……」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「把这个迷宫一起消灭就好了！」"
+            CALL ADD_RAND_MESSAGE, @"「横扫一切！」"
+            CALL ADD_RAND_MESSAGE, @"「给你串起来！」"
+		ENDSELECT
+
+RETURN 1
+
+
+
+
+

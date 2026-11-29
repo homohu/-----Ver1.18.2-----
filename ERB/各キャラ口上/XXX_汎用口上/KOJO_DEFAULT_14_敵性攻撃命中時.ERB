@@ -1,0 +1,859 @@
+﻿
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+	; 催眠中
+	IF CFLAG:43
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+            CALL ADD_RAND_MESSAGE, @"「别碰我！　呜呜，身体……动不了……呜！」"
+            CALL ADD_RAND_MESSAGE, @"「为什么……　无法抵抗……呜……」"
+            CALL ADD_RAND_MESSAGE, @"（咕呜……　呜、动不了……）"
+            CALL ADD_RAND_MESSAGE, @"「呜呜……　身体自己在动……呜」"
+
+			; 性格別追加口上
+			SELECTCASE CFLAG:100
+			CASE 性格_热血
+                CALL ADD_RAND_MESSAGE, @"「可恶……呜！　把身体的自由……还给我！」"
+			CASE 性格_消极
+                CALL ADD_RAND_MESSAGE, @"（不要了……　谁来救救我……）"
+			CASE 性格_随性
+                CALL ADD_RAND_MESSAGE, @"「这家伙，让我做什么……！？」"
+                CALL ADD_RAND_MESSAGE, @"「真是的！　适可而止吧！」"
+			ENDSELECT
+
+		; 发情・感情操作系
+		CASE 1
+            CALL ADD_RAND_MESSAGE, @"「啊……呜♥　这个，好喜欢♥」"
+            CALL ADD_RAND_MESSAGE, @"「更多，请让我更舒服♥」"
+            CALL ADD_RAND_MESSAGE, @"「那里…好舒服♥　好舒服♥」"
+
+			; 性格別追加口上
+			SELECTCASE CFLAG:100
+			CASE 性格_消极
+                CALL ADD_RAND_MESSAGE, @"「——呜♥　——呜呜♥♥」"
+                CALL ADD_RAND_MESSAGE, @"（色色的声音……♥　要漏出来了……♥）"
+			ENDSELECT
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL ADD_RAND_MESSAGE, @"「好的……　请随意使用我的身体……」"
+            CALL ADD_RAND_MESSAGE, @"（总觉得……　身体有违和感？）"
+
+			; 性格別追加口上
+			SELECTCASE CFLAG:100
+			CASE 性格_消极
+                CALL ADD_RAND_MESSAGE, @"「再、再多做一点……　也可以哦……」"
+                CALL ADD_RAND_MESSAGE, @"（这个，是不是该侍奉比较好？）"
+			ENDSELECT
+		ENDSELECT
+
+	; 通常時
+	ELSE
+		; 触手中毒LV3以上 or [淫乱]所持
+		IF ABL:11 >= 3 || TALENT:74
+            CALL ADD_RAND_MESSAGE, @"「嗯哦哦……呜♥　啊嘻♥　啊啊啊♥」"
+            CALL ADD_RAND_MESSAGE, @"（好舒服♥　好舒服呜♥）"
+            CALL ADD_RAND_MESSAGE, @"「嗯啊……呜♥♥　啊嘻♥　啊♥♥　啊啊啊♥♥♥」"
+            CALL ADD_RAND_MESSAGE, @"（好舒服♥♥　好舒服呜♥♥　嘻♥♥）"
+            CALL ADD_RAND_MESSAGE, @"「更多♥　请再多做一点♥」"
+            CALL ADD_RAND_MESSAGE, @"「啊♥♥　啊♥♥　好舒服♥　好厉害♥　更多♥♥　更多♥♥♥」"
+            CALL ADD_RAND_MESSAGE, @"「嗯嘻♥　啊♥　呼啊♥♥　啊啊啊啊啊嗯♥♥♥♥」"
+            CALL ADD_RAND_MESSAGE, @"「啊♥♥　这个好厉害♥♥　好厉♥害♥♥　嘻♥♥♥♥」"
+            CALL ADD_RAND_MESSAGE, @"「啊♥　啊♥　呜啊♥♥　啊♥　啊♥　　啊♥♥♥」"
+		; 触手中毒LV2
+		ELSEIF ABL:11 == 2
+            CALL ADD_RAND_MESSAGE, @"（好热！　被碰到的地方好热！）"
+            CALL ADD_RAND_MESSAGE, @"（身体自己在反应♥）"
+            CALL ADD_RAND_MESSAGE, @"（再这样下去，就回不去了♥）"
+            CALL ADD_RAND_MESSAGE, @"（啊♥　这个♥　好舒……服♥）"
+            CALL ADD_RAND_MESSAGE, @"（身、身体自己在反应♥）\n\d%CALLNAME:TARGET%的身体开始准备迎接触手……\d"
+            CALL ADD_RAND_MESSAGE, @"（再、再这样下去……回、回不♥　去了♥）"
+            CALL ADD_RAND_MESSAGE, @"「碰了……呜♥　不能碰……♥」"
+		; 触手中毒LV1
+		ELSEIF ABL:11 == 1
+            CALL ADD_RAND_MESSAGE, @"「住……手！　别碰……呜！」"
+            CALL ADD_RAND_MESSAGE, @"（不行……　这样会被弄舒服的……呜）"
+            CALL ADD_RAND_MESSAGE, @"（明明应该觉得恶心的！？）"
+		; 触手中毒LV0
+		ELSEIF ABL:11 == 0
+            CALL ADD_RAND_MESSAGE, @"「嗯嗯呜！！」"
+            CALL ADD_RAND_MESSAGE, @"「住、住手！！」"
+            CALL ADD_RAND_MESSAGE, @"「在、在碰哪里呀！？」"
+
+			; 性格別 追加口上
+			SELECTCASE CFLAG:100
+			CASE 性格_悠闲
+                CALL ADD_RAND_MESSAGE, @"「碰那种地方很开心吗？」"
+                CALL ADD_RAND_MESSAGE, @"「真是的，在碰哪里呀」"
+			CASE 性格_消极
+                CALL ADD_RAND_MESSAGE, @"「住、住手呀……」"
+                CALL ADD_RAND_MESSAGE, @"「别碰那种地方……」"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  361    コマンドID 361:性攻击 眠粉菇 複合+自慰誘発
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_361(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+    CALL ADD_RAND_MESSAGE, @"「这个吻……　脑袋要变奇怪了……呜！」"
+    CALL ADD_RAND_MESSAGE, @"「什么……呜！？　好热！　身体好热……呜！？」"
+    CALL ADD_RAND_MESSAGE, @"「嗯……嗯啾……噗啊……啊……啾……嗯……」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"（总觉得，轻飘飘的……　想更……舒服……）"
+	CASE 性格_沉默
+        CALL ADD_RAND_MESSAGE, @"（不、不对……♥　这不是我的本意……呜♥　想做……呜♥　现在马上……自慰♥）"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"（瞬间增大性欲的药吗……呜♥　大意了……呜♥）"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「嗯哈……♥　变得想要了……♥」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「咕……呜，让我喝奇怪的东西……呜……」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「让人想自慰的吻什么的……♥　太狡猾了……♥」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「啊呜呜呜♥　让我做♥　现在马上让我自慰♥」"
+        CALL ADD_RAND_MESSAGE, @"（不要……　想做……　想做色色的事……）"
+	CASE 性格_温柔
+        CALL ADD_RAND_MESSAGE, @"「做了什么……吗……呜！？　身体在发疼……呜！？」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  385    コマンドID 385:性攻击 催眠兽 全体B+
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_385(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+
+	; 催眠中
+	IF CFLAG:43
+		; important属性付与
+		; 暗示を掛けられて自発的に動く、受け身の汎用口上と相性が悪いので専用口上
+		; 今のところ催眠中のみの指定、通常時は汎用口上が利用される
+		CALL SET_IMPORTANT_FLAG
+
+		SELECTCASE CFLAG:43
+		; 催眠強度1
+		CASE 1
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"「别、别拿别人的胸当玩具！」"
+                CALL ADD_RAND_MESSAGE, @"「住手！　让我做什么呀！」"
+
+				; 素質[淫乳]所持時 or B感度3以上 追加口上
+				IF TALENT:76 || ABL:7 >= 3
+                    CALL ADD_RAND_MESSAGE, @"「嘻咿……！　胸部！　胸部不行！　太敏感了啊啊啊！！」"
+                    CALL ADD_RAND_MESSAGE, @"「住、住手……胸部很敏感的……啊♥♥」"
+				ENDIF
+
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"「用胸部帮你做吧」"
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"「虽然不太明白，但感觉必须这样做……」"
+			ENDSELECT
+
+		; 催眠強度2
+		CASE 2
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"「呜呜……　胸部……　胸部啊……」"
+
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"「用兴奋的淫荡胸部来侍奉您♥」"
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"（用胸部侍奉……　必须用胸部侍奉……）"
+
+				; 素質[淫乳]所持時 or B感度3以上 追加口上
+				IF TALENT:76 || ABL:7 >= 3
+                    CALL ADD_RAND_MESSAGE, @"（为了这种时候，才开发了敏感的胸部……　要好好使用才行……）"
+				ENDIF
+			ENDSELECT
+
+		; 催眠強度最大、又は小型催眠兽の減衰あり催眠
+		CASEELSE
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"（不要了……　啊，把胸挺得那么高……　乳头摩擦到了……）"
+
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"「发情的胸部，已经忍不住了♥　乳交，我要用乳交自慰♥」"
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"「怎……么样……　%CALLNAME:TARGET%的胸部舒服吗……」"
+
+				; 素質[淫乳]所持時 or B感度3以上 追加口上
+				IF TALENT:76 || ABL:7 >= 3
+                    CALL ADD_RAND_MESSAGE, @"「请尽情享受马上就会高潮的%CALLNAME:TARGET%的淫乱胸部吧……」"
+				ENDIF
+			ENDSELECT
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1   388   コマンドID 不幸之鸟全体V
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_388(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+
+
+
+
+
+		IF ABL:9 >= 3 || TALENT:77
+            CALL ADD_RAND_MESSAGE, @"（骗人……♥　只是看着子宫就降下来了……♥）"
+            CALL ADD_RAND_MESSAGE, @"（想要……♥　想要……♥　小穴……想要那个……♥♥）"
+            CALL ADD_RAND_MESSAGE, @"（被那样的东西插入小穴……啊♥　只是想象就要高潮了♥♥）"
+		ELSE
+            CALL ADD_RAND_MESSAGE, @"（本能……想要那个……♥）"
+            CALL ADD_RAND_MESSAGE, @"（好、好厉害……那样的……会变成雌性的♥）"
+		ENDIF
+
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  405    コマンドID 405:性攻击 活人偶 A全体
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_405(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+    CALL ADD_RAND_MESSAGE, @"「那、那种地方进不来的！」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  407    コマンドID 407:C性攻击 C蛇、C巨蟒 特殊効果163
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_407(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+
+
+
+
+
+
+; 鱗状の体を陰唇に擦り付けながら股下を通り抜けていく
+	; C感觉LV3以上 or [淫核]所持
+	IF ABL:8 >= 3 || TALENT:77
+        CALL ADD_RAND_MESSAGE, @"阴蒂♥　一直被揉弄着♥♥　这个好喜欢♥」"
+
+
+	; C感觉LV2
+	ELSEIF ABL:8 == 2
+        CALL ADD_RAND_MESSAGE, @"「鳞片……一直在摩擦阴蒂……啊♥」"
+
+	; C感觉LV1
+	ELSEIF ABL:8 == 1
+        CALL ADD_RAND_MESSAGE, @"「嘻啊……这、这种……」"
+
+
+	; C感觉LV0
+	ELSEIF ABL:8 == 0
+    CALL ADD_RAND_MESSAGE, @"「鳞片在摩擦……！」"
+
+
+	ENDIF
+
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  416    コマンドID(水晶元素 肌)
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_416(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+
+
+
+
+
+	; important属性付与
+	CALL SET_IMPORTANT_FLAG
+
+    CALL ADD_RAND_MESSAGE, @"（明明没被碰，却像被抚摸全身一样……）"
+    CALL ADD_RAND_MESSAGE, @"「什么光——！？」"
+    CALL ADD_RAND_MESSAGE, @"「恶心的光……」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  691    コマンドID 692:性攻击(強) 沃加诺伊 三段A
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_691(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+    CALL ADD_RAND_MESSAGE, @"「别舔那种地方！　呜呜，好恶心！」"
+    CALL ADD_RAND_MESSAGE, @"「屁股的穴里有青蛙的舌头！？　嘻咿咿！？」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  692    コマンドID 692:性攻击(強) 沃加诺伊 A
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_692(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+
+	; 文本表現の残酷さ NORMAL以下
+	IF FLAG:507 < 1
+        CALL ADD_RAND_MESSAGE, @"「呜……咕……　肚子……」"
+	; 文本表現の残酷さ HARD以上
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「不要啊啊啊啊！！　肚子里有什么在动！？」"
+        CALL ADD_RAND_MESSAGE, @"「什、什么东西放进来了！？　呜啊啊啊！？　好恶心！！」"
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  980    コマンドID(发情亲吻攻击)
+; / ARG:2         対象角色ID
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_980(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+	; important属性付与
+	CALL SET_IMPORTANT_FLAG
+    CALL ADD_RAND_MESSAGE, @"（明明不能喝的却被灌进来了……喝着却好舒服……）"
+    CALL ADD_RAND_MESSAGE, @"（嘴里好敏感……这是什么液体……）"
+    CALL ADD_RAND_MESSAGE, @"「嗯……嗯啾……噗啊……啊……啾……嗯……」"
+	;亲吻魔+M感觉Lv3
+	IF TALENT:79 || ABL:15 >= 3
+        CALL ADD_RAND_MESSAGE, @"（太舒服了……从嘴里溢出来了……好可惜……）"
+        CALL ADD_RAND_MESSAGE, @"「啾♥　嗯姆♥　啾噜♥　嗯♥嗯♥　啾啪♥♥　噗啊……♥」"
+	ENDIF
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"（这是……薄荷什么的？）"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  981    コマンドID(吸收亲吻攻击)
+; / ARG:2         対象角色ID
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_981(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+	; important属性付与
+	CALL SET_IMPORTANT_FLAG
+    CALL ADD_RAND_MESSAGE, @"「啾噗、啾噗啾噗…嗯啾噗」"
+    CALL ADD_RAND_MESSAGE, @"（和唾液一起……有什么被吸走了……）"
+	;亲吻魔+M感觉Lv3
+	IF TALENT:79 || ABL:15 >= 3
+        CALL ADD_RAND_MESSAGE, @"（被吸走了……好舒服……）"
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  994    コマンドID(耳の裏攻击)
+; / ARG:2         対象角色ID
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_994(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+	; important属性付与
+	CALL SET_IMPORTANT_FLAG
+    CALL ADD_RAND_MESSAGE, @"「嘻呀！　好、好痒呀……」"
+    CALL ADD_RAND_MESSAGE, @"「为什么要在耳朵后面……」"
+	;触手中毒Lv3
+	IF ABL:11 >= 3
+        CALL ADD_RAND_MESSAGE, @"「嗯啊呀……嗯」"
+        CALL ADD_RAND_MESSAGE, @"「那种地方……不要舔……」"
+	ENDIF
+	SELECTCASE CFLAG:100
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「耳朵后面什么的住手呀」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1  1018   コマンドID 1018:性攻击 汎用 尾巴こき
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_1018(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+    CALL ADD_RAND_MESSAGE, @"「那种，用尾巴什么的……」"
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2    0    部位 0:A
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+	; A感觉LV3以上 or [尻穴狂]所持
+	IF ABL:6 >= 3 || TALENT:75
+        CALL ADD_RAND_MESSAGE, @"「屁股！　屁股好热……呜！！」"
+        CALL ADD_RAND_MESSAGE, @"「好舒服……　屁股好舒服呀……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「嘻咿咿♥　那个穴，太敏感了呜♥」"
+            CALL ADD_RAND_MESSAGE, @"（啊啊啊♥　在屁股那里这么有感觉太屈辱了♥）"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「可以哦♥　请随意在屁股里抽插♥」"
+		ENDSELECT
+
+	; A感觉LV2
+	ELSEIF ABL:6 == 2
+        CALL ADD_RAND_MESSAGE, @"（为什么！？　为什么屁股会舒服……！？）"
+        CALL ADD_RAND_MESSAGE, @"（为什么！？　为什么用屁股♥　这么♥♥）"
+        CALL ADD_RAND_MESSAGE, @"「不……要……　别碰，呀……」"
+        CALL ADD_RAND_MESSAGE, @"「为什么，会在这种地方有感觉！？」"
+        CALL ADD_RAND_MESSAGE, @"「为什么，会在这种地方有感觉……　啊嗯♥♥」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"（屁股的穴，完全变得奇怪了……呜　被责弄就会发疼……呜）"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「啊♥　用屁股变得舒服，已经记住了♥」"
+		ENDSELECT
+
+	; A感觉LV1
+	ELSEIF ABL:6 == 1
+        CALL ADD_RAND_MESSAGE, @"「那里不是插入的地方吧！？」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「拔出来！　怎么会在那种地方有感觉……！」"
+            CALL ADD_RAND_MESSAGE, @"（这家伙，想把屁股改造成性感带！？）"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「就那么想开发屁股吗？」"
+		ENDSELECT
+
+	; A感觉LV0
+	ELSEIF ABL:6 == 0
+        CALL ADD_RAND_MESSAGE, @"「屁、屁股什么的别碰！」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「咕……！？　有什么目的碰屁股……呜！？」"
+            CALL ADD_RAND_MESSAGE, @"（为什么后面？　不是为了繁殖吗？）"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「那种趣味我没有……」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「咕……　这个，变态！！」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「啊啊……呜，插进屁股里了……呜」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「放开我！　这个下流胚！」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2    1    部位 1:B
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+	; B感觉LV3以上 or [淫乳]所持
+	IF ABL:7 >= 3 || TALENT:76
+        CALL ADD_RAND_MESSAGE, @"「呜嘻……呜♥　胸、胸部……♥」"
+        CALL ADD_RAND_MESSAGE, @"「啊♥　胸部有感觉了♥　好厉害呀……呜♥」"
+        CALL ADD_RAND_MESSAGE, @"「好舒服……♥　胸部好舒服呀……♥」"
+
+		;母乳体质
+		IF TALENT:130
+        CALL ADD_RAND_MESSAGE, @"「啊♥　不行♥　胸部要出来了要出来了呜～♥♥」"
+        CALL ADD_RAND_MESSAGE, @"「胸部停不下来♥♥　喝吧♥♥　多喝点%CALLNAME:TARGET%的乳汁♥♥」"
+		ENDIF
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「呜啊♥　胸、胸部有感觉……呜♥　不行♥　胸部啊啊♥♥」"
+		ENDSELECT
+
+	; B感觉LV2
+	ELSEIF ABL:7 == 2
+        CALL ADD_RAND_MESSAGE, @"「为什么……呜，胸部变得这么舒服……呜♥」"
+        CALL ADD_RAND_MESSAGE, @"「不行呜♥　胸部……别欺负了住手呜♥」"
+        CALL ADD_RAND_MESSAGE, @"「不……要……　胸部，酥酥麻麻的……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"（胸部不会有感觉的……♥　绝对不会用胸部有感觉的……♥♥）"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「啊嗯♥　欺负胸部的方式，好熟练……呜♥」"
+		ENDSELECT
+
+	; B感觉LV1
+	ELSEIF ABL:7 == 1
+        CALL ADD_RAND_MESSAGE, @"「咕呜……　别只玩弄胸部呀……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「嗯嗯呜！　不只是痒……　有什么在骚动……」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「不要……　别玩弄胸部了……」"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「不更淫荡地责弄的话，有感觉的东西也没感觉哦」"
+		ENDSELECT
+
+	; B感觉LV0
+	ELSEIF ABL:7 == 0
+        CALL ADD_RAND_MESSAGE, @"「玩弄胸部有什么好玩的……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「啊哈哈哈！　住手！　好痒呀！」"
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「虽然知道想做什么，但胸部不太有感觉呢」"
+            CALL ADD_RAND_MESSAGE, @"「那种程度的责弄可不会舒服哦」"
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「玩弄那种地方很开心吗？」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「为、为什么要玩弄胸部！？」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2    2    部位 2:C
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_X_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+
+	; C感觉LV3以上 or [淫核]所持
+	IF ABL:8 >= 3 || TALENT:77
+        CALL ADD_RAND_MESSAGE, @"「不♥　不要♥　阴蒂好舒服♥♥　好舒服呀♥♥♥」"
+        CALL ADD_RAND_MESSAGE, @"「我的好色小豆♥　咕噜咕噜♥♥　再多咕噜咕噜♥♥♥」"
+        CALL ADD_RAND_MESSAGE, @"「那里♥　那里喜欢♥♥　阴核喜欢♥　喜欢♥♥」"
+        CALL ADD_RAND_MESSAGE, @"「阴蒂♥♥　被玩弄的话♥♥　马上就会♥♥　高潮的♥♥」"
+
+	; C感觉LV2
+	ELSEIF ABL:8 == 2
+        CALL ADD_RAND_MESSAGE, @"「啊♥　那、那里是♥　不行♥」"
+        CALL ADD_RAND_MESSAGE, @"（阴蒂……自己变大了♥）"
+        CALL ADD_RAND_MESSAGE, @"「不、不行♥　阴核很敏感的♥」"
+
+	; C感觉LV1
+	ELSEIF ABL:8 == 1
+        CALL ADD_RAND_MESSAGE, @"「等、阴蒂不行！　不行……说了不行……」"
+        CALL ADD_RAND_MESSAGE, @"「嘻呀！　很敏感的请温柔……啊嗯」"
+
+	; C感觉LV0
+	ELSEIF ABL:8 == 0
+        CALL ADD_RAND_MESSAGE, @"「那、那里很敏感的！」"
+        CALL ADD_RAND_MESSAGE, @"「好痛！　住手呀！」"
+        CALL ADD_RAND_MESSAGE, @"「嘻、嘻呀！」"
+
+
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   14    敵の性攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2    3    部位 3:V
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_14_X_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(1)
+
+	RETURN 1
+ENDIF
+
+
+;●バリアント分岐
+IF FLAG:600 == 1
+	IF ABL:11 > ABL:15
+		LOCAL:0 = ABL:11
+	ELSE
+		LOCAL:0 = ABL:15
+	ENDIF
+
+	IF ABL:9 > 2
+		LOCAL:0 += 1
+	ENDIF
+	IF LOCAL:0 < 1 && ABL:9 == 2
+		LOCAL:0 = 1
+	ENDIF
+
+ELSE
+	LOCAL:0 = ABL:9
+ENDIF
+
+	; V感觉LV3以上 or [淫壶]所持
+	IF LOCAL:0 >= 3 || TALENT:77
+        CALL ADD_RAND_MESSAGE, @"「更多♥　更多深处♥♥　到宝宝的房间来♥♥♥」"
+        CALL ADD_RAND_MESSAGE, @"「这么♥　厉害的东西知道了的话♥　已经♥　回不去了♥♥　哦♥」"
+        CALL ADD_RAND_MESSAGE, @"「小穴♥　噗啾噗啾♥　被♥　色色的汁液停不下来了♥♥　啊♥　啊♥♥」\n\d淫荡的爱液源源不断地溢出……\d"
+        CALL ADD_RAND_MESSAGE, @"「喜欢♥♥　小穴喜欢♥♥　更多♥　更多♥♥」"
+
+	; V感觉LV2
+	ELSEIF LOCAL:0 == 2
+        CALL ADD_RAND_MESSAGE, @"「那里是♥　宝宝的房间♥」"
+        CALL ADD_RAND_MESSAGE, @"（子宫口被轻轻敲击好喜欢♥　喜欢♥）"
+        CALL ADD_RAND_MESSAGE, @"（更深处……啊♥　啊♥　那里顶♥　更多顶♥）"
+        CALL ADD_RAND_MESSAGE, @"「大的东西♥　在最舒服的地方♥　摩擦着♥　呜♥」"
+
+	; V感觉LV1
+	ELSEIF LOCAL:0 == 1
+        CALL ADD_RAND_MESSAGE, @"「啊……呜　那样用力摩擦的话……嘻」"
+        CALL ADD_RAND_MESSAGE, @"「嘻呀！　很敏感的请温柔……啊嗯」"
+
+	; V感觉LV0
+	ELSEIF LOCAL:0 == 0
+        CALL ADD_RAND_MESSAGE, @"「呜啊……！　小穴内……硬硬的摩擦……！」"
+        CALL ADD_RAND_MESSAGE, @"「这么大的……好难受……只是……！」"
+
+
+	ENDIF
+RETURN 1
+
+
+
+

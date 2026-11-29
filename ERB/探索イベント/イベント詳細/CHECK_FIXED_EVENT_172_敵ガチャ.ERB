@@ -1,0 +1,119 @@
+﻿;固定イベント
+;RETURN	0:失敗した　1:成功した　2:以後のイベントスキップ
+@CHECK_FIXED_EVENT_172
+;LOCAL
+;0	LOOP
+;1	目標値
+;2	達成値
+;3	戻り値
+
+;必ず発見する系のイベントなのでもうGET_SEARCH_RATEいいよね……
+;经验値が入るのは最初だけ
+PRINTFORML
+IF FLAG:172 < 100
+	CALL ADD_ABL_EXP_PT(0, 300)
+	FLAG:172 += 100
+	PRINTFORML 遇到了奇怪的房间
+	PRINTFORML 墙上有个扭蛋机……
+	PRINTFORML 正好奇着是什么、一靠近、洞旁边就立着招牌
+	PRINTFORML
+	PRINTFORML 「噼里啪啦...古哩呱啦」
+	PRINTFORML 「以净化力、涤荡污秽」
+	PRINTFORML
+
+	IF FLAG:AUTOMODE
+		PRINTFORML 好奇怪的东西……
+		TWAIT FLAG:AUTOMODE * 1000 , 0
+	ELSE
+		PRINTFORMW 好奇怪的东西……
+	ENDIF
+
+ELSE
+	PRINTFORML 「噼里啪啦...古哩呱啦」
+	PRINTFORML 「以净化力、涤荡污秽」
+
+	IF FLAG:AUTOMODE
+		TWAIT FLAG:AUTOMODE * 1000 , 0
+	ELSE
+		PRINTFORMW 上次可没遇到什么好事……
+	ENDIF
+
+ENDIF
+PRINTFORML 怎么办？
+PRINTFORML [ 1] - 试试看（必要净化力:50）
+PRINTFORML [ 0] - 算了
+$INPUT_LOOP
+
+	IF FLAG:AUTOMODE
+		TINPUT FLAG:AUTOMODE * 1000 , 0, 0, ""
+	ELSE
+		INPUT
+	ENDIF
+IF RESULT == 0
+	PRINTFORML 我不想牵涉到明显可疑的东西……
+	IF FLAG:AUTOMODE
+		PRINTFORML 头也不回的离开了
+		TWAIT FLAG:AUTOMODE * 1000 , 0
+	ELSE
+		PRINTFORMW 头也不回的离开了
+	ENDIF
+	RETURN
+ELSEIF RESULT == 1 && FLAG:6 < 50
+	PRINTFORML 但净化力不够……
+	PRINTFORMW 这样啊、那这次就算了吧
+	RETURN
+ELSEIF RESULT != 1
+	GOTO INPUT_LOOP
+ENDIF
+
+FLAG:6 -= 50
+
+SIF FLAG:172 < 200
+	FLAG:172 += 100
+
+IF RAND:10
+	CALL REPOP_SELECT(0)
+	PRINTFORML 虽然很明显很可疑、但输给了好奇心、试着使用了净化力……
+	PRINTFORML …………
+	PRINTFORML 敌人从洞里飞了出来、袭击过来了！
+	PRINTFORMW 这玩意就跟扭蛋的赠品一样……！
+	IF FLAG:98
+		PRINTFORML 但是、被结界阻止而无法出手……
+		RETURN 1
+	ENDIF
+	CALL PRE_BATTLE(4)
+	RETURN 2
+ELSE
+	;こっちパターンはイベント削除
+	FLAG:171 = 0
+	PRINTFORML 虽然很明显很可疑、但输给了好奇心、试着使用了净化力……
+	PRINTFORML 但是、不小心注入了太多的净化力！
+	PRINTFORML 不知该怎么办、从扭蛋的深处传来了可怕的悲鸣……
+
+
+	IF (FLAG:512 & 1) == 1
+		PRINTFORML 好像净化了潜藏在洞深处的触手们
+		PRINTFORML 过了一会儿、许多小矮人从扭蛋的洞里跑了出来
+		PRINTFORML 看来他们是从洞的深处把触手送进去的
+		PRINTFORML 明白自己的家是%CALLNAME:1%%TACHI()%弄坏的之后、便愤怒就袭击过来了！
+		PRINTFORMW
+		CALL CREATE_ENEMY(61, FLAG:5, 0)
+		CALL CREATE_ENEMY(61, FLAG:5, 0)
+		CALL CREATE_ENEMY(61, FLAG:5, 0)
+		CALL CREATE_ENEMY(61, FLAG:5, 0)
+		CALL CREATE_ENEMY(61, FLAG:5, 0)
+		IF FLAG:98
+			PRINTFORML 但是、被结界阻止而无法出手……
+			RETURN 1
+		ENDIF
+		CALL PRE_BATTLE(4)
+		RETURN 2
+	ELSE
+		PRINTFORML 从里面传来了什么损坏的声音和什么转动的声音……
+		PRINTFORML 从那以后就没有任何反应了
+		;何も起こらないのもあれなのでランク2のわきフラグ5匹分増加
+		FLAG:657 += 500
+	ENDIF
+ENDIF
+
+RETURN 0

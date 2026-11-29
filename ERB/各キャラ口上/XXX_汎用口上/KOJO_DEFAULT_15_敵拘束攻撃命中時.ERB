@@ -1,0 +1,218 @@
+﻿
+
+
+;拘束と丸呑の二種類ある点に注意
+
+
+
+; ////////////////////////////
+; / ARG:0   15    敵の拘束攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2         0:拘束 1:丸呑
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_15(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+
+
+;丧失時
+IF CFLAG:29 > 0
+
+	CALL COMMON_KOJO_DEFAULT_RYONA_TEST(0)
+
+
+	RETURN 1
+ENDIF
+
+
+
+	; 催眠中
+	IF CFLAG:43
+		SELECTCASE CFLAG:43
+		; 催眠強度1
+		CASE 1
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"「明明必须逃却动不了……！」"
+                CALL ADD_RAND_MESSAGE, @"「这样下去会被抓住……为什么动不了……！？」"
+
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"（啊啊……　已经逃不掉了……♥）"
+                CALL ADD_RAND_MESSAGE, @"「被那个抓住的话……会变成什么样♥」"
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"「请温柔一点……」"
+			ENDSELECT
+
+		; 催眠強度2
+		CASE 2
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"「动起来呀……　身体动起来呀……　明明必须逃……」"
+
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"「特意抓住的话，是可以期待激烈一点的吧♥」"
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"「请……　随意享用%CALLNAME:TARGET%的身体……」"
+			ENDSELECT
+
+		; 催眠強度最大、又は小型催眠兽の減衰あり催眠
+		CASEELSE
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+                CALL ADD_RAND_MESSAGE, @"（明明想逃身体却自己抱上去……　不要了……）"
+                CALL ADD_RAND_MESSAGE, @"「救命……谁来救命救命呀！！　不要啊啊啊！！！！」"
+
+			; 发情・感情操作系
+			CASE 1
+                CALL ADD_RAND_MESSAGE, @"（被抓住用来处理性欲♥　逃不掉♥　已经从舒服的感觉里逃不掉了♥）"
+                CALL ADD_RAND_MESSAGE, @"（啊……在期待厉害的东西子宫一缩一缩的♥♥　色色的汁液停不下来♥♥）"
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL ADD_RAND_MESSAGE, @"「好的……　从现在起%CALLNAME:TARGET%是%ARGS:1%大人的专用肉便器……」"
+			ENDSELECT
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+    CALL ADD_RAND_MESSAGE, @"「放开我！！」"
+    CALL ADD_RAND_MESSAGE, @"「不要——！！」"
+
+
+    CALL ADD_RAND_MESSAGE, @"「骗人的！？被抓住了！？」"
+    CALL ADD_RAND_MESSAGE, @"「糟糕！」"
+    CALL ADD_RAND_MESSAGE, @"「怎么会！？」"
+    CALL ADD_RAND_MESSAGE, @"「难道！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「身、身体动不了了！？」"
+    CALL ADD_RAND_MESSAGE, @"「躲不开了！？」"
+    CALL ADD_RAND_MESSAGE, @"「反应慢了！？」"
+
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+
+	CASE 性格_爱管闲事
+
+        CALL ADD_RAND_MESSAGE, @"「比以前快！？不，是我的身体变迟钝了呢……」"
+
+	CASE 性格_积极
+
+        CALL ADD_RAND_MESSAGE, @"「比以前快！？不，是我的身体变迟钝了呢……」"
+
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「糟了！？」"
+
+
+	CASE 性格_辣妹
+
+        CALL ADD_RAND_MESSAGE, @"「躲不开了？……是不是胖了一点」"
+        CALL ADD_RAND_MESSAGE, @"「没躲开？……是不是该减肥了」"
+        CALL ADD_RAND_MESSAGE, @"「……是吗。就那么想听我的声音？」"
+        CALL ADD_RAND_MESSAGE, @"「能让我忘记旧伤吗？」"
+
+        CALL ADD_RAND_MESSAGE, @"「不知不觉间，沉醉在嫉妒的风中了」"
+
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「咕，大意了！！」"
+        CALL ADD_RAND_MESSAGE, @"「糟了！」"
+        CALL ADD_RAND_MESSAGE, @"「什么！？」"
+        CALL ADD_RAND_MESSAGE, @"「搞砸了！？」"
+
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「真是的，这样就没法动了吧？」"
+        CALL ADD_RAND_MESSAGE, @"「哎呀？」"
+        CALL ADD_RAND_MESSAGE, @"「……困扰呢」"
+        CALL ADD_RAND_MESSAGE, @"「失误了吗！？」"
+
+        CALL ADD_RAND_MESSAGE, @"「……知道出口的话，比某个迷宫要轻松呢」"
+
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「不……要，放开我……」"
+	ENDSELECT
+RETURN 1
+
+
+
+
+
+; ////////////////////////////
+; / ARG:0   15    敵の丸呑攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2    1    0:拘束 1:丸呑
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_15_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+
+;丧失時
+IF CFLAG:29 > 0
+
+	CALL COMMON_KOJO_DEFAULT_RYONA_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+    CALL ADD_RAND_MESSAGE, @"「不、不要！？　要吃掉我！？」"
+    CALL ADD_RAND_MESSAGE, @"「被、被吞掉……呜！」"
+
+    CALL ADD_RAND_MESSAGE, @"「骗人的！？被吞掉……呜！」"
+    CALL ADD_RAND_MESSAGE, @"「糟糕！？被吞掉……呜！」"
+    CALL ADD_RAND_MESSAGE, @"「怎么会！？被吞掉……呜！」"
+    CALL ADD_RAND_MESSAGE, @"「糟了！被吞掉……呜！」"
+
+    CALL ADD_RAND_MESSAGE, @"「难道，要吃掉我！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「被、被吞入……呜！」"
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「不要——！　不要吃我——！」"
+        CALL ADD_RAND_MESSAGE, @"「吃了也不好吃的哦——！？」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「咕，要被吃掉了！？」"
+        CALL ADD_RAND_MESSAGE, @"「糟了，要被吃掉了！？」"
+	CASE 性格_老成
+        CALL ADD_RAND_MESSAGE, @"「尽是麻烦事……！」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「…………嘻！！」"
+        CALL ADD_RAND_MESSAGE, @"「————呜！？」"
+	ENDSELECT
+RETURN 1
+

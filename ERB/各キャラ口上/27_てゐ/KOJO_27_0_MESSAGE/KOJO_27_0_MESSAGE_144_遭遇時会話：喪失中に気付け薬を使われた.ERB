@@ -1,0 +1,279 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 144 遭遇時会話：丧失中に苏醒药を使われた
+; ------------------------------------------------------------------------------
+
+; □ 06 挤奶(強制)
+@KOJO_27_0_SYSTEM_MESSAGE_144_6(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中
+	IF CFLAG:29
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…啊… 胸部，要坏掉…了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊…啊… 吸住… 不要……啊……」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被这么用力吸的话，要停不下来了♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊！？ 不要吸啊！ 停不下来，母乳停不下来了！！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要… 在做什么啊…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊…不要啊！ 这样变得舒服什么的…不要啊啊！！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 07 挤奶(同意)
+@KOJO_27_0_SYSTEM_MESSAGE_144_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，我又不是你%TACHI()%的妈妈♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「知道了♥ 我的幸福牛奶，请你喝个够♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被正式请求的话 那、那个… 好害羞……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「一、一点点的话… 可以哦…」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真、真拿你没办法…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「别老是盯着胸部看嘛～」\n"
+	ENDSELECT
+
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; □ 08 挤奶(好感度低の為失敗)
+@KOJO_27_0_SYSTEM_MESSAGE_144_8(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 汎用口上
+    CALL KOJO_27_0_ADD_MESSAGE , @"「有这种癖好？ 像笨蛋一样」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「在说什么呢？ 又不是婴儿？」\n"
+
+	; 相手の体质によって分岐
+	; 相手が母乳体质
+	IF TALENT:1:130
+        CALL KOJO_27_0_ADD_MESSAGE , @"「喝自己的不就好了？ 会出来的吧？」\n"
+	; 相手が非母乳体质
+	ELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想喝母乳的话，让那边的家伙侵犯你生个孩子不就好了？\n　就会大量产出了」\n"
+	ENDIF
+RETURN 1
+
+
+; □ 10 強制射精開始
+@KOJO_27_0_SYSTEM_MESSAGE_144_10(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 战意丧失中
+	SIF CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 射精中毒 Lv0
+	IF ABL:12 == 0
+
+	; 射精中毒 Lv1
+	ELSEIF ABL:12 == 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊…啊♥ 被小鸡鸡踩… 可能很舒服♥」\n"
+		CASEELSE
+		ENDSELECT
+
+	; 射精中毒 Lv2
+	ELSEIF ABL:12 == 2
+
+	; 射精中毒 Lv3以上
+	ELSEIF ABL:12 >= 3 || TALENT:121
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「更多…♥ 更多踩我♥ 喜欢用脚蹭来蹭去♥♥」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 11 強制射精終了
+@KOJO_27_0_SYSTEM_MESSAGE_144_11(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+		; まだ扶他
+		IF GET_PENIS(TARGET)
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d尽管瘫倒在地，%CALLNAME:TARGET%的阴茎仍如喷泉般持续射精…\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d尽管因治疗多次吐精，%CALLNAME:TARGET%的阴茎仍激烈勃起脉动着…\d\n"
+		; 治疗中に男根とれた
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d玩弄着因治疗恢复原状的阴核，%CALLNAME:TARGET%沉浸在连续绝顶的余韵中…\d\n"
+		ENDIF
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d精被榨尽的%CALLNAME:TARGET%，被自己的污液浸染倒伏着…\d\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 地の文を表示
+            CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「小鸡鸡♥ 嘿嘿…♥ 小鸡鸡…哦哦♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这不行… 自己精液的气味，要发情了……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊…啊啊…… 已经… 出不来了…啊……」\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文を表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; □ 12 挤奶終了
+@KOJO_27_0_SYSTEM_MESSAGE_144_12(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%温柔地抚摸着吸在胸口的%ARGS:0%的头…\d\n"
+
+		; B絶頂してるなら分岐追加
+		IF ORGASM_COUNT:1
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被%CALLNAME:TARGET%的母乳和%ARGS:0%的唾液弄得滑腻腻的乳房，一抽一抽地痉挛着持续绝顶\d\n"
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"「吸得这么淫荡，让我高潮了好多次♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「怎么样？ 好喝吗？」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊♥ 哈啊♥ 胸部还在发麻…啊…♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%将吸在胸口的%ARGS:0%拉开了\d\n"
+
+		; B絶頂してるなら分岐追加
+		IF ORGASM_COUNT:1
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%小心不让授乳绝顶的表情被看到，将%ARGS:0%拉开了\d\n"
+		ENDIF
+
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「结、结束了！ 已经没了！」\n"
+
+	ENDSELECT
+
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; □ 13 魔法拘束具を使われた
+@KOJO_27_0_SYSTEM_MESSAGE_144_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不…要… 我… 这样… 逃不…掉……」\n"
+	ENDSELECT
+RETURN 1

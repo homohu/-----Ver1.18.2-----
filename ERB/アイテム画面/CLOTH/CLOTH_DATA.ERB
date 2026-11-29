@@ -1,0 +1,2115 @@
+﻿;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;各服装データ
+;服装ID 0～49は通常用　100以降は特殊用途
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;=================================================
+;服装データ
+;「サンプル」
+;=================================================
+@CLOTH_DATA_服装ID(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+;-MEMO-
+;服装データの説明用
+;関数名の"服装ID"は0～49で空いてる番号に置き換えます
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		;服装的名字をRESULTSに返します。
+		;返さないとそ的衣服は無かったことにされます
+		;他パッチ用に特殊な服(服装ID 100以降)を用意する場合は设置用変数を使って
+		;名前を返す・返さないを分岐することで、そ的衣服装の有効・無効を制御することができます
+		CASE 0
+
+			RESULTS = 服装的名字
+
+
+		;---服の説明---
+		;服の能力に関する説明をRESULTSに返します。
+		;一覧に表示する際に一緒に表示します
+		;そ的衣服に効果がある場合はここで簡潔に説明しておいたほうがよいでしょう
+		CASE 1
+
+			RESULTS = 能力
+
+
+		;---選択可不可---
+		;服の種類を選択する時の一覧に表示するかどうかです
+		;-1を返すと一覧に表示されず選択可能候補から外されます
+		;角色IDを使って返す値を分岐させれば条件を満たさないと着れないレア衣装が作れます
+		CASE 2
+
+			RESULT = 0
+
+
+		;---服選択時の地文---
+		;服の種類を選択した後に表示される地文をここに書きます
+		;選んだ服がどのような服なのかを説明します
+		;角色IDが使えるので胸の大きさとか素質とかで表現を変えるとおもしろいかも
+		;キャラの反応とかは口上の内容と矛盾が出るので書かない方がよいと思います
+		CASE 5
+
+			PRINTFORMW 地文
+			PRINTFORML
+
+
+		;---ステータス的衣服装表示---
+		;CPゲージ下的衣服装欄に表示する文字列をRESULTSに返します
+		;省略した場合は服装的名字を代用します
+		;角色IDが使えます
+		CASE 10	;CP 通常時
+
+			RESULTS = 通常時的衣服装表示
+
+		CASE 11	;CP 損傷時
+
+			RESULTS = 損傷時的衣服装表示
+
+		CASE 12	;CP 半裸時
+
+			RESULTS = 半裸(中破)時的衣服装表示
+
+		;---遭遇時的衣服装表現---
+		;迷宮内を進んでいると～～を着た○○に出会った！の所の"～～を着た"の部分の内容をRESULTSに返します
+		;返さなくても特に問題はありません
+		;角色IDが使えます
+		CASE 20	;CP 通常時
+
+			RESULTS = 通常時的衣服装表現
+
+		CASE 21	;CP 損傷時
+
+			RESULTS = 損傷時的衣服装表現
+
+		CASE 22	;CP 半裸時
+
+			RESULTS = 半裸(中破)時的衣服装表現
+
+		;---服装による効果発動---
+		;服装に効果を持たせる場合は以下に各タイミングで呼び出しをしてますので角色IDを使って
+		;ステータスを操作したり地文を表示したりしてください。
+		;必ず書かないといけないわけではないので特に必要ないところは書かなくてOKです
+		;口上対応とかは処理が固まってきてからの方が良いと思うのでPRINT_MESSAGEをCALLしたりするのはナシで
+		;地文はPRINT命令とかで直接書いてね
+
+
+		CASE 101 ;战斗ファイナライズ
+			;战斗での各ターンエンド直前くらいに呼び出されます
+			;全裸時のMP減少と同じ位置ですね
+			;※未実装
+
+		CASE 102 ;真空
+			;状态异常「真空」を取得するときに呼び出されます
+			;RESULT = 1とすると取得を取消します
+
+		CASE 103 ;遭遇時
+			;迷宮内でだれかに遭遇したとき
+			;見られて恥ずかしい服とか用
+			;※未実装
+
+
+		;＝＝＝＝＝補正系＝＝＝＝＝
+		;----被伤害ージ補正-----
+		;RESULTに補正値を代入（-5を返すと5％軽減となる）
+		;正数を代入すると伤害ージが増えるので気をつけてね
+		;RESULTへの代入以外の処理は書かないでね
+		;角色IDは参照可能ですが、変数の値を書き換えたりはしないでください
+		CASE 1000
+		;HP伤害に対する補正(%)
+			RESULT = 0
+		CASE 1001
+		;MP伤害に対する補正(%)
+			RESULT = 0
+		CASE 1002
+		;EP伤害に対する補正(%)
+			RESULT = 0
+		CASE 1003
+		;CP伤害に対する補正(%)
+			RESULT = 0
+		CASE 1050
+		;EP伤害(A)に対する補正(%)
+			;EP伤害を部位毎に補正をしたい時用
+			;CASE1002と両方で値を返した場合、こちらが優先される
+			RESULT = 0
+		CASE 1051
+		;EP伤害(B)に対する補正(%)
+			;上に同じく
+			RESULT = 0
+		CASE 1052
+		;EP伤害(C)に対する補正(%)
+			;上に同じく
+			RESULT = 0
+		CASE 1053
+		;EP伤害(V)に対する補正(%)
+			;上に同じく
+			RESULT = 0
+
+		;-----ステータス補正-----
+		;各種能力を補正できます
+		;RESULTに補正値を代入（-5を返すと5％減となる）
+		;RESULTへの代入以外の処理は書かないでね
+		;角色IDは参照可能ですが参照だけにしてください
+		CASE 1100
+		;战斗力補正値(%)
+			RESULT = 0
+		CASE 1101
+		;弾幕威力補正値
+			;※未実装
+		CASE 1102
+		;道具威力補正値
+			;※未実装
+		CASE 1103
+		;速度補正値(%)
+			;動きやすい・動きにくい服用
+			RESULT = 0
+		CASE 1104
+		;命中補正
+			;値の度合いが説明できませんので0～100ぐらいでお願いします
+			RESULT = 0
+
+		CASE 1105
+		;回避補正
+			;※未実装
+
+		CASE 1106
+		;魅力補正
+			;いわゆる命中率、狙われ易さ
+			;対象の決定に使われる値に加算します
+			;値の度合いが説明できませんので0～100ぐらいでお願いします
+			;値が大きいほど狙われます
+			RESULT = 0
+
+		CASE 1107
+		;幸運補正
+			;※未実装
+
+		;-----恢复-----
+		;各種BASE値を時間経过毎(エンドフェーズ時)に操作します
+		;加減算する量をRESULTに代入して下さい(正数代入でBASE値增加)
+		CASE 1200
+		;HP恢复
+			RESULT = 0
+
+		CASE 1201
+		;MP恢复
+			RESULT = 0
+
+		CASE 1202
+		;EP恢复
+			RESULT = 0
+
+		CASE 1203
+		;CP恢复
+			RESULT = 0
+
+		CASE 1204
+		;TP恢复
+			RESULT = 0
+
+		CASE 1205
+		;DP恢复
+			;光触媒的な何か
+			RESULT = 0
+
+		CASE 1206
+		;NP恢复
+			;非実装
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「サンプル２」
+;=================================================
+;@CLOTH_DATA_服装ID(处理ID, 角色ID)
+;#DIM 处理ID
+;#DIM 角色ID
+;-MEMO-
+;最小構成の例です。これでも問題無く動きます
+;服装選択時の地文は無くても動作上問題ありませんが…それを省略するなんてとんでもない！
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+
+			RESULTS = 服装的名字
+
+		;---服選択時の地文---
+		CASE 5
+
+			PRINTFORMW 地文
+			PRINTFORML
+
+	ENDSELECT
+
+RETURN RESULT
+
+;=================================================
+;服装データ
+;「平常的衣服」
+;=================================================
+@CLOTH_DATA_0(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 平常的衣服
+		CASE 1
+			RESULTS = 普通的便服
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 和自己平时穿的衣服很相似。
+			PRINTFORMW 连尺寸都很合适、所以就是自己的吧……
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 平常的衣服
+		CASE 11	;CP 損傷時
+			RESULTS = 破损的衣服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的衣服
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「普通的衣服」
+;=================================================
+@CLOTH_DATA_1(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 普通的衣服
+		CASE 1
+			RESULTS = 非常普通的衣服
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 谁穿着都不奇怪的普通衣服。
+			PRINTFORMW 除了裙子特别短以外……
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 普通的衣服
+		CASE 11	;CP 損傷時
+			RESULTS = 破损的衣服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的衣服
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「体操服」
+;=================================================
+@CLOTH_DATA_2(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 体操服
+		CASE 1
+			RESULTS = 便于运动的运动服　速度(+10％)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 这是一件以白色和藏青色为基调的薄体操服。
+			IF GET_BUST(角色ID) >= 2
+				PRINTFORMW 因为尺寸有点小、所以可以看到肚脐和胸部的下侧。
+			ELSE
+				PRINTFORMW 因为尺寸有点小所以喘不过气来。
+			ENDIF
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 体操服
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的体操服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的体操服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着体操服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着体操服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着体操服
+
+		;---ステ補正---
+		CASE 1103
+			RESULT = 10
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「女仆装」
+;=================================================
+@CLOTH_DATA_3(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 女仆装
+		CASE 1
+			RESULTS = 这样你也能成为优秀的随从！　魅力(+30)・CP恢复
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 有着飘逸的裙子和褶边显眼的女仆装。
+			PRINTFORMW 还配了发箍和吊带。
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 女仆装
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的女仆装
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的女仆装
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着女仆装
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着女仆装
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着女仆装
+
+		;---ステ補正---
+		CASE 1106
+			RESULT = 30
+		;-----恢复-----
+		CASE 1203
+			RESULT = 50
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「睡衣」
+;=================================================
+@CLOTH_DATA_4(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 睡衣
+		CASE 1
+			RESULTS = 梦寐以求、忘记痛苦？　HP伤害(-20％)・MP伤害(-10％)・速度(-30％)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 这是一件在身体前扣上扣子的宽敞舒适的卧室用的睡衣。
+			PRINTFORMW 因为上面很软、所以能看到锁骨。
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 睡衣
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的睡衣
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的睡衣
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着睡衣
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着睡衣
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着睡衣
+
+
+		;---伤害ージ補正---
+		CASE 1000
+			RESULT = -20
+		CASE 1001
+			RESULT = -10
+		;---ステ補正---
+		CASE 1103
+			RESULT = -30
+
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「巫女服」
+;=================================================
+@CLOTH_DATA_5(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 巫女服
+		CASE 1
+			RESULTS = 能看得见腋下…　赋予伤害(+15％)・魅力(+30)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 是能遮住腋下的巫女服。
+			PRINTFORMW 除了胸口开得很大以外、其他的都很正经。
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 巫女服
+		CASE 11	;CP 損傷時
+			RESULTS = 前面大开的巫女服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的巫女服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着巫女服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着巫女服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着巫女服
+		;---ステ補正---
+		CASE 1100
+			RESULT = 15
+		CASE 1106
+			RESULT = 30
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「学校泳衣」
+;=================================================
+@CLOTH_DATA_6(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 学校泳衣
+		CASE 1
+			RESULTS = 今ならゼッケン付！　HP伤害(-20％)・受到伤害(+10％)・速度(+10％)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 虽然衣服很普通、但是代替内衣的好像只有学校游泳衣……
+			PRINTFORML 不知为什么胸前的号码牌上写着自己的名字……
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 普通的衣服
+		CASE 11	;CP 損傷時
+			RESULTS = 死库水
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的死库水
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 衣服里穿着学校泳衣
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着学校泳衣
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着学校泳衣
+
+		;---伤害ージ補正---
+		CASE 1000
+			RESULT = 20
+		;---ステ補正---
+		CASE 1100
+			RESULT = 10
+		CASE 1103
+			RESULT = 10
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「超小比基尼」
+;=================================================
+@CLOTH_DATA_7(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 超小比基尼
+		CASE 1
+			RESULTS = 能遮住啥啊…　速度(+20％)・魅力(+50)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 能代替内衣的只有只能用“碎布”来形容的极其危险的比基尼……
+			PRINTFORML 上面也只有在肩膀上披上羽绒服的类型、肚脐和胸口可以说是毫无防备……
+			PRINTFORMW 速度增加・命中率增加
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 披肩
+		CASE 11	;CP 損傷時
+			RESULTS = 超小比基尼
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的超小比基尼
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS =
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着超小比基尼
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着超小比基尼
+		;---ステ補正---
+		CASE 1103
+			RESULT = 20
+		CASE 1106
+			RESULT = 50
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「紧身衣」
+;=================================================
+@CLOTH_DATA_8(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 紧身衣
+		CASE 1
+			RESULTS = ピチピチです！　EP伤害(-20％)・受到伤害(-15％)・速度(-20％)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 这是一件能充分露出身体线条的衣服……
+			PRINTFORMW 为什么会有一种吸食身体的拘束感呢……
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 紧身衣
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的紧身衣
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的紧身衣
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着紧身衣
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着紧身衣
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着紧身衣
+
+		;---伤害ージ補正---
+		CASE 1002
+			RESULT = -20
+		;---ステ補正---
+		CASE 1100
+			RESULT = -15
+		CASE 1103
+			RESULT = -20
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「水手服」
+;=================================================
+@CLOTH_DATA_9(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 水手服
+		CASE 1
+			RESULTS = 好 舒 服 ♪　命中(+15)
+
+		;---服選択時の地文---
+		CASE 5
+			IF FLAG:学园
+				PRINTFORML 这是高等部使用的水手服
+				PRINTFORML 原来的主人果真安然无恙吗……
+			;早苗・莲子・梅丽・菫子は具体的に
+			ELSEIF (NO:(角色ID) == 42 || NO:(角色ID) == 59 || NO:(角色ID) == 60 || NO:(角色ID) == 104) && CFLAG:(角色ID):104 == 0
+				PRINTFORML 这是在外面的世界里经常被提到的典型的水手服
+				PRINTFORML 原来的主人果真安然无恙吗……
+			ELSE
+				PRINTFORML 这件水手服好像是外面世界海军陆战队的制服
+				PRINTFORML 男人也会穿裙子吗……
+			ENDIF
+
+			IF GET_BUST(角色ID) >= 2
+				PRINTFORML 因为尺寸有点小、所以可以看到肚脐和胸部的下侧。
+			ENDIF
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 水手服
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的水手服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的水手服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着水手服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着水手服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着水手服
+		;---ステ補正---
+		CASE 1104
+			RESULT = 15
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「短裤」
+;=================================================
+@CLOTH_DATA_10(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 短裤
+		CASE 1
+			RESULTS = 動き易いが破き易い…　CP伤害(+20％)・速度(+20％)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 这是一件小男孩穿的能看见膝盖的短裤……
+			PRINTFORML 外观姑且不论、至少很方便行走。
+			PRINTFORMW
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 短裤
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的短裤
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的短裤
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着短裤
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着短裤
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着短裤
+
+		;---伤害ージ補正---
+		CASE 1003
+			RESULT = 20
+		;---ステ補正---
+		CASE 1103
+			RESULT = 20
+
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「孕妇服」
+;=================================================
+@CLOTH_DATA_11(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 孕妇服
+		CASE 1
+			RESULTS = 腹部宽松　MP恢复
+
+		;---選択可不可---
+		CASE 2
+			IF CFLAG:(角色ID):36 >= 3
+				RESULT = 0
+			ELSE
+				RESULT = -1
+			ENDIF
+
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORMW 是腹部的尺寸很大的孕妇服
+			PRINTFORML 腹部和胸部的布分开、可以把胸部的布翻过来
+			PRINTFORML 很容易就能暴露出胸部･･･
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 孕妇服
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的孕妇服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的孕妇服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着孕妇服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着孕妇服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着孕妇服
+		;-----恢复-----
+		CASE 1201
+			RESULT = 30
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「透明礼服」
+;=================================================
+@CLOTH_DATA_12(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+;-MEMO-
+;露出癖が高そうな人向け
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 透明礼服
+		CASE 1
+			RESULTS = 魅力而开放　EP伤害(-20％)・魅力(+50)
+
+		;---選択可不可---
+		CASE 2
+			IF TALENT:(角色ID):淫乱 > 0 || TALENT:(角色ID):脸皮薄 > 0 || TALENT:(角色ID):解放 > 0
+				RESULT = 0
+			ELSE
+				RESULT = -1
+			ENDIF
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORMW 形状好像是带褶边的肩带型连衣裙･･･
+			PRINTFORML 整个衣服都是蕾丝加工的、可以透过看到皮肤･･･
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 透明礼服
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的透明礼服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的透明礼服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着透明礼服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着透明礼服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着透明礼服
+
+		;---伤害ージ補正---
+		CASE 1002
+			RESULT = -20
+		CASE 1106
+			RESULT = 50
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「毛衣（タートルネック＋ノースリーブ）」
+;=================================================
+@CLOTH_DATA_13(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 毛衣
+		CASE 1
+			RESULTS = 用高领毛衣打造更高级的女人♪　受到伤害(+15％)・速度(-15％)
+
+		;---選択可不可---
+		CASE 2
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 这好像是用毛线织成的衣服、但越靠近脖子、领子越长、
+			PRINTFORMW 因为没有袖子、所以设计成露出肩膀。
+			PRINTFORML 另外、也许是因为伸缩性能出色、上半身的线条可以清晰地浮现出来
+			IF GET_BUST(角色ID) >= 1
+				PRINTFORML 丰满的胸部看起来更突出了…
+			ELSEIF GET_BUST(角色ID) <= -2
+				PRINTFORML 更强调了贫穷的胸部形状…
+			ELSE
+				PRINTFORML 胸部看起来更突出了…
+			ENDIF
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 毛衣
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的毛衣
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的毛衣
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着毛衣
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着开着口的毛衣
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的毛衣
+		;---ステ補正---
+		CASE 1100
+			RESULT = 15
+		CASE 1103
+			RESULT = -15
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「旗袍」
+;=================================================
+@CLOTH_DATA_14(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 旗袍
+		CASE 1
+			RESULTS = 下摆的狭缝很有魅力　速度(+10％)・命中(+10)・魅力(+30)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORM 这件衣服和
+			IF NO:(角色ID) == 6 && CFLAG:(角色ID):104 == 0
+				PRINTFORM 自己
+			ELSE
+				PRINTFORM 美玲
+			ENDIF
+			PRINTFORMW 平时穿的衣服很像、但好像有点不一样
+			PRINTFORML 虽然脖颈处是合住的、但是胸前有个大洞、可以看到乳沟、
+			PRINTFORML 左右狭缝切得稍深･･･
+			PRINTFORMW 速度增加・命中增加・命中率增加
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 旗袍
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的旗袍
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的旗袍
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着旗袍
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着旗袍
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着旗袍
+		;---ステ補正---
+		CASE 1103
+			RESULT = 10
+		CASE 1106
+			RESULT = 30
+		CASE 1104
+			RESULT = 10
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「貞操帯」
+;=================================================
+@CLOTH_DATA_15(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 貞操帯
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 带锁的贞操带
+			PRINTFORMW 这样一来、被怪物染指重要场所的担心也会减少吧
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 平常的衣服
+		CASE 11	;CP 損傷時
+			RESULTS = 破损的衣服+貞操帯
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的衣服+貞操帯
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 衣服下穿着贞操带
+		CASE 21	;CP 損傷時
+			RESULTS = 衣服下穿着贞操带
+		CASE 22	;CP 半裸時
+			RESULTS = 衣服下穿着贞操带
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「胸甲」
+;=================================================
+@CLOTH_DATA_16(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 胸甲
+		CASE 1
+			RESULTS = ちょっと重い…　HP伤害(-30％)・CP伤害(-20％)・速度(-50％)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 覆盖胸部和腰部的金属护具
+			PRINTFORML 祈祷不要从缝隙里进来
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 胸甲
+		CASE 11	;CP 損傷時
+			RESULTS = 损伤胸甲
+		CASE 12	;CP 半裸時
+			RESULTS = 劣化胸甲
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 胸甲
+		CASE 21	;CP 損傷時
+			RESULTS = 损伤胸甲
+		CASE 22	;CP 半裸時
+			RESULTS = 劣化胸甲
+
+		;---伤害ージ補正---
+		CASE 1000
+			RESULT = -30
+		CASE 1003
+			RESULT = -20
+		;---ステ補正---
+		CASE 1103
+			RESULT = -50
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「童装」
+;=================================================
+@CLOTH_DATA_17(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 童装
+		CASE 1
+			RESULTS = 黄色的帽子是重点　受到伤害(-30％)・CP恢复
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 淡蓝色连衣裙和黄色帽子的组合
+			PRINTFORML 胸前戴着花型徽章
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 童装
+		CASE 11	;CP 損傷時
+			RESULTS = 开着洞的童装
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的童装
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着童装
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着开着洞的童装
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的童装
+		;---ステ補正---
+		CASE 1100
+			RESULT = -30
+		;-----恢复-----
+		CASE 1203
+			RESULT = 80
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「围裙」
+;=================================================
+@CLOTH_DATA_18(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 围裙
+		CASE 1
+			RESULTS = 不知道为什么从衣服上掉了下来　受到伤害(+10％)・DP恢复
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 褶边裙
+			PRINTFORML 能防止污染是非常难得的
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 围裙
+		CASE 11	;CP 損傷時
+			RESULTS = 破破烂烂的衣服和围裙
+		CASE 12	;CP 半裸時
+			RESULTS = 裸围裙
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 围裙
+		CASE 21	;CP 損傷時
+			RESULTS = 破破烂烂的衣服和围裙
+		CASE 22	;CP 半裸時
+			RESULTS = 裸围裙
+		;---ステ補正---
+		CASE 1100
+			RESULT = 10
+		CASE 1205
+			RESULT = -5
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「长袍」
+;=================================================
+@CLOTH_DATA_19(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 长袍
+		CASE 1
+			RESULTS = 你要戴兜帽还是帽子…　MP恢复
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 从脖子到膝盖以下的大衣
+			PRINTFORML 总觉得有一种不可思议的力量
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 长袍
+		CASE 11	;CP 損傷時
+			RESULTS = 开着洞的长袍
+		CASE 12	;CP 半裸時
+			RESULTS = 露出肌肤的长袍
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着长袍
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着开着洞的长袍
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着露出肌肤的长袍
+		;-----恢复-----
+		CASE 1201
+			RESULT = 20
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「结婚礼服」
+;=================================================
+@CLOTH_DATA_20(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 结婚礼服
+		CASE 1
+			RESULTS = 工作地点是触手宫？　MP伤害(+30％)・MP恢复大
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 全身雪白的带披肩的礼服
+			PRINTFORML 为什么会有这样的东西掉下来呢？
+			PRINTFORMW 给人清纯的印象、蕾丝加工的布料很薄
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 结婚礼服
+		CASE 11	;CP 損傷時
+			RESULTS = 有孔的结婚礼服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的婚礼比基尼
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着结婚礼服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着有孔的结婚礼服
+		CASE 22	;CP 半裸時
+			RESULTS = 缠着破破烂烂的婚礼比基尼
+
+		;---伤害ージ補正---
+		CASE 1001
+			RESULT = 30
+		;-----恢复-----
+		CASE 1201
+			RESULT = 100
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「ふんどし」
+;=================================================
+@CLOTH_DATA_21(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 兜裆布
+		CASE 1
+			RESULTS = 很有节日气氛！　受到伤害(+20％)・魅力(+100)・TP恢复
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 日本传统的内衣
+			PRINTFORML 因为是女性用的所以没有下垂
+			PRINTFORMW
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 普通的衣服
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的衣服
+		CASE 12	;CP 半裸時
+			RESULTS = 一条兜裆布
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 普通的衣服、下边穿着兜裆布
+		CASE 21	;CP 損傷時
+			RESULTS = 开着口的服、下边穿着兜裆布
+		CASE 22	;CP 半裸時
+			RESULTS = 一条兜裆布
+		;---ステ補正---
+		CASE 1100
+			RESULT = 20
+		CASE 1106
+			RESULT = 100
+		;-----恢复-----
+		CASE 1204
+			RESULT = 5
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「触手服」
+;=================================================
+@CLOTH_DATA_22(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 触手服
+		CASE 1
+			RESULTS = …
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML ……总觉得又湿、衣服的内侧又在蠕动
+			PRINTFORMW 看来还是不要深思为好
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 普通的衣服
+		CASE 11	;CP 損傷時
+			RESULTS = 破损的衣服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的衣服
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「色情泳衣」
+;=================================================
+@CLOTH_DATA_23(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 色情泳衣
+		CASE 1
+			RESULTS = Y字型危险的泳衣　速度(+10％)・魅力(+50)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 好不容易才把胸和胯间藏起来Y字的游泳衣
+			PRINTFORMW 代替内衣的好像只有这个……
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 普通的衣服
+		CASE 11	;CP 損傷時
+			RESULTS = 色情泳衣
+		CASE 12	;CP 半裸時
+			RESULTS = 破洞的色情泳衣
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 普通的衣服、下面穿着色情泳衣
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着色情泳衣
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的色情泳衣
+		;---ステ補正---
+		CASE 1103
+			RESULT = -15
+		CASE 1106
+			RESULT = 50
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「着ぐるみ」
+;=================================================
+@CLOTH_DATA_24(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 睡衣
+		CASE 1
+			RESULTS = 装备了也不会变成猫　EP伤害(-20％)・速度(-25％)・HP恢复
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 包裹全身的带兜帽的可爱玩偶睡衣。
+			;尾巴持ちは追加説明
+			IF TALENT:215
+				PRINTFORMW 可以仔细地把尾巴部分拿出来。
+			ENDIF
+			PRINTFORMW 里面只有内衣。但是毛茸茸的很暖和。被治愈了…
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 玩偶睡衣
+		CASE 11	;CP 損傷時
+			RESULTS = 破烂的玩偶睡衣
+		CASE 12	;CP 半裸時
+			RESULTS = 穿孔的玩偶睡衣
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着睡衣
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着破洞的玩偶睡衣
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的玩偶睡衣
+
+		;---伤害ージ補正---
+		CASE 1002
+			RESULT = -20
+		;---ステ補正---
+		CASE 1103
+			RESULT = -25
+		;---恢复---
+		CASE 1200
+			RESULT = 25
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「忍者服」
+;=================================================
+@CLOTH_DATA_25(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 忍者服
+		CASE 1
+			RESULTS = OH! NINJA! KUNOICHI! SHURIKEEEEN!【哦！忍者！女忍！手里剑~~~!（大概是这意思）】　HP伤害(+20％)・速度(+30％)・魅力(-15)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 明明很有魅力、却不知道为什么很难被瞄准的神秘装备。
+			PRINTFORML 因为是忍者所以没办法。古事记上也是这么写的。
+			PRINTFORMW 里面不是锁甲、而是全身类型的网袜、所以很脆。
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 忍者服
+		CASE 11	;CP 損傷時
+			RESULTS = 损伤忍者服
+		CASE 12	;CP 半裸時
+			RESULTS = 全身网袜
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着忍者服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着忍者服
+		CASE 22	;CP 半裸時
+			RESULTS = 全身网袜
+
+		;---伤害ージ補正---
+		CASE 1000
+			RESULT = 20
+		;---ステ補正---
+		CASE 1103
+			RESULT = 30
+		CASE 1106
+			RESULT = -15
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「紧身裤」
+;=================================================
+@CLOTH_DATA_26(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 紧身裤
+		CASE 1
+			RESULTS = 总觉得会变得强…　受到伤害(+10％)・EP伤害(+20％)・魅力(+20)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 蓬松的衬衫和一分长度的紧身裤
+			PRINTFORML 从健康的服装中涌出不可思议的自信
+			PRINTFORMW 注意不要得意忘形
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 紧身裤
+		CASE 11	;CP 損傷時
+			RESULTS = 开着口的紧身裤
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的紧身裤
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着紧身裤
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着紧身裤
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着紧身裤
+
+		;---EP伤害ージ補正---
+		CASE 1002
+			RESULT = 20
+		;---受到伤害ージ補正---
+		CASE 1100
+			RESULT = 10
+		;---魅力補正---
+		CASE 1106
+			RESULT = 20
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「哥特萝莉服」
+;=================================================
+@CLOTH_DATA_27(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 哥特萝莉服
+		CASE 1
+			RESULTS = 闇の力が高まる…！　受到伤害(+20％)・CP伤害(-10％)・速度(-15％)
+
+		;---服選択時の地文---
+		CASE 5
+			;「ゴシックで」って大丈夫か？
+			PRINTFORML 哥特式华丽的漆黑礼服
+			PRINTFORML 这是一件适合少女的衣服
+			PRINTFORMW 因为装饰过多、有点不好行动
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 哥特萝莉服
+		CASE 11	;CP 損傷時
+			RESULTS = 开洞的哥特萝莉服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的蕾丝内衣
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着哥特萝莉服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着开洞的哥特萝莉服を
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的蕾丝内衣
+
+		;---伤害ージ補正---
+		CASE 1000
+			RESULT = 20
+		CASE 1003
+			RESULT = -10
+		;---ステ補正---
+		CASE 1100
+			RESULT = -15
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「兔女郎服」
+;=================================================
+@CLOTH_DATA_28(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 兔女郎服
+		CASE 1
+			RESULTS = 心情是兔子　EP伤害(+10％)・速度(25％)・魅力(+30)
+
+		;---服選択時の地文---
+		CASE 5
+			;动物耳朵で分岐してもいいかもしれないけど、口上側の仕事かも
+			PRINTFORML 带有兔子圆尾巴的深狭缝紧身衣
+			PRINTFORML 仔细地附带了
+			PRINTFORMW 胸口好像被胡乱的强调了…
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 兔女郎服
+		CASE 11	;CP 損傷時
+			RESULTS = 破洞的兔女郎服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的兔女郎服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着兔女郎服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着破洞的兔女郎服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的兔女郎服
+
+		;---伤害ージ補正---
+		CASE 1002
+			RESULT = 10
+		;---ステ補正---
+		CASE 1100
+			RESULT = 25
+		CASE 1106
+			RESULT = 30
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「拉拉队服」
+;=================================================
+@CLOTH_DATA_29(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 拉拉队服
+		CASE 1
+			RESULTS = 加油♥加油♥　速度(10％)・命中(+5)・魅力(+25)
+
+		;---服選択時の地文---
+		CASE 5
+			IF FLAG:学园
+				PRINTFORML 与目前情况不相称的明亮的颜色的、容易运动的服装
+				PRINTFORML 看着就有精神、穿上的话就不可思议地想支持谁
+				PRINTFORMW 虽然很在意能看到肚脐的长度、极端小的迷你裙…
+				PRINTFORML
+			ELSE
+				PRINTFORML 与昏暗的迷宫不相称的明亮的颜色、容易运动的服装
+				PRINTFORML 看着就有精神、穿上的话就不可思议地想支持谁
+				PRINTFORMW 虽然很在意能看到肚脐的长度、极端小的迷你裙…
+				PRINTFORML
+			ENDIF
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 拉拉队服
+		CASE 11	;CP 損傷時
+			RESULTS = 有孔的拉拉队服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的拉拉队服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着拉拉队服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着有孔的拉拉队服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的拉拉队服
+
+		;---ステ補正---
+		CASE 1103
+			RESULT = 10
+		CASE 1104
+			RESULT = 5
+		CASE 1106
+			RESULT = 25
+		;味方恢复とかあったらそれらしいけど対応処理が無いのでパス
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「游泳衣」
+;=================================================
+@CLOTH_DATA_30(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 游泳衣
+		CASE 1
+			RESULTS = 实用性与美观兼备　速度(+15％)・魅力(+20)
+
+		;---服選択時の地文---
+		CASE 5
+			;早苗・莲子・梅丽・菫子は具体的に
+			IF ((NO:(角色ID) == 42 || NO:(角色ID) == 59 || NO:(角色ID) == 60 || NO:(角色ID) == 104) && CFLAG:(角色ID):104 == 0) || FLAG:学园
+				PRINTFORML 女士的游泳衣、而且是高开叉的
+				PRINTFORML 高开叉的布料连腿根都露出来了
+				PRINTFORMW 虽然是适合游泳的服装、但是在这里没啥用吧…
+				PRINTFORML
+			ELSE
+				PRINTFORML 好像是在外面的世界里使用的女性用的
+				PRINTFORML 下端被开得很大、连腿根都能看到
+				PRINTFORMW 虽然是适合游泳的服装、但是在这个迷宫里没啥用吧…
+				PRINTFORML
+			ENDIF
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 游泳衣
+		CASE 11	;CP 損傷時
+			RESULTS = 有孔的游泳衣
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的游泳衣
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着游泳衣
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着有孔的游泳衣
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的游泳衣
+
+		;---ステ補正---
+		CASE 1103
+			RESULT = 15
+		CASE 1106
+			RESULT = 20
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+
+;=================================================
+;服装データ
+;「西装」
+;=================================================
+@CLOTH_DATA_31(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 西装
+		CASE 1
+			RESULTS = 清楚的学校制服　命中(+10)
+
+		;---服選択時の地文---
+		CASE 5
+			;早苗・莲子・梅丽・菫子は具体的に
+			IF (NO:(角色ID) == 42 || NO:(角色ID) == 59 || NO:(角色ID) == 60 || NO:(角色ID) == 104) && CFLAG:(角色ID):104 == 0
+				PRINTFORML 是游泳世界有名的大小姐学校指定的西装
+			ELSE
+				PRINTFORML 好像是外面世界年轻女性穿的制服
+			ENDIF
+			PRINTFORML 能感受到气质的深蓝色基调、衬托出胸前鲜红的丝带
+			PRINTFORMW 只有衣服是从外面误入的、还是…
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 西装
+		CASE 11	;CP 損傷時
+			RESULTS = 有孔的西装
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的西装
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着西装
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着有孔的西装
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的西装
+
+		;---ステ補正---
+		CASE 1104
+			RESULT = 10
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「网球服」
+;=================================================
+@CLOTH_DATA_32(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 网球服
+		CASE 1
+			RESULTS = 在球场里没有时间喘息！　速度(15％)
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORML 外套里露肚脐衬衫的健康运动服
+			PRINTFORML 短小的短裤大胆地暴露着大腿
+			PRINTFORMW 如果是为了快速移动的话就非常适合…
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 网球服
+		CASE 11	;CP 損傷時
+			RESULTS = 有孔的网球服
+		CASE 12	;CP 半裸時
+			RESULTS = 破破烂烂的网球服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 穿着网球服
+		CASE 21	;CP 損傷時
+			RESULTS = 穿着有孔的网球服
+		CASE 22	;CP 半裸時
+			RESULTS = 穿着破破烂烂的网球服
+
+		;---ステ補正---
+		CASE 1103
+			RESULT = 15
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;≡≡≡≡≡≡≡≡≡以下特殊用途≡≡≡≡≡≡≡≡≡≡
+;=================================================
+;服装データ
+;「绷带」
+;特殊な服なので選ぶときには出てこない　文章だけ用意
+;=================================================
+@CLOTH_DATA_100(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+;-MEMO-
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 绷带
+
+		;---服選択時の地文---
+		CASE 5
+
+			PRINTFORMW 是有清洁感的漂亮的绷带。
+			PRINTFORMW 没有其他能穿的东西吗･･･
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 全身的绷带
+		CASE 11	;CP 損傷時
+			RESULTS = 漏出肌肤的绷带
+		CASE 12	;CP 半裸時
+			RESULTS = 只是用绷带遮住了局部
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 缠着绷带
+		CASE 21	;CP 損傷時
+			RESULTS = 缠着绷带
+		CASE 22	;CP 半裸時
+			RESULTS = 缠着绷带
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+;服装データ
+;「靴下只有」
+;特殊な服なので選ぶときには出てこない　文章だけ用意
+;全裸の派生　CFLAG:500があるとき只有
+;=================================================
+@CLOTH_DATA_101(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+;-MEMO-
+
+	RESULT = 0
+	RESULTS = %""%
+
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+		  RESULTS += "只有"
+			TRYCALLFORM FOOT_EQUIP_DATA_{CFLAG:角色ID:500}(0,LOCAL)
+
+
+		;---服選択時の地文---
+		CASE 5
+
+			PRINTFORMW 袜子。只有袜子。
+			PRINTFORMW 潮湿总比没有好吧……
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS += "只有"
+			TRYCALLFORM FOOT_EQUIP_DATA_{CFLAG:角色ID:500}(0,LOCAL)
+		CASE 11	;CP 損傷時
+		  RESULTS += "只有"
+			TRYCALLFORM FOOT_EQUIP_DATA_{CFLAG:角色ID:500}(0,LOCAL)
+		CASE 12	;CP 半裸時
+			RESULTS += "只有"
+			TRYCALLFORM FOOT_EQUIP_DATA_{CFLAG:角色ID:500}(0,LOCAL)
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS += "只穿着"
+			TRYCALLFORM FOOT_EQUIP_DATA_{CFLAG:角色ID:500}(0,LOCAL)
+		CASE 21	;CP 損傷時
+			RESULTS += "只穿着"
+			TRYCALLFORM FOOT_EQUIP_DATA_{CFLAG:角色ID:500}(0,LOCAL)
+		CASE 22	;CP 半裸時
+			RESULTS += "只穿着"
+			TRYCALLFORM FOOT_EQUIP_DATA_{CFLAG:角色ID:500}(0,LOCAL)
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+;=================================================
+;服装データ
+;「魔法少女」
+;表示はされないけど一応セリフ関係全部用意
+;=================================================
+@CLOTH_DATA_102(处理ID, 角色ID)
+#DIM 处理ID
+#DIM 角色ID
+;-MEMO-
+;服装データの説明用
+;関数名の"服装ID"は0～49で空いてる番号に置き換えます
+
+	RESULT = 0
+	RESULTS = %""%
+	SELECTCASE 处理ID
+		;---服装的名字---
+		CASE 0
+			RESULTS = 魔法少女的战服
+
+		;---服の説明---
+		CASE 1
+			RESULTS = 凭借少女们梦想的力量、提高少女了力量
+
+		;---選択可不可---
+		CASE 2
+			RESULT = -1
+
+		;---服選択時の地文---
+		CASE 5
+			PRINTFORMW 闪闪发光的样子
+			PRINTFORMW 不知为什么、一看到衣服、希望就沸腾起来了
+			IF TALENT:(角色ID):100 || TALENT:(角色ID):150
+				PRINTFORMW
+			ELSE
+				PRINTFORMW
+			ENDIF
+			PRINTFORML
+
+		;---ステータス的衣服装表示---
+		CASE 10	;CP 通常時
+			RESULTS = 魔法少女的衣服
+
+		CASE 11	;CP 損傷時
+			RESULTS = 破破烂烂的魔法少女的衣服
+
+		CASE 12	;CP 半裸時
+			RESULTS = 化为碎布的魔法少女的衣服
+
+		;---遭遇時的衣服装表現---
+		CASE 20	;CP 通常時
+			RESULTS = 魔法少女的姿态
+
+		CASE 21	;CP 損傷時
+			RESULTS = 破破烂烂的魔法少女的姿态
+
+		CASE 22	;CP 半裸時
+			RESULTS = 变身即将解开的魔法少女
+
+		;----被伤害ージ補正-----
+		CASE 1000
+		;HP伤害に対する補正(%)
+			RESULT = -10
+		CASE 1001
+		;MP伤害に対する補正(%)
+			RESULT = -10
+		CASE 1002
+		;EP伤害に対する補正(%)
+			RESULT = 10
+		CASE 1003
+		;CP伤害に対する補正(%)
+			RESULT = -10
+		;-----ステータス補正-----
+		CASE 1100
+		;战斗力補正値(%)
+			;小柄か妖精なら効果大
+			IF TALENT:(角色ID):100 || TALENT:(角色ID):150
+				RESULT = 30
+			ELSE
+				RESULT = 0
+			ENDIF
+		CASE 1103
+		;速度補正値
+			;小柄か妖精なら効果大
+			IF TALENT:(角色ID):100 || TALENT:(角色ID):150
+				RESULT = 30
+			ELSE
+				RESULT = 5
+			ENDIF
+
+	ENDSELECT
+
+RETURN RESULT
+;=================================================
+
+

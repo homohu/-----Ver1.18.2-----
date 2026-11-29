@@ -1,0 +1,68 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 1872 原型吸尘器 C
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_1872(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 他の触手系攻击とは表現が大きく違うので優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; C絶頂中、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+	IF GETBIT(CFLAG:35, 3) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 2)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的小穴、好淫荡♥ 高潮中扭着腰♥ 淫汁四溅♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻——♥ 停不下来♥ 绝顶阴蒂摩擦停不下来♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊啊♥♥ 那样做的话♥ 绝顶阴蒂♥ 一边高潮一边高潮♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要……♥ 还在高潮、还在高潮……♥ 腰要融化了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻——♥ 被弄高潮的地方……、又被♥ 欺负了♥ 不要摩擦♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊啊♥ 在高潮、现在小豆豆正在高潮♥ 不要动♥♥」\n"
+		ENDSELECT
+
+	; C非絶頂
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明是这种绳子对手…♥ 腰自己在动♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「阴部♥ 小豆豆♥ 一直被揉来揉去♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个♥ 舒服的感觉一个接一个来♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…… 阴部、摩擦着……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊…… 陷入阴部……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…… 不要那样…摩擦……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊…… 哈啊…… 越来越快了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜、不要动！ 不行、那个太快了…！！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

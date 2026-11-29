@@ -1,0 +1,65 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0354 史莱姆 全体B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_354(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯♥ 用手指做不到的、玩弄方式♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜恶、碎片在动 单细胞生物就是讨厌」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜嘻——！？ 滑溜溜的好恶心！」\n"
+	ENDSELECT
+
+	; [母乳体质] 非所持時 追加口上
+	IF !TALENT:130
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那样做也不会出奶的哦♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「挤奶的模仿？ 再怎么挤也挤不出来」\n"
+		ENDSELECT
+
+	; [母乳体质] 所持時 追加口上
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那样揉来揉去、想喝奶吗？」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…… 那样做的话奶要出来了……」\n"
+		ENDSELECT
+	ENDIF
+
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

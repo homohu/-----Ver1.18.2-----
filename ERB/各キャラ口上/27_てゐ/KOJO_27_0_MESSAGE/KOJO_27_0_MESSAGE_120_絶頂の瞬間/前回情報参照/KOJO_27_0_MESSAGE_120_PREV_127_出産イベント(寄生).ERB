@@ -1,0 +1,96 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 前回情報参照 129 出产イベント(妊娠)
+; ------------------------------------------------------------------------------
+
+; □ 0 出产開始 V絶頂
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_127_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯哦哦…啊♥ 哦♥ 小♥ 小穴♥ 小穴啊啊啊♥♥\n　被掏得好舒服♥ 呜呜♥ 呜呼的♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊♥ 呜呜♥ 要…啊♥ 想去♥ 但是停不下来…呜呜♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要不要不要！！ 没有去！才不舒服呢！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要去了！？ 从里面要去了！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「救救我啊！！ 呜呜啊！！ 呜哇啊啊啊啊…！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「停下来啊！！ 要坏掉了…！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要去得停不下来啊啊啊～♥ 想一直去啊♥♥」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 1 出产完了＋強制授乳 B絶頂
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_127_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 連続で胸絶頂していないなら授乳
+	IF !(KOJO_27_0_GET_PREV_PURE_ARG(0) == 120 && KOJO_27_0_GET_PREV_PURE_ARG(1) == 1)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊啊…♥ 喂奶…好舒服♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那样色情的吸法…不行…！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳头停下来啊啊啊♥ 哗哗地停不下来啊♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳头好奇怪！？ 烫！好烫啊！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要再吸了！！ 再吸下去就不行了啊！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要挤啊！会坏掉的！要坏掉了呜呜呜——！！」\n"
+		ENDSELECT
+
+	; 連続で胸絶頂しているなら触手スーツに追加の母乳を絞られた
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…已经…不要再挤了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳头啊…！？ 要变成傻瓜了…！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…啊… 乳房…停下来…」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

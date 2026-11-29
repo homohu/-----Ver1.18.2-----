@@ -1,0 +1,58 @@
+﻿;性攻击命中時の描写
+@SYSTEM_MESSAGE_18(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;敵のコマンドごとに命中時の描写したり
+
+SELECTCASE ARG:1
+	CASE 0
+IF FLAG:AUTOMODE
+    PRINTFORML (SYSTEM_MESSAGE_18)命令ID无效 ({ARG:1}, %ARGS:0%, %ARGS:1%, {ARG:2}, {ARG:3}, {ARG:4}, {ARG:5}, {ARG:6})
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  (SYSTEM_MESSAGE_18)命令ID无效 ({ARG:1}, %ARGS:0%, %ARGS:1%, {ARG:2}, {ARG:3}, {ARG:4}, {ARG:5}, {ARG:6})
+ENDIF
+
+
+	CASE 414
+		PRINTFORML %ARGS:1%的花弁包裹着%ARGS:0%的嘴唇、咕叽咕叽着嘬饮口中的蜜汁…
+	CASE 415
+		PRINTFORML %ARGS:1%的花弁包裹着%ARGS:0%的嘴唇、几根细细的触手从花中伸出、在口内来回舔舐着
+		PRINTFORML 触手缠绕着%ARGS:0%的舌头、与不断的水声一起从口中吸取蜜和魔力…
+	CASE 953
+		PRINTFORML 触手进入口中、开始随意地吐出体液！
+		PRINTFORML 虽然量太多呛到了、但触手依旧吐着白液！%ARGS:0%的嘴快要坏掉了！
+	CASE 982
+		;IF RAND:3 == 0
+			PRINTFORML %ARGS:1%的触手舔舐着%ARGS:0%的口内！
+		;ELSE
+		;	PRINTFORML %ARGS:1%は%ARGS:0%の唇をおいしそうに撫でている！
+		;ENDIF
+	CASE 983
+		;IF RAND:3 == 0
+		;	PRINTFORML %ARGS:1%は清涼感のある液体で%ARGS:0%の口内を敏感にした！
+		;ELSE
+			PRINTFORML %ARGS:1%的触手与%ARGS:0%的舌头纠缠着！
+		;ENDIF
+
+	CASE 984
+		IF FLAG:507 > 0
+			PRINTFORML %ARGS:1%的触手在%ARGS:0%的喉间往复运动着！
+		ELSE
+			PRINTFORML %ARGS:0%的舌头激烈地与触手缠绕、咕嘟咕嘟地响着！
+		ENDIF
+	CASE 1016
+		PRINTFORM %ARGS:0%无可奈何地吞下%ARGS:1%的
+		IF FLAG:520 == 1 || FLAG:520 == 3
+			PRINTFORM 坚硬的东西、
+		ELSE
+			PRINTFORM 触手、
+		ENDIF
+		PRINTFORML 侍奉着……
+
+
+
+	CASEELSE
+		;何もなし
+ENDSELECT
+
+

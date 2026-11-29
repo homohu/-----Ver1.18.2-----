@@ -1,0 +1,115 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 32 HPが0になった
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_32(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「太舒……服了……　身体，使不上……力气了……♪」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「之后只能靠意志力动了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（可恶……　疲劳传到腿上了……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不久的将来会肌肉酸痛呢，这……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「稍微……　这……真的不妙……也许……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 前回情報参照
+; ◆ 012 敵の通常攻击(命中)
+@KOJO_27_0_SYSTEM_MESSAGE_32_PREV_12(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要袭击的话……　做色色的事就好了……」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（好痛……　好可怕……　动不好……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被这种家伙，打败……怎么……可以……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「负责脑力劳动的，果然不该上前线……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好痛……啊……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 前回情報参照
+; ◆ 451 扶他：射精した
+@KOJO_27_0_SYSTEM_MESSAGE_32_PREV_451(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	SIF CFLAG:25
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒去了太多次……啊……♪　力气，用光了……♪」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（总觉得……身体……　好沉……也许……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（雄性的绝顶，这么累的吗……？）\n"
+	ENDSELECT
+RETURN 1

@@ -1,0 +1,46 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 132 房间を移動：突撃
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_132(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（闭着眼冲过去……！）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「冲啊——！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「跑到下一个房间——！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种事反而堂堂正正地走过去比较好」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「慢慢走被奇怪的机关缠上可就不好了！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「得更有气势才行！」\n"
+	ENDSELECT
+
+	; 移動前房间の污染度で追加口上
+	; 清浄
+	IF FLAG:(50 + FLAG:5) < 10
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「下一个房间也有好好打扫过吗——？」\n"
+		ENDSELECT
+
+	; 通常
+	ELSEIF FLAG:(50 + FLAG:5) < 40
+
+	; 軽度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 70
+
+	; 中度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 100
+
+	; 重度污染
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种肮脏的地方怎么待得下去！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，好脏的房间……！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

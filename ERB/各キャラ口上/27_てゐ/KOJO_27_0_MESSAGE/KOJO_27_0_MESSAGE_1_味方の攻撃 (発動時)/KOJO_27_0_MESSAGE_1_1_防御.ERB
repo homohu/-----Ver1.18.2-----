@@ -1,0 +1,127 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 1 防御
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_1_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想要我的话，就努力欺负我吧♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「虽然喜欢舒服，但要不要可是由我决定♪」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（明明必须战斗……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜……　不想战斗啊……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我不认为只靠攻击就能赢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（冷静地，看清对手的动作）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不好好确认状况战斗可不行」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「攻击不是战斗的全部」\n"
+	ENDSELECT
+
+
+	; 拘束中なら追加口上
+	IF CFLAG:20
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被抓着没法好好动，这是无谓的抵抗吧♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不抵抗就被做也很不甘心，至少稍微防守一下♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（反抗的话对方反抗会更强……　现在还是静静防守比较好……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这么发热的身体，现在被玩弄的话……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要防守也，没法好好动……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜，动作不方便」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现在只能做到这样！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（冷静下心……　绝对有逃脱的机会……！）\n"
+		ENDSELECT
+	ENDIF
+
+
+	; 房间の污染度による追加口上
+	SELECTCASE BATTLE_POLUTION()
+	; 敵が苦しむ程度
+	CASE 0, 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊咧？　敌人好像很痛苦？　好好袭击我嘛～♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（在漂亮的地方战斗，只要到处逃就行……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「漂亮的空间好像会自动变弱，我都不用出手」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（房间这么漂亮的话，什么都不做敌人也会变弱……！）\n"
+		ENDSELECT
+
+	; 敵が回復する程度
+	CASE 3, 4
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「感觉被炽热的眼神看着♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（比起我休息身体，对方恢复得更快吗）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊咧？　这里的敌人……　越来越精神了？）\n"
+		ENDSELECT
+
+	; 污染度MAX
+	CASE 5
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「感觉被敌人的干劲击中了♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在对方有利的地方持续战斗，感觉不太好」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（在对方的领地，一动不动是下策呢）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这个房间有点不妙吧？　敌人好精神……　妨碍的也很多……）\n"
+		ENDSELECT
+	ENDSELECT
+
+
+	; 残りMP参照 追加口上
+	; 残りMP 100%
+	IF BASE:1 == MAXBASE:1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现在攻击比较好吗？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「完全不累的状态防守，有点太被动了吧……」\n"
+		ENDSELECT
+
+	; 残りMP 66%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 66)
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么不攻击？　在展示余裕呢」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呼，稍微休息」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有余裕的时候才要从容行动……呢」\n"
+		ENDSELECT
+
+	; 残りMP 33%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 33)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「认真做爱的話，不好好休息可不行♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「稍微，休息一下……」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（一边休息身体一边观察对手动向，也是出色的战术……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「一边防守一边等待机会……」\n"
+		ENDSELECT
+
+	; 残りMP 0%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 0)
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「等等，现在动很吃力……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜……　身体好重……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（在身体还能动的时候，必须考虑下一步）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个状况，不妙」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜，没法乱动～」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

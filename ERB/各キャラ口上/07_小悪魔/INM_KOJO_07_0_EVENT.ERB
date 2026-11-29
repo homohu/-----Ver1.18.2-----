@@ -1,0 +1,416 @@
+﻿;イベント
+
+@INM_EVENT_RANDOM_7_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+;ランダムイベント
+
+	SELECTCASE ARG:0
+	;陷阱
+	CASE 200
+		CALL INM_EVENT_RANDOM_TRAP_7_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	;PT分断テレポート
+	CASE 201
+		; 通常口上表示
+		RETURN
+
+	ENDSELECT
+
+RETURN RESULT
+
+
+;ランダムイベント
+;-----------------------------------------------------------------------------------------------------------------------------------------
+@INM_EVENT_RANDOM_TRAP_7_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+;陷阱イベント発生
+;ARG:1にイベントID　ARG:2で同じイベントの詳細分岐
+;●特殊イベント系
+
+	;战意丧失
+	IF CFLAG:29
+		RETURN
+	ENDIF
+
+
+;------------------------------
+	;主人公の時しか呼ばない行動
+	IF TARGET == 1
+		SELECTCASE ARG:1
+		;誰かの荷物　行李袋が落ちている　開けると替换的衣物（54）と日本酒（52）を入手　無視した場合は残る
+		;誰かの荷物　行李袋が落ちている　開けると中から触手　雑魚を１匹生成して、敵の先制で強制战斗　無視した場合は残る
+		;誰かの荷物　催眠兽。
+		CASE 140, 141, 171
+			;開けた
+			IF ARG:2 == 0
+				;通常
+				IF ARG:1 == 140
+PRINTFORM 「谁的东西掉这里了？　哇、这是…又随便又危险的内衣诶
+					CALL HEARTCB(0xD02830)
+					IF FLAG:AUTOMODE
+PRINTFORML 」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 」
+					ENDIF
+				;敵
+				ELSE
+					IF FLAG:AUTOMODE
+PRINTFORML 「谁的东西掉这里了？　里面是…诶？敌人！？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 「谁的东西掉这里了？　里面是…诶？敌人！？」
+					ENDIF
+				ENDIF
+			;開けない
+			ELSE
+				IF FLAG:AUTOMODE
+PRINTFORML 「谁的东西掉这里了？　还是就放在这里吧。」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「谁的东西掉这里了？　还是就放在这里吧。」
+				ENDIF
+			ENDIF
+
+			RETURN 1
+
+		;柔软的墙壁　壁の無い房间で発生したら即終了＋再配置　高难易度　体当たりすると崩れて通路追加orネチョ　ネチョか放置の場合は残る
+		CASE 144
+			SELECTCASE ARG:2
+			;あっさり崩れた
+			CASE 1
+				IF FLAG:AUTOMODE
+PRINTFORML 「欸欸咿！　…诶？　是刚才崩坏了吗？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「欸欸咿！　…诶？　是刚才崩坏了吗？」
+				ENDIF
+			;ヤられた
+			CASE 2
+PRINTFORM 「欸欸咿！　不……要啊
+				CALL HEARTCB(0xD02830)
+PRINTFORM 呀啊
+				CALL HEARTCB(0xD02830)
+PRINTFORM 这墙壁怎么回事……不要啊…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 」
+				ENDIF
+			ENDSELECT
+
+			RETURN 1
+
+		ENDSELECT
+	ENDIF
+
+
+;------------------------------
+	;常に呼ぶ行動
+	SELECTCASE ARG:1
+	;泉水　飲むとHP・MP・EP全快　飲まなかった場合は残る
+	CASE 130
+		IF ARG:2 == 0
+PRINTFORM 「…哈啊
+			CALL HEARTCB(0xD02830)
+PRINTFORM 真好喝
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+		ENDIF
+
+		RETURN 1
+
+	;泉水　飲むとHPが上昇
+	CASE 132
+		IF ARG:2 == 0
+PRINTFORM 「…唔
+			CALL HEARTCB(0xD02830)
+PRINTFORM 感觉…有力气了
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+		ENDIF
+
+		RETURN 1
+
+	;澄清泉水　飲むとMP25％回復、入るとEP50％回復　拠点にすることを想定
+	CASE 133
+		SELECTCASE ARG:2
+		;MP回復
+		;EP回復
+		CASE 0, 1
+PRINTFORM 「…哈啊
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 我现在好的不得了」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 我现在好的不得了」
+			ENDIF
+		;無視
+		CASE 2
+			;主人公
+			IF TARGET == 1
+				IF FLAG:AUTOMODE
+PRINTFORML 「完全看不清下面有什么呢…还是无视比较好…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「完全看不清下面有什么呢…还是无视比较好…」
+				ENDIF
+			ENDIF
+		ENDSELECT
+
+		RETURN 1
+
+	;白浊した泉　133とは違う場所　飲むとMP全快or发情　入ると速度+5or寄生（種類はランダム）
+	CASE 134
+		SELECTCASE ARG:2
+		;发情
+		CASE 2
+PRINTFORM 「……啊…唔
+			CALL HEARTCB(0xD02830)
+PRINTFORM 身体好热…这种感觉怎么回事…
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+			RETURN 1
+
+		ENDSELECT
+
+	;不可思议的气体　危机回避判定失敗で　疲劳+2/全員发情/全員强制自慰/全員TP200/全員TP0　のいずれか
+	CASE 143
+		SELECTCASE ARG:2
+		;疲劳
+		CASE 1
+			CALL GET_PT_CHAR_NO_7_0(8, 1)
+			;帕秋莉が居る
+			IF RESULT > 0
+				IF FLAG:AUTOMODE
+PRINTFORML 「…啊……明明是想趁帕秋莉大人睡着时下手的绝佳机会……却不知不觉…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「…啊……明明是想趁帕秋莉大人睡着时下手的绝佳机会……却不知不觉…」
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+PRINTFORML 「…啊……明明还没到高潮……意识……却……断片了……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「…啊……明明还没到高潮……意识……却……断片了……」
+				ENDIF
+			ENDIF
+
+			RETURN 1
+
+		;テンション上昇
+		CASE 4
+PRINTFORM 「哈啊
+			CALL HEARTCB(0xD02830, 3)
+PRINTFORM 为什么…身体忍不住躁动起来了哦…
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+			RETURN 1
+
+		;テンション下降
+		CASE 5
+			IF FLAG:AUTOMODE
+PRINTFORML 「……哈啊。　这种心情沉重的时候……只能随便找个人爽一下了啊」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 「……哈啊。　这种心情沉重的时候……只能随便找个人爽一下了啊」
+			ENDIF
+			RETURN 1
+
+		ENDSELECT
+	;スッキリ草　疲劳を０にしてくれる草药　効果は必ず分かってOK　使わなかった場合は残る
+	CASE 145
+		SELECTCASE ARG:2
+		;使った
+		CASE 1
+PRINTFORM 「总觉得……眼睛变清澈了……呵呵
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+		;放置
+		CASE 2
+			;主人公
+			IF TARGET == 1
+				IF FLAG:AUTOMODE
+PRINTFORML 「这确实是帕秋莉大人说的抗疲劳的…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 「这确实是帕秋莉大人说的抗疲劳的…」
+				ENDIF
+PRINTFORM 「但是……使用这样的东西的话就不能偷偷袭击了吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 」
+				ENDIF
+			ENDIF
+		ENDSELECT
+
+		RETURN 1
+
+	;落石　危机回避判定失敗でHPダメージ
+	CASE 150
+		CALL GET_PT_CHAR_NO_7_0(8, 1)
+		SELECTCASE ARG:2
+		;回避失敗
+		CASE 1
+			;帕秋莉が居る（ランダム）
+			IF RESULT > 0
+PRINTFORM 「喂……帕秋莉大人……
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 」
+				ENDIF
+				IF FLAG:AUTOMODE
+PRINTFORMDL 腰在扭动着靠近过来的同时，为了避开，%CALLNAME:(TARGET)%向后撤步的瞬间
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMDW 腰在扭动着靠近过来的同时，为了避开，%CALLNAME:(TARGET)%向后撤步的瞬间
+				ENDIF
+				IF FLAG:AUTOMODE
+PRINTFORMDL 眼前，从上方掉落的大石块直接命中了%CALLNAME:(TARGET)%的头部
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMDW 眼前，从上方掉落的大石块直接命中了%CALLNAME:(TARGET)%的头部
+				ENDIF
+PRINTFORM 「呜……帕秋莉大人……其实是我挺身而出保护了您哦？那个……奖励……能不能给我呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+PRINTFORMW 」
+				ENDIF
+
+				RETURN 1
+			ENDIF
+		;回避成功
+		CASE 2
+			;パーティ
+			IF FLAG:10 != 0 || FLAG:11 != 0 || FLAG:15 != 0 || FLAG:16 != 0
+				;帕秋莉が居る
+				IF RESULT > 0
+PRINTFORM 「喂……帕秋莉大人……
+					CALL HEARTCB(0xD02830)
+					IF FLAG:AUTOMODE
+PRINTFORML 」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 」
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORMDL 腰在扭动着靠近过来的同时，为了避开，%CALLNAME:(TARGET)%向后撤步的瞬间
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMDW 腰在扭动着靠近过来的同时，为了避开，%CALLNAME:(TARGET)%向后撤步的瞬间
+					ENDIF
+					IF FLAG:AUTOMODE
+PRINTFORMDL 眼前，从上方掉落的大石块砸在了和%CALLNAME:(TARGET)%之间的地面上
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMDW 眼前，从上方掉落的大石块砸在了和%CALLNAME:(TARGET)%之间的地面上
+					ENDIF
+PRINTFORM 「……看、看吧！其实是我引导了落点，才没让石头砸到帕秋莉大人的！那个……奖励……能不能给我呢
+					CALL HEARTCB(0xD02830)
+					IF FLAG:AUTOMODE
+PRINTFORML 」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+PRINTFORMW 」
+					ENDIF
+					RETURN 1
+				ENDIF
+			ENDIF
+		ENDSELECT
+
+	;壁尻史莱姆
+	CASE 176
+		SELECTCASE ARG:2
+;		;捕らえられた
+;		CASE 0
+		CASE 1
+		;犯された
+PRINTFORM （哈啊
+			CALL HEARTCB(0xD02830, 3)
+PRINTFORM 被侵犯了
+			CALL HEARTCB(0xD02830, 2)
+PRINTFORM 拜托了…再深一点…再激烈一点
+			CALL HEARTCB(0xD02830, 3)
+			IF FLAG:AUTOMODE
+PRINTFORML ）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW ）
+			ENDIF
+			IF FLAG:AUTOMODE
+PRINTFORMDL %CALLNAME:(TARGET)%那唯一自由的双腿被缠上，史莱姆的活动加快了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMDW %CALLNAME:(TARGET)%那唯一自由的双腿被缠上，史莱姆的活动加快了…
+			ENDIF
+			RETURN 1
+		;犯す側
+		CASE 2, 3
+PRINTFORM 「咕 咕 咕…
+			CALL HEARTCB(0xD02830)
+PRINTFORM 这种墙上撅着的屁股…这简直就是在说‘快来侵犯我吧’，对吧
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMW 」
+			ENDIF
+			IF FLAG:AUTOMODE
+PRINTFORMDL 一边这样低语着，%CALLNAME:(TARGET)% 将胯下那根坚硬的东西抵了上去…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMDW 一边这样低语着，%CALLNAME:(TARGET)% 将胯下那根坚硬的东西抵了上去…
+			ENDIF
+			RETURN 1
+		ENDSELECT
+
+
+
+	ENDSELECT
+
+;ここはデフォルトだと通常口上に行く
+RETURN
+
+
+
+
+
+
+

@@ -1,0 +1,476 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 13 敵の衣服攻击 (命中)
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は「敵の性攻击(命中)」を呼び出す
+	IF BASE:CP <= 0
+		CALL KOJO_27_0_DEPLOY_MESSAGE(14, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:4, 0, 0, 0, "KOJO_27_0_SYSTEM_MESSAGE_")
+		RETURN RESULT
+	ENDIF
+
+	; 睡眠時
+	IF CFLAG:25
+		; 服:大破
+		IF BASE:CP <= 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d触手正肆意玩弄着赤裸沉睡的%CALLNAME:TARGET%的身体\d\n"
+		; 服:残ってる
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d连衣服被撕破都没察觉，%CALLNAME:TARGET%呼呼地继续睡着\d\n"
+		ENDIF
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 服:新品
+			IF (BASE:CP * 100 / MAXBASE:CP) >= 100
+                CALL KOJO_27_0_ADD_MESSAGE , @"（得脱掉…… 我这种人穿着衣服……太失礼……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「衣服…… 穿着的话………… 会妨碍……吧……」\n"
+			; 服:通常
+			ELSEIF (BASE:CP * 100 / MAXBASE:CP) > 66
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是的…… 穿着衣服…… 非常抱歉……」\n"
+			; 服:損傷
+			ELSEIF (BASE:CP * 100 / MAXBASE:CP) > 33
+                CALL KOJO_27_0_ADD_MESSAGE , @"「穿衣PLAY……的话…… 这样……可以吗……」\n"
+			; 服:中破
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「全部脱掉的话…… 我的身体，请尽情使用……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「再一下…… 就能…… 全部…… 脱掉了……」\n"
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 服:新品
+	IF (BASE:CP * 100 / MAXBASE:CP) >= 100
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀？ 不喜欢穿衣PLAY吗？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的♥ 想说让我脱的话，我自己会脱的♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再温柔点脱嘛♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要撕掉啊！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「衣……衣服……！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好好穿着衣服所以得救了——？）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不是为了被撕才穿的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「该觉得只破了衣服算幸运吗」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哇，为什么盯着衣服来啊—— 虽然比受伤强」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「什么啊！？ 这可是新衣服啊——！！」\n"
+		ENDSELECT
+
+	; 服:通常
+	ELSEIF (BASE:CP * 100 / MAXBASE:CP) > 66
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，好色♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「什么？ 想脱我的衣服？」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要变得满是洞洞了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要再撕了……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊真是！ 都破破烂烂了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么只攻击衣服啊——？」\n"
+		ENDSELECT
+
+	; 服:損傷
+	ELSEIF (BASE:CP * 100 / MAXBASE:CP) > 33
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这样动起来会从缝隙里看到吧♥ 好色♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「变得这么多洞洞，从哪里都能侵犯了呢♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（确实在剥夺护身之物…… 这样下去……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这么破烂的衣服，没法好好护身……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有好多会喷奇怪汁液的！？ 生病了怎么办！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「等等，住手！」\n"
+		ENDSELECT
+
+	; 服:中破
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「衣服什么的已经无所谓了♥ 不要吊胃口了♥ 快点……欺负我……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呀♥ 快要全部看到了♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这样全部被破坏的话……我……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种衣服穿着反而碍事，虽然没打算脱」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这么破的布还想撕，对衣服多执着啊」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「都快成布条了，不用特意脱也行吧……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 攻击種類別
+; ◆ 0201 女王本体 RAND
+@KOJO_27_0_SYSTEM_MESSAGE_13_201(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は汎用口上から敵の性攻击(命中)が呼び出される為処理しない
+	SIF BASE:CP <= 0
+		RETURN 0
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不愧是这里的头领♥ 溶解衣服的攻击是基本功呢～♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哇啊！？ 衣、衣服在溶解！？」\n"
+	ENDSELECT
+
+	; 地の文後
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%出神地眺望着衣服溶解的样子…\d\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%慌忙甩掉附着在衣服上的粘液！\d\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0204 女王お供 RAND
+@KOJO_27_0_SYSTEM_MESSAGE_13_204(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 0201 女王本体 RAND にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_13_201(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 攻击種類別
+; ◆ 0213 猩红藤蔓 BV
+@KOJO_27_0_SYSTEM_MESSAGE_13_213(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は汎用口上から敵の性攻击(命中)が呼び出される為処理しない
+	SIF BASE:CP <= 0
+		RETURN 0
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…… 简直像鞭子一样……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好危险啊，珠玉般的肌肤受伤了怎么办」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0228 史莱姆 全体AB
+@KOJO_27_0_SYSTEM_MESSAGE_13_228(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は汎用口上から敵の性攻击(命中)が呼び出される為処理しない
+	SIF BASE:CP <= 0
+		RETURN 0
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…… 不会烫伤吧？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哇啊！？ 衣、衣服在溶解！？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0231 眠粉菇 CV
+@KOJO_27_0_SYSTEM_MESSAGE_13_231(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は汎用口上から敵の性攻击(命中)が呼び出される為処理しない
+	SIF BASE:CP <= 0
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 睡眠時
+	IF CFLAG:25
+		; 地の文書き換え
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\d被神奇的花粉操控，%ARGS:0%在睡梦中灵巧地脱着衣服\d\n"
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「……好热」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（衣服…… 碍事……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不脱不行……）\n"
+
+		; 地の文を後ろで表示するパターンもあり
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不脱不行……！ 快脱……！」\n\M"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（要承受舒服的攻击，得尽量变成无防备的状态……！）\n\M"
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在这种地方脱衣服会更无防备，但总觉得不脱不行……」\n"
+
+		; 地の文を後ろで表示するパターンもあり
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种粉末，我脱了衣服就没问题了！」\n\M"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「撒什么奇怪的粉有什么用，真是！ 这衣服烦死了！」\n\M"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0233 山毛榉 CV
+@KOJO_27_0_SYSTEM_MESSAGE_13_233(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 敵の衣服攻击(命中) 0231 眠粉菇 CV にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_13_231(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 攻击種類別
+; ◆ 0237 幻影怪 RAND
+@KOJO_27_0_SYSTEM_MESSAGE_13_237(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は汎用口上から敵の性攻击(命中)が呼び出される為処理しない
+	SIF BASE:CP <= 0
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 睡眠時
+	IF CFLAG:25
+		; 文本表現 HARD以上で変化
+		IF FLAG:507 >= 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%ARGS:0%没察觉到衣服被撕裂，继续沉睡着…\d\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%ARGS:0%没察觉到衣服被脱，继续沉睡着…\d\n"
+		ENDIF
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 文本表現 HARD以上で変化
+			IF FLAG:507 >= 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊…… 衣服……」\n"
+
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是的…… 请脱掉…… 我……」\n"
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 文本表現 HARD以上で変化
+	IF FLAG:507 >= 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊嗯♥ 只撕衣服真灵巧♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘛，只破了衣服算好的了，被切到可就糟了……」\n"
+		ENDSELECT
+
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想让我脱？ 好啊，脱给你看♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呀♥ 好色的脱法♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊，等等！ 不要脱！ 喂！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0253 凝胶射手 強単体
+@KOJO_27_0_SYSTEM_MESSAGE_13_253(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は汎用口上から敵の性攻击(命中)が呼び出される為処理しない
+	SIF BASE:CP <= 0
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 睡眠時
+	IF CFLAG:25
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d破洞处发冷，%ARGS:0%蜷起身继续睡着…\d\n"
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「溶解衣服的色色粘液什么的，真是！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「没碰到皮肤就好…… 该这么想吧」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0254 凝胶射手 弱単体
+@KOJO_27_0_SYSTEM_MESSAGE_13_254(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 敵の衣服攻击(命中) 0253 眠粉菇 CV にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_13_253(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 攻击種類別
+; ◆ 1876 沙蝴蝶 BC
+@KOJO_27_0_SYSTEM_MESSAGE_13_1876(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 敵の衣服攻击(命中) 0231 眠粉菇 CV にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_13_231(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 攻击種類別
+; ◆ 2211 丝灵 鬼火 BC
+@KOJO_27_0_SYSTEM_MESSAGE_13_2211(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 服:大破時は汎用口上から敵の性攻击(命中)が呼び出される為処理しない
+	SIF BASE:CP <= 0
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「还以为很烫呢，别吓唬人啊」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「假装要抓人其实盯着衣服，狡猾」\n"
+	ENDSELECT
+RETURN 1
+

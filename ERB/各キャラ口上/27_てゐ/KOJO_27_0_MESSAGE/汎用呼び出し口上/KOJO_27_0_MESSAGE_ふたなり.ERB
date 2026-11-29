@@ -1,0 +1,102 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 扶他 汎用
+; ------------------------------------------------------------------------------
+
+; □ 扶他化
+@KOJO_27_0_SYSTEM_MESSAGE_CHINKO_EQUIP(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 地の文表示前の口上(自动售货机の場合のみ地の文表示前に喋る)
+	IF ARG:0 == 200 && ARG:1 == 160 && ARG:2 == 7
+		; 初ちんこ
+		IF EXP:12 == 0
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呀！？　不要啊啊啊！？　好热！　好热啊啊啊！！」\n"
+			ENDSELECT
+		; 射精中毒 Lv1以下(Lv0で寄生されるのはほぼ見れないのでLv1に統合)
+		ELSEIF ABL:12 <= 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的…乳头，吸住了…　越来越…大了…啊♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「又啊、又是这个！？　不要…啊！　不要吸住…啊！」\n"
+			ENDSELECT
+		; 射精经验35以下(射精中毒Lv2は結構長いので途中で分割)
+		ELSEIF EXP:12 <= 35
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「鸡巴…啊　长出来的感觉好厉害啊♥\n　像小豆豆的…　舒服的地方，好像变大了…♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要！　不行啊…！　那个吸住的话…会、会变得奇怪的啊啊啊！」\n"
+			ENDSELECT
+		; 射精经验36以上
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「可以…哦♥　豆子…啊，让我奇怪吧…♥\n　再也取不下来也没关系♥　给我…鸡巴吧♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　啊啊♥\n　不行哦…啊…　又…　为了取下来，必须多射精…♥」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 初ちんこ
+	IF EXP:12 == 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这、这是…鸡巴？　我的…？」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜、骗人的…　这是…　雄性的…？」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊…　哈啊…　呜、骗人的吧！？\n　梦…　是梦吧这个……？　我…　不可能有这种东西的……」\n"
+		ENDSELECT
+	; 射精中毒 Lv1以下(Lv0で寄生されるのはほぼ見れないのでLv1に統合)
+	ELSEIF ABL:12 <= 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「射精太多会掉下来的，下次得小心点…」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜，好不容易取下来的……」\n"
+		ENDSELECT
+	; 射精经验35以下(射精中毒Lv2は結構長いので途中で分割)
+	ELSEIF EXP:12 <= 35
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「太好了♥　又能用触手鸡巴，咻—咻—了♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（再用鸡鸡舒服的话…　我…　就回不去了……）\n（得想办法…　用射精以外的方法取下来……）\n"
+		ENDSELECT
+	; 射精经验36以上
+	ELSE
+		SELECTCASE KOJO_MODE
+		; 淫乱, 发情
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊—♥　呜啊—♥\n　来了♥　鸡巴来了♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥　又长小鸡鸡了♥」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

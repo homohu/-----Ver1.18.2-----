@@ -1,0 +1,108 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 509 膨乳病
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_509(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 表示頻度が高いので、バストサイズ変化寸前以外は一定確率で非表示
+	SIF CFLAG:506 < 100 && RAND:3
+		RETURN 0
+
+	SELECTCASE GET_BUST(TARGET)
+
+	; 绝壁
+	CASE IS <= -2
+		SELECTCASE CFLAG:506
+		CASE IS >= 100
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用力摸的话，可能会有点痛……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊—，乳房感觉怪怪的　大概是因为比平时变小了的关系吧」\n"
+		ENDSELECT
+
+	; 贫乳 帝酱のデフォルトはここ
+	CASE -1
+		SELECTCASE CFLAG:506
+		CASE IS >= 100
+            CALL KOJO_27_0_ADD_MESSAGE , @"「迟来的成长期，不可能吧」\n"
+		CASE IS > 50
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯……哈啊……　乳房感觉好奇怪哦……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳房痒痒的……」\n"
+		ENDSELECT
+
+	; 並乳
+	CASE 0
+		SELECTCASE CFLAG:506
+		CASE IS >= 100
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不……要啊啊……！？　乳房绝对变得奇怪了！？」\n"
+		CASE IS > 50
+			; 全裸状态
+			IF BASE:CP <= 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的胸，怎么了！？）\n"
+			; 着衣状态
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊……啊，乳房在衣服里摩擦……」\n"
+			ENDIF
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「比平时稍微大一点的胸，感觉好奇怪呢……」\n"
+		ENDSELECT
+
+	; 巨乳
+	CASE 1
+		SELECTCASE CFLAG:506
+		CASE IS >= 100
+            CALL KOJO_27_0_ADD_MESSAGE , @"「停下来！　停下来啊啊啊！！」\n"
+		CASE IS > 75
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个！　到底什么时候才会停啊！？」\n"
+		CASE IS > 50
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜呜……、乳房绝对被做了什么奇怪的事啊啊……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（骗人……、还没结束吗……！？）\n"
+		ENDSELECT
+
+	; 爆乳
+	CASE 2
+		SELECTCASE CFLAG:506
+		CASE IS >= 100
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要……、不要啊……啊……　已经，站不稳了……啊」\n"
+		CASE IS > 90
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再这样下去，要变成乳房妖怪了……」\n"
+		CASE IS > 70
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明用力按住了……啊，完全停不下来……啊」\n"
+		CASE IS > 50
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又！？　又是这种感觉！？　不要再变大了啊啊！！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呼～啊……　呼～啊……　乳房……啊……」\n"
+		ENDSELECT
+
+	; 超乳
+	CASE 3
+		SELECTCASE CFLAG:506
+		CASE IS >= 100
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘻咿咿！？　还要变大吗！？」\n"
+		CASE IS > 50
+            CALL KOJO_27_0_ADD_MESSAGE , @"（想要大胸什么的再也不会想了，所以谁来救救我……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「得想办法，找找变小的方法……」\n"
+		ENDSELECT
+
+	; 超超乳
+	CASE 4
+		SELECTCASE CFLAG:506
+		CASE IS >= 100
+            CALL KOJO_27_0_ADD_MESSAGE , @"「原谅我吧……　已经原谅我吧……」\n"
+		CASE IS > 50
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不行了……　几乎动不了了……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「脚下看不见，走路好可怕哦……」\n"
+		ENDSELECT
+
+	; 接地乳房
+	CASE IS >= 5
+		IF CFLAG:506 > 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用这样的身体当兔子的领袖，会被笑话的……」\n"
+		ENDIF
+	ENDSELECT
+
+RETURN 1

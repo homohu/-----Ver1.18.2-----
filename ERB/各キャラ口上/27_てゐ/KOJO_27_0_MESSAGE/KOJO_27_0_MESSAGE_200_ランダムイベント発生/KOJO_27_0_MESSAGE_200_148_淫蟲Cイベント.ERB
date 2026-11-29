@@ -1,0 +1,43 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 200 ランダムイベント発生 - 148 淫虫Cイベント
+; ------------------------------------------------------------------------------
+
+; □ 0 淫虫に襲われた(主人公以外)
+@KOJO_27_0_SYSTEM_MESSAGE_200_148_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d溢出的淫虫开始执拗地责罚%CALLNAME:TARGET%的股间！\d\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯♪　这么突然♪」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「咿！呀啊啊！！不要啊啊啊！！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「做更容易懂的巢穴啊！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「等…等一下！？」\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 扶他
+	IF GET_PENIS(TARGET)
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被强制勃起的雌阴茎因快感颤抖着脉动！\d\n"
+	; 通常
+	ELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d每次被刺激剥开包皮露出的阴核，%CALLNAME:TARGET%的身体就轻轻弹跳…\d\n"
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+RETURN 1
+
+
+; □ 1 淫虫に襲われた(主人公)
+@KOJO_27_0_SYSTEM_MESSAGE_200_148_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 主人公以外が襲われたときと同じ処理で
+	CALL KOJO_27_0_SYSTEM_MESSAGE_200_148_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN 1
+
+
+; □ 3 扶他化
+@KOJO_27_0_SYSTEM_MESSAGE_200_148_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_SYSTEM_MESSAGE_CHINKO_EQUIP(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT

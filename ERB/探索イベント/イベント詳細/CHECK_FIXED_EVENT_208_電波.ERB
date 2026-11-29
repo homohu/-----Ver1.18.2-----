@@ -1,0 +1,109 @@
+﻿;固定イベント
+;RETURN	0:失敗した　1:成功した　2:以後のイベントスキップ
+@CHECK_FIXED_EVENT_208
+;LOCAL
+;0	LOOP
+;1	目標値
+;2	達成値
+;3	戻り値
+
+LOCAL:3 = 0
+
+;目標値（イベント难易度）決定
+LOCAL:1 = 50
+
+
+;達成値決定
+CALL GET_SEARCH_RATE
+LOCAL:2 = RESULT
+
+
+IF LOCAL:2 >= LOCAL:1
+	;何度も発生
+	FLAG:208 = RAND:30 + 1
+
+	PRINTFORML %CALLNAME:1%脑中听到不可思议的声音…
+	IF LOCAL:2 < 100
+		SELECTCASE RAND:5
+      CASE 0
+				PRINTFORML 『记得要经常存档哦』
+			CASE 1
+				PRINTFORML 『装备品…特别是饰品道具超级重要哒』
+			CASE 2
+				PRINTFORML 『给NPC赠送装备的话、能稍微提升好感度呢』
+			CASE 3
+				PRINTFORML 『给NPC赠送装备的话、会变得稍微不容易被敌人攻击哦』
+			CASEELSE
+				PRINTFORML 『待在洁净的房间里、不仅能清除污垢还能加速恢复呢』
+		ENDSELECT
+ ELSEIF LOCAL:2 < 150
+		SELECTCASE RAND:5
+			CASE 0
+				PRINTFORML 『被强迫高潮的同伴会稍微降低好感度哦』
+			CASE 1
+				PRINTFORML 『若在战斗回合结束时自慰、EP完全恢复会需要更多时间呢』
+			CASE 2
+				PRINTFORML 『当对话等级较高时、和NPC闲聊也能获得各种情报哦』
+			CASE 3
+				PRINTFORML 『即使看似空无一物的房间、提升探索技能后也可能有新发现』
+			CASEELSE
+				PRINTFORML 『若想仅靠探索逃离此处、石碑与石板是关键。最好记下它们的位置』
+		ENDSELECT
+ ELSEIF LOCAL:2 < 200
+		SELECTCASE RAND:5
+			CASE 0
+				PRINTFORML 『NPC的CP也会慢慢恢复哦。换洗衣物不够的话、不妨暂时分开行动吧』
+			CASE 1
+				IF FLAG:201 >= 100 && FLAG:201 < 200 && FLAG:207
+					PRINTFORML 『现在去{FLAG:207}号房间的话、说不定能捡到有趣的东西呢』
+				ELSE
+					PRINTFORML 『净化力除了随时间恢复外、通过击败敌人也能补充哦』
+				ENDIF
+			CASE 2
+				PRINTFORML 『现在去{FLAG:115}号房间的话、说不定能找到强力武器呢』
+			CASE 3
+				PRINTFORML 『现在去{FLAG:120}号房间的话、说不定能获得不错的饰品呢』
+			CASEELSE
+				PRINTFORML 『现在去{FLAG:121}号房间的话、说不定能获得不错的饰品呢』
+		ENDSELECT
+ ELSE
+		SELECTCASE RAND:5
+			CASE 0
+				PRINTFORML 『现在去{FLAG:135}号房间的话、应该能找到不可思议的泉水哦』
+			CASE 1
+				IF FLAG:201 >= 200
+					PRINTFORML 『红色石板的话、在{FLAG:202 % 100}号房间里哦』
+				ELSE
+					PRINTFORML 『火焰喷射器其实对章鱼系魔物效果会稍差一些呢』
+				ENDIF
+			CASE 2
+				IF FLAG:201 >= 200
+					PRINTFORML 『蓝色石板的话、在{FLAG:203 % 100}号房间里哦』
+				ELSE
+					PRINTFORML 『BOSS系敌人虽然会使用全部四种性攻击、但其实各自都有固定弱点的』
+					PRINTFORML 『特定属性的攻击不仅命中率更高、威力也会更强呢』
+				ENDIF
+			CASE 3
+				IF FLAG:201 >= 200
+					PRINTFORML 『黄色石板的话、在{FLAG:204 % 100}号房间里哦』
+				ELSE
+					PRINTFORML 『在自慰中毒值较低时、使用媚药类道具的收益其实相当可观哦』
+				ENDIF
+			CASEELSE
+				PRINTFORML 『通过赠送礼物等方式与NPC搞好关系的话、即使主角被敌人捕获也会来救援的』
+				PRINTFORML 『不过全员都跑来最终BOSS关救人什么的就...（笑）』
+		ENDSELECT
+	ENDIF
+
+	IF FLAG:AUTOMODE
+		TWAIT FLAG:AUTOMODE * 500, 0
+	ELSE
+		WAIT
+	ENDIF
+	LOCAL:3 = 1
+ELSE
+	;見つからなかった場合（通常は何もしない）
+ENDIF
+
+RETURN LOCAL:3
+

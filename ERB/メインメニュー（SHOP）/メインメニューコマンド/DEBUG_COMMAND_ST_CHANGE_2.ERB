@@ -1,0 +1,1481 @@
+﻿;=================================================
+;キャラステータス变更2
+;=================================================
+@DEBUG_COMMAND_キャラステータス変更2
+#DIM LCOUNT,2
+#DIM 未改心ID, DEBUG_NPC_MAX
+#DIM 输入值
+
+
+VARSET 未改心ID
+
+;○○之女のDA:48に格納している未改心IDのチェック
+FOR LCOUNT, 1, CHARANUM
+	FOR LCOUNT:1, 1, FLAG:1
+		IF DA:(LCOUNT:1):48 == LCOUNT
+			;未改心ID:(角色ID)に、対応する敵IDを格納
+			未改心ID:(LCOUNT) = LCOUNT:1
+		ENDIF
+	NEXT
+NEXT
+
+WHILE 1
+	DRAWLINE
+	PRINTFORML [{-1, 3}] 共通
+	FOR LCOUNT, 1, CHARANUM
+		CALL DRAW_CHARASUMMARY(LCOUNT, 未改心ID:(LCOUNT))
+	NEXT
+	PRINTL
+	PRINTL [ 0] 返回
+
+	$INPUT_LOOP
+	INPUT
+	输入值 = RESULT
+
+	IF 输入值 == 0
+		RETURN
+	ELSEIF 输入值 == -1
+		PRINTL
+		PRINTFORML 请指定变更对象。
+		PRINTFORML [  6] %"净化力",15,LEFT%现在的值：{FLAG:6}
+		PRINTFORML [  7] %"疲劳",15,LEFT%现在的值：{FLAG:7}
+		PRINTL
+		PRINTL [ 0] 返回
+
+		INPUT
+		输入值 = RESULT
+
+		IF 输入值 == 0
+
+		ELSEIF 输入值 == 6
+			PRINTFORML 现在的值：{FLAG:(输入值)}
+			PRINTL 请输入变更后的数值(0～300)。
+			PRINTL [  0] [100] [200] [300]
+			INPUT
+			LOCAL:0 = LIMIT(RESULT,0,300)
+			FLAG:(输入值) = LOCAL:0
+		ELSEIF 输入值 == 7
+			PRINTFORML 现在的值：{FLAG:(输入值)}
+			PRINTL 请输入变更后的数值(0～15)。
+			PRINTL [ 0] [ 5] [10] [15]
+			INPUT
+			LOCAL:0 = LIMIT(RESULT,0,15)
+			FLAG:(输入值) = LOCAL:0
+		ENDIF
+		CONTINUE
+	ELSEIF 输入值 > 0 && 输入值 < CHARANUM
+
+		CALL DEBUG_COMMAND_キャラステータス变更_SUB2(输入值)
+
+		CONTINUE
+	ENDIF
+	CLEARLINE 1
+	REUSELASTLINE 输入的数值不正确 ！
+	GOTO INPUT_LOOP
+WEND
+
+
+
+;=================================================
+@DEBUG_COMMAND_下段メニュー(ARG)
+SPLIT "BASE变更/CFLAG变更/ABL变更/EXP变更/TALENT变更","/",LOCALS
+
+DRAWLINE
+PRINT [   0] 返回
+
+
+IF ARG <= 1
+	SETCOLOR 0x555555
+	PRINTPLAIN [----] 上一名角色
+	RESETCOLOR
+ELSE
+	PRINT [1001] 上一名角色
+ENDIF
+IF ARG == CHARANUM - 1
+	SETCOLOR 0x555555
+	PRINTPLAIN [----] 下一名角色
+	RESETCOLOR
+ELSE
+	PRINT [1002] 下一名角色
+ENDIF
+PRINTL [1003] 确认能力
+PRINTFORM [1011] %LOCALS:0,10,LEFT%
+PRINTFORM [1012] %LOCALS:1,10,LEFT%
+PRINTFORM [1013] %LOCALS:2,10,LEFT%
+PRINTFORM [1014] %LOCALS:3,10,LEFT%
+PRINTFORM [1015] %LOCALS:4,10,LEFT%
+PRINTL
+
+
+
+;=================================================
+@DEBUG_COMMAND_キャラステータス变更_SUB2(角色ID)
+#DIM 角色ID
+#DIM 输入值
+#DIM 改行,3
+#DIM 变更種類
+#DIM 输入值種類
+#DIM 上一个值
+#DIM 後値
+
+变更種類 = 0
+
+WHILE 1
+	$LOOP_SHOW_BASE
+	改行:0 = LINECOUNT
+	;まずBASE变更を呼ぶ
+	SELECTCASE 变更種類
+	CASE -1
+		CALL DEBUG_COMMAND_确认能力(角色ID)
+	CASE 0
+		CALL DEBUG_COMMAND_BASE变更(角色ID)
+	CASE 1
+		CALL DEBUG_COMMAND_CFLAG变更(角色ID)
+	CASE 2
+		CALL DEBUG_COMMAND_ABL变更(角色ID)
+	CASE 3
+		CALL DEBUG_COMMAND_EXP变更(角色ID)
+	CASE 4
+		CALL DEBUG_COMMAND_TALENT变更(角色ID)
+	ENDSELECT
+	CALL DEBUG_COMMAND_下段メニュー(角色ID)
+
+	$INPUT_MAIN
+	INPUT
+	输入值 = RESULT
+
+	IF 输入值 == 0
+		RETURN
+	;BASE变更输入值
+	ELSEIF 变更種類 == 0 && INRANGE(输入值,1,1000)
+		SELECTCASE 输入值
+		CASE 200 TO 206,300 TO 306,400 TO 404,406
+			;各パラメータの現在値と最大値を弄る
+		CASE 405
+			;MAXDP输入值(％)でのゼロ除算防止
+			IF MAXBASE:(角色ID):5 == 0
+				CLEARLINE 1
+				REUSELASTLINE
+				GOTO INPUT_MAIN
+			ENDIF
+		CASE 800
+			;恶堕用
+		CASEELSE
+			;上記CASE以外の値は输入值やり直し
+			CLEARLINE 1
+			REUSELASTLINE
+			GOTO INPUT_MAIN
+		ENDSELECT
+		CALL DEBUG_COMMAND_BASE输入值(角色ID,输入值)
+		输入值種類 = 1
+	;CFLAG变更输入值
+	ELSEIF 变更種類 == 1 && INRANGE(输入值,1,1000)
+		CALL DEBUG_COMMAND_CFLAG输入值(角色ID,输入值)
+		输入值種類 = 2
+	;ABL变更输入值
+	ELSEIF 变更種類 == 2 && INRANGE(输入值,1,1000)
+		CALL DEBUG_COMMAND_ABL输入值(角色ID,输入值)
+		输入值種類 = 3
+	;EXP变更输入值
+	ELSEIF 变更種類 == 3 && INRANGE(输入值,1,1000)
+		CALL DEBUG_COMMAND_EXP输入值(角色ID,输入值)
+		输入值種類 = 4
+	;TALENT变更输入值
+	ELSEIF 变更種類 == 4 && INRANGE(输入值,1,1000)
+		CALL DEBUG_COMMAND_TALENT输入值(角色ID,输入值-1)
+		输入值種類 = 5
+		输入值 = RESULT:0
+	;上一名角色
+	ELSEIF 输入值 == 1001
+		SIF 角色ID > 1
+			角色ID -= 1
+	;下一名角色
+	ELSEIF 输入值 == 1002
+		SIF 角色ID < CHARANUM-1
+			角色ID += 1
+	;确认能力する
+	ELSEIF 变更種類 != -1 && 输入值 == 1003
+		变更種類 = -1
+	;BASE变更を呼ぶ
+	ELSEIF 变更種類 != 0 && 输入值 == 1011
+		变更種類 = 0
+	;CFLAG变更を呼ぶ
+	ELSEIF 变更種類 != 1 && 输入值 == 1012
+		变更種類 = 1
+	;ABL变更を呼ぶ
+	ELSEIF 变更種類 != 2 && 输入值 == 1013
+		变更種類 = 2
+	;EXP变更を呼ぶ
+	ELSEIF 变更種類 != 3 && 输入值 == 1014
+		变更種類 = 3
+	;TALENT变更を呼ぶ
+	ELSEIF 变更種類 != 4 && 输入值 == 1015
+		变更種類 = 4
+	ELSE
+		CLEARLINE 1
+		REUSELASTLINE
+		GOTO INPUT_MAIN
+	ENDIF
+
+	改行:1 = LINECOUNT
+	改行:2 = 改行:1 - 改行:0
+	CLEARLINE 改行:2
+
+	上一个值 = RESULT:1
+	後値 = RESULT:0
+
+	IF 输入值種類 > 0
+		SETCOLOR 0xDD0000
+		PRINTFORM DEBUG >>
+		RESETCOLOR
+	ENDIF
+	IF 输入值種類 == 1 && (INRANGE(输入值,200,299) || INRANGE(输入值,400,499))
+		SIF 上一个值 > 後値
+			SETCOLOR 0x666666
+		PRINTFORM %"BASE变更",11,LEFT%
+		STRLENS CALLNAME:(角色ID)
+		IF RESULT:0 > 16
+			TOHALF CALLNAME:(角色ID)
+			LOCALS:0 = %RESULTS:0%
+		ELSE
+			LOCALS:0 = %CALLNAME:(角色ID)%
+		ENDIF
+		PRINTPLAINFORM [{角色ID,3}] %LOCALS:0,16,LEFT%
+		IF RESULT:2 == 1
+			PRINTFORML BASE:{输入值 % 100,5,LEFT} %BASENAME:(输入值 % 100),12,LEFT% {上一个值,3}％ → {後値,3}％
+		ELSE
+			PRINTFORML BASE:{输入值 % 100,5,LEFT} %BASENAME:(输入值 % 100),12,LEFT% {上一个值,5} → {後値,5}
+		ENDIF
+		RESETCOLOR
+	ELSEIF 输入值種類 == 1 && 输入值 == 800
+		;恶堕させる
+		CALL DEBUG_COMMAND_AKUOCHI(角色ID)
+	ELSEIF 输入值種類 == 1
+		SIF 上一个值 > 後値
+			SETCOLOR 0x666666
+		PRINTFORM %"BASE变更",11,LEFT%
+		PRINTPLAINFORM [{角色ID,3}] %CALLNAME:(角色ID),16,LEFT%
+		PRINTFORML MAXBASE:{输入值 % 100,2,LEFT} %"MAX"+BASENAME:(输入值 % 100),12,LEFT% {上一个值,5} → {後値,5}
+		RESETCOLOR
+	ELSEIF 输入值種類 == 2
+		SIF 上一个值 > 後値
+			SETCOLOR 0x666666
+		PRINTFORM %"CFLAG变更",11,LEFT%
+		PRINTPLAINFORM [{角色ID,3}] %CALLNAME:(角色ID),16,LEFT%
+		PRINTFORML CFLAG:{输入值,4,LEFT} %CFLAGNAME:(输入值),12,LEFT% {上一个值,5} → {後値,5}
+		RESETCOLOR
+	ELSEIF 输入值種類 == 3
+		SIF 上一个值 > 後値
+			SETCOLOR 0x666666
+		PRINTFORM %"ABL变更",11,LEFT%
+		PRINTPLAINFORM [{角色ID,3}] %CALLNAME:(角色ID),16,LEFT%
+		PRINTFORML ABL:{输入值,6,LEFT} %ABLNAME:(输入值-1),12,LEFT% {上一个值,5} → {後値,5}
+		RESETCOLOR
+	ELSEIF 输入值種類 == 4
+		SIF 上一个值 > 後値
+			SETCOLOR 0x666666
+		PRINTFORM %"EXP变更",11,LEFT%
+		PRINTPLAINFORM [{角色ID,3}] %CALLNAME:(角色ID),16,LEFT%
+		PRINTFORML EXP:{输入值,6,LEFT} %ABLNAME:(输入值-1),12,LEFT% {上一个值,5} → {後値,5}
+		RESETCOLOR
+	ELSEIF 输入值種類 == 5
+		IF TALENT:(角色ID):(输入值) == 0
+			SETCOLOR 0x666666
+			PRINTFORM %"TALENT变更",11,LEFT%
+			PRINTPLAINFORM [{角色ID,3}] %CALLNAME:(角色ID),16,LEFT%
+			PRINTFORM TALENT:{输入值,3,LEFT} %"["+TALENTNAME:(输入值)+"]",15,LEFT%
+			PRINTPLAINFORM を消失
+			RESETCOLOR
+			PRINTL
+		ELSE
+			PRINTFORM %"TALENT变更",11,LEFT%
+			PRINTPLAINFORM [{角色ID,3}] %CALLNAME:(角色ID),16,LEFT%
+			PRINTFORM TALENT:{输入值,3,LEFT}
+			CALL PERSONAL_TALENT(角色ID, 输入值)
+			PRINTFORM %RESULTS,15,LEFT%
+			PRINTPLAINFORM を付与
+			PRINTL
+		ENDIF
+	ENDIF
+	输入值種類 = 0
+WEND
+
+
+
+;=================================================
+@DEBUG_COMMAND_确认能力(角色ID)
+#DIM 角色ID
+DRAWLINE
+PRINTPLAINFORM [{角色ID,3}]
+CALL SHOW_PERSONAL_STATUS_OLD(角色ID)
+
+
+
+;=================================================
+@DEBUG_COMMAND_BASE变更(角色ID)
+#DIM LCOUNT
+#DIM 角色ID
+
+DRAWLINE
+PRINT ■ BASE ■
+PRINTPLAINFORM [{角色ID,3}]
+PRINTFORM %"【"+CALLNAME:(角色ID)+"】", 15, LEFT%
+SIF CHECK_MEMBER_FROM_ID(角色ID)
+	PRINT 队伍成员
+PRINTL
+PRINTL
+PRINT 状态：
+CALL PRINT_CONDITION(角色ID)
+PRINTL
+PRINTL
+PRINTFORML 请指定变更对象。
+
+PRINTL
+
+FOR LCOUNT, 0, 9
+	IF BASENAME:(LCOUNT) != ""
+		PRINTFORM %BASENAME:(LCOUNT),4%
+		SELECTCASE LCOUNT
+			;HP
+			CASE 0
+				LOCAL:0 = BARCOLORSET("青绿")
+				LOCAL:1 = RESULT:1
+			;MP
+			CASE 1
+				LOCAL:0 = BARCOLORSET("绿")
+				LOCAL:1 = RESULT:1
+			;EP
+			CASE 2
+				LOCAL:0 = BARCOLORSET("紫")
+				LOCAL:1 = RESULT:1
+			;CP
+			CASE 3
+				LOCAL:0 = BARCOLORSET("黄")
+				LOCAL:1 = RESULT:1
+			;TP
+			CASE 4
+				LOCAL:0 = BARCOLORSET("白")
+				LOCAL:1 = RESULT:1
+			;DP
+			CASE 5
+				LOCAL:0 = BARCOLORSET("青")
+				LOCAL:1 = RESULT:1
+			;NP
+			CASE 6
+				LOCAL:0 = BARCOLORSET("黄")
+				LOCAL:1 = RESULT:1
+			CASEELSE
+				LOCAL:0 = BARCOLORSET("白")
+				LOCAL:1 = RESULT:1
+		ENDSELECT
+		IF MAXBASE:(角色ID):(LCOUNT) < 1
+			PRINTFORM %"-"*20%
+		ELSE
+			CALL PRINT_COLORBAR(BASE:(角色ID):(LCOUNT), MAXBASE:(角色ID):(LCOUNT), 20, LOCAL:0, LOCAL:1)
+		ENDIF
+		PRINT 　
+		;％表示
+		IF MAXBASE:(角色ID):(LCOUNT) > 0
+			IF BASE:(角色ID):(LCOUNT) < POWER(10,15) && MAXBASE:(角色ID):(LCOUNT) < POWER(10,15)
+				LOCAL:10 = BASE:(角色ID):(LCOUNT) * 100
+				LOCAL:10 = LOCAL:10 / MAXBASE:(角色ID):(LCOUNT)
+			ELSE
+				LOCAL:10 = BASE:(角色ID):(LCOUNT) / MAXBASE:(角色ID):(LCOUNT)
+			ENDIF
+		ELSE
+			LOCAL:10 = 0
+		ENDIF
+		IF MAXBASE:(角色ID):(LCOUNT) == 0
+			PRINTFORM %"---",3%％
+		ELSE
+			PRINTBUTTON @"{LOCAL:10,3}％", 200 + LCOUNT + 200
+		ENDIF
+		LOCAL:10 = 0
+
+		PRINT 　(
+		PRINTBUTTON @"{BASE:(角色ID):(LCOUNT),5}", 200 + LCOUNT
+		PRINT /
+		PRINTBUTTON @"{MAXBASE:(角色ID):(LCOUNT),5}", 300 + LCOUNT
+		PRINT )
+		PRINTL
+	ENDIF
+NEXT
+PRINTL
+PRINTL [800] 恶堕させる
+PRINTL
+
+
+
+;=================================================
+@DEBUG_COMMAND_BASE输入值(角色ID,输入值)
+#DIM 角色ID
+#DIM 输入值
+#DIM 上一个值
+
+
+LOCAL:11 = 0
+LOCAL:12 = 0
+
+IF INRANGE(输入值,200,299) || INRANGE(输入值,400,499)
+	输入值 -= 200
+	IF 输入值 >= 200
+		LOCAL:11 = 1
+		输入值 -= 200
+	ENDIF
+	IF BASENAME:(输入值) != ""
+		PRINTL
+		IF LOCAL:11 == 0
+			上一个值 = BASE:(角色ID):(输入值)
+			PRINTFORML 现在的值：{BASE:(角色ID):(输入值)}
+			PRINTL 请输入变更后的数值。
+		ELSE
+			上一个值 = BASE:(角色ID):(输入值) * 100 / MAXBASE:(角色ID):(输入值)
+			PRINTFORML 现在的值：{BASE:(角色ID):(输入值) * 100 / MAXBASE:(角色ID):(输入值)}％
+			PRINTL 请输入变更后的数值。(0～100％)
+		ENDIF
+		$INPUT_BASE
+		INPUT
+
+		IF LOCAL:11 == 0
+			BASE:(角色ID):(输入值) = RESULT
+		;百分率で入れる
+		ELSE
+			IF RESULT <= 0
+				BASE:(角色ID):(输入值) = 0
+;			ELSEIF RESULT >= 100
+;				BASE:(角色ID):(输入值) = MAXBASE:(角色ID):(输入值)
+			ELSE
+				IF MAXBASE:(角色ID):(输入值) < 9223 * POWER(10,13)
+					LOCAL:12 = MAXBASE:(角色ID):(输入值) * RESULT
+					BASE:(角色ID):(输入值) = LOCAL:12 / 100
+				ELSE
+					BASE:(角色ID):(输入值) = MAXBASE:(角色ID):(输入值) / 100 * RESULT
+				ENDIF
+				;最大値が奇数なら1足す
+				SIF MAXBASE:(角色ID):(输入值) % 2 != 0
+					BASE:(角色ID):(输入值) += 1
+			ENDIF
+		ENDIF
+	ENDIF
+;MAXBASEの变更
+ELSEIF INRANGE(输入值,300,399)
+	输入值 -= 300
+	IF BASENAME:(输入值) != ""
+		上一个值 = MAXBASE:(角色ID):(输入值)
+		PRINTL
+		PRINTFORML 现在的值：{MAXBASE:(角色ID):(输入值)}
+		PRINTL 请输入变更后的数值。
+
+		$INPUT_MAXBASE
+		INPUT
+
+
+		MAXBASE:(角色ID):(输入值) = RESULT
+
+
+	ENDIF
+ENDIF
+RETURN RESULT,上一个值,LOCAL:11
+
+
+
+;=================================================
+@DEBUG_COMMAND_CFLAG变更(角色ID)
+#DIM 角色ID
+
+DRAWLINE
+PRINT ■ CFLAG ■
+PRINTPLAINFORM [{角色ID,3}]
+PRINTFORM %"【"+CALLNAME:(角色ID)+"】", 15, LEFT%
+SIF CHECK_MEMBER_FROM_ID(角色ID)
+	PRINT 队伍成员
+PRINTL
+PRINTL
+PRINT 状态：
+CALL PRINT_CONDITION(角色ID)
+PRINTL
+PRINTL
+PRINTFORML 请指定变更对象。
+PRINTFORML [  4] %"現在位置",30,LEFT%现在的值：{CFLAG:(角色ID):(4)}
+PRINTFORML [  5] %"好感度",30,LEFT%现在的值：{CFLAG:(角色ID):(5)}
+PRINTFORML [ 25] %"睡眠",30,LEFT%现在的值：{CFLAG:(角色ID):(25)}
+PRINTFORML [ 28] %"发情",30,LEFT%现在的值：{CFLAG:(角色ID):(28)}
+PRINTFORML [ 29] %"战意丧失",30,LEFT%现在的值：{CFLAG:(角色ID):(29)}
+PRINTFORML [ 40] %"触装",30,LEFT%现在的值：{CFLAG:(角色ID):(40)}
+PRINTFORML [ 42] %"扶他",30,LEFT%现在的值：{CFLAG:(角色ID):(42)}
+PRINTFORML [ 43] %"催眠",30,LEFT%现在的值：{CFLAG:(角色ID):(43)}
+PRINTFORML [ 44] %"真空",30,LEFT%现在的值：{CFLAG:(角色ID):(44)}
+PRINTFORML [ 46] %"触手绷带",30,LEFT%现在的值：{CFLAG:(角色ID):(46)}
+PRINTFORML [ 48] %"粘装",30,LEFT%现在的值：{CFLAG:(角色ID):(48)}
+SIF FLAG:528
+	PRINTFORML [ 49] %"便意",30,LEFT%现在的值：{CFLAG:(角色ID):(49)}
+PRINTFORML [ 80] %"侵食",30,LEFT%现在的值：{CFLAG:(角色ID):(80)}
+PRINTFORM [ 81] %"植入物",30,LEFT%
+CALL DEBUG_COMMAND_植入物表示(角色ID)
+PRINTFORML   现在的值：{CFLAG:(角色ID):(81)}
+PRINTFORML [150] %"月经日",30,LEFT%现在的值：{CFLAG:(角色ID):(150)}
+PRINTFORML [500] %"脚部的装备",30,LEFT%现在的值：{CFLAG:(角色ID):(500)}
+PRINTFORML [501] %"服装",30,LEFT%现在的值：{CFLAG:(角色ID):(501)}
+PRINTFORML [504] %"魔法拘束具",30,LEFT%现在的值：{CFLAG:(角色ID):(504)}
+PRINTL
+
+
+;=================================================
+@DEBUG_COMMAND_CFLAG输入值(角色ID,输入值)
+#DIM 角色ID
+#DIM 输入值
+#DIM 上一个值
+#DIM LCOUNT
+上一个值 = CFLAG:(角色ID):(输入值)
+IF 输入值 == 81
+	$LOOP_CFLAG_081
+	PRINTFORML 现在的值：{CFLAG:(角色ID):(输入值)}
+	PRINTL 请输入变更后的数值(比特)。
+	CALL DEBUG_COMMAND_植入物输入值(角色ID)
+	SELECTCASE RESULT
+		CASE -1
+		;オーバーフロー防止
+		CASE 64 TO 997, IS >= 1000 ,IS <= -2
+			CLEARLINE 7
+			GOTO LOOP_CFLAG_081
+		CASE 998
+			FOR LCOUNT, 1, 11
+				SETBIT CFLAG:(角色ID):81, LCOUNT
+			NEXT
+			CLEARLINE 7
+			GOTO LOOP_CFLAG_081
+		CASE 999
+			CFLAG:(角色ID):81 = 0
+			CLEARLINE 7
+			GOTO LOOP_CFLAG_081
+		CASEELSE
+			INVERTBIT CFLAG:(角色ID):81, RESULT
+			CLEARLINE 7
+			GOTO LOOP_CFLAG_081
+	ENDSELECT
+ELSE
+	PRINTFORML 现在的值：{CFLAG:(角色ID):(输入值)}
+	PRINTL 请输入变更后的数值。
+
+	$INPUT_CFLAG_VAR
+	INPUT
+
+	CFLAG:(角色ID):(输入值) = RESULT
+ENDIF
+
+IF 输入值 == 81
+	RETURN CFLAG:(角色ID):输入值,上一个值
+ELSE
+	RETURN RESULT,上一个值
+ENDIF
+
+
+
+;=================================================
+@DEBUG_COMMAND_ABL变更(角色ID)
+#DIM LCOUNT
+#DIM 角色ID
+DRAWLINE
+PRINT ■ ABL ■
+PRINTPLAINFORM [{角色ID,3}]
+PRINTFORM %"【"+CALLNAME:(角色ID)+"】", 15, LEFT%
+SIF CHECK_MEMBER_FROM_ID(角色ID)
+	PRINT 队伍成员
+PRINTL
+PRINTL
+PRINT 状态：
+CALL PRINT_CONDITION(角色ID)
+PRINTL
+PRINTL
+PRINTFORML 请指定变更对象。
+FOR LCOUNT, 0, 100
+	IF ABLNAME:(LCOUNT) != ""
+		IF LCOUNT == 97 || LCOUNT == 98
+			PRINTFORML [{LCOUNT+1,3}] %ABLNAME:(LCOUNT),15,LEFT%现在的值：{ABL:(角色ID):(LCOUNT)}
+		ELSE
+			PRINTFORML [{LCOUNT+1,3}] %ABLNAME:(LCOUNT),15,LEFT%现在的值：Lv{ABL:(角色ID):(LCOUNT)}
+		ENDIF
+	ENDIF
+NEXT
+PRINTL
+
+
+
+;=================================================
+@DEBUG_COMMAND_ABL输入值(角色ID,输入值)
+#DIM 角色ID
+#DIM 输入值
+#DIM 上一个值
+上一个值 = ABL:(角色ID):(输入值-1)
+PRINTFORML 现在的值：{ABL:(角色ID):(输入值-1)}
+PRINTL 请输入变更后的数值。
+$INPUT_ABL_VAR
+INPUT
+
+ABL:(角色ID):(输入值-1) = RESULT
+RETURN RESULT,上一个值
+
+
+
+;=================================================
+@DEBUG_COMMAND_EXP变更(角色ID)
+#DIM LCOUNT,3
+#DIM 角色ID
+
+$LOOP_SHOW_EXP
+DRAWLINE
+PRINT ■ EXP ■
+PRINTPLAINFORM [{角色ID,3}]
+PRINTFORM %"【"+CALLNAME:(角色ID)+"】", 15, LEFT%
+SIF CHECK_MEMBER_FROM_ID(角色ID)
+	PRINT 队伍成员
+PRINTL
+PRINTL
+PRINT 状态：
+CALL PRINT_CONDITION(角色ID)
+PRINTL
+PRINTL
+PRINTFORML 请指定变更对象。
+FOR LCOUNT, 0, 100
+	IF EXPNAME:(LCOUNT) != ""
+		PRINTFORML [{LCOUNT+1,3}] %EXPNAME:(LCOUNT),15,LEFT%现在的值：{EXP:(角色ID):(LCOUNT)}
+	ENDIF
+NEXT
+PRINTL
+
+
+
+;=================================================
+@DEBUG_COMMAND_EXP输入值(角色ID,输入值)
+#DIM 角色ID
+#DIM 输入值
+#DIM 上一个值
+上一个值 = EXP:(角色ID):(输入值-1)
+PRINTFORML 现在的值：{EXP:(角色ID):(输入值-1)}
+PRINTL 请输入变更后的数值。
+
+$INPUT_EXP_VAR
+INPUT
+
+EXP:(角色ID):(输入值-1) = RESULT
+RETURN RESULT,上一个值
+
+
+
+;=================================================
+@DEBUG_COMMAND_TALENT变更(角色ID)
+#DIM LCOUNT
+#DIM 角色ID
+
+$LOOP_SHOW_TALENT
+LOCAL:10 = 0
+DRAWLINE
+PRINT ■ TALENT ■
+PRINTPLAINFORM [{角色ID,3}]
+PRINTFORM %"【"+CALLNAME:(角色ID)+"】", 15, LEFT%
+SIF CHECK_MEMBER_FROM_ID(角色ID)
+	PRINT 队伍成员
+PRINTL
+PRINTL
+PRINT 状态：
+CALL PRINT_CONDITION(角色ID)
+PRINTL
+PRINTL
+PRINTFORML 请指定变更对象。
+
+FOR LCOUNT, 0, 301
+	IF TALENTNAME:(LCOUNT) != ""
+		PRINTFORM [{LCOUNT+1,3}]
+		SIF TALENT:(角色ID):(LCOUNT) == 0
+			SETCOLOR 0x555555
+		PRINTFORM %TALENTNAME:(LCOUNT),13,LEFT%
+		SELECTCASE LCOUNT
+			CASE 0
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"处",4,LEFT%
+					CASE 2
+						PRINTFORM %"再",4,LEFT%
+					CASE 0
+						PRINTFORM %"无",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 100
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"柄",4,LEFT%
+					CASE 2
+						PRINTFORM %"人",4,LEFT%
+					CASE 0
+						PRINTFORM %"×",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 101 TO 106
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE -1
+						PRINTFORM %"钝",4,LEFT%
+					CASE 1
+						PRINTFORM %"敏",4,LEFT%
+					CASE 2
+						PRINTFORM %"过",4,LEFT%
+					CASE 3
+						PRINTFORM %"异",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 137
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE -1
+						PRINTFORM %"未",4,LEFT%
+					CASE 1
+						PRINTFORM %"异",4,LEFT%
+					CASE 2
+						PRINTFORM %"肥",4,LEFT%
+					CASE 3
+						PRINTFORM %"苗",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 140
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"ペ",4,LEFT%
+					CASE 2
+						PRINTFORM %"嫁",4,LEFT%
+					CASE 3
+						PRINTFORM %"仆",4,LEFT%
+					CASE 0
+						PRINTFORM %"×",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 160
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"浄",4,LEFT%
+					CASE 2
+						PRINTFORM %"结",4,LEFT%
+					CASE 0
+						PRINTFORM %"无",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 161
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"体",4,LEFT%
+					CASE 2
+						PRINTFORM %"剑",4,LEFT%
+					CASE 0
+						PRINTFORM %"无",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 164
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"波",4,LEFT%
+					CASE 2
+						PRINTFORM %"术",4,LEFT%
+					CASE 0
+						PRINTFORM %"无",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 170
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE -1
+						PRINTFORM %"小",4,LEFT%
+					CASE 1
+						PRINTFORM %"巨",4,LEFT%
+					CASE 2
+						PRINTFORM %"爆",4,LEFT%
+					CASE 3
+						PRINTFORM %"超",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 172
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE -1
+						PRINTFORM %"薄",4,LEFT%
+					CASE 1
+						PRINTFORM %"浓",4,LEFT%
+					CASE 2
+						PRINTFORM %"超",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 173
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"剥",4,LEFT%
+					CASE 2
+						PRINTFORM %"假",4,LEFT%
+					CASE 3
+						PRINTFORM %"真",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 176
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"先",4,LEFT%
+					CASE 2
+						PRINTFORM %"后",4,LEFT%
+					CASE 0
+						PRINTFORM %"无",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 178
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE -1
+						PRINTFORM %"迟",4,LEFT%
+					CASE 1
+						PRINTFORM %"早",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 180
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"玉",4,LEFT%
+					CASE 2
+						PRINTFORM %"巨",4,LEFT%
+					CASE 3
+						PRINTFORM %"爆",4,LEFT%
+					CASE 4
+						PRINTFORM %"超",4,LEFT%
+					CASE 0
+						PRINTFORM %"无",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 181
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"毛",4,LEFT%
+					CASE 2
+						PRINTFORM %"刚",4,LEFT%
+					CASE 0
+						PRINTFORM %"无",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 185
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE -1
+						PRINTFORM %"少",4,LEFT%
+					CASE 1
+						PRINTFORM %"大",4,LEFT%
+					CASE 2
+						PRINTFORM %"超",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 186
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE -1
+						PRINTFORM %"薄",4,LEFT%
+					CASE 1
+						PRINTFORM %"浓",4,LEFT%
+					CASE 2
+						PRINTFORM %"特",4,LEFT%
+					CASE 0
+						PRINTFORM %"普",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			CASE 213
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 1
+						PRINTFORM %"羽毛",4,LEFT%
+					CASE 2
+						PRINTFORM %"翅膀",4,LEFT%
+					CASE 0
+						PRINTFORM %"×",4,LEFT%
+					CASEELSE
+						PRINTFORM %"??",4,LEFT%
+				ENDSELECT
+			;数値表示
+			CASE 124, 158, 215, 220, 222, 223, 230
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 0
+						PRINTFORM %"×",4,LEFT%
+					CASE 1 to 99, -1 to -9
+						PRINTFORM {TALENT:(角色ID):(LCOUNT),2,RIGHT}%"",2%
+					;半角3文字以上は?表記
+					CASE is >= 100
+						PRINTFORM %"+?",4,LEFT%
+					CASE is <= -10
+						PRINTFORM %"-?",4,LEFT%
+					CASEELSE
+						PRINTFORM {TALENT:(角色ID):(LCOUNT),2,RIGHT}%"",2%
+				ENDSELECT
+			;数値表示(1～9に+が付く)
+			CASE 130, 159, 162
+				SELECTCASE TALENT:角色ID:LCOUNT
+					CASE 0
+						PRINTFORM %"×",4,LEFT%
+					CASE 1 to 9
+						PRINTFORM +
+						PRINTFORM {TALENT:(角色ID):(LCOUNT)}%"",2%
+					CASE 10 to 99, -1 to -9
+						PRINTFORM {TALENT:(角色ID):(LCOUNT),2,RIGHT}%"",2%
+					;半角3文字以上は?表記
+					CASE is >= 100
+						PRINTFORM %"+?",4,LEFT%
+					CASE is <= -10
+						PRINTFORM %"-?",4,LEFT%
+					CASEELSE
+						PRINTFORM {TALENT:(角色ID):(LCOUNT),2,RIGHT}%"",2%
+				ENDSELECT
+			CASEELSE
+				SELECTCASE TALENT:(角色ID):(LCOUNT)
+					CASE 0
+						PRINTFORM %"×",4,LEFT%
+					CASE 1
+						PRINTFORM %"○",4,LEFT%
+					CASEELSE
+						PRINTFORM {TALENT:(角色ID):(LCOUNT),2,RIGHT}%"",2%
+				ENDSELECT
+		ENDSELECT
+		LOCAL:10 ++
+		IF LOCAL:10 % 4 == 0
+			PRINTL
+			LOCAL:10 = 0
+		ENDIF
+		IF LCOUNT == 200
+			PRINTL
+			LOCAL:10 = 0
+		ENDIF
+		SIF TALENT:(角色ID):(LCOUNT) == 0
+			RESETCOLOR
+	ENDIF
+NEXT
+PRINTL
+
+
+
+;=================================================
+@DEBUG_COMMAND_TALENT输入值(角色ID,输入值)
+#DIM 角色ID
+#DIM 输入值
+#DIM 表示
+
+SELECTCASE 输入值
+	;处女
+	CASE 0
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;臆病
+	CASE 10
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):12 = 0
+	;刚强
+	CASE 12
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):10 = 0
+	;反抗的
+	CASE 11
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):13 = 0
+	;素直
+	CASE 13
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):11 = 0
+	;老实
+	CASE 14
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):16 = 0
+	;高傲
+	CASE 16
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):14 = 0
+	;自尊心强
+	CASE 15
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):17 = 0
+	;自卑
+	CASE 17
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):15 = 0
+	;好奇心
+	CASE 23
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):24 = 0
+	;保守的
+	CASE 24
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):23 = 0
+	;乐观的
+	CASE 25
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):26 = 0
+	;悲观的
+	CASE 26
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):25 = 0
+	;贞操观念
+	CASE 30
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):31 = 0
+	;貞操无頓着
+	CASE 31
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):30 = 0
+	;解放
+	CASE 32
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):33 = 0
+	;抑圧
+	CASE 33
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):32 = 0
+	;害羞
+	CASE 35
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):36 = 0
+	;脸皮薄
+	CASE 36
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):35 = 0
+	;耐痛
+	CASE 40
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):41 = 0
+	;不耐痛
+	CASE 41
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):40 = 0
+	;容易变湿
+	CASE 42
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):43 = 0
+	;不容易变湿
+	CASE 43
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):42 = 0
+	;善于学习
+	CASE 50
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):51 = 0
+	;不善学习
+	CASE 51
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):50 = 0
+	;污臭钝感
+	CASE 61
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):62 = 0
+	;污臭敏感
+	CASE 62
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):61 = 0
+	;快感敏感
+	CASE 70
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):71 = 0
+	;快感钝感
+	CASE 71
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):70 = 0
+	;小型体型
+	CASE 100
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;各部位感度
+	CASE 101 TO 106
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 3
+				TALENT:(角色ID):(输入值) = -1
+	;绝壁
+	CASE 107
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):108 = 0
+		TALENT:(角色ID):109 = 0
+		TALENT:(角色ID):110 = 0
+		TALENT:(角色ID):158 = 0
+		TALENT:(角色ID):222 = 0
+		TALENT:(角色ID):223 = 0
+	;爆乳
+	CASE 108
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):107 = 0
+		TALENT:(角色ID):109 = 0
+		TALENT:(角色ID):110 = 0
+		TALENT:(角色ID):158 = 0
+		TALENT:(角色ID):222 = 0
+		TALENT:(角色ID):223 = 0
+	;贫乳
+	CASE 109
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):107 = 0
+		TALENT:(角色ID):108 = 0
+		TALENT:(角色ID):110 = 0
+		TALENT:(角色ID):158 = 0
+		TALENT:(角色ID):222 = 0
+		TALENT:(角色ID):223 = 0
+	;巨乳
+	CASE 110
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):107 = 0
+		TALENT:(角色ID):108 = 0
+		TALENT:(角色ID):109 = 0
+		TALENT:(角色ID):158 = 0
+		TALENT:(角色ID):222 = 0
+		TALENT:(角色ID):223 = 0
+	;快速回复
+	CASE 111
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):112 = 0
+	;回复迟缓
+	CASE 112
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) != 1
+				TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):111 = 0
+	;动物耳朵
+	CASE 124
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;母乳体质
+	CASE 130
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 7
+				TALENT:(角色ID):(输入值) = 0
+	;排卵异常
+	CASE 137
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 3
+				TALENT:(角色ID):(输入值) = -1
+	;宠物
+	CASE 140
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 3
+				TALENT:(角色ID):(输入值) = 0
+	;超乳
+	CASE 158
+		TALENT:(角色ID):(输入值) ++
+		SIF	TALENT:(角色ID):(输入值) > PLUS_HB1
+			TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):107 = 0
+		TALENT:(角色ID):108 = 0
+		TALENT:(角色ID):109 = 0
+		TALENT:(角色ID):110 = 0
+		TALENT:(角色ID):222 = 0
+		TALENT:(角色ID):223 = 0
+	;陷没乳头
+	CASE 159
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;浄化知识
+	CASE 160
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;体术熟练度
+	CASE 161
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;扩张乳腺
+	CASE 162
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 4
+				TALENT:(角色ID):(输入值) = 0
+	;术式知识
+	CASE 164
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;杆子长度
+	CASE 170
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 3
+				TALENT:(角色ID):(输入值) = -1
+	;精力
+	CASE 172
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = -1
+	;包茎
+	CASE 173
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 3
+				TALENT:(角色ID):(输入值) = 0
+	;先天的
+	CASE 176
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;早漏
+	CASE 178
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 1
+				TALENT:(角色ID):(输入值) = -1
+	;玉
+	CASE 180
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 4
+				TALENT:(角色ID):(输入值) = 0
+	;毛
+	CASE 181
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;液量、浓度
+	CASE 185 TO 186
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = -1
+	;羽毛
+	CASE 213
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 2
+				TALENT:(角色ID):(输入值) = 0
+	;尾巴
+	CASE 215
+			SIF TALENT:(角色ID):(输入值) == 2
+				TALENT:(角色ID):(输入值) = 10
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 12
+				TALENT:(角色ID):(输入值) = 0
+	;母乳粘度
+	CASE 220
+		TALENT:(角色ID):(输入值) ++
+			SIF TALENT:(角色ID):(输入值) > 6
+				TALENT:(角色ID):(输入值) = 0
+	;超超乳
+	CASE 222
+		TALENT:(角色ID):(输入值) ++
+		SIF	TALENT:(角色ID):(输入值) > PLUS_HB2
+			TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):107 = 0
+		TALENT:(角色ID):108 = 0
+		TALENT:(角色ID):109 = 0
+		TALENT:(角色ID):110 = 0
+		TALENT:(角色ID):158 = 0
+		TALENT:(角色ID):223 = 0
+	;接地乳房
+	CASE 223
+		TALENT:(角色ID):(输入值) ++
+		SIF TALENT:(角色ID):(输入值) > PLUS_HB3
+			TALENT:(角色ID):(输入值) = 0
+		TALENT:(角色ID):107 = 0
+		TALENT:(角色ID):108 = 0
+		TALENT:(角色ID):109 = 0
+		TALENT:(角色ID):110 = 0
+		TALENT:(角色ID):158 = 0
+		TALENT:(角色ID):222 = 0
+	;复乳
+	CASE 230
+		TALENT:(角色ID):(输入值) ++
+		SIF TALENT:(角色ID):(输入值) > 3
+			TALENT:(角色ID):(输入值) = 0
+	CASEELSE
+		IF TALENT:(角色ID):(输入值)
+			TALENT:(角色ID):(输入值) = 0
+		ELSE
+			TALENT:(角色ID):(输入值) = 1
+		ENDIF
+ENDSELECT
+
+RETURN 输入值
+
+
+
+;=================================================
+@DEBUG_COMMAND_植入物表示(ARG:0)
+#DIM LCOUNT
+SPLIT "/Ａ/Ｂ/Ｃ/Ｖ/背/額/精/唇/卵/Ｍ/","/",LOCALS
+
+FOR LCOUNT, 1, 11
+	GETBIT CFLAG:(ARG:0):81, LCOUNT
+	IF RESULT == 0
+		SETCOLOR 0x555555
+		PRINTFORM %LOCALS:LCOUNT%
+		RESETCOLOR
+	ELSE
+		PRINTFORM %LOCALS:LCOUNT%
+	ENDIF
+NEXT
+
+
+
+;=================================================
+@DEBUG_COMMAND_植入物输入值(ARG:0)
+#DIM LCOUNT
+SPLIT "/Ａ/Ｂ/Ｃ/Ｖ/背/額/精/唇/卵/Ｍ/","/",LOCALS
+
+FOR LCOUNT, 1, 11
+	GETBIT CFLAG:(ARG:0):81, LCOUNT
+	IF RESULT == 0
+		SETCOLOR 0x555555
+		PRINTFORM %LOCALS:(LCOUNT)%
+		RESETCOLOR
+	ELSE
+		PRINTFORM %LOCALS:(LCOUNT)%
+	ENDIF
+NEXT
+PRINT 　　　off
+PRINTL
+FOR LCOUNT, 1, 11
+	GETBIT CFLAG:(ARG:0):81, LCOUNT
+	IF RESULT == 0
+		SETCOLOR 0x555555
+		PRINTBUTTON "○",LCOUNT
+		RESETCOLOR
+	ELSE
+		PRINTBUTTON "●",LCOUNT
+	ENDIF
+NEXT
+PRINT 　　　
+PRINTBUTTON "■",998
+PRINTBUTTON "□",999
+PRINTL
+PRINTL
+PRINTL [ -1] 返回
+INPUT
+RETURN RESULT
+
+
+;=================================================
+@SHOW_PERSONAL_STATUS_OLD(ARG:0)
+;個人の能力表示
+;ARG:0	対象のID
+;LOCAL
+;0	LOOP
+;1	TEMP
+
+CALL SHOW_SIMPLE_STATUS(ARG:0)
+DRAWLINE
+CALL SHOW_PERSONALITY(ARG:0)
+IF BASE:(ARG:0):5 < 30
+	PRINTFORML 污垢：很干净的状态
+ELSEIF BASE:(ARG:0):5 < 60
+	SETCOLOR 0xEEEE10
+	PRINTFORML 污垢：被触手的体液和自己的爱液污染…
+ELSEIF BASE:(ARG:0):5 < 100
+	SETCOLOR 0xEE10EE
+	PRINTFORML 污垢：沾上的体液散发着甜甜的香味…
+ELSE
+	SETCOLOR 0xEE1010
+	PRINTFORML 污垢：散发着强烈的雌臭味…
+ENDIF
+RESETCOLOR
+;●替换パッチ加筆START
+IF CFLAG:(ARG:0):119 > 0
+	;名前（呼び名ではない）が异なっていれば入れ替わっている理論、表示する名前は呼び名
+	SIF NAME:(ARG:0) != CSTR:(ARG:0):1
+		PRINTFORML 体：%CSTR:(ARG:0):2%
+ENDIF
+;●END
+DRAWLINE
+CALL SHOW_EQUIP_LIST(ARG:0)
+DRAWLINE
+CALL SHOW_ABL_LIST(ARG:0)
+LOCALS:0 = 迷宫内的绝顶回数：{EXP:(ARG:0):20}回
+PRINTFORM %LOCALS:0,32,LEFT%
+;★尿意パッチ加筆点★
+LOCALS:0 = 迷宫内的求欢回数：{EXP:(ARG:0):21}回
+PRINTFORM %LOCALS:0,32,LEFT%
+;★ここまで★
+PRINTFORML 迷宫内的接吻回数：{EXP:(ARG:0):24}回
+LOCALS:0 = 迷宫内的出产回数：{EXP:(ARG:0):22}回
+PRINTFORM %LOCALS:0,32,LEFT%
+PRINTFORML 迷宫内的产卵回数：{EXP:(ARG:0):23}回
+
+IF CFLAG:(ARG:0):107
+	CALL SHOW_FAMILY_LIST(ARG:0)
+ENDIF
+DRAWLINE
+CALL SHOW_TALENT_LIST(ARG:0)
+

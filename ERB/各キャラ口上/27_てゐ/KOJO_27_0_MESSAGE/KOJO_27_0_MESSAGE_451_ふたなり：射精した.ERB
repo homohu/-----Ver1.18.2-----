@@ -1,0 +1,320 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 451 扶他：射精した
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_451(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 精通
+	; 精通時は特殊優先処理
+	IF EXP:12 == 0
+
+		; 精通時は地の文を書き換える
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 前ターンに发情がおさまった場合のみ追加信息
+		SIF KOJO_27_0_GET_PREV_PURE_ARG(0) == 121
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d发情消退了……刚这么想的下一瞬间，%CALLNAME:TARGET%就被未知的快感袭击了！\d\n"
+
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				{
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊…！？　啊！　啊！　～～～！！」\n
+				                              \d%CALLNAME:TARGET%は刺激に耐え切れず初めての射精を迎えた！\d\n
+				                              「これ…が、射精…？　すごい、きもちいい…です…　あたまのなか…まっしろに……なる……\n
+				                              　このまま…シコシコして…　いつでも…　お男根射精できるように…　酱と、觉えますね……」\n
+				                              \d催眠に掛かったまま精通を迎えた%CALLNAME:TARGET%は、敏感になった阴茎に容赦なく刺激を与え続けた\d\n"
+				}
+				RETURN 1
+			ENDSELECT
+		ENDIF
+
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+		{
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜喵啊啊……！？　呀啊啊！？　啊啊♥　啊啊啊啊啊♥♥」\n
+		                              \d%CALLNAME:TARGET%は刺激に耐え切れず初めての射精を迎えた！\d\n
+		                              「でたぁっ♥　ほんと……っ、にぃっ…♥　あたしの男根ぉっ、しゃせーしてる……ぅっ♥♥\n
+		                              　しゅごいぃっ、これしゅごいよぉぉっ♥　びゅ～びゅ～とまんないよぉ……っ♥♥」\n
+		                              \d一瞬で射精快楽の虜となった%CALLNAME:TARGET%は、精液を吐き出す阴茎をうっとりと眺めている……\d\n"
+		}
+		CASEELSE
+		{
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯咿！？…咿い！咿！　嗯咿！！？」\n
+		                              \d%CALLNAME:TARGET%は刺激に耐え切れず初めての射精を迎えた！\d\n
+		                              「だめぇっ♥　とまってっ♥　とまってえぇぇっ♥♥」\n
+		                              \d射精し続ける扶他阴茎が、%CALLNAME:TARGET%の頭に二度と消えない快感を刻み込んでいく！\d\n"
+		}
+
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+
+	; 前ターンに发情がおさまった場合のみ追加信息
+	IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 121
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d发情消退了……刚这么想的下一瞬间，\d"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+	ENDIF
+
+	; 地の文表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度による分岐
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊…………　我的、肉棒……　又……射精了……」\n"
+
+				; C連続絶頂中なら追加口上
+				IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 120 && KOJO_27_0_GET_PREV_PURE_ARG(1) == 2 && GETBIT(KOJO_27_0_GET_PREV_PURE_ARG(3), 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒……、射精太多……　变得敏感……　好痛苦……です……」\n"
+				ENDIF
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%配合着射精痉挛着身体发出走调的声音\d\n"
+
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（肉棒射精……♥　好舒服♥♥　好舒服ィィ……♥♥）\n"
+
+				; C連続絶頂中なら追加口上
+				IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 120 && KOJO_27_0_GET_PREV_PURE_ARG(1) == 2 && GETBIT(KOJO_27_0_GET_PREV_PURE_ARG(3), 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「明明刚射过……♥　又要出来了呜呜……♥♥」\n"
+				ENDIF
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%发出甜腻的声音，可耻地持续吐出精液\d\n"
+
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「雌肉棒的变态射精……♥　请仔细观赏……♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊……♥　对不起♥　对不起……♥♥\n　我明明是精液便所，却自己射精……了呜呜……♥♥\n　之后我会舔干净打扫……♥　我会打扫的呜呜呜呜♥♥」\n"
+
+				; C連続絶頂中なら追加口上
+				IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 120 && KOJO_27_0_GET_PREV_PURE_ARG(1) == 2 && GETBIT(KOJO_27_0_GET_PREV_PURE_ARG(3), 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　连续……射精……♥　肉棒、要融化了……♥♥」\n"
+				ENDIF
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d每次喷出黏稠的白浊，%CALLNAME:TARGET%的脑中就被射精家畜的幸福填满……\d\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 射精中毒 Lv0
+	IF ABL:12 == 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咿ん…♥　咿ぃ…ィ♥　出来了♥　又要出来了呜呜♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咿ぅ…！？　ぅん咿ィ！？　ぁぁ啊啊！？　呜啊啊啊啊ぁ…！？\n　又是这个！？　不要！　这种感觉不要啊啊啊…！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯啊啊啊……！！　不要出来！　不要出来啊啊啊啊！！」\n"
+		ENDSELECT
+
+		; 出会い頭治疗(手)なら追加口上
+		IF KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 4
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呀！？　手停一下！　啊啊、%KOJO_27_0_CALLNAME_FROM_ID(1)%的脸上…我的精液啊啊…！？」\n"
+			ENDSELECT
+		ENDIF
+
+		; 出会い頭治疗(V)なら追加口上
+		IF KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 6
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(1)%的小穴……♥　太舒服了，肉棒都没空拔出来……哦♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这就是……、雄性的性爱………）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「对不起！　对不起！　肉棒、停不下来了呜呜！！」\n"
+			ENDSELECT
+		ENDIF
+
+		; 足コキ系コマンドなら追加口上、ARGS:0に相手の名前あり
+		IF KOJO_27_0_GET_PREV_ARG(0) == 114 || (KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 0)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈ぁ…♥　只是被踩，精液就射出来了呢ぁ…♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（肉棒被踩………　一边被踩一边高潮什么的ぇ…　简直像变态一样………）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「咿啊啊…！？　我……、一边被踩一边射精……　了呜呜！？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「对、对不起…　%KOJO_27_0_CALLNAME_FROM_ID(1)%的脚上、沾上精液了……\n　不要啊！　停不下来！　停不下来了呜呜！！」\n"
+			ENDSELECT
+		ENDIF
+
+		; C連続絶頂中なら追加口上
+		IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 120 && KOJO_27_0_GET_PREV_PURE_ARG(1) == 2 && GETBIT(KOJO_27_0_GET_PREV_PURE_ARG(3), 3)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒高潮……♥　上瘾了♥　变成一直射精了♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「还、还没停不下来呜呜！？\n　呜啊啊！？　让肉棒停下来啊啊！！」\n"
+			ENDSELECT
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%配合着射精痉挛着身体发出走调的声音\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 射精中毒 Lv1
+	ELSEIF ABL:12 == 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒……♥　射精的方法，记住了ぁ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「射精……♥　停不下来♥♥　停不下来了呜呜呜♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又ぁ……♥　又要射了……♥　又要射精液了呜呜……ぅ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「――――♥♥　――――♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个不行ぇ♥　这个不行呜呜♥　不知道忍耐的方法了呜呜呜♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呀…啊！　什么来了…！要出来了呜呜呜……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又来了…这个…要坏掉了！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜…♥　呜啊ﾞ啊ﾞ啊ﾞ啊ﾞ♥\n　我…明明不是…雄性♥　明明不该有肉棒的ィ♥♥」\n"
+		ENDSELECT
+
+		; 出会い頭治疗(手)なら追加口上
+		IF KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 4
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊！？　射精停不下来！　%KOJO_27_0_CALLNAME_FROM_ID(1)%的脸上精子停不下来ィ…！！」\n"
+			ENDSELECT
+		ENDIF
+
+		; 出会い頭治疗(V)なら追加口上、ARGS:0に相手の名前あり
+		IF KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 6
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(1)%的小穴……♥　满满地、给你种付……♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（雄性的性爱………♪　雄性的性爱………♪）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「里面、射到里面了！？　射精停不下来！　停不下来了呜呜！！」\n"
+			ENDSELECT
+		ENDIF
+
+		; 足コキ系コマンドなら追加口上、ARGS:0に相手の名前あり
+		IF KOJO_27_0_GET_PREV_ARG(0) == 114 || (KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 0)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「射精肉棒……♥　踩我♥　更多地踩我♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（肉棒不听话了呜呜…　%KOJO_27_0_CALLNAME_FROM_ID(1)%的脚好舒服…　好舒服…）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「被踩着射精……　明明讨厌，却好舒服…」\n"
+			ENDSELECT
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被刻入射精快感的%CALLNAME:TARGET%，以恍惚的表情眺望着持续吐精的肉棒…\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 射精中毒 Lv2
+	ELSEIF ABL:12 == 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ～～♥♥　嗯ぁ哦ﾞ哦ぉ～～～～♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「出来了♥　出来了♥　我……、明明是女孩子却在射精呜呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒……、不听话……ぁ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「上瘾了♥　射精肉棒上瘾了呜呜♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要变奇怪了♥　我、被肉棒弄得变奇怪了♥♥」\n"
+		ENDSELECT
+
+		; 出会い頭治疗(手)なら追加口上
+		IF KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 4
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(1)%的脸……、被我的精液……弄得黏糊糊的了ぁ…♥♥」\n"
+			ENDSELECT
+		ENDIF
+
+		; 出会い頭治疗(V)なら追加口上、ARGS:0に相手の名前あり
+		IF KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 6
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(1)%的小穴……♥　我的精液……看起来很好喝地吞下去了よぉ♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒性爱♥　喜欢上了ぉ♥♥　性爱♥　性爱ぅ♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「内射好舒服よぉ…♪　肉棒、好像要融化了♪」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「造孩子性爱♥　造孩子性爱ぅ♥」\n"
+			ENDSELECT
+		ENDIF
+
+		; 足コキ系コマンドなら追加口上、ARGS:0に相手の名前あり
+		IF KOJO_27_0_GET_PREV_ARG(0) == 114 || (KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 0)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的肉棒♥　是变态♥♥　被脚欺负就射精的变态肉棒♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哈♥　啊♥　啊啊♥♥　那样踩的话…、射精停不下来了呜呜♥♥」\n"
+			ENDSELECT
+		ENDIF
+
+		; C連続絶頂中なら追加口上
+		IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 120 && KOJO_27_0_GET_PREV_PURE_ARG(1) == 2 && GETBIT(KOJO_27_0_GET_PREV_PURE_ARG(3), 3)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒高潮停不下来♥　射精♥　一直射精ィ…♥♥」\n"
+			ENDSELECT
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为扶她绝顶俘虏的%CALLNAME:TARGET%，流着口水无意识地继续扭动腰肢\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 射精中毒 Lv3以上
+	ELSEIF ABL:12 >= 3
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咻～♥　咻噜咻噜ぅ～～♥　啊哈ぁ♥　肉棒ぉ♥　射精肉棒ぉ♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒♥　咻ー地♥　咻咻ー地♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊ﾞー♥　啊ﾞー♥\n　好舒服ー♥♥　射精好舒服ー♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「射精ぇ…♥　射精喜欢ィ…♥♥　停不下来♥　停不下来了呜呜呜♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咿♥♥　咿ィィ♥♥　呜咿ィィィィ♥♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒♥　肉棒♥　肉棒♥　肉棒ぉ♥♥」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为射精中毒雌性的%CALLNAME:TARGET%，摩擦着射精中的肉棒忘我地继续扭动腰肢\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「像笨蛋一样…♥　这种东西，被装上还兴奋什么的んてぇ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「讨厌讨厌讨厌♥　扶她肉棒什么的，最ー讨厌了呜呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不是我的…错♥　女孩子在射精什么的，怎么想都很奇怪ィ…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「笨蛋肉棒♥　笨蛋肉棒ぉ♥\n　为什么取不下来よぉ♥　把我变回普通的女孩子よぉ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「射精恶心♥　射精恶心♥　射精恶心♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「射精…什么的♥　不想♥　明明不想的♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「停下来へぇぇ♥　停下来啊啊ぇぇぇ♥♥　这种…、不可能舒服的ぉぉ♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不对♥　不是的ぉ…♥　我…は、不会输给…这种的♥\n　射精什么的…♥　射精什么的啊啊ぁ♥♥」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为射精中毒雌性的%CALLNAME:TARGET%，一边被融化大脑的快感侵犯一边持续发出否定的声音…\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d完全成为射精中毒者的%CALLNAME:TARGET%，以与话语完全相反的幸福表情从雌肉棒持续射精…\d\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

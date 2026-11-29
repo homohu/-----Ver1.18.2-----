@@ -1,0 +1,101 @@
+﻿; ------------------------------------------------------------------------------
+; ■ 200 ランダムイベント発生 - 142 触手生物
+; ------------------------------------------------------------------------------
+
+; □ 2 襲われる前
+@KOJO_27_0_SYSTEM_MESSAGE_200_142_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什、什么！？突然干什么啊！？」\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 通常の地の文表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; □ 3 襲われた後
+; ◆ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_200_142_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「我的身体…怎么了…啊啊…」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 3 襲われた後
+; ◆ 部位別
+; ◇ V
+@KOJO_27_0_SYSTEM_MESSAGE_200_142_3_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种感觉……♥我的小穴，变成性交专用了♥♥\n　我已经…没有小鸡鸡就不行了♥♥」\n"
+	CASEELSE
+		RETURN 0
+	ENDSELECT
+RETURN 1
+
+
+; □ 4 無視して立ち去る
+@KOJO_27_0_SYSTEM_MESSAGE_200_142_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; FLAG:142にはイベント開始フラグ&イベント消化フラグ(部位別)&イベント配置房间番号が格納されている
+	; イベントが開始された瞬間に値が代入される為、前回値を参照する事で初遭遇のチェックを行う
+	; 初遭遇
+	IF PREV_FLAG:142 < 100
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「自己说不错的家伙不可信，作为诈骗手段是最下等的」\n"
+		ENDSELECT
+
+	; 2回目以降遭遇
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用可爱来博取同情是不可能的，你不可爱」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我%TACHI()%很忙的，没空理你」\n"
+		ENDSELECT
+
+		; 開発经验ありなら追加口上(イベント発生フラグを確認するだけなので帝以外が開発されている可能性あり)
+		IF FLAG:142 >= 300
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那种态度也没用，和你扯上关系肯定会被做奇怪的事……」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 5 4種コンプリート
+@KOJO_27_0_SYSTEM_MESSAGE_200_142_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 帝だけで4種コンプリート
+	IF TALENT:75 && TALENT:76 && TALENT:77 && TALENT:78
+		SELECTCASE KOJO_MODE
+		CASEELSE
+			{
+            CALL KOJO_27_0_ADD_MESSAGE , @"「等…一下…♥把我身体变成这样的…负责啊…♥♥」\n
+			                              \d淫らに疼きながら雄を誘うフェロモンをまき散らす雌穴\d\n
+			                              \d第二の雌穴として完全に開発され蕩けきったアナル\d\n
+			                              \d獣欲を貪る為だけの器官として作り替えられた醜く肥大した乳首\d\n
+			                              \d感度のリミッターを破壊され無様に勃起する\@GET_PENIS(TARGET) ? 扶他阴茎 # 巨大阴核\@\d\n
+			                              \dその全てが、%CALLNAME:TARGET%の思考を淫らに支配していく\d\n
+			                              「やあぁ♥　ヘンっ♥　あたまヘンになるうぅっ♥♥　うああぁぁぁあぁ♥♥\n
+			                              　たふけ…っ♥　たふけて……ぇぇぇ♥♥　うひいぃぃ……ぃぃっ♥♥♥」\n"
+			}
+		ENDSELECT
+
+	; 通常
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没…没用的家伙…什么不是坏触手…啊…」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

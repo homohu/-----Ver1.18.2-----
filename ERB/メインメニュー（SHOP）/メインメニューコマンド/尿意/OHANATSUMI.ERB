@@ -1,0 +1,1508 @@
+﻿
+;=================================================
+;お花摘み可能かどうかチェック
+;RESULT:0 判定結果(0:可能 -1:不可)
+;=================================================
+@CHECK_OHANATSUMI(処理ID = 0)
+#DIM LCOUNT,3	;ループ用
+#DIM 処理ID
+	;0:判定だけ
+	;1:理由信息も表示
+#DIM PTID,3
+#DIM PTSUM
+
+#DIM 敵フラグ
+#DIM 结界房间フラグ
+#DIM 尿意フラグ
+#DIM 全員睡眠フラグ
+#DIM 全員動けずフラグ
+#DIM スピーチキャラ
+
+	SIF FLAG:522 == 2
+		RETURN -1
+
+	;PTID更新
+	VARSET PTID
+	PTSUM = GET_MEMBER_SUM()
+	FOR LCOUNT,0 , PTSUM
+		PTID:(LCOUNT) = GET_MEMBER(LCOUNT)
+	NEXT
+
+	;===チェック===
+
+	;所在地が结界房间
+	IF FLAG:5 == FLAG:98
+		结界房间フラグ = 1
+	ELSE
+		结界房间フラグ = 0
+	ENDIF
+
+
+	;敵チェック
+	敵フラグ = 0
+	FOR LCOUNT, 1, FLAG:1
+		;現在位置が被ってる敵
+		IF FLAG:5 == DA:(LCOUNT):4
+
+			;死体は除外
+			SIF DA:(LCOUNT):1 <= 0
+				CONTINUE
+
+			;擬態は除外
+			SIF DA:(LCOUNT):0 == 18 || DA:(LCOUNT):45 == 0
+				CONTINUE
+
+			敵フラグ = 1
+
+			BREAK
+		ENDIF
+	NEXT
+
+	;PTチェック
+	尿意フラグ = 0
+	全員睡眠フラグ = 1
+	全員動けずフラグ = 1
+	スピーチキャラ = 0
+	FOR LCOUNT, 0, 3
+		IF BASE:(PTID:(LCOUNT)):NP > 0
+			尿意フラグ = 1
+		ENDIF
+
+		IF CFLAG:(PTID:(LCOUNT)):25 == 0
+			全員睡眠フラグ = 0
+		ENDIF
+
+		IF CFLAG:(PTID:(LCOUNT)):25 == 0 || CFLAG:(PTID:(LCOUNT)):29 == 0
+			全員動けずフラグ = 0
+			IF スピーチキャラ == 0
+				スピーチキャラ = LCOUNT
+			ENDIF
+		ENDIF
+
+	NEXT
+
+	;===判定===
+
+	IF 全員睡眠フラグ == 1
+		IF 処理ID == 1
+			PRINTFORMW %CALLNAME:(PTID:0)%\@ PTID:1 > 0 ? 们 # \@做着上厕所的梦…
+		ENDIF
+		RETURN -1
+	ELSEIF 全員動けずフラグ == 1
+		IF 処理ID == 1
+			PRINTFORMW %CALLNAME:(PTID:0)%\@ PTID:1 > 0 ? 们 # \@动弹不得…
+		ENDIF
+		RETURN -1
+	ELSEIF 尿意フラグ == 0
+		IF 処理ID == 1
+			PRINTFORMW %CALLNAME:(スピーチキャラ)%建议去上厕所、但没人想尿尿…
+		ENDIF
+		RETURN -1
+	ELSEIF 结界房间フラグ == 0 && 敵フラグ == 1
+		IF 処理ID == 1
+			PRINTFORMW 在同一个房间里有敌人的状态下不能做那样的事！
+		ENDIF
+		RETURN -1
+
+	ENDIF
+RETURN 1
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み処理
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+#DIM PTSUM
+#DIM PTトイレ済みフラグ
+#DIM 失禁者
+#DIM UNK失禁者
+#DIM 角色ID
+#DIM FLAG观察者
+#DIM FLAG襲撃
+#DIMS UNK_おもらしチェック
+
+;-MEMO-
+
+
+
+	;-----PTID更新-----
+	VARSET PTID
+	PTSUM = GET_MEMBER_SUM()
+	FOR LCOUNT,0, PTSUM
+		PTID:(LCOUNT) = GET_MEMBER(LCOUNT)
+	NEXT
+
+	;-----观察者がいるかチェック-----
+	FLAG观察者 = 0
+	FOR LCOUNT, 1, FLAG:1
+		;現在位置が被ってる敵
+		IF FLAG:5 == DA:(LCOUNT):4
+
+			;死体は除外
+			SIF DA:(LCOUNT):1 <= 0
+				CONTINUE
+
+			;观察者以外は除外
+			SIF DA:(LCOUNT):0 != 97
+				CONTINUE
+
+			FLAG观察者 = 1
+			BREAK
+		ENDIF
+	NEXT
+
+	;-----漏らしそうなメンバを抽出-----
+	失禁者 = 0
+	FOR LCOUNT, 0, PTSUM
+		IF PTID:(LCOUNT) > 0
+			角色ID = PTID:(LCOUNT)
+			IF BASE:(角色ID):NP > 60
+				失禁者 |= POWER(2, LCOUNT)
+				;整理中の為一時無効化
+				;CALL PRINT_MESSAGE(角色ID, 506, 6, CALLNAME:(角色ID), "",1)
+			ELSE
+				;整理中の為一時無効化
+				;CALL PRINT_MESSAGE(角色ID, 506, 6, CALLNAME:(角色ID), "",0)
+			ENDIF
+		ENDIF
+	NEXT
+	;便意処理
+	UNK失禁者 = 0
+	FOR LCOUNT, 0, PTSUM
+		IF PTID:(LCOUNT) > 0
+			角色ID = PTID:(LCOUNT)
+			IF UNK_おもらしチェック(角色ID)
+				UNK失禁者 |= POWER(2, LCOUNT)
+			ELSE
+			ENDIF
+		ENDIF
+	NEXT
+	失禁者 |= UNK失禁者
+
+
+	;＝＝＝お花摘み前イベント「观察者の视线（伏線）」＝＝＝
+	IF FLAG观察者 == 1
+
+		PRINTFORMW %CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@觉得好像被什么东西看到了
+		PRINTL [0] 返回
+		PRINTL [1] 不管
+		PRINTL
+
+		$INPUT_w0
+		INPUT
+		IF RESULT == 0
+			PRINTFORMW 嫌恶感让%CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@返回了。
+			;お花摘み中断
+			RETURN -1
+
+		ELSEIF RESULT == 1
+			PRINTFORMW %CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@不管不顾。
+
+		ELSE
+			CLEARLINE 1
+			REUSELASTLINE ※无效的输入！※
+			GOTO INPUT_w0
+		ENDIF
+
+
+	;＝＝＝お花摘み前イベント「漏らす」＝＝＝
+	ELSEIF 失禁者 || UNK失禁者
+		PRINTFORMW 正在寻找合适地点时、%GET_NYOU_名前(失禁者)%突然瘫坐在地！
+		PRINTFORMW 衣服上的污点和周围蔓延的东西说明了状况、看来来不及了…
+
+		;-----おもらし処理----
+		LOCAL = 0	;真空取得メンバ
+		FOR LCOUNT, 0, PTSUM
+			IF PTID:(LCOUNT) > 0
+				IF 失禁者 & POWER(2, LCOUNT)
+					BASE:(PTID:(LCOUNT)):NP = 0
+					EXP:(PTID:(LCOUNT)):漏尿经验 += 1
+					CALL CHANGE_TP(PTID:(LCOUNT), 21)
+					CALL CHECK_GET_OMORASHI(PTID:(LCOUNT))
+
+					CALL SET_真空(PTID:(LCOUNT))
+					;触手服メンバは除外
+					IF RESULT == 1 && CFLAG:(PTID:(LCOUNT)):40 == 0
+						LOCAL |= POWER(2, LCOUNT)
+					ENDIF
+
+				ENDIF
+			ENDIF
+		NEXT
+		WAIT
+
+
+
+		PRINTFORM %GET_NYOU_名前(失禁者)%一边红着脸一边收拾残局
+		IF LOCAL
+			PRINTFORML 、
+			PRINTFORMW %GET_NYOU_名前(LOCAL)%脱下了不耐穿的内衣…
+		ELSE
+			PRINTFORMW 。
+		ENDIF
+
+		;-----便意-----
+		;便意ありだと漏れろ 処理が面倒なので強制的に漏れろ
+		IF CFLAG:(角色ID):49
+			CALL UNK_OMORASHI(角色ID, 100, 0, 0, 0)
+		ENDIF
+
+		;-----信息-----
+		FOR LCOUNT, 0, PTSUM
+			IF PTID:(LCOUNT) > 0
+				角色ID = PTID:(LCOUNT)
+				IF LOCAL & POWER(2, LCOUNT)
+					;整理中の為一時無効化
+					;CALL PRINT_MESSAGE(角色ID, 506, 7, CALLNAME:(角色ID), "",1)
+				ELSE
+					;整理中の為一時無効化
+					;CALL PRINT_MESSAGE(角色ID, 506, 7, CALLNAME:(角色ID), "",0)
+				ENDIF
+			ENDIF
+		NEXT
+
+		;-----尿意の残っているキャラをチェック-----
+		LOCAL = 0
+		FOR LCOUNT, 0, PTSUM
+			IF PTID:(LCOUNT) > 0
+				IF BASE:(PTID:(LCOUNT)):NP > 0
+					LOCAL = 1
+					BREAK
+				ENDIF
+			ENDIF
+		NEXT
+
+		;-----全員尿意が無ければお花摘み終了-----
+		IF LOCAL == 0
+			;トイレを済ませた。(意味深)
+			PRINTFORMW %CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@好像上完厕所了。
+			RETURN 1
+		ENDIF
+
+	ENDIF
+	;＝＝＝お花摘み前イベントここまで＝＝＝
+
+	;---襲撃判定---
+	FLAG襲撃 = 0
+	IF FLAG:(CFLAG:1:4 + 50) < 40
+	ELSEIF FLAG:(CFLAG:1:4 + 50) < 70
+		IF RAND:4 == 0
+			FLAG襲撃 = 1
+		ENDIF
+	ELSEIF FLAG:(CFLAG:1:4 + 50) < 100
+		IF RAND:3 == 0
+			FLAG襲撃 = 1
+		ENDIF
+	ELSE
+		IF RAND:2 == 0
+			FLAG襲撃 = 1
+		ENDIF
+	ENDIF
+
+
+	PRINTFORMDW 找到合适的地方的%CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@决定立刻开始上厕所…
+	;お花摘み画像表示用
+	CALL PRINT_MESSAGE(PTID:0, 506, 99, CALLNAME:(PTID:0), "", 0)
+	PRINTFORMDW ……
+	IF FLAG观察者 == 1
+		;＝＝＝观察者有り＝＝＝
+
+
+		;-----尿意・便意クリア-----
+		FOR LCOUNT, 0, PTSUM
+			IF PTID:(LCOUNT) > 0
+				BASE:(PTID:(LCOUNT)):NP = 0
+				CFLAG:(PTID:(LCOUNT)):49 = 0
+			ENDIF
+		NEXT
+
+
+
+		IF FLAG襲撃
+			CALL OHANATSUMI_SHUGEKI2
+		ELSE
+
+
+			;PT全体の气息探查合計が3以上なら見つける
+			LOCAL = 0
+			FOR LCOUNT, 0, PTSUM
+				IF PTID:(LCOUNT) > 0
+					LOCAL += ABL:(PTID:(LCOUNT)):1
+				ENDIF
+			NEXT
+
+			IF LOCAL >= 3
+				PRINTFORML 在房间角落的水声中、%CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@看向了墙壁
+				PRINTFORMW 一个观察者正贴在墙壁上！
+				PRINTL
+				;水の種類
+				IF FLAG:522 == 1
+					;黄金水
+					PRINTFORML 观察者四周的巨大屏幕上、正多角度直播着%CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@的排泄行为
+					PRINTFORMW 各个角度的实时影像被放大投射着、
+					PRINTL
+					PRINTFORML 慌忙想要起身的%CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@
+					PRINTFORML 却在意识到排泄行为"正被围观"的瞬间
+					PRINTFORMW 私处溢出的液体越发汹涌、根本无法中止这场失态…
+					PRINTL
+					PRINTFORML 最终%CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@没能阻止这场小便直播
+					PRINTFORMW 当整理好姿态时、偷拍者早已不知逃往何处…
+
+				ELSEIF FLAG:522 == 0
+					;愛液
+					PRINTFORML 想要逃离、但却因为从秘部流出的体液而无法移动……
+					PRINTFORMW 就这样被看到了最后、调整好姿势的时候已经不知道逃到哪里去了……
+					PRINTL
+				ENDIF
+			ELSE
+				PRINTFORML 在房间角落里的水声中、度过了安息的片刻的%CALLNAME:PTID%\@ PTSUM > 1 ? 们 # \@
+				PRINTFORMW 经常从房间的某个地方感觉到视线、反而渐渐无视了……
+				PRINTL
+			ENDIF
+
+
+			;効果はTP・MPダウン
+			FOR LCOUNT, 0, PTSUM
+				IF PTID:(LCOUNT) > 0
+					IF TALENT:(PTID:(LCOUNT)):36
+						;脸皮薄ならダメージなし
+						LOCAL = 0
+					ELSEIF TALENT:(PTID:(LCOUNT)):35
+						;害羞なら２倍
+						LOCAL = MAXBASE:(PTID:(LCOUNT)):MP * (5 + RAND:11) / 1000
+					ELSE
+						LOCAL = MAXBASE:(PTID:(LCOUNT)):MP * (3 + RAND:5) / 1000
+					ENDIF
+					BASE:(PTID:(LCOUNT)):MP = MAX(1, BASE:(PTID:(LCOUNT)):MP - LOCAL)
+					BASE:(PTID:(LCOUNT)):TP = MAX(0, BASE:(PTID:(LCOUNT)):TP - LOCAL)
+					CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 2000, CALLNAME:(PTID:(LCOUNT)), "",0)
+				ENDIF
+			NEXT
+
+
+
+		ENDIF
+
+
+	ELSE
+		;＝＝＝通常＝＝＝
+
+
+
+		;-----尿意・便意クリア-----
+		FOR LCOUNT, 0, PTSUM
+			IF PTID:(LCOUNT) > 0
+				BASE:(PTID:(LCOUNT)):NP = 0
+				CFLAG:(PTID:(LCOUNT)):49 = 0
+			ENDIF
+		NEXT
+
+
+
+		IF FLAG襲撃
+			CALL OHANATSUMI_SHUGEKI
+		ELSE
+			PRINTFORMDW 舒服！
+		ENDIF
+
+
+	ENDIF
+
+
+;=================================================
+;◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆
+;襲撃イベ们
+;PRINT_MESSAGE引数
+;ARG:0＿状況ID、506固定
+;ARG:1＿イベント番号、一つのイベント（関数）につき一つの値を割り当てる
+;	1000~1999：通常お花摘み襲撃
+;	2000~2999：观察者付お花摘み襲撃（予定）
+;ARGS:0＿内容は各イベントに委任
+;ARGS:1＿内容は各イベントに委任
+;ARG:2＿イベント内の呼び出し位置、各イベント参照
+;ARG:3,4,5,6＿内容は各イベントに委任
+;◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI
+RESULT = -1
+;結構適当
+
+
+
+IF RESULT == -1 && RAND:10 == 0
+	CALL OHANATSUMI_SHUGEKI_EV1001()
+ENDIF
+IF RESULT == -1 && RAND:10 == 0
+	CALL OHANATSUMI_SHUGEKI_EV1002()
+ENDIF
+IF RESULT == -1 && RAND:10 == 0
+	CALL OHANATSUMI_SHUGEKI_EV1003()
+ENDIF
+IF RESULT == -1 && RAND:10 == 0
+	CALL OHANATSUMI_SHUGEKI_EV1004()
+ENDIF
+IF RESULT == -1 && RAND:10 == 0
+	CALL OHANATSUMI_SHUGEKI_EV1005()
+ENDIF
+
+
+
+IF RESULT == -1 && RAND:4 == 0
+	CALL OHANATSUMI_SHUGEKI_EV4()
+ENDIF
+IF RESULT == 0
+	RETURN
+ELSEIF RAND:3 == 0
+	CALL OHANATSUMI_SHUGEKI_EV3()
+ELSEIF RAND:2 == 0
+	CALL OHANATSUMI_SHUGEKI_EV2()
+ELSE
+	CALL OHANATSUMI_SHUGEKI_EV1()
+ENDIF
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI2
+RESULT = -1
+;そのうち増やす…つもり
+
+
+
+
+
+CALL OHANATSUMI_SHUGEKI_EV2000()
+
+
+
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;各部位
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV1(ARG = 0)
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+;特に無し
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+PRINTFORMW 嗅到气味的%CALLNAME:(PTID)%%TACHI()%们被从地板上伸出的触手袭击过来！
+PRINTFORML
+
+;ダメージとか属性とかの設定
+;属性はACVのいずれか
+TFLAG:63 = RAND:3
+IF TFLAG:63 >=1
+	TFLAG:63 += 1
+ENDIF
+
+
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		LOCAL = CALC_SENSITIVITY(PTID:(LCOUNT), TFLAG:63, (RAND:100)+400)
+		CALL DAMAGE_COMMON(PTID:(LCOUNT), 2, LOCAL, 2000)
+	ENDIF
+NEXT
+
+;片づけ
+TFLAG:63 = 0
+
+
+PRINTFORML 对%CALLNAME:(PTID)%%TACHI()%犯下滔天罪行的触手像什么事都没发生似的缩了进去…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 8, CALLNAME:(PTID:(LCOUNT)), CALLNAME:(PTID:(LCOUNT)))
+	ENDIF
+NEXT
+WAIT
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;寄生
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV2(ARG = 0)
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+;特に無し
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+PRINTFORMW 秘所毫无防备的%CALLNAME:(PTID)%%TACHI()%们被无数的淫虫袭击过来！
+PRINTFORML
+
+TFLAG:63 = 3
+
+
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		LOCAL = CALC_SENSITIVITY(PTID:(LCOUNT), TFLAG:63, (RAND:100)+400)
+		CALL DAMAGE_COMMON((PTID:(LCOUNT)), 2, LOCAL * 10 * (TALENT:(PTID:(LCOUNT)):103 + 2), 500)
+		IF RAND:6 == 0 && CFLAG:(PTID:(LCOUNT)):22 == 0
+			CFLAG:(PTID:(LCOUNT)):22 = 5 + RAND:12
+			CFLAG:(PTID:(LCOUNT)):23 = 4 + RAND:5 + RAND:5 + RAND:3
+			PRINTFORML %CALLNAME:(PTID:(LCOUNT))%被什么给【寄生】了！
+		ENDIF
+	ENDIF
+NEXT
+
+
+TFLAG:63 = 0
+
+PRINTFORMW 对%CALLNAME:(PTID)%%TACHI()%犯下滔天罪行的淫虫们、就这样不知去了哪里…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 9, CALLNAME:(PTID:(LCOUNT)), CALLNAME:(PTID:(LCOUNT)))
+	ENDIF
+NEXT
+WAIT
+
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;发情
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV3(ARG)
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+;特に無し
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+PRINTFORML %CALLNAME:(PTID)%%TACHI()%毫无防备的私处被沾满粘液的触手突然捅了进去！
+PRINTFORML %CALLNAME:(PTID)%%TACHI()%的脸变得羞红…
+PRINTFORML 所有人都变成了【发情】状态！
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0 && CFLAG:(PTID:(LCOUNT)):发情 <= 5
+		CFLAG:(PTID:(LCOUNT)):发情 += 1
+	ENDIF
+NEXT
+
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 10, CALLNAME:(PTID:(LCOUNT)), CALLNAME:(PTID:(LCOUNT)))
+	ENDIF
+NEXT
+WAIT
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;真空取得
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV4(ARG)
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+;全員「真空」だとダメ
+LOCAL = 0
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0 && CFLAG:(PTID:(LCOUNT)):44 == 0
+		LOCAL = 1
+	ENDIF
+NEXT
+SIF LOCAL == 0
+	RETURN -1
+
+
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+PRINTFORML 触手紧紧地卷%CALLNAME:(PTID)%%TACHI()%被扒下来的内衣！
+PRINTFORML %CALLNAME:(PTID)%%TACHI()%虽然反抗逃脱掉了、但是内衣破了不能用了…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0 && CFLAG:(PTID:(LCOUNT)):44 == 0
+		CFLAG:(PTID:(LCOUNT)):44 = 1
+	ENDIF
+NEXT
+
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 11, CALLNAME:(PTID:(LCOUNT)), CALLNAME:(PTID:(LCOUNT)))
+	ENDIF
+NEXT
+WAIT
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV1000(ARG)
+;標準的なV攻击シチュ
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+;特に無し
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+PRINTFORML 解手的时候、周围的地面突然冒出了触手
+PRINTFORMW 瞬间将%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@以蹲着的姿势拘束住了…
+PRINTL
+PRINTFORML 挣扎着想解开拘束的时候
+PRINTFORML %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@比其他触手更粗的触手从正下方慢慢地爬出来
+PRINTFORMW 把头一个劲儿地压在裂缝上…
+PRINTL
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		;CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 1000, CALLNAME:(PTID:(LCOUNT)), "",0)
+		CALL LOST_VIRGIN(PTID:(LCOUNT), 2, 4, 0)
+		;CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 1000, CALLNAME:(PTID:(LCOUNT)), "",1)
+	ENDIF
+NEXT
+
+PRINTFORML 动弹不得的%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@的秘所
+PRINTFORMW 眼看着触手把它的身体插进去、激烈的抽送身体…
+
+PRINTL
+TFLAG:63 = 3
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		LOCAL = CALC_SENSITIVITY(PTID:(LCOUNT), TFLAG:63, (RAND:100)+400)
+		FOR LCOUNT:1, 0, 10
+			CALL DAMAGE_COMMON(PTID:(LCOUNT), 2, LOCAL + RAND:(LOCAL), 100)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 1000, CALLNAME:(PTID:(LCOUNT)), "",2)
+		PRINTL
+	ENDIF
+NEXT
+TFLAG:63 = 0
+PRINTL
+
+PRINTFORML 液体顺着娇声连连的%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@的脚缓缓流下
+PRINTFORMW 地上渐渐出现了一汪小水潭……
+PRINTL
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV1001(ARG)
+;羞恥シチュ、害羞持ちで队友持ち限定(PTID:0に害羞の人をセット)、黄金水限定
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+;黄金水かどうか
+SIF FLAG:522 != 1
+	RETURN -1
+
+;害羞所持者チェック
+VARSET LOCAL
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0 && TALENT:(PTID:(LCOUNT)):害羞 > 0
+		LOCAL++
+	ENDIF
+NEXT
+SIF LOCAL == 0
+	RETURN -1
+
+;複数いた場合はランダムで一人
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0 && TALENT:(PTID:(LCOUNT)):害羞 > 0
+		IF RAND:(LOCAL+1) == 0
+			LOCAL:1 = PTID:(LCOUNT)
+			BREAK
+		ELSE
+			LOCAL--
+		ENDIF
+	ENDIF
+NEXT
+IF FLAG:10 && LOCAL:1 == FLAG:10
+	PTID:0 = FLAG:10
+	PTID:1 = 1
+	PTID:2 = FLAG:11
+
+ELSEIF FLAG:11 && LOCAL:1 == FLAG:11
+	PTID:0 = FLAG:11
+	PTID:1 = 1
+	PTID:2 = FLAG:10
+
+ENDIF
+
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+PRINTFORMW …不好意思和大家一起解手的%CALLNAME:(PTID)%在离其他伙伴看不见的稍远的地方
+PRINTFORMW 暴露了秘处、将身体蜷曲成小弧、深深地蹲下、一边注意着周围、一边提心吊胆地放松了身体的力量…
+;CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 1001, CALLNAME:(PTID:(LCOUNT)), "",0)
+PRINTFORMW …
+PRINTFORMW 打在地板上的水溅出了声音、%CALLNAME:(PTID)%抱着双臂、把头埋着、满脸羞红
+PRINTFORMW 突然、周围飞出的触手卷起了%CALLNAME:(PTID)%的腰！
+;CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 1001, CALLNAME:(PTID:(LCOUNT)), "",1)
+PRINTFORMW 受惊的%CALLNAME:(PTID)%即使想要逃跑、紧紧地卷着的触手也解不开、连腰都抬不起来
+PRINTFORMW %CALLNAME:(PTID)%当想找同伴帮忙、但触手直接把%CALLNAME:(PTID)%的膝盖卷住、直接拽倒了
+PRINTFORMW 被迫躺着的%CALLNAME:(PTID)%的秘所和尻被好几根细小的触手抚摸着
+PRINTFORMW 展开阴唇和臀部的穴孔、像调查其内部一样慢慢地用几根触手开始抚摸…
+;CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 1001, CALLNAME:(PTID:(LCOUNT)), "",2)
+PRINTFORMW %CALLNAME:(PTID)%用手捂住快要着火的红潮的脸、
+PRINTFORMW 一直祈祷着能早点从羞耻中解放出来、以及伙伴们不要来这里……
+
+
+PRINTL
+FOR LCOUNT, 0, 10
+	;属性はACVのいずれか
+	TFLAG:63 = RAND:3
+	IF TFLAG:63 >=1
+		TFLAG:63 += 1
+	ENDIF
+
+	;紳士的な低ダメ触手さん
+	LOCAL = CALC_SENSITIVITY(PTID, TFLAG:63, (RAND:100)+200)
+	CALL DAMAGE_COMMON(PTID, 2, LOCAL + RAND:(LOCAL), 100)
+	;CALL PRINT_MESSAGE(PTID:(LCOUNT), 506, 1001, CALLNAME:(PTID:(LCOUNT)), "",3)
+NEXT
+TFLAG:63 = 0
+PRINTL
+
+
+PRINTFORMW …
+PRINTFORMW 从触手中解放出来的%CALLNAME:(PTID)%被同伴问发生了什么事
+PRINTFORMW 只能让火辣辣的脸低着、什么都没说……
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV1002(ARG)
+;一人用、污染度の高い房间用
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+;複数はダメ
+SIF FLAG:10 > 0
+	RETURN -1
+
+;污染度が高くないとダメ
+SIF FLAG:((CFLAG:1:現在位置)+50) < 80
+	RETURN -1
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+;長い…
+PRINTFORMW 这个房间的触手污染好像变得很严重、不仅是墙壁和天花板、触手还蔓延到地板上
+PRINTFORMW 恐怕哪里都是这样的状态、所以%CALLNAME:(PTID)%放弃了、决定蹲下来解手
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",0)
+PRINTFORMW 突然%CALLNAME:(PTID)%的秘所感到一种被舔舐的感觉
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",1)
+PRINTFORMW 受惊的%CALLNAME:(PTID)%跳了起来、看了看原先的地方
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",2)
+PRINTFORMW 在%CALLNAME:(PTID)%的下方、一根沾满黏液的触手来回摇动着
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",3)
+PRINTFORMW %CALLNAME:(PTID)%瞪着那只触手、把手伸到前面、做好了攻击的准备…
+PRINTFORMW 但、在将要放出弹幕时、%CALLNAME:(PTID)%的下腹部传来一阵违和感
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",4)
+PRINTFORMW %CALLNAME:(PTID)%眼睛一看、从脚根上滴滴答答地滴下了透明的液体
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",5)
+PRINTFORMW %CALLNAME:(PTID)%不由捂住了下体、秘处不停地流着爱液
+PRINTFORMW 看来是被舔过秘处的时候被涂了毒
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",6)
+PRINTFORMW %CALLNAME:(PTID)%用锐利的目光看着前方、但涂上它的犯人却从眼前消失了
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",7)
+PRINTFORMW 环顾四周也不见踪影、在这期间、下腹部的热度也随着强度的增加而扩散到身体中
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",8)
+PRINTFORMW 每当热度扩散时、%CALLNAME:(PTID)%就感觉到意识变得遥远而感到恐怖、想赶紧离开这里、
+PRINTFORMW 但颤抖的膝盖再也支撑不住%CALLNAME:(PTID)%的身体、失去了平衡、跪在了那里
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",9)
+PRINTFORMW 抱着自己的身体、想办法忍耐的%CALLNAME:(PTID)%的面前
+PRINTFORMW 发现手指那么细的触手聚集在一起、变成像枕头一样的块、慢慢地移动着
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",10)
+PRINTFORMW 细小的触手注意到了%CALLNAME:(PTID)%、像海胆一样伸出指尖、呜呜地移动威胁着
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",11)
+PRINTFORMW %CALLNAME:(PTID)%用充满热情的眼睛注视着那个猥亵的动作、像被吸入一样靠近了身体
+PRINTFORMW 站在枕头上、跪着跨过去、喘着粗气、双手紧紧地打开臀部和大腿的裂缝、慢慢地坐了下来…
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",12)
+
+PRINTL
+FOR LCOUNT, 0, 3
+	;属性はACVのいずれか
+	LOCAL = RAND:3
+	IF LOCAL >=1
+		LOCAL += 1
+	ENDIF
+	CALL NYOU_簡易ダメ(PTID, LOCAL, (RAND:100)+200)
+NEXT
+PRINTL
+
+IF GET_PENIS(PTID)
+	PRINTFORMW %CALLNAME:(PTID)%被压到的枕头、指尖一个接一个地%CALLNAME:(PTID)%瞄准阴茎、阴唇、花穴、开始了爱抚
+ELSE
+	PRINTFORMW %CALLNAME:(PTID)%被压到的枕头、指尖一个接一个地%CALLNAME:(PTID)%瞄准阴核、阴唇、花穴、开始了爱抚
+ENDIF
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",13)
+PRINTFORMW %CALLNAME:(PTID)%一边陶醉于抚摸臀部和下腹部的触感、一边用大腿夹着枕头、压着腰…
+
+PRINTL
+FOR LCOUNT, 0, 5
+	;属性はACVのいずれか
+	LOCAL = RAND:3
+	IF LOCAL >=1
+		LOCAL += 1
+	ENDIF
+	CALL NYOU_簡易ダメ(PTID, LOCAL, (RAND:200)+300)
+NEXT
+PRINTL
+
+PRINTFORMW 被%CALLNAME:(PTID)%压迫而痛苦的枕头解开了触手束的一部分、随后深深插进了%CALLNAME:(PTID)%的后穴和小穴中
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",14)
+PRINTFORM 眼看着小穴内和肠内被的触手们充满、用力地摩擦被媚毒提高了灵敏度的内壁、传来阵阵压迫感
+PRINTFORMW %CALLNAME:(PTID)%一边发出尖锐的娇声、一边露出恍惚的表情、一边玩弄着自己的胸部、感受着极上的快感…
+
+PRINTL
+FOR LCOUNT, 0, 15
+	CALL NYOU_簡易ダメ(PTID, RAND:4, (RAND:1000)+2000)
+NEXT
+PRINTL
+
+PRINTFORMW %CALLNAME:(PTID)%无法处理送来的快乐的刺激、身体痉挛着倒在了那里
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",15)
+PRINTFORMW 在那膨胀的下腹部、触手们还在继续胡闹、从扩大了的出入口、各种各样的液体持续喷出
+
+PRINTL
+FOR LCOUNT, 0, 15
+	CALL NYOU_簡易ダメ(PTID, RAND:4, (RAND:1000)+2000)
+NEXT
+PRINTL
+
+PRINTFORMW ……
+PRINTFORMW %CALLNAME:(PTID)%注意到的时候、趴在房间的角落里倒下了
+;CALL PRINT_MESSAGE(PTID, 506, 1002, CALLNAME:(PTID), "",16)
+PRINTFORMW 虽然身体的热度已经平息了、但可能是毒的副作用吧、%CALLNAME:(PTID)%的记忆一时想不起来了
+PRINTFORMW 不知道为什么在房间里倒下了%CALLNAME:(PTID)%露出不可思议的表情搔了搔头、然后离开了那个地方……
+
+
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV1003(ARG)
+;队友あり、污染度の高い房间用
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+
+
+SIF PTID:1 == 0
+	RETURN -1
+
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+
+PRINTFORMW %CALLNAME:(PTID)%他们正在办完事的时候、突然从周围飞出了大量的触手、聚集到下半身
+PRINTFORMW 触手不断缠绕在%CALLNAME:(PTID)%的脚和腰上、虽然他们拼命地想甩掉、但也只是寡不敌众
+PRINTFORMW 转眼间、主人公们保持着两脚岔开、屁股朝下的姿势、从上面到下面被触手束覆盖成了圆顶状…
+;CALL PRINT_MESSAGE(PTID:0, 506, 1003, "", "",0)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1003, "", "",0)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1003, "", "",0)
+
+PRINTFORMW 想办法逃出去%CALLNAME:(PTID)%的眼前、包裹着%CALLNAME:(PTID:1)%\@PTID:2?们#\@下半身的触手束、扭曲着形状蠢蠢欲动起来
+;CALL PRINT_MESSAGE(PTID:0, 506, 1003, "", "",1)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1003, "", "",1)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1003, "", "",1)
+
+PRINTFORMW \@PTID:2?二人#%CALLNAME:(PTID:1)%\@用求救的目光看着这边、突然像被什么东西推了起来一样、身体跳了起来、发出了很大的娇声
+FOR LCOUNT, 1, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:100)+400)
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 3, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1003, "", "",2)
+	ENDIF
+NEXT
+PRINTFORMW \@PTID:2?二人#%CALLNAME:(PTID:1)%\@身体上下摇晃、像是在忍受着什么
+FOR LCOUNT, 1, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 5
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:100)+400)
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 3, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1003, "", "",3)
+	ENDIF
+NEXT
+PRINTFORMW 玩弄\@PTID:2?二人#%CALLNAME:(PTID:1)%\@的触手束中传来淫秽的抽射声
+FOR LCOUNT, 1, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 5
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:100)+400)
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 3, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1003, "", "",4)
+	ENDIF
+NEXT
+PRINTFORMW 玩弄\@PTID:2?二人#%CALLNAME:(PTID:1)%\@的触手束猛地抽动了一下
+PRINTFORMW \@PTID:2?二人#%CALLNAME:(PTID:1)%\@脸朝下、张开嘴、流着口水、身体颤抖着
+FOR LCOUNT, 1, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:500)+500)
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 3, (RAND:500)+500)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1003, "", "",5)
+	ENDIF
+NEXT
+PRINTFORMW 流着泪的\@PTID:2?二人#%CALLNAME:(PTID:1)%\@眼看着触手束膨胀起来
+FOR LCOUNT, 1, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 5
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:100)+400)
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 3, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1003, "", "",6)
+	ENDIF
+NEXT
+PRINTFORMW 当束膨胀停止时、包裹着\@PTID:2?二人#%CALLNAME:(PTID:1)%\@下半身的触手束崩溃了、消失在地上
+PRINTFORMW 解放后暴露了\@PTID:2?二人#%CALLNAME:(PTID:1)%\@的下腹、像产前的孕妇一样膨胀得很厉害
+PRINTFORMW \@PTID:2?二人#%CALLNAME:(PTID:1)%\@筋疲力竭的倒在地面上、脚之间有两个被大量触手撑大的洞
+PRINTFORMW 白浊液滴溜溜地流着
+
+
+;CALL PRINT_MESSAGE(PTID:0, 506, 1003, "", "",7)
+PRINTFORMW 从两个洞里、结束工作踏上回家之路的触手们一个接一个地爬出来
+PRINTFORMW 每当触手们推开穴口让身体通过的时候、\@PTID:2?二人#%CALLNAME:(PTID:1)%\@的身体便会震颤着绝顶、
+PRINTFORMW 一边发出下流的声音、一边在脚之间撒下大量的触手和液体
+
+
+;CALL PRINT_MESSAGE(PTID:0, 506, 1003, "", "",8)
+PRINTFORMW 看到恶梦般的情景目瞪口呆的%CALLNAME:(PTID)%的下半身正有一束触手正蠢蠢欲动这
+;CALL PRINT_MESSAGE(PTID:0, 506, 1003, "", "",9)
+PRINTFORMW 终于理解了发生了什么、%CALLNAME:(PTID)%眼睛里含着泪水、脸上浮现出淡淡的笑容……
+
+FOR LCOUNT, 0, 20
+	CALL NYOU_簡易ダメ(PTID:0, 0, (RAND:100)+400)
+	CALL NYOU_簡易ダメ(PTID:0, 3, (RAND:100)+400)
+NEXT
+
+PRINTFORMW ……安静的房间角落里、\@PTID:2?３#２\@哥少女们躺着
+PRINTFORMW 肚子都膨胀得很厉害、脚之间不断地吐出各种各样的液体和触手块
+;CALL PRINT_MESSAGE(PTID:0, 506, 1003, "", "",10)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1003, "", "",10)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1003, "", "",10)
+
+
+PRINTFORMW %CALLNAME:(PTID)%把所有的触手都喷出来了、虽然他们暂时不能在安心状态下活动身体
+PRINTFORMW 调整好呼吸、摇摇晃晃地站起来、互相支撑着颤抖的身体离开了那个地方……
+
+
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV1004(ARG)
+;肛虐
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+
+
+
+
+
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+
+PRINTFORMW 触手突然%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@从脚下伸出、袭击过来！
+PRINTFORMW 触手卷起%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@的腰、缠在脖子上、把胳膊那么粗的身体深深地插进暴露在无防备的后穴上
+;CALL PRINT_MESSAGE(PTID:0, 506, 1004, "", "", 0)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1004, "", "", 0)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1004, "", "", 0)
+
+PRINTFORMW 突然被贯穿后穴的%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@想用颤抖的手把触手移开、
+PRINTFORMW 触手在%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@的内部吐出了什么之后、用力地把自己拉出来、消失在地上
+;CALL PRINT_MESSAGE(PTID:0, 506, 1004, "", "", 1)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1004, "", "", 1)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1004, "", "", 1)
+
+PRINTFORMW 被高速侵犯的%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@虽然暂时按住屁股蹲着、但在里面感觉到了异样感
+;CALL PRINT_MESSAGE(PTID:0, 506, 1004, "", "", 2)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1004, "", "", 2)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1004, "", "", 2)
+
+PRINTFORMW 看来刚才的触手在体内吐出的什么东西迅速增加了其体积、压迫着肠内
+PRINTFORMW %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@的身体为了驱除压迫肠道的异物、开始采取将其推向出口的行动
+;CALL PRINT_MESSAGE(PTID:0, 506, 1004, "", "", 3)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1004, "", "", 3)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1004, "", "", 3)
+
+PRINTFORMW %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@即使突然按住腹部努力憋住、但由于异物从内部按压、后穴依旧会慢慢扩大
+PRINTFORMW 花蕾上可以看到从表面渗出粘液、透明的像核桃一样的物体
+;CALL PRINT_MESSAGE(PTID:0, 506, 1004, "", "", 4)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1004, "", "", 4)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1004, "", "", 4)
+
+PRINTFORMW 该粘液中似乎含有媚药成分、异物上涂有粘液的部分逐渐变得敏感
+PRINTFORMW 花蕾中挤出的异物摩擦着肠壁、奇妙的快感刺激着%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@
+;CALL PRINT_MESSAGE(PTID:0, 506, 1004, "", "", 5)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1004, "", "", 5)
+;CALL PRINT_MESSAGE(PTID:2, 506, 1004, "", "", 5)
+
+PRINTFORMW %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@虽然泪眼震颤着身体、但是花蕾一用力、露出一半的异物像滑一样从屁股里飞了出来
+PRINTFORMW 那一瞬间、被猛烈地摩擦了一下的%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@的花蕾发出了好几倍夸张的刺激、很快就绝顶了
+CALL EXTASY(PTID:0, 0, 100, 100)
+;CALL PRINT_MESSAGE(PTID:0, 506, 1004, "", "", 6)
+IF PTID:1 > 0
+	CALL EXTASY(PTID:1, 0, 100, 100)
+	;CALL PRINT_MESSAGE(PTID:1, 506, 1004, "", "", 6)
+ENDIF
+IF PTID:2 > 0
+	CALL EXTASY(PTID:2, 0, 100, 100)
+	;CALL PRINT_MESSAGE(PTID:2, 506, 1004, "", "", 6)
+ENDIF
+
+PRINTFORMW %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@刚绝顶后、从力量松弛的臀部开始大量异物陆续溢出
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1004, "", "", 7)
+		PRINTL
+	ENDIF
+NEXT
+
+
+PRINTFORMW %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@喷出异物的表面有突起物
+PRINTFORMW 每当异物通过后穴时、它的突起就会刺激%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@花蕾的边缘、更加的刺激
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 5
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:500)+500)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1004, "", "", 8)
+		PRINTL
+	ENDIF
+NEXT
+
+
+PRINTFORMW %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@为了停止排泄行为、想努力憋住
+PRINTFORMW 结果是只加大了与排出异物的摩擦感
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:1000)+2000)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1004, "", "", 9)
+		PRINTL
+	ENDIF
+NEXT
+
+
+PRINTFORMW %CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@虽然哭着恳求、但是异物的增殖还没有停止……
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 10
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), 0, (RAND:500)+1500)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1004, "", "", 10)
+		PRINTL
+	ENDIF
+NEXT
+
+
+PRINTFORMW …当一切都结束的时候、%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@只是趴在地上、身体微微地颤抖的状态
+PRINTFORMW 持续受到长时间的肛虐的%CALLNAME:(PTID)%\@ PTID:1 ? 们 # \@、屁股张开、花蕾不受控的张开着……
+
+
+
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV1005(ARG)
+;前提：二人用、超仲良しで百合気がある
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+
+SIF PTID:1 == 0 || PTID:2 > 0
+	RETURN -1
+
+SIF CFLAG:(PTID:1):5 < 500 || ABL:(PTID:1):百合中毒 < 1
+	RETURN -1
+
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+
+PRINTFORMW %CALLNAME:(PTID)%们并排坐着、突然触手从地上飞了出来、缠在两个人的脚上
+PRINTFORMW 两人慌忙想解开缠绕着的触手、却被不可貌相的怪力阻挡、无法顺利进行…
+;CALL PRINT_MESSAGE(PTID:0, 506, 1005, "", "", 0)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1005, "", "", 0)
+
+PRINTFORMW 两个人手一松、触手就从地上伸了出来、缠在两个人的身体上
+PRINTFORMW 罕见的在两人的乳房、臀部、脚之间爬行、温柔地爱抚着两人的身体
+;CALL PRINT_MESSAGE(PTID:0, 506, 1005, "", "", 1)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1005, "", "", 1)
+
+PRINTFORMW 感受着全身像是被舌头来回舔舐的感觉、两个人颤抖着身体
+PRINTFORMW 为了安慰彼此而拥抱着彼此的身体
+FOR LCOUNT, 0, 2
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:4, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1005, "", "", 2)
+		PRINTL
+	ENDIF
+NEXT
+
+PRINTFORMW 持续受到粘粘的执拗的触手的爱抚的二人、身体眼看着发起情来
+PRINTFORMW 到了极限的两人紧紧地抱住彼此的身体、一边发出娇声、一边咯吱咯吱地颤抖着身体
+FOR LCOUNT, 0, 2
+	IF PTID:(LCOUNT) > 0
+		CALL EXTASY(PTID:LCOUNT, 2, 100, 100)
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1005, "", "", 3)
+		PRINTL
+	ENDIF
+NEXT
+
+PRINTFORMW 从颤抖的脚间喷出了正在色情的液体
+;CALL PRINT_MESSAGE(PTID:0, 506, 1005, "", "", 4)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1005, "", "", 4)
+
+PRINTFORMW 两个人抱在一起喘着粗气沉浸在绝顶的余韵中
+PRINTFORMW 满意的触手解开了两人的拘束、消失在地上
+;CALL PRINT_MESSAGE(PTID:0, 506, 1005, "", "", 5)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1005, "", "", 5)
+
+PRINTFORMW 从触手的束缚中解放出来的两人放开身体、脚下出现了一个很大的水坑
+PRINTFORMW 两人理解了在彼此面前露出了痴态、害羞地笑着
+PRINTFORMW 然后再次拥抱颤抖的彼此的身体、轻轻地靠近被染上红晕的脸、贴上了嘴唇
+;CALL PRINT_MESSAGE(PTID:0, 506, 1005, "", "", 6)
+;CALL PRINT_MESSAGE(PTID:1, 506, 1005, "", "", 6)
+
+FOR LCOUNT, 0, 2
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:2 + 1, (RAND:101)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1005, "", "", 7)
+		PRINTL
+	ENDIF
+NEXT
+PRINTFORMW %CALLNAME:(PTID)%一边娇嗔对方的秘密、一边温柔地舔着贴在胸前的触手粘液…
+
+FOR LCOUNT, 0, 2
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:2 + 1, (RAND:101)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1005, "", "", 8)
+		PRINTL
+	ENDIF
+NEXT
+PRINTFORMW %CALLNAME:(PTID)%们互相爱抚着肚脐、舔舐着脖子…
+
+FOR LCOUNT, 0, 2
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:2 + 1, (RAND:101)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1005, "", "", 9)
+		PRINTL
+	ENDIF
+NEXT
+PRINTFORMW %CALLNAME:(PTID)%们互相揉捏着胸部…
+
+FOR LCOUNT, 0, 2
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:2 + 1, (RAND:101)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 1005, "", "", 10)
+		PRINTL
+	ENDIF
+NEXT
+PRINTFORMW %CALLNAME:(PTID)%们最后慢慢地享受了彼此舌头的触感之后
+PRINTFORMW 站起来牵着手、依偎着离开了那个地方……
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+
+
+
+
+
+
+
+;下半身から与えられる刺激に身体を打ち震わせる二人は
+;お互いの舌を絡ませながら背筋や乳房に細い指を這わせ合い、快楽をむさぼっている
+
+
+
+;わんこそば
+;もう何度目かわからない、おかわりをそそがれた主人公
+
+
+;卑猥な排泄音と共に大量の触手を吐き出している
+
+
+
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆
+;观察者有り襲撃2000～
+;◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;お花摘み時襲われ
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+@OHANATSUMI_SHUGEKI_EV2000(ARG)
+;標準
+#DIM LCOUNT,3	;ループ用
+#DIM PTID,3
+
+
+PTID:0 = 1
+PTID:1 = FLAG:10
+PTID:2 = FLAG:11
+
+
+;＝＝＝＝＝＝＝前提チェック＝＝＝＝＝＝＝
+
+
+
+
+;＝＝＝＝＝＝＝イベント処理＝＝＝＝＝＝＝
+;チェック用
+SIF ARG == 1
+	RETURN 0
+;-----
+
+
+PRINTFORMW %CALLNAME:(PTID)%%TACHI()%正要完事的时候、突然被从地面飞出的触手们拘束了身体！
+;CALL PRINT_MESSAGE(PTID:0, 506, 2000, "", "", 0)
+;CALL PRINT_MESSAGE(PTID:1, 506, 2000, "", "", 0)
+;CALL PRINT_MESSAGE(PTID:2, 506, 2000, "", "", 0)
+PRINTL
+
+PRINTFORMW %CALLNAME:(PTID)%%TACHI()%拼命抵抗着、在别处、触手们像是在嘲弄那柔软的肌肤一样爱抚着…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 3
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:4, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 2000, "", "", 1)
+		PRINTL
+	ENDIF
+NEXT
+
+PRINTFORMW 继续徒劳抵抗的%CALLNAME:(PTID)%%TACHI()%脸突然变红、
+PRINTFORMW 视线的前方有一个用好奇的目光盯着这边的观察者的身影
+PRINTFORMW 观察者死死的盯着动弹不得的%CALLNAME:(PTID)%%TACHI()%
+PRINTFORMW 近距离拍摄着%CALLNAME:(PTID)%%TACHI()%被触手们玩弄的样子…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 5
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:4, (RAND:100)+400)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 2000, "", "", 2)
+		PRINTL
+	ENDIF
+NEXT
+
+PRINTFORMW %CALLNAME:(PTID)%%TACHI()%为了不成为杂耍而努力装作坦然
+PRINTFORMW 突然触手们把%CALLNAME:(PTID)%%TACHI()%的脚向外拉、私处展露无遗
+PRINTFORMW 把触手集中在被暴露在无防备的秘处和后穴上、用力撬开了穴口…
+;CALL PRINT_MESSAGE(PTID:0, 506, 2000, "", "", 3)
+;CALL PRINT_MESSAGE(PTID:1, 506, 2000, "", "", 3)
+;CALL PRINT_MESSAGE(PTID:2, 506, 2000, "", "", 3)
+PRINTL
+
+PRINTFORMW 突然接触到凉爽的房室空气的小穴内和肠内、奇妙的发痒着
+PRINTFORMW 被观测者从各种各样的角度记录着、呈现在%CALLNAME:(PTID)%%TACHI()%眼前…
+;CALL PRINT_MESSAGE(PTID:0, 506, 2000, "", "", 4)
+;CALL PRINT_MESSAGE(PTID:1, 506, 2000, "", "", 4)
+;CALL PRINT_MESSAGE(PTID:2, 506, 2000, "", "", 4)
+PRINTL
+
+PRINTFORMW %CALLNAME:(PTID)%%TACHI()%从照相机里背过红潮的脸、忍受着羞耻
+PRINTFORMW 触手们将含有媚药的粘液从体表渗出、扩大了%CALLNAME:(PTID)%%TACHI()%耻部、轻轻爱抚起来…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 5
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:4, (RAND:100)+800)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 2000, "", "", 5)
+		PRINTL
+	ENDIF
+NEXT
+
+PRINTFORMW 触手们往%CALLNAME:(PTID)%%TACHI()%在后穴的皱纹沟和阴唇的背面也精心涂上了粘液
+PRINTFORMW %CALLNAME:(PTID)%%TACHI()%一边娇声连连、一边在镜头前继续着猥亵的舞蹈…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		FOR LCOUNT:1, 0, 8
+			CALL NYOU_簡易ダメ(PTID:(LCOUNT), RAND:4, (RAND:500)+1000)
+		NEXT
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 2000, "", "", 6)
+		PRINTL
+	ENDIF
+NEXT
+
+PRINTFORMW %CALLNAME:(PTID)%%TACHI()%的舞蹈迎来了最高潮、触手们在用顶端一齐爱抚着%CALLNAME:(PTID)%%TACHI()%的全身
+PRINTFORMW 用粘液的媚药同时刺激敏感的身体、无法忍受的%CALLNAME:(PTID)%%TACHI()%猛地一跳…
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		CALL EXTASY(PTID:LCOUNT, RAND:4, 100, 100)
+		;CALL PRINT_MESSAGE(PTID:LCOUNT, 506, 2000, "", "", 7)
+		PRINTL
+	ENDIF
+NEXT
+
+PRINTFORMW 发抖的%CALLNAME:(PTID)%%TACHI()%在照相机前、从秘处喷出大量的液体、划出一道弧线…
+;CALL PRINT_MESSAGE(PTID:0, 506, 2000, "", "", 8)
+;CALL PRINT_MESSAGE(PTID:1, 506, 2000, "", "", 8)
+;CALL PRINT_MESSAGE(PTID:2, 506, 2000, "", "", 8)
+
+
+
+PRINTFORMW …
+PRINTFORMW 在触手们离开之后、袭击%CALLNAME:(PTID)%%TACHI()%是绝顶的余韵和激烈的羞耻、
+PRINTFORMW 像小狗一样浑身发抖、在房间的角落里、啜泣了一会儿……
+
+
+
+
+;TP・MPダウン
+FOR LCOUNT, 0, 3
+	IF PTID:(LCOUNT) > 0
+		IF TALENT:(PTID:(LCOUNT)):36
+			;脸皮薄ならダメージなし
+			LOCAL = 0
+		ELSEIF TALENT:(PTID:(LCOUNT)):35
+			;害羞なら２倍
+			LOCAL = MAXBASE:(PTID:(LCOUNT)):MP * (5 + RAND:11) / 1000
+		ELSE
+			LOCAL = MAXBASE:(PTID:(LCOUNT)):MP * (3 + RAND:5) / 1000
+		ENDIF
+		BASE:(PTID:(LCOUNT)):MP = MAX(1, BASE:(PTID:(LCOUNT)):MP - LOCAL)
+		BASE:(PTID:(LCOUNT)):TP = MAX(0, BASE:(PTID:(LCOUNT)):TP - LOCAL)
+	ENDIF
+NEXT
+
+
+

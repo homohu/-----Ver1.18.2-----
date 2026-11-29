@@ -1,0 +1,83 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 11 味方の攻击 (命中)
+; ------------------------------------------------------------------------------
+
+; □ XX 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_11(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 二段攻击
+	IF KOJO_27_0_GET_PREV_ARG(0) == 11
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再来一发！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还没完呢！！」\n"
+		ENDSELECT
+
+	; 通常攻击
+	ELSE
+
+	ENDIF
+RETURN 1
+
+
+; □ 84 手淫
+@KOJO_27_0_SYSTEM_MESSAGE_11_84(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 性攻击は他の攻击と混じらないよう優先口上扱い
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中行動
+	IF KOJO_27_0_IS_HYPNO()
+		RETURN 0
+
+	; 通常時性攻击
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用小手撸动哦~♥　什么时候射出来都可以哦~♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「来来，我会让你舒服的，打起精神来」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 85 フェラチオ
+@KOJO_27_0_SYSTEM_MESSAGE_11_85(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 性攻击は他の攻击と混じらないよう優先口上扱い
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中行動
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"（必须舔……　全部舔干净……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯哦……　啾噜……　呜姆……　嗦噜噜噜……」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時性攻击
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「用%CALLNAME:TARGET%酱淫荡的小嘴，让你射出来♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「在被让你舒服之前…先从这边让你舒服♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊……♥　嘴巴……嘴巴好舒服……♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这个……越来越有淫荡的感觉了……♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呜……♪　意外的这种攻击……啾噜噜♪　不是很有效吗？」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d一边找借口，%CALLNAME:TARGET%一边用兴奋的表情用舌头舔着触手…\d\n"
+	ENDSELECT
+RETURN 1

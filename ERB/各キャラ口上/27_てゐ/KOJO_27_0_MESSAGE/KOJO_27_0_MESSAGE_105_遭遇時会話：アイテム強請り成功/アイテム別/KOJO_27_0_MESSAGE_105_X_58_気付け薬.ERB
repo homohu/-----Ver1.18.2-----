@@ -1,0 +1,27 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 105 遭遇時会話：道具強請り成功 - 道具別 58 苏醒药
+; ------------------------------------------------------------------------------
+
+; □ 1 丧失キャラから強奪
+@KOJO_27_0_SYSTEM_MESSAGE_105_X_58_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（明明带着必要的药却倒下了，说明连使用的时间都没有……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「如果有人一起行动的话，就能让她用这药了　运气真差呢」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这药，对自己用就好了」\n"
+	ENDSELECT
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 永琳
+	CASE 29
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这就是所谓的医生不养生吗？」\n"
+	ENDSELECT
+RETURN 1

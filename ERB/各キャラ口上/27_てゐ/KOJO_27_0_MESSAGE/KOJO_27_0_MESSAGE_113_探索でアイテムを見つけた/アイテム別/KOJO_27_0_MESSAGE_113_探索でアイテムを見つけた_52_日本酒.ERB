@@ -1,0 +1,77 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 52 日本酒
+; ------------------------------------------------------------------------------
+
+; □ 日本酒
+@KOJO_27_0_SYSTEM_MESSAGE_113_52(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	; 出来るだけ専用信息を見せたいので、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有酒也不能开宴会呢~」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 日本酒, 神酒共通口上 呼び出し
+	CALL KOJO_27_0_SYSTEM_MESSAGE_113_SAKE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+RETURN 1
+
+
+; □ 日本酒, 神酒共通口上
+@KOJO_27_0_SYSTEM_MESSAGE_113_SAKE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; キャラクター対応 追加口上
+	FOR LCOUNT, 1, CHARANUM
+		; 自分と娘は除外
+		IF !(NO:LCOUNT == NO:(TARGET) || CFLAG:LCOUNT:104 != 0)
+
+			; PTに居る
+			IF IN_PT(NO:LCOUNT)
+
+				SELECTCASE NO:LCOUNT
+				; 萃香
+				CASE 23
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（给酒鬼鬼灌酒的话，会不会复活呢……）\n"
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「这终究是珍贵的恢复道具　绝对不能喝掉哦？」\n"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d放在%CALLNAME:(GET_ID_FROM_NO(NO:LCOUNT))%视线可及的地方，等她注意到的时候应该就会多一个空瓶了吧\d\n"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d这么想着的%CALLNAME:TARGET%赶紧把捡到的酒收了起来\d\n"
+					ENDIF
+
+				; 桑尼ミルク, 露娜, 斯塔
+				CASE 45, 46, 47
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「对妖精是眼中钉呢，不知不觉就会喝掉的样子」\n"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%赶紧把捡到的酒收了起来\d\n"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+					ENDIF
+
+				ENDSELECT
+
+			; PTに居ない
+			ELSE
+
+			ENDIF
+		ENDIF
+		CALL KOJO_27_0_FIX_MESSAGE
+	NEXT
+RETURN 1

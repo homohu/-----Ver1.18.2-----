@@ -1,0 +1,70 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 510 バストサイズ変化
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_510(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 媚药炸弹
+	IF KOJO_27_0_GET_PREV_ARG(0, 2) == 517 && KOJO_27_0_GET_PREV_ARG(1, 2) == 1
+		; 媚药炸弹後は強制发情中なので发情以上のみの記述でOK
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳房，变大了……♥♥　还在发麻……啊♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊……咿♥　嘻咕……啊♥♥　乳房……啊♥♥　好热啊啊……啊♥♥」\n"
+		ENDSELECT
+
+	; 通常処理
+	ELSE
+		; 巨乳化
+		IF ARG:2 < ARG:3
+			SELECTCASE ARG:3
+			; 绝壁
+			CASE IS <= -2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「说什么变了啊……」\n"
+			; 贫乳
+			CASE -1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「变大了，不如说是恢复原状了　到底怎么回事呢」\n"
+			; 普乳
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这个大小的话，是不是更像女孩子一点呢？」\n"
+			; 巨乳
+			CASE 1
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「这个，是不是就是所谓的萝莉巨乳？」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……　身体和乳房的大小不平衡哦……」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「就算变大了，也高兴不起来呢……」\n"
+				ENDSELECT
+
+			; 爆乳
+			CASE 2
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（这绝对是为了引诱雄性才变大的♥　好色♥）\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……啊……　乳房变得越来越色情了……」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「好……重……　乳房，好重……」\n"
+				ENDSELECT
+			ENDSELECT
+
+		; 贫乳化
+		ELSE
+			SELECTCASE ARG:3
+			; 绝壁未満
+			CASE IS < -2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「明明看起来没什么变化……」\n"
+			; 绝壁
+			CASE -2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「为什么变小了！？　本来就够小的了」\n"
+			; 贫乳
+			CASE -1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不管怎么说，还是平常最好呢　虽然有点遗憾」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1

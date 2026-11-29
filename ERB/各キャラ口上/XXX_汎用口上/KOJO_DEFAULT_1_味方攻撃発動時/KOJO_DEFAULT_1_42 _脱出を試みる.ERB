@@ -1,0 +1,254 @@
+﻿
+
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   42    コマンドID(脱出を試みる)
+; / ARG:2    0    丸呑フラグ 0:拘束 1:丸呑
+; / ARG:3    0    状況 0:脱出開始
+; / ARG:4         拘束している敵のID
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_42_0_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;絶頂時
+IF CFLAG:35 > 0
+
+    CALL ADD_RAND_MESSAGE, @"「得、得快点挣脱才行……」"
+    CALL ADD_RAND_MESSAGE, @"「力、力气使不上……」"
+    CALL ADD_RAND_MESSAGE, @"「不、不要一直随心所欲……嘻……」"
+    CALL ADD_RAND_MESSAGE, @"「够、适可而止……嘻……」"
+    CALL ADD_RAND_MESSAGE, @"「被弄到高潮，力气使不上……啊」"
+    CALL ADD_RAND_MESSAGE, @"「得、得冷静下来逃出去……」"
+    CALL ADD_RAND_MESSAGE, @"「得、得逃出去……」"
+
+    CALL ADD_RAND_MESSAGE, @"「才、才没有舒服……没有……嘻……」"
+    CALL ADD_RAND_MESSAGE, @"「再、再这样被对待的话……」"
+    CALL ADD_RAND_MESSAGE, @"「放、放开我……哈呜」"
+
+    CALL ADD_RAND_MESSAGE, @"「竟、竟敢，这样……啊」"
+
+    CALL ADD_RAND_MESSAGE, @"「还、还……想……什么的……」"
+
+    CALL ADD_RAND_MESSAGE, @"「已、已经……够了……吧……」"
+
+	RETURN 1
+ENDIF
+
+
+
+
+    CALL ADD_RAND_MESSAGE, @"「能顺利进行就好了！」"
+    CALL ADD_RAND_MESSAGE, @"「不快点挣脱的话！」"
+    CALL ADD_RAND_MESSAGE, @"「不会如你所愿的……」"
+    CALL ADD_RAND_MESSAGE, @"「不要一直随心所欲……」"
+    CALL ADD_RAND_MESSAGE, @"「再这样下去……」"
+    CALL ADD_RAND_MESSAGE, @"「在来不及之前……」"
+    CALL ADD_RAND_MESSAGE, @"「只能聚集净化的力量……」"
+
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+
+		CASE 性格_爱管闲事
+            CALL ADD_RAND_MESSAGE, @"「在受到更多耻辱之前……」"
+            CALL ADD_RAND_MESSAGE, @"「能自由活动的部分是……」"
+            CALL ADD_RAND_MESSAGE, @"「别以为能一直管用……」"
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「这样的话只能用力……」"
+		CASE 性格_积极
+            CALL ADD_RAND_MESSAGE, @"「在受到更多耻辱之前……」"
+            CALL ADD_RAND_MESSAGE, @"「还、还没结束……！」"
+            CALL ADD_RAND_MESSAGE, @"「别以为能一直管用……」"
+            CALL ADD_RAND_MESSAGE, @"「不能就这样默默被打……」"
+            CALL ADD_RAND_MESSAGE, @"「就算是垂死挣扎……！」"
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「这种事怎么可能！」"
+            CALL ADD_RAND_MESSAGE, @"「在受到更多耻辱之前……」"
+            CALL ADD_RAND_MESSAGE, @"「别以为能一直管用……」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「在受到更多耻辱之前……」"
+            CALL ADD_RAND_MESSAGE, @"「冷静下来。重要的是从现在开始……」"
+            CALL ADD_RAND_MESSAGE, @"「能自由活动的部分是……」"
+
+		CASE 性格_老成
+            CALL ADD_RAND_MESSAGE, @"「拜托了，顺利进行！」"
+            CALL ADD_RAND_MESSAGE, @"「怎么办，再这样下去……」"
+            CALL ADD_RAND_MESSAGE, @"「不能就这样默默被打……」"
+
+
+		CASE 性格_辣妹
+
+            CALL ADD_RAND_MESSAGE, @"「想要被抱什么的怎么可能从女孩子嘴里说出来？」"
+            CALL ADD_RAND_MESSAGE, @"「女人心是很复杂的？」"
+            CALL ADD_RAND_MESSAGE, @"「你可不像是能让我随心所欲的器量」"
+            CALL ADD_RAND_MESSAGE, @"「很遗憾，这就退房了！」"
+            CALL ADD_RAND_MESSAGE, @"「虽然对演技有自信……」"
+            CALL ADD_RAND_MESSAGE, @"「难得见面不是更燃吗？」"
+            CALL ADD_RAND_MESSAGE, @"「是离别的飞行呢。乖乖目送吧」"
+
+		CASE 性格_幸运
+            CALL ADD_RAND_MESSAGE, @"「这样的话，孤注一掷！」"
+            CALL ADD_RAND_MESSAGE, @"「应该能行的！」"
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「机会很重要……就是现在！」"
+            CALL ADD_RAND_MESSAGE, @"「冷静下来。重要的是从现在开始……」"
+            CALL ADD_RAND_MESSAGE, @"「能自由活动的部分是……」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「这样的话只能用力……」"
+            CALL ADD_RAND_MESSAGE, @"「别因为这种程度就得意忘形……」"
+		CASE 性格_悠闲
+            CALL ADD_RAND_MESSAGE, @"「多余的手脚！」"
+            CALL ADD_RAND_MESSAGE, @"「这样的话，孤注一掷！」"
+            CALL ADD_RAND_MESSAGE, @"「等、等一下放开我！」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「拜托了，顺利进行！」"
+            CALL ADD_RAND_MESSAGE, @"「怎么办，再这样下去……」"
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「拜托了，顺利进行！」"
+            CALL ADD_RAND_MESSAGE, @"「怎么办，再这样下去……」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「别因为这种程度就得意忘形……」"
+            CALL ADD_RAND_MESSAGE, @"「这样的话只能用力……」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   42    コマンドID(脱出を試みる)
+; / ARG:2    0    丸呑フラグ 0:拘束 1:丸呑
+; / ARG:3    4    状況 0:脱出失敗
+; / ARG:4         拘束している敵のID
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_42_0_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+    CALL ADD_RAND_MESSAGE, @"「身体的自由……」"
+    CALL ADD_RAND_MESSAGE, @"「再这样下去不行……但是……」"
+    CALL ADD_RAND_MESSAGE, @"「好、好痛苦……」"
+    CALL ADD_RAND_MESSAGE, @"「好、好紧……」"
+    CALL ADD_RAND_MESSAGE, @"「竟、竟然因为刚才的挣脱不了……」"
+    CALL ADD_RAND_MESSAGE, @"「怎么会，为什么！？」"
+    CALL ADD_RAND_MESSAGE, @"「不、不妙……」"
+    CALL ADD_RAND_MESSAGE, @"「被看穿了吗！？」"
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+
+	CASE 性格_爱管闲事
+
+        CALL ADD_RAND_MESSAGE, @"「敌人也很拼命呢……」"
+        CALL ADD_RAND_MESSAGE, @"「没那么简单呢……」"
+        CALL ADD_RAND_MESSAGE, @"「猎物不会轻易放手呢……」"
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「甩、甩不掉——！」"
+        CALL ADD_RAND_MESSAGE, @"「明明有自信的……」"
+        CALL ADD_RAND_MESSAGE, @"「诶诶……　怎么会这样……」"
+
+	CASE 性格_积极
+
+        CALL ADD_RAND_MESSAGE, @"「失败是成功之母……！」"
+        CALL ADD_RAND_MESSAGE, @"「呜……　得把这个失败用到下次……」"
+
+
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「得考虑下一步……」"
+        CALL ADD_RAND_MESSAGE, @"「这个方法不行呢」"
+        CALL ADD_RAND_MESSAGE, @"「超乎预料的应对能力呢……」"
+
+        CALL ADD_RAND_MESSAGE, @"「敌人也很拼命呢……」"
+        CALL ADD_RAND_MESSAGE, @"「没那么简单呢……」"
+        CALL ADD_RAND_MESSAGE, @"「猎物不会轻易放手呢……」"
+
+
+	CASE 性格_老成
+        CALL ADD_RAND_MESSAGE, @"「果然不行……」"
+
+
+	CASE 性格_辣妹
+
+        CALL ADD_RAND_MESSAGE, @"「……勉强做这种事，只会让离别更痛苦哦？」"
+        CALL ADD_RAND_MESSAGE, @"「哎呀，想要延长赛呢……　但有点太迟钝了吧」"
+        CALL ADD_RAND_MESSAGE, @"「……是不是太兴奋了」"
+        CALL ADD_RAND_MESSAGE, @"「……我觉得暂时分开，整理一下心情比较好」"
+        CALL ADD_RAND_MESSAGE, @"「……竟然看穿了我的演技」"
+        CALL ADD_RAND_MESSAGE, @"「……就是说，还有礼物呢。　……快变成爱哭鬼了」"
+        CALL ADD_RAND_MESSAGE, @"「……相爱的时间并非永恒呢」"
+        CALL ADD_RAND_MESSAGE, @"「……恋爱的舞台不会按排练进行呢」"
+        CALL ADD_RAND_MESSAGE, @"「……想看我更多闹别扭的脸？」"
+
+
+	CASE 性格_细心
+
+        CALL ADD_RAND_MESSAGE, @"「超乎预料的应对能力呢……」"
+        CALL ADD_RAND_MESSAGE, @"「得考虑下一步……」"
+        CALL ADD_RAND_MESSAGE, @"「这个方法不行呢」"
+
+        CALL ADD_RAND_MESSAGE, @"「敌人也很拼命呢……」"
+        CALL ADD_RAND_MESSAGE, @"「没那么简单呢……」"
+        CALL ADD_RAND_MESSAGE, @"「猎物不会轻易放手呢……」"
+
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「咕，棘手」"
+        CALL ADD_RAND_MESSAGE, @"「诶诶，干得好！」"
+
+	CASE 性格_消极
+
+        CALL ADD_RAND_MESSAGE, @"「果然不行……」"
+        CALL ADD_RAND_MESSAGE, @"「呜呜，放开我……」"
+
+	CASE 性格_温柔
+
+        CALL ADD_RAND_MESSAGE, @"「果然不行……」"
+        CALL ADD_RAND_MESSAGE, @"「呜呜，放开我……」"
+	ENDSELECT
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   42    コマンドID(脱出を試みる)
+; / ARG:2    1    丸呑フラグ 0:拘束 1:丸呑
+; / ARG:3    0    状況 0:脱出開始
+; / ARG:4         拘束している敵のID
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_42_1_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+    CALL ADD_RAND_MESSAGE, @"「不快点从这里出去！」"
+    CALL ADD_RAND_MESSAGE, @"「等、等一下让我从这里出去」"
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「不——，这有点不是开玩笑了……」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「再这样下去……　会被吃掉的……」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1   42    コマンドID(脱出を試みる)
+; / ARG:2    1    丸呑フラグ 0:拘束 1:丸呑
+; / ARG:3    4    状況 0:脱出失敗
+; / ARG:4         拘束している敵のID
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_1_42_1_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+    CALL ADD_RAND_MESSAGE, @"「怎么才能出去……」"
+    CALL ADD_RAND_MESSAGE, @"「再这样下去不行……但是……」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「出去——！　从这里出去——！」"
+        CALL ADD_RAND_MESSAGE, @"「怎、怎么出去啊这个——！」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「这个方法不行呢」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「真的会被吃掉的……」"
+        CALL ADD_RAND_MESSAGE, @"「果然不行……」"
+        CALL ADD_RAND_MESSAGE, @"「呜呜，让我出去……」"
+	ENDSELECT
+RETURN 1
+
+
+
+

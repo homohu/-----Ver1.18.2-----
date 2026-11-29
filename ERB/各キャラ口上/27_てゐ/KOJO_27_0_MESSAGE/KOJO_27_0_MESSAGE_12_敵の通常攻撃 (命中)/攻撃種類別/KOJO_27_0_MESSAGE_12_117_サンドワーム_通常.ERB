@@ -1,0 +1,45 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 12 敵の通常攻击 (命中) - 攻击種類別 0117 サンド蠕虫 通常
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_12_117(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時・丧失時・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時 状況によって地の文が変化
+	; HP0又は全裸
+	IF BASE:0 <= 0 || BASE:3 <= 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小巧轻盈可爱到头来却成了累赘…！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好强的力量…！」\n"
+		ENDSELECT
+	; 其他状況
+	ELSE
+		; 敵の通常攻击(命中) 0115 蠕虫 通常 におねがい
+		CALL KOJO_27_0_SYSTEM_MESSAGE_12_115(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		RETURN RESULT
+	ENDIF
+RETURN 1

@@ -1,0 +1,98 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 8 乳勃
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_8(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 乳勃じゃないなら帰る
+	SIF !(TALENT:159 && GET_ERECTION_STATE_B(TARGET))
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（诶嘿嘿……♥ 我的凹陷乳头，一直兴奋着呢♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（啊哈……♥ 发情乳头……想要舒服的感觉……呜♥）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不要呀……♥ 胸部……、尖端……酥酥麻麻的……呜♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（乳头……很敏感的…… 快点……平息下来呀……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（在这种地方让乳头挺起来！ ……这不就是弱点暴露无遗吗！）\n"
+	ENDSELECT
+
+	; 着衣状态
+	IF BASE:CP
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊哈♥ 我的乳头，隔着衣服都硬邦邦的，看得一清二楚♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不行……呀……、勃起的乳头……摩擦到衣服有感觉了……呜）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（勃起乳头……、摩擦到衣服……呀……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（乳头勃起了，隔着衣服也能看出来哟……）\n"
+		ENDSELECT
+	; 裸
+	ELSEIF BASE:CP <= 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这副模样，胸部尖端硬邦邦的样子完全暴露了呢♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（得快点穿上衣服！ 色色的胸部，要被看光了！）\n"
+		ENDSELECT
+	ENDIF
+
+	; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+	IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的胸部，像笨蛋一样勃起着等待被玩弄到高潮♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（胸部的敏感度坏掉了……♥ 不要呀……自己勃起了……呜♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（胸部尖端……完全坏掉了…… 像笨蛋一样又大，又容易勃起……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（胸部尖端自己勃起了…… 摸一下就会变舒服，到底要人家怎么办嘛……）\n"
+		ENDSELECT
+	ENDIF
+
+	; 自慰中毒LV3以上
+	IF ABL:10 >= 3
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好想自慰♥ 好想用力揉搓勃起的乳头♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（手……必须停下来……♥ 玩弄乳头……变舒服的事……必须停下来……♥♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（用这挺立的乳头自慰的话，绝对很舒服……呜）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（硬邦邦的乳头……、好想用力玩弄……！！）\n"
+		ENDSELECT
+
+		; PT人数は2人以上
+		IF GET_MEMBER_SUM() >= 2
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（一起行动的同伴，肯定注意到了吧……♥ 想要自慰而硬邦邦的，我的勃起乳头♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（揉弄乳头的事…… 周围的人没有注意到……吧……？）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（勃起乳头自慰…… 一个人行动的话，绝对忍不住的……）\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1

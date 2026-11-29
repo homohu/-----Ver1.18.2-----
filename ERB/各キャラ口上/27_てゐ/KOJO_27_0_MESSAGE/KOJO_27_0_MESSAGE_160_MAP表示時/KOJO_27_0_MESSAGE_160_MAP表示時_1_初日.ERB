@@ -1,0 +1,57 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 1 初日
+; ------------------------------------------------------------------------------
+
+; 初日会話は必ず表示されるよう口上優先度を上げる
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; ゲーム開始直後だけ特別扱いで喋る
+	SIF !(DAY:0 == 1 && TIME:0 == 0)
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 设置設定によって初回信息を変化させる
+	; 爆乳 + 母乳体质 + 扶他
+	IF GET_BUST(TARGET) == 2 && TALENT:130 && CFLAG:42
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d肥大到极致的胸被母乳浸湿衣服、挺立的肉棒隔着裙子也能看见一抽一抽地脉动着\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜、恶趣味也要有个限度…… 我做了什么……」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d看着被奇怪改造的身体、%CALLNAME:TARGET%嘟囔着抱怨…\d\n"
+
+	; 爆乳 + 扶他
+	ELSEIF GET_BUST(TARGET) == 2 && CFLAG:42
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%的胸肥大到要从衣服里溢出、下腹部有丑陋的肉棒一抽一抽地脉动着…\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这是梦、愚蠢的梦！ 这种事不可能……」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d看着被奇怪改造的身体、%CALLNAME:TARGET%嘟囔着抱怨…\d\n\n"
+
+	; 爆乳 + 母乳体质
+	ELSEIF GET_BUST(TARGET) == 2 && TALENT:130
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%小小的身躯上、不相称的肥大胸部滴着母乳\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么啊这胸、衣服都湿透了……」\n"
+
+	; 爆乳
+	ELSEIF GET_BUST(TARGET) == 2
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不是……梦吧…？ 这样的话可能不输师父……」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%揉着摇晃着与小小身躯不相称的大胸、发出感叹的声音\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「…………腻了！ 真变大了反而碍事！」\n"
+
+	; 扶他寄生済
+	ELSEIF CFLAG:42
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d感到下腹部违和感的%CALLNAME:TARGET%慌忙掀起裙子！\n%CALLNAME:TARGET%股间挺立的丑陋肉棒、顶起内裤一抽一抽地脉动着…\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜、骗人！？ 什么啊这个！？）\n"
+
+	; 通常時
+	ELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「环顾四周只是空荡荡的房间、侧耳倾听只有奇怪的声音……\n　为什么会遭遇这种事？ 平时的行为很完美啊」\d\n"
+	ENDIF
+RETURN 1

@@ -1,0 +1,206 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 3 汎用口上 部位別 V
+; ------------------------------------------------------------------------------
+
+; ついつい射精された的口上を書きがちだが、情報を得ることが出来ないので書かないこと 書きたいなら寄生攻击で
+@KOJO_27_0_SYSTEM_MESSAGE_14_X_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠時, 放弃た
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 战意丧失
+	IF CFLAG:29
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ小♥♥ 小ﾞ穴ﾞ♥♥ 好厉ﾞ害♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「更多…♥ 更多顶我…♥ 欺负到深处…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈…♥ 我的小穴…哦、被当成玩具了…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（小穴要融化了♥ 我的小穴要变成笨蛋了♥♥）\n"
+
+			; 絶頂中の部位を攻击された
+			IF CFLAG:35 && GETBIT(CFLAG:35, 4)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嘻♥咕♥ 小ﾞ穴ﾞ……♥♥ 绝顶小穴、被挖弄着♥♥」\n"
+			ENDIF
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d为尽量多贪求快感，%CALLNAME:TARGET%一脸融化地扭着腰…\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d每次抽送反复，完全发情的%CALLNAME:TARGET%的女性器喷出爱液\d\n"
+			; 絶頂中の部位を攻击された
+			IF CFLAG:35 && GETBIT(CFLAG:35, 4)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d绝顶中的女性器被毫不留情地责罚，%CALLNAME:TARGET%狼狈地喷着潮扭着腰…\d\n"
+			ENDIF
+		CASEELSE
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「身体自己在动♥♥ 腰自己在♥ 扭动♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥ 不要啊啊♥♥ 为什么腰自己在动♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「咕…啊……、给我等着……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「别人的身体、任意妄为……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d肉体被操控的%CALLNAME:TARGET%，含着触手狼狈地扭着腰…\d\n"
+			ENDSELECT
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"（为什么、无法抵抗！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（里面不行、明明不行！ 腰自己在动…… 不要啊、不要啊……！）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（好奇怪！？ 好奇怪啊！？ 明明在被做讨厌的事！ 脑袋变得…奇怪了！？）\n"
+
+				; 絶頂中の部位を攻击されたなら追加口上
+				IF CFLAG:35 && GETBIT(CFLAG:35, 4)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（高潮了！ 现在正高潮着！ 腰停不下来、脑袋要烧掉了！！）\n"
+				ENDIF
+
+				; 真の处女なら追加口上
+				IF TALENT:0 ==1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（这是什么！？ 这是什么！？ 脑袋里好奇怪……！？\n　明明不愿意、想被侵犯！？ 谁都行、想把处女给出去！？）\n"
+				ENDIF
+
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我是性欲处理的公共厕所…… 我是性欲处理的公共厕所……）\n（没事…… 我还没变奇怪……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我的小穴是…… 为了让鸡鸡舒服…… 而存在的……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的小穴是…、精液厕所什么的…！ 呜啊啊！？ 腰、自己在动！？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「咕…啊……！！ 快点、我的飞机杯小穴…！ 挖弄我…啊！！」\n"
+
+				; 絶頂中の部位を攻击されたなら追加口上
+				IF CFLAG:35 && GETBIT(CFLAG:35, 4)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（我是变态鸡鸡套子… 绝顶中让小穴插着鸡鸡扭腰的变态鸡鸡套子…）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（绝顶小穴、必须动… 必须一边高潮一边无套交尾…）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「绝顶中的…、便器小穴用吧…！ 现在是最淫荡的…！」\n"
+				ENDIF
+
+				; 真の处女なら追加口上
+				IF TALENT:0 ==1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「便器小穴不需要处女！ 一直是处女的话我会困扰的！」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（必须献出去… 小穴的处女、必须献出去… 为了能用于性欲处理…）\n"
+				ENDIF
+
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「请随意… 用小穴… 变得舒服……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我是… 小穴被… 挖弄就开心的… 色情的抖M兔子……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「谢谢♥ 小穴、谢谢♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「感谢您使用变态兔子的淫乱小穴♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…被抽插、很舒服……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…小穴…变得滑溜溜了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是的…… 为了变得更舒服…… 请开发我的小穴……」\n"
+
+				; 絶頂中の部位を攻击されたなら追加口上
+				IF CFLAG:35 && GETBIT(CFLAG:35, 4)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「交尾♥ 用高潮中的孩子小穴连续交尾……♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「一边高潮一边喷着潮的淫荡小穴，就那样继续挖弄吧♥」\n"
+				ENDIF
+
+				; 真の处女なら追加口上
+				IF TALENT:0 ==1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「我的处女小穴…… 请多多挖弄…… 让我成为出色的雌兽……」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（我的小穴…… 明明是性欲处理用的，为什么是处女呢……？）\n"
+				ENDIF
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊…嗯♥ 更多、温柔地…♥」\n\d%CALLNAME:TARGET%妖艳地扭着腰，像撸弄般抚摸着插入的触手\d\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「深处…♥ 顶到深处了…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（我、爱液潺潺溢出…♥ 有感觉了…♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好舒…服♪ 更多、弄得乱七八糟…♪ 到泡涨为止…、搅拌我♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服♥ 好舒呼…♥♥ 更多、欺负我的小穴…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈嘿♥ 进来♥ 触手鸡鸡进来了♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那样做的话♥ 小穴♥ 小ﾞ穴ﾞ要ﾞ扩ﾞ张ﾞ了ﾞ♥」\n"
+
+		; 絶頂中の部位を攻击されたなら追加口上
+		IF CFLAG:35 && GETBIT(CFLAG:35, 4)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊ﾞ啊ﾞ啊啊啊啊♥♥ 在高潮中的小穴里♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小ﾞ穴ﾞ…♥♥ 绝顶中的小穴、更多挖弄我♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「舒呼ﾞ♥♥ 用绝顶小穴、强行交尾♥♥」\n"
+		ENDIF
+
+		; MP状态による追加口上
+		IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好深…♥ 咯吱咯吱♥ 咯吱咯吱♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ♥ 小ﾞ穴ﾞ♥ 小穴哦ﾞ哦ﾞ♥♥」\n"
+		ENDIF
+
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不要…！？ 腰自己在动…！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（明明不愿意… 被玩弄的话… 好热、好热…）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「拔出去♥ 拔出去啊♥ 里面…啊、不要搅拌…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那样♥ 进不来的♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不、不行…♥ 不要进来…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「讨厌♥ 触手小鸡鸡什么的讨厌♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ﾞ咿ﾞ♥ 要融化了…♥ 要坏掉了♥ 我的那里要融化了♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要坏掉了♥ 感觉…感觉太强烈了♥♥ 不要动♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ﾞ♥ 嗯ﾞ嗯ﾞ♥♥ 呜嗯ﾞ嗯ﾞ～～～♥♥♥」\n\d%CALLNAME:TARGET%双手捂住嘴，泪眼汪汪地忍耐着不让淫荡的声音漏出…\d\n"
+
+		; MP状态による追加口上
+		IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"（舒服的不行♥ 要输了♥ 要输给生孩子的本能了♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行……♥ 不行的……♥ 不要再动了……♥♥」\n"
+		ENDIF
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「骗人的吧…！？ 这个…、太粗了…！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（糟… 深处…被挖弄… 意识…要飞……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊…！ 那里、不行！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那里是…、很敏感的不要碰…不行！」\n"
+	ENDSELECT
+
+	; 真の处女なら追加口上
+	IF TALENT:0 == 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我…、我还是处女…♥ 小穴被玩弄、有感觉了…♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…！ 我、是第一次…！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「你这种…家伙… 我的第一次、怎么可能被夺走…啊！」\n"
+		ENDSELECT
+	ENDIF
+
+	; [淫壺]所持 または りばーす東方触手宮でV感觉LV3以上
+	IF TALENT:78 || (KOJO_27_0_IS_REVERSE() && ABL:9 >= 3)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴♥ 停不下来♥ 小穴停不下来♥ 小穴停不下来了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ﾞ哦ﾞ哦♥ 小ﾞ穴ﾞ…♥ 小ﾞ穴ﾞ要灼ﾞ烧ﾞ起ﾞ来ﾞ了ﾞ♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥ 小穴不行♥ 被弄坏…了、感觉太强烈了…♥♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那里不行♥ 不要插进来♥♥ 不要动♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要…啊…♥ 呜啊啊♥ 不要搅拌♥♥」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

@@ -1,0 +1,90 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0374 幻影怪 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_374(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯、啊♥ 被色色的摸法、胸部兴奋起来了♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊…哈啊…♥ 玩弄胸部、好熟练……♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不、不要… 胸部、变得舒服起来了…）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么啊、摸人类的胸部开心吗？」\n"
+	ENDSELECT
+
+	; CP参照で地の文が変化 裸なら追加口上
+	IF BASE:3 <= 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的、爱撒娇的孩子♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那样…、贪婪的话♥ 奶出来之前、就要高潮了吧♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那…样…♥ 色色的吸法…、给奶之前…就变得舒服…了♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这只是给孩子喂奶…… 才没有舒服……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想喝奶的话就说啊…… 不用那样吸…… 也行吧」\n"
+		ENDSELECT
+	ENDIF
+
+	; 攻击角色自分の娘なら追加口上
+	; 現在攻击を行っている敵を把握する為の情報はないので敵の名前で判別する
+	; "CALLNAME:TARGET + の娘" なら自分の娘として扱う
+	; 他のキャラに同名の名前を付けられると判別が不可能になるけれど、そうそう無い可能性なので考えない
+	IF ARGS:1 == CALLNAME:TARGET + "の娘"
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥ 我……、被女儿玩弄胸部有感觉了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「妈妈的胸部、让我更舒服♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「住、住手… 妈妈的胸部不是玩具…哦…」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「喂、喂！ 放开、这个淘气女儿！ 不要玩人类的胸部！」\n"
+		ENDSELECT
+
+		; CP参照で地の文が変化 裸なら追加口上
+		IF BASE:3 <= 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这孩子……♥ 我的胸部……♥ 知道让我高潮的方法♥♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这孩子……、在吸出奶之前…… 是想让我高潮吧……！？）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这只是给自己的女儿喂奶…… 这只是给自己的女儿喂奶……）\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

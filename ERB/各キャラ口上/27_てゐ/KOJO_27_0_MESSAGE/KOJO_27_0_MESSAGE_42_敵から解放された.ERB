@@ -1,0 +1,202 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 42 敵から解放された
+; ------------------------------------------------------------------------------
+
+; □ X 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_42(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	IF CFLAG:25
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d虽然从敌人手中解放，%CALLNAME:TARGET%却沉沉地继续睡着…\d\n"
+		RETURN 1
+	ENDIF
+
+	; 丧失中
+	IF CFLAG:29
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d虽然从敌人手中解放，失去气力的%CALLNAME:TARGET%动弹不得地倒在地上…\d\n"
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; □ 1 触手による自然解放
+@KOJO_27_0_SYSTEM_MESSAGE_42_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	SIF CFLAG:25
+		RETURN 0
+
+	; 丧失中
+	SIF CFLAG:29
+		RETURN 0
+
+	; 睡眠・丧失時は汎用口上に任せる、それ以外は優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么嘛？　已经结束了？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀？　腻了？」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不太清楚……　得救了……？」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（拘束变松了……　要逃就是现在……！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「喂喂！　突然放开很危险的嘛！\n　要放开的话先说一声嘛！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 2 味方の攻击による解放
+@KOJO_27_0_SYSTEM_MESSAGE_42_X_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	SIF CFLAG:25
+		RETURN 0
+
+	; 丧失中
+	SIF CFLAG:29
+		RETURN 0
+
+	; 睡眠・丧失時は汎用口上に任せる、それ以外は優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「得救……了……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「谢谢ー，得救了ー」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 3 霊撃
+@KOJO_27_0_SYSTEM_MESSAGE_42_X_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	SIF CFLAG:25
+		RETURN 0
+
+	; 丧失中
+	SIF CFLAG:29
+		RETURN 0
+
+	; 睡眠・丧失時は汎用口上に任せる、それ以外は優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「徒劳抵抗的可爱小兔——，还期待这个展开呢？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀？　意外地简单」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（太、太好了……　逃出来了……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的！　让我白白浪费力气！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好！　逃出来了！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好危险呢」\n"
+	ENDSELECT
+RETURN 1
+
+
+
+; □ 4 自力脱出
+@KOJO_27_0_SYSTEM_MESSAGE_42_X_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中
+	SIF CFLAG:25
+		RETURN 0
+
+	; 丧失中
+	SIF CFLAG:29
+		RETURN 0
+
+	; 睡眠・丧失時は汎用口上に任せる、それ以外は優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不好好抓住的话，敏捷的兔子可是会轻易逃跑的哦♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呼……　那样一直被抓住的话会变成什么样……」\n"
+	ENDSELECT
+RETURN 1

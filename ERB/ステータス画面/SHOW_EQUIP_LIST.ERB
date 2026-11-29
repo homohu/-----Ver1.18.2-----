@@ -1,0 +1,111 @@
+﻿;装备中の道具を表示
+;ARG:0	対象角色ID
+@SHOW_EQUIP_LIST(ARG:0)
+
+PRINTFORM 装备１：%ITEMNAME:(CFLAG:(ARG:0):7), 20, LEFT%
+CALL ITEM_EXPLAIN(ARG:0, 0)
+PRINTL
+PRINTFORM 装备２：%ITEMNAME:(CFLAG:(ARG:0):8), 20, LEFT%
+CALL ITEM_EXPLAIN(ARG:0, 1)
+PRINTL
+
+
+
+;道具詳細を表示
+;ARG:0	対象角色ID（残弹表示などに必要）
+;ARG:1	装备欄(0：装备１　1：装备２)
+@ITEM_EXPLAIN(ARG:0, ARG:1)
+;LOCAL
+;0	LOOP
+;1	対象道具ID
+;2	弹数
+
+LOCAL:1 = CFLAG:(ARG:0):(ARG:1 + 7)
+LOCAL:2 = CFLAG:(ARG:0):(ARG:1 + 17)
+
+IF LOCAL:1 == 0
+	PRINTFORM 什么都没有装备的状态
+ELSEIF LOCAL:1 == 1
+	PRINTFORM      威力35 弹数{LOCAL:2,2}/70 平平无奇的弩弓
+ELSEIF LOCAL:1 == 2
+	PRINTFORM      威力50 弹数{LOCAL:2,2}/60 注入了魔力的弓矢　相当痛
+ELSEIF LOCAL:1 == 3
+	PRINTFORM      威力65 弹数{LOCAL:2,2}/50 消灭污物的道具　炎属性固定
+ELSEIF LOCAL:1 == 4
+	PRINTFORM      威力80 弹数{LOCAL:2,2}/40 只要念念就能让魔法弹飞的便利工具
+ELSEIF LOCAL:1 == 5
+	PRINTFORM      威力100 弹数{LOCAL:2,2}/30 某个教授拥有的强有力的工具
+ELSEIF LOCAL:1 == 6
+	PRINTFORM      威力140 弹数{LOCAL:2,2}/20 博丽特制札　效果贼几把好！
+ELSEIF LOCAL:1 == 7
+	PRINTFORM      威力200 弹数{LOCAL:2,2}/10 可以展开出强烈的弹幕
+ELSEIF LOCAL:1 == 8
+	PRINTFORM      威力10 弹数{LOCAL:2,2}/10 他们会先扣押敌人、再用触手实施电击……
+ELSEIF LOCAL:1 == 9
+	PRINTFORM      威力100 弹数{LOCAL:2,2}/30 高压释放触手萃取液的禁忌生物兵器
+ELSEIF LOCAL:1 == 10
+	PRINTFORM      威力25 威力不是很大、但对力气小的人来说是非常贵重的武器
+ELSEIF LOCAL:1 == 11
+	PRINTFORM      威力40 女性也能使用的长柄武器
+ELSEIF LOCAL:1 == 12
+	PRINTFORM      威力55 和椛使用的刀同型号的   有同样的威力
+ELSEIF LOCAL:1 == 13
+	PRINTFORM      威力70 好像是某个魔法少女拿着的手杖 不知为何很强
+ELSEIF LOCAL:1 == 14
+	PRINTFORM      威力80 把羽毛衣缠在胳膊上就能抽出的钻头！!
+ELSEIF LOCAL:1 == 15
+	PRINTFORM      威力90 博丽神社的最大的秘宝…………的复制品
+ELSEIF LOCAL:1 == 16
+	PRINTFORM      威力100 传说中的金属、绯红色金做成的剑坚韧！无敌！最强！！
+ELSEIF LOCAL:1 == 17
+	PRINTFORM      威力50 要支配触手宫、只能接受触手的力量！
+ELSEIF LOCAL:1 == 18
+	PRINTFORM      威力60 用于将杀伤力高的刀具状触手置于控制下的生物设备
+ELSEIF LOCAL:1 == 20
+	PRINTFORM      弹幕攻击の威力微增（战斗素质+10）
+ELSEIF LOCAL:1 == 21
+	PRINTFORM      弹幕攻击の威力小增（战斗素质+20）
+ELSEIF LOCAL:1 == 22
+	PRINTFORM      弹幕攻击の威力中增（战斗素质+40）睡觉的时候也会监视…
+ELSEIF LOCAL:1 == 23
+	PRINTFORM      弹幕攻击の威力大增（战斗素质+60）
+ELSEIF LOCAL:1 == 24
+	PRINTFORM      速度+20
+ELSEIF LOCAL:1 == 25
+	PRINTFORM      速度+50
+ELSEIF LOCAL:1 == 26
+	PRINTFORM      先发攻击（速度+500）
+ELSEIF LOCAL:1 == 27
+	PRINTFORM      回避+15
+ELSEIF LOCAL:1 == 28
+	PRINTFORM      HP伤害减少33％
+ELSEIF LOCAL:1 == 29
+	PRINTFORM      MP伤害减少33％
+ELSEIF LOCAL:1 == 30
+	PRINTFORM      EP伤害减少33％
+ELSEIF LOCAL:1 == 31
+	PRINTFORM      CP伤害减少50％
+ELSEIF LOCAL:1 == 32
+	PRINTFORM      战斗结束时HP恢复20％
+ELSEIF LOCAL:1 == 33
+	PRINTFORM      战斗结束时MP恢复10％
+ELSEIF LOCAL:1 == 34
+	PRINTFORM      战斗结束时EP恢复20％
+ELSEIF LOCAL:1 == 35
+	PRINTFORM      战斗结束时CP恢复33％（全裸时无法恢复）
+ELSEIF LOCAL:1 == 36
+	PRINTFORM      战斗中被拘束时逃脱的概率+15
+ELSEIF LOCAL:1 == 37
+	PRINTFORM      睡眠攻击和困倦惩罚无效化
+ELSEIF LOCAL:1 == 38
+	PRINTFORM      防止烟幕、沙尘
+ELSEIF LOCAL:1 == 39
+	PRINTFORM      经常处于发情状态、攻击的威力变成2倍
+ELSEIF LOCAL:1 == 40
+	PRINTFORM      好像可以使用催眠术了
+ELSEIF LOCAL:1 == 41
+	PRINTFORM      可以看到其他房间的情况
+ELSE
+	PRINTFORM      未实现此项目的说明
+ENDIF
+

@@ -1,0 +1,198 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 42 拘束からの離脱
+; ------------------------------------------------------------------------------
+
+; □ 0 脱出開始
+; ◆ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 敵種族別口上呼び出し
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_1_42_X_0_ENEMY_{DA:(ARG:4):0}")
+	SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+		RETURN 1
+
+	; 队伍成员ーがいる
+	IF GET_MEMBER_SUM() > 1
+		; 自分以外のPTは全員寝てる
+		IF (CFLAG:1:25 || TARGET == 1) && (CFLAG:(FLAG:10):25 || TARGET == FLAG:10) && (CFLAG:(FLAG:11):25 || TARGET == FLAG:11 || FLAG:11 == 0)
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d被触手缠住的%CALLNAME:TARGET%，向迟迟不起来的\@ (TARGET == 1) ? %CALLNAME:(FLAG:10)%%TACHI()% # %CALLNAME:1%%TACHI()% \@求救\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+			SELECTCASE KOJO_MODE
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「谁来救救我……！　起来……　快起来啊……！」\n"
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「大家都睡着只有我陷入危机是怎么回事啊！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「起来啊！　救救我！」\n"
+			ENDSELECT
+
+		; 自分以外のPTは全員丧失
+		ELSEIF (CFLAG:1:29 || TARGET == 1) && (CFLAG:(FLAG:10):29 || TARGET == FLAG:10) && (CFLAG:(FLAG:11):29 || TARGET == FLAG:11 || FLAG:11 == 0)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「大家都倒下了……所以！　自己……必须想办法……！」\n"
+			ENDSELECT
+
+		; 自分以外のPTは全員拘束 or 丸呑状态
+		ELSEIF (CFLAG:1:20 || CFLAG:1:21 || TARGET == 1) && (CFLAG:(FLAG:10):20 || CFLAG:(FLAG:10):21 || TARGET == FLAG:10) && (CFLAG:(FLAG:11):20 || CFLAG:(FLAG:11):21 || TARGET == FLAG:11 ||FLAG:11 == 0)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「全员都被抓住了，谁来救我啊！」\n"
+			ENDSELECT
+
+		; 队友は通常行動中
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「谁、谁来想想办法啊！」\n"
+			ENDSELECT
+		ENDIF
+
+	; ひとりだよ
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果放开我，会给你做更舒服的事……的♪」\n"
+		CASEELSE
+			IF BASE:MP >= (MAXBASE:MP / 100 * 66)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「差不多该放开了！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「求你了，放开我！」\n"
+			ELSEIF BASE:MP >= (MAXBASE:MP / 100 * 33)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「真的……　放开我啊……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这样下去逃不掉的话，我……）\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「放开……　我……　求求你们……」\n"
+			ENDIF
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 0 脱出開始
+; ◆ 敵種族別
+; ◇ 005 活藤蔓
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_0_ENEMY_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「快放开！　不放的话剥了皮泡在盐水里哦！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这些藤蔓，碍事！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 0 脱出開始
+; 敵種族別
+; ◇ 013 史莱姆
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_0_ENEMY_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这家伙里面，温温的好恶心……！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（对这种捉摸不透的对手，只能先大闹一场！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不快逃出去的话呼吸就……！）\n"
+	ENDSELECT
+RETURN 1
+
+
+; 拘束からの離脱
+; □ 1 絶頂による失敗
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊呜……　使不上……劲……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 拘束からの離脱
+; □ 2 脱出成功
+; ◆ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 敵種族別口上呼び出し
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_1_42_X_2_ENEMY_{DA:(ARG:4):0}")
+	SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+		RETURN 1
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊、好险……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「反击开始！　接下来是我的回合！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好，总算逃出来了……！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 2 脱出成功
+; ◆ 敵種族別
+; ◇ 013 史莱姆
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_2_ENEMY_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「咳……　咳……　以、以为要死了……！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 拘束からの離脱
+; □ 3 少しだけ脱出
+; ◆ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 敵種族別口上呼び出し
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_1_42_X_3_ENEMY_{DA:(ARG:4):0}")
+	SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+		RETURN 1
+
+	; 拘束
+	IF !ARG:2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「快放开啊！　会留下痕迹的不是吗！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不快逃出去，不知道会被做什么啊」\n"
+		ENDSELECT
+
+	; 丸呑
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「快点！　不快出去的话……！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被这种家伙，吃掉……　怎么可能啊！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「滑溜溜的好恶心！　真是的！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 拘束からの離脱
+; 少しだけ脱出
+; ◆ 敵種族別
+; ◇ 015 眠粉菇
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_3_ENEMY_15(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「差不多该放开了！　不放就拔了！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 拘束からの離脱
+; □ 4 脱出失敗
+@KOJO_27_0_SYSTEM_MESSAGE_1_42_X_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这样下去，又要被做色色的事了♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（怎么办……　凭我的力气挣脱不开……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（……！　连松动的迹象都没有……！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「可恶……！　没法好好动……！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「稍微松一点也好啊……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……可能不妙了……」\n"
+	ENDSELECT
+RETURN 1

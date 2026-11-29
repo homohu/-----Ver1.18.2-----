@@ -1,0 +1,83 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 131 疲劳が進行
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_131(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 1ループ前に睡眠開始 つまりは起きたばっかり
+	; 重度污染房间で睡眠(気絶かも)でも起きたばっかり
+	; もしくは疲劳MAXで気絶してた
+	IF KOJO_27_0_GET_PREV_ARG(0) == 114 || KOJO_27_0_GET_PREV_ARG(0) == 116 || (KOJO_27_0_GET_PREV_ARG(0) == 131 && KOJO_27_0_GET_PREV_ARG(1) == 15)
+		SELECTCASE ARG:1
+		CASE 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想再睡一会儿啊——」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还有点，困呢……」\n"
+		CASE 7
+            CALL KOJO_27_0_ADD_MESSAGE , @"「完全没睡够…… 还好困……」\n"
+		CASE 11
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明刚睡醒…… 却摇摇晃晃的……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「得好好…… 再睡一会……」\n"
+		ENDSELECT
+
+		; 疲劳MAX気絶の場合は追加口上あり
+		IF KOJO_27_0_GET_PREV_ARG(0) == 131 && KOJO_27_0_GET_PREV_ARG(1) == 15
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我竟然大意了…… 得找个安全的地方休息一下……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不到昏厥不睡什么的…… 健康大危机啊」\n"
+			ENDSELECT
+		ENDIF
+
+	; 通常処理
+	ELSE
+		SELECTCASE ARG:1
+		CASE 3
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「虽然有点困了，但这种地方要怎么睡啊」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「虽然困了，但在这种地方睡觉也不太好吧」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一脸厌烦地眺望着房间…\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一脸疲惫地眺望着房间，不知何时会被袭击…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「只是有点困而已，应该没问题吧」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「还不睡也没事吧」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「趁能休息的时候休息比较好？」\n"
+			ENDSELECT
+		CASE 7
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（趁有余裕的时候应该睡觉，脑子转不动了可是会要命的）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「差不多该休息一下了，不然危险」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「睡眠不足可是健康的大敌呢」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯——…… 是该睡还是该前进呢，真纠结……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「稍微休息一下吧」\n"
+			ENDSELECT
+		CASE 11
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜——…… 不绷紧神经的话意识就要飘走了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「如果是被子形状的陷阱，我现在绝对会中招……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「再不休息身体要撑不住了」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（好困…… 好困…… 好困……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「在这种地方睡着的话，绝对会被袭击的……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「想要被子…… 蓬松又干净的……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「总觉得摇摇晃晃的……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哪里能找到安全睡觉的地方呢……」\n"
+			ENDSELECT
+		CASE 15
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「现在昏过去…的话会被做什么我可知道…呢……」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…… 已经到极限了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「已经…… 不行…… 太困了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜——…… 啊——…… 啊……啊…………」\n"
+			ENDSELECT
+		ENDSELECT
+	ENDIF
+RETURN 1

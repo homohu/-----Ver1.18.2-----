@@ -1,0 +1,715 @@
+﻿;=================================================
+;决定時の共通処理
+;※敵攻击によるMPやTPの変化は別途処理　ここではあくまで「决定」に関する部分のみ
+;ARG:0	対象ARG:0
+;ARG:1	部位属性　(0:A　1:B　2:C　3:V　5:肌属性　9:M)
+;ARG:2	决定強度（经验基準値）
+;ARG:3	决定寸止め(0:寸止めなし 1:自慰以外 2:自慰)
+;=================================================
+@EXTASY(ARG:0, 部位属性, ARG:2, MP減少倍率 = 100, ARG:3)
+#DIM LCOUNT,3	;ループ用
+#DIM 部位属性
+
+#DIM MP減少量
+#DIM HP減少量
+
+#DIM MP減少倍率
+
+#DIM 踏ん張り確率
+
+;FLAG:20
+;0:同じ房间 1:違う房间 違う房间だと信息表示しない、他の関数でもチェックするのでローカル変数代用不可
+
+;処理不可
+IF ARG:0 <= 0
+	RETURN -1
+ENDIF
+;男にVはない
+IF TALENT:(ARG:0):122 && 部位属性 == 3
+	RETURN
+ENDIF
+;主人公と場所が違うかチェック 同じ房间なら信息
+IF CFLAG:(ARG:0):4 != CFLAG:1:4
+	FLAG:20 = 1
+ELSE
+	FLAG:20 = 0
+ENDIF
+
+IF ARG:3 == 0
+
+	;≡≡≡≡≡ MP減少量算出 ≡≡≡≡≡
+	;部位敏感度によるMP減少量の基礎値
+	IF ABL:(ARG:0):(部位属性 + 6) <= 0
+		MP減少量 = 20
+	ELSEIF ABL:(ARG:0):(部位属性 + 6) == 1
+		MP減少量 = 18
+	ELSEIF ABL:(ARG:0):(部位属性 + 6) == 2
+		MP減少量 = 15
+	ELSE
+		MP減少量 = 10
+	ENDIF
+
+
+	;母乳体质による補正
+	IF 部位属性 == 1 && TALENT:(ARG:0):130
+		;母乳体质のレベルに応じて消耗が倍化
+		SELECTCASE TALENT:(ARG:0):130
+		CASE 1
+			LOCAL:0 = 15
+		CASE 2
+			LOCAL:0 = 16
+		CASE 3
+			LOCAL:0 = 17
+		CASE 4
+			LOCAL:0 = 18
+		CASE 5
+			LOCAL:0 = 19
+		CASE IS >= 6
+			LOCAL:0 = 20
+		CASEELSE
+			LOCAL:0 = 10
+		ENDSELECT
+		SIF LOCAL:0 > 10
+			MP減少量 = MP減少量 * LOCAL:0 / 10
+		SIF TALENT:(ARG:0):130 >= 3 && CFLAG:(ARG:0):506 > 0
+			CFLAG:(ARG:0):506 -= RAND:10
+	ENDIF
+
+
+	;喷乳中毒による補正
+	;MPダメージを軽減するため中毒レベルが伸びにくいほど不利になる
+	;EPダメージを増加させて相殺するので軽減率自体は高め 母乳体质の補正をギリギリ軽減しきらない
+	IF 部位属性 == 1 && ABL:(ARG:0):16
+		IF ABL:(ARG:0):16 == 3
+			MP減少量 = MP減少量 * 10 / 19
+		ELSEIF ABL:(ARG:0):16 == 2
+			MP減少量 = MP減少量 * 10 / 15
+		ELSEIF ABL:(ARG:0):16 == 1
+			MP減少量 = MP減少量 * 10 / 13
+		ENDIF
+	ENDIF
+
+
+	;乳首勃起による補正
+	IF 部位属性 == 1 && GET_ERECTION_LEVEL_B(ARG:0)
+		;陷没乳头による補正
+		IF TALENT:(ARG:0):159 && GET_ERECTION_STATE_B(ARG:0)
+			;陷没乳头が起っている時が胸でイくと消耗1.5倍
+			MP減少量 = MP減少量 * 15 / 10
+		ELSEIF TALENT:(ARG:0):159
+			;陷没乳头が胸でイくと消耗0.8倍
+			MP減少量 = MP減少量 * 8 / 10
+		ELSEIF GET_ERECTION_STATE_B(ARG:0)
+			MP減少量 = MP減少量 * 12 / 10
+		ENDIF
+	ENDIF
+
+	;抑圧による補正
+	IF TALENT:(ARG:0):32
+		IF TALENT:(ARG:0):74 && ((部位属性 < 4 && TALENT:(ARG:0):(75 + 部位属性)) || (部位属性 == 9 && TALENT:(ARG:0):79))
+			;抑圧は淫乱+淫乱系素質なら消耗1.1倍
+			MP減少量 = MP減少量 * 11 / 10
+		ELSE
+			;通常時は消耗0.9倍
+			MP減少量 = MP減少量 * 9 / 10
+		ENDIF
+	ENDIF
+
+	;淫乱+淫乱系素質なら、確率でダメージ吸收
+	IF 部位属性 < 4
+		IF TALENT:(ARG:0):74 && TALENT:(ARG:0):(75 + 部位属性)
+			CALL EXTASY_淫乱系素質補正(ARG:0, MP減少量, 部位属性)
+			MP減少量 = RESULT
+		ENDIF
+	;口は追加されたため分け
+	ELSEIF 部位属性 == 9
+		IF TALENT:(ARG:0):74 && TALENT:(ARG:0):79
+			CALL EXTASY_淫乱系素質補正(ARG:0, MP減少量, 部位属性)
+			MP減少量 = RESULT
+		ENDIF
+	ENDIF
+
+	;MPダメージ倍率が指定されているなら、それを適用
+	SIF MP減少倍率
+		MP減少量 = MP減少量 * MP減少倍率 / 100
+
+	;EASY はMPダメージ半減
+	SIF FLAG:4 == 0
+		MP減少量 /= 2
+
+	;≡≡≡≡≡ MP減少量決定 ≡≡≡≡≡
+
+
+	;决定時信息
+	;SIF FLAG:20 == 0
+		CALL PRINT_MESSAGE(ARG:0, 120, 部位属性, CALLNAME:(ARG:0), "", MP減少量, CFLAG:(ARG:0):35)
+
+	;刻印パッチここから
+	;CALL SET_MARK("屈服",(ARG:0),1,-1)
+	;刻印パッチここまで
+
+	;ステータス异常:决定ON
+	SELECTCASE 部位属性
+	CASE 0
+		SETBIT CFLAG:(ARG:0):35, 1
+	CASE 1
+		SETBIT CFLAG:(ARG:0):35, 2
+	CASE 2
+		SETBIT CFLAG:(ARG:0):35, 3
+	CASE 3
+		SETBIT CFLAG:(ARG:0):35, 4
+	CASE 5
+		SETBIT CFLAG:(ARG:0):35, 5
+	CASE 9
+		SETBIT CFLAG:(ARG:0):35, 6
+	ENDSELECT
+
+	;こっそり决定回数カウント
+	EXP:(ARG:0):20 += 1
+
+	;恶堕ポイント
+	SIF TALENT:(ARG:0):156 && FLAG:538
+		CFLAG:(ARG:0):160 += 1
+
+	;連続决定カウント
+	IF CFLAG:(ARG:0):99 < 10
+		CFLAG:(ARG:0):99 += 10
+	ELSEIF CFLAG:(ARG:0):99 >= 10
+		CFLAG:(ARG:0):99 += 1
+	ENDIF
+
+	;露出癖入手抽選
+	IF TALENT:(ARG:0):167 == 0 && BASE:(ARG:0):3 <= 0 && BASE:(ARG:0):4 >= 100
+		CALL GET_EXHIBITIONIST(ARG:0)
+	ENDIF
+
+	;部位敏感度经验
+	LOCAL:0 = ARG:2 * 5 + 500
+	SIF 部位属性 == 5
+		LOCAL:0 /= 100
+	;母乳粘度による感觉经验の増加
+	IF 部位属性 == 1 && TALENT:(ARG:0):220
+		SELECTCASE TALENT:(ARG:0):220
+		CASE 1
+		CASE 2
+			LOCAL:0 = LOCAL:0 * 11 / 10
+		CASE 3
+			LOCAL:0 = LOCAL:0 * 12 / 10
+		CASE 4
+			LOCAL:0 = LOCAL:0 * 13 / 10
+		CASE 5
+			LOCAL:0 = LOCAL:0 * 14 / 10
+		CASE IS >= 6
+			LOCAL:0 = LOCAL:0 * 15 / 10
+		CASEELSE
+		ENDSELECT
+	ENDIF
+	CALL ADD_ABL_EXP((部位属性 + 6), ARG:0, LOCAL:0)
+
+	;喷乳中毒増加
+	IF 部位属性 == 1 && TALENT:(ARG:0):130
+		SELECTCASE TALENT:(ARG:0):130
+		CASE 1
+			CALL ADD_ABL_EXP(16, ARG:0, LOCAL:0 / 15)
+		CASE 2
+			CALL ADD_ABL_EXP(16, ARG:0, LOCAL:0 / 10)
+		CASE 3
+			CALL ADD_ABL_EXP(16, ARG:0, LOCAL:0 / 8)
+		CASE 4
+			CALL ADD_ABL_EXP(16, ARG:0, LOCAL:0 / 6)
+		CASE 5
+			CALL ADD_ABL_EXP(16, ARG:0, LOCAL:0 / 5)
+		CASE IS >= 6
+			CALL ADD_ABL_EXP(16, ARG:0, LOCAL:0 / 4)
+		CASEELSE
+		ENDSELECT
+	ENDIF
+
+	;战斗中のみTPが変化
+	SIF TFLAG:13
+		CALL CHANGE_TP(ARG:0, 18)
+
+	;发情レベル低下。通常、发情レベルは一気に２下がることも
+	CALL GET_EQUIP_BONUS(ARG:0, 39)
+	IF (CFLAG:(ARG:0):28 <= 1 && RESULT == 1) || CFLAG:(ARG:0):156
+		IF CFLAG:(ARG:0):156
+			CFLAG:(ARG:0):156 = 0
+		ENDIF
+		;媚药装備で发情レベル１以下、または强制自慰の場合は发情レベルが低下しない
+	ELSEIF CFLAG:(ARG:0):28 > 0 && RAND:10 < (4 + CFLAG:(ARG:0):28)
+		CFLAG:(ARG:0):28 -= RAND:2 + 1
+
+		;发情レベル下限。媚药装備時は1まで。それ以外は-1まで（賢者タイム）。
+		IF CFLAG:(ARG:0):28 < 1 && RESULT == 1
+			CFLAG:(ARG:0):28 = 1
+		ELSEIF CFLAG:(ARG:0):28 < -1 && RESULT == 0
+			CFLAG:(ARG:0):28 = -1
+		ENDIF
+
+		IF FLAG:20 == 0
+			CALL PRINT_MESSAGE(ARG:0, 121, 部位属性, CALLNAME:(ARG:0), "")
+		ENDIF
+	ENDIF
+
+
+
+	;≡≡≡≡≡ MP低下処理 ≡≡≡≡≡
+	IF CFLAG:(ARG:0):29
+		SIF FLAG:20 == 0
+			CALL PRINT_MESSAGE(ARG:0, 122, 部位属性, CALLNAME:(ARG:0), "")
+
+		SIF CHECK_MEMBER_FROM_ID(ARG:0)
+			CFLAG:(ARG:0):5 -= 1
+		BASE:(ARG:0):1 = 0
+	ELSE
+		BASE:(ARG:0):1 -= MP減少量
+
+		;MPが尽きたら丧失
+		IF BASE:(ARG:0):1 <= 0
+
+			;HP用途扩张パッチ
+			;残りHP量の割合確率で踏ん張る。
+				踏ん張り確率 = BASE:(ARG:0):0 * 100 / MAXBASE:(ARG:0):0
+			;高难易度は最大生存確率が落ちる（ルナ10％以下、それ以外は50％以下）
+			SIF 踏ん張り確率 > 50
+				踏ん張り確率 = 50
+			SIF FLAG:4 >= 3 && 踏ん張り確率 > 10
+				踏ん張り確率 = 10
+				IF 踏ん張り確率 > RAND:100
+					;踏ん張りに成功してもMPダメージが最大MPの5倍以上だと潰される。
+					IF MP減少量 > MAXBASE:(ARG:0):1 * 5
+						BASE:(ARG:0):1 = 0
+						CALL HEART_OVER_BREAK(ARG:0)
+							;刻印が無かったらプレゼントされる
+							SIF MARK:(ARG:0):21 == 0
+								CALL GET_MARK(ARG:0, 21, 0)
+					ELSE
+						BASE:(ARG:0):1 = 1
+						CALL IRON_HEART(ARG:0)
+					ENDIF
+				ELSE
+					BASE:(ARG:0):1 = 0
+					CALL HEART_BREAK(ARG:0)
+				ENDIF
+		;MPが上限を超えている場合は超えた分をHP回復にまわす
+		ELSEIF BASE:(ARG:0):1 > MAXBASE:(ARG:0):1
+			LOCAL:0 = (BASE:(ARG:0):1 - MAXBASE:(ARG:0):1)
+			;MPを限界突破させてみる オーバーの1/5が突破量 丧失状态だと無理、MP99999超えても無理
+			IF CFLAG:(ARG:0):29 == 0 && MAXBASE:(ARG:0):1 < 100000
+				MAXBASE:(ARG:0):1 += (BASE:(ARG:0):1 - MAXBASE:(ARG:0):1) / 5
+				BASE:(ARG:0):1 = MAXBASE:(ARG:0):1
+				IF MAXBASE:(ARG:0):1 > 100000
+					MAXBASE:(ARG:0):1 = 99999
+				ENDIF
+			ELSEIF BASE:(ARG:0):1 > MAXBASE:(ARG:0):1
+				BASE:(ARG:0):1 = MAXBASE:(ARG:0):1
+			ENDIF
+
+
+			BASE:(ARG:0):0 += LOCAL
+			IF BASE:(ARG:0):0 >= MAXBASE:(ARG:0):0
+				BASE:(ARG:0):0 = MAXBASE:(ARG:0):0
+				SIF FLAG:20 == 0
+					PRINTFORML %CALLNAME:(ARG:0)%的体力全部回复了！
+			ELSE
+				SIF FLAG:20 == 0
+					PRINTFORML %CALLNAME:(ARG:0)%的体力回复了{LOCAL:0}点！
+			ENDIF
+		ENDIF
+	ENDIF
+	;ところてん射精 精力を減らさず射精
+	IF 部位属性 == 3 && GET_PENIS(ARG:0) > 0 && RAND:3 == 0
+		PRINTFORML %CALLNAME:(ARG:0)%的阴茎流出白浊液……
+		CALL ADD_ABL_EXP(12, ARG:0, 1)
+	ENDIF
+	;男のところてん射精 精力を減らさず射精
+	IF 部位属性 == 0 && TALENT:(ARG:0):122
+		PRINTFORML 明明没有被碰触、%CALLNAME:(ARG:0)%的却阴茎流出白浊液……
+		CALL ADD_ABL_EXP(12, ARG:0, 1)
+	ENDIF
+
+
+
+	;≡≡≡≡≡ 扶他の処理（C决定時） ≡≡≡≡≡
+	IF 部位属性 == 2 && GET_PENIS(ARG:0) > 0 && CFLAG:(ARG:0):171
+		CALL PRINT_MESSAGE(ARG:0, 549, TFLAG:52, CALLNAME:(ARG:0), SAVESTR:(TFLAG:52))
+	ELSEIF 部位属性 == 2 && GET_PENIS(ARG:0) > 0
+		CALL EXTASY_扶他射精(ARG:0, FLAG:20)
+	ENDIF
+
+	;≡≡≡≡≡ 决定によるおもらし ≡≡≡≡≡
+	CALL CHECK_OMORASHI(ARG:0, MP減少倍率, 2)
+	CALL CHECK_UNK_OMORASHI(ARG:0, MP減少倍率, "决定")
+
+	;≡≡≡≡≡ 决定後の処理 ≡≡≡≡≡
+	BASE:(ARG:0):2 = MAXBASE:(ARG:0):2
+
+	;勃起処理
+	;ここより後ろにMP減少量を使う行はないので変更
+	MP減少量 = ABS(MP減少量)
+	MP減少量 = MAX(50, MP減少量)
+
+	IF 部位属性 == 1
+		CALL ERECTION_B(ARG:0, RAND:(MP減少量 / 20))
+		CALL ERECTION_C(ARG:0, RAND:(MP減少量 / 50))
+	ELSEIF 部位属性 == 0 && TALENT:(ARG:0):122
+		CALL ERECTION_B(ARG:0, RAND:(MP減少量 / 50))
+		CALL ERECTION_C(ARG:0, RAND:(MP減少量 / 10))
+	ELSEIF 部位属性 != 2
+		CALL ERECTION_B(ARG:0, RAND:(MP減少量 / 50))
+		CALL ERECTION_C(ARG:0, RAND:(MP減少量 / 50))
+	ELSEIF 部位属性 == 2 && GET_PENIS(ARG:0) < 1
+		CALL ERECTION_B(ARG:0, RAND:(MP減少量 / 50))
+		CALL ERECTION_C(ARG:0, RAND:(MP減少量 / 20))
+	ENDIF
+
+
+	;战斗中に母乳体质が敵から胸でイかされてると相手が回復 陷没乳头なら勃つまで平気
+	IF TFLAG:13 && TALENT:(ARG:0):130 && 部位属性 == 1 && TFLAG:52 && (TALENT:(ARG:0):159 == 0 || GET_ERECTION_STATE_B(ARG:0))
+		IF CFLAG:(ARG:0):155 >= 3
+			CFLAG:(ARG:0):155 -= 3
+			PRINTFORML 多亏了止乳札、母乳好像没有被吸走
+		ELSE
+			IF CFLAG:(ARG:0):20 == TFLAG:52
+				IF DA:(TFLAG:52):2 / 10 < DA:(TFLAG:52):5 * 10
+					LOCAL:1 = DA:(TFLAG:52):2 / 10
+				ELSE
+					LOCAL:1 = DA:(TFLAG:52):5 * 10
+				ENDIF
+			ELSE
+				IF DA:(TFLAG:52):2 / 10 < 1500
+					LOCAL:1 = DA:(TFLAG:52):2 / 10
+				ELSE
+					LOCAL:1 = 1500
+				ENDIF
+			ENDIF
+			CALL PRINT_MESSAGE(ARG:0, 123, TFLAG:52, CALLNAME:(ARG:0), SAVESTR:(TFLAG:52), LOCAL:1)
+			DA:(TFLAG:52):1 += LOCAL:1
+			;この回復でHPが120％を超えると敵の战斗力が上がる　HPは通常に返回
+			IF DA:(TFLAG:52):2 < DA:(TFLAG:52):1
+				DA:(TFLAG:52):5 += DA:(TFLAG:52):5 * 2 / 10
+				DA:(TFLAG:52):1 = DA:(TFLAG:52):2
+				PRINTFORML %SAVESTR:(TFLAG:52)%的触手变得粗大而脉动
+			ENDIF
+			;漏出処理
+			IF CFLAG:(ARG:0):204 && ABL:(ARG:0):98 > 1
+				CALL PRINT_MESSAGE(ARG:0, 474, 0, CALLNAME:(ARG:0), SAVESTR:(TFLAG:52))
+				ABL:(ARG:0):98 = MAX(ABL:(ARG:0):98 - 1, 1)
+			ENDIF
+		ENDIF
+	ENDIF
+
+
+	;污垢+3
+	BASE:(ARG:0):5 += 3
+
+	SIF CHECK_MEMBER_FROM_ID(ARG:0)
+		CALL ADD_FEELING(ARG:0, -1)
+
+
+
+;自慰以外の寸止め
+ELSEIF ARG:3 == 1
+	SELECTCASE RAND:4
+		CASE 0
+			IF FLAG:AUTOMODE
+				PRINTFORML 触手嘲弄般抚弄着即将决定却仍被戏耍的%CALLNAME:(ARG:0)%、刻意避开敏感带…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+				PRINTFORMW  触手嘲弄般抚弄着即将决定却仍被戏耍的%CALLNAME:(ARG:0)%、刻意避开敏感带…
+			ENDIF
+
+		CASE 1
+			IF FLAG:AUTOMODE
+			    PRINTFORML 但在%CALLNAME:(ARG:0)%将要绝顶的瞬间、触手停止了哎…
+			    TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+			    PRINTFORMW  但在%CALLNAME:(ARG:0)%将要绝顶的瞬间、触手停止了哎…
+			ENDIF
+
+		CASE 2
+IF FLAG:AUTOMODE
+    PRINTFORML 触手用不同强度的玩弄方法刺激着将要绝顶的%CALLNAME:(ARG:0)%…
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  触手用不同强度的玩弄方法刺激着将要绝顶的%CALLNAME:(ARG:0)%…
+ENDIF
+
+		CASE 3
+IF FLAG:AUTOMODE
+    PRINTFORML 触手来回舔舐着焦躁的%CALLNAME:(ARG:0)%的全身…
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+    PRINTFORMW  触手来回舔舐着焦躁的%CALLNAME:(ARG:0)%的全身…
+ENDIF
+
+	ENDSELECT
+	BASE:(ARG:0):2 = 1
+;触手服による自慰妨害
+ELSEIF ARG:3 == 2
+	IF GET_PENIS(ARG:0) && RAND:2 < 1
+		PRINTFORML 但在、%CALLNAME:(ARG:0)%将要绝顶的瞬间、触手缠住了阴茎的根部！
+		IF FLAG:AUTOMODE
+		    PRINTFORML 射精受阻的%CALLNAME:(ARG:0)%仍旧专心的捋着阴茎…
+		    TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+		    PRINTFORMW  射精受阻的%CALLNAME:(ARG:0)%仍旧专心的捋着阴茎…
+		ENDIF
+
+	ELSE
+		SELECTCASE RAND:2
+			CASE 0
+				PRINTFORML 但在、%CALLNAME:(ARG:0)%将要绝顶的瞬间、覆盖性感带的触手像鳞片一样变化、了%CALLNAME:(ARG:0)%！
+				PRINTFORML %CALLNAME:(ARG:0)%扭动着身体、想从衣服的缝隙里摸敏感的部分、可是怎么也摸不到…
+			CASE 1
+				PRINTFORML 但在、%CALLNAME:(ARG:0)%将要绝顶的瞬间、勒紧手臂%CALLNAME:(ARG:0)%的触手强行从性感带上拉开！
+				PRINTFORM %CALLNAME:(ARG:0)%的自慰被中断了
+				SELECTCASE 部位属性
+					CASE 0
+						IF FLAG:AUTOMODE
+						    PRINTFORML 她忍受着后穴的疼痛、扭动着大腿…
+						    TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+						    PRINTFORMW  她忍受着后穴的疼痛、扭动着大腿…
+						ENDIF
+
+					CASE 1
+						IF FLAG:AUTOMODE
+						    PRINTFORML 她呆呆地凝视着屹立的乳头…
+						    TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+						    PRINTFORMW  她呆呆地凝视着屹立的乳头…
+						ENDIF
+
+					CASE 2
+						IF GET_PENIS(ARG:0)
+							IF RAND:2 == 1
+								IF FLAG:AUTOMODE
+								    PRINTFORML 她勃起后、从尖端垂下先走汁、怨恨地注视着阴茎…
+								    TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+								    PRINTFORMW  她勃起后、从尖端垂下先走汁、怨恨地注视着阴茎…
+								ENDIF
+
+							ELSE
+								IF FLAG:AUTOMODE
+								    PRINTFORML 阴茎为了寻求快感而跳动…
+								    TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+								    PRINTFORMW  阴茎为了寻求快感而跳动…
+								ENDIF
+
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+							    PRINTFORML 她怨恨地注视着充血肿胀的阴核…
+							    TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+							    PRINTFORMW  她怨恨地注视着充血肿胀的阴核…
+							ENDIF
+
+						ENDIF
+					CASE 3
+						IF FLAG:AUTOMODE
+						    PRINTFORML 她的秘处不断溢出爱液涂抹着内股…
+						    TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+						    PRINTFORMW  她的秘处不断溢出爱液涂抹着内股…
+						ENDIF
+
+				ENDSELECT
+		ENDSELECT
+	ENDIF
+	BASE:(ARG:0):2 = 1
+ENDIF
+
+;変数リセット
+FLAG:20 = 0
+
+;=================================================
+;淫乱系素質による决定時MP減少量の補正
+;RESULT 補正後のMP減少量
+;=================================================
+@EXTASY_淫乱系素質補正(ARG:0, MP減少量, 部位属性)
+;ARG:0	角色ID
+#DIM MP減少量
+#DIM 部位属性
+;-MEMO-
+;処理が長いので分けました
+
+;LOCAL
+;0	判定値
+;1	回復禁止フラグ
+
+	;淫乱+淫乱系素質なら、確率でダメージ吸收
+	;とりあえず、【发情】とTP、触手中毒、自慰中毒とか影響させてみたけども、快楽刻印とかも影響させたい。
+
+	;ベース+TP
+	LOCAL:0 = (BASE:(ARG:0):4) + 50
+
+	;【发情】レベル補正
+	SIF CFLAG:(ARG:0):28
+		LOCAL:0 += (CFLAG:(ARG:0):28) * 30
+
+	;战斗中なら触手中毒+自慰中毒、通常時は自慰中毒のみで補正入れる。
+	IF  TFLAG:13
+		LOCAL:0 += ((ABL:(ARG:0):11) * 15) + ((ABL:(ARG:0):10) * 15)
+	ELSE
+		LOCAL:0 += (ABL:(ARG:0):10) * 30
+	ENDIF
+
+	;【淫魔】なら確率増
+	SIF TALENT:(ARG:0):156 && FLAG:538
+		LOCAL:0 += 90
+
+	;HP用途扩张パッチ
+	;残りHPが0だと回復不可（下の回復禁止条件判定はPT全体が分岐条件なのでこちらで処理）
+	SIF BASE:(ARG:0):0 <= 0
+		LOCAL:0 = 0
+
+	;≡≡≡ MP回復禁止条件判定 ≡≡≡
+	;战斗が無駄に長引くのを防ぐため勝つ見込みがない時はMP回復を禁止にする
+
+	LOCAL:1 = 1 ;回復禁止フラグ
+
+	;味方に非丧失かつHP有か拘束されていない（まだ戦えそうな）角色いたらフラグを折る
+	SIF (CFLAG:1:29 == 0) && (BASE:1:0 > 0 || CFLAG:1:20 == 0)
+		LOCAL:1 = 0
+	SIF FLAG:10 > 0 && (CFLAG:(FLAG:10):29 == 0) && (BASE:(FLAG:10):0 > 0 || CFLAG:(FLAG:10):20 == 0)
+		LOCAL:1 = 0
+	SIF FLAG:11 > 0 && (CFLAG:(FLAG:11):29 == 0) && (BASE:(FLAG:11):0 > 0 || CFLAG:(FLAG:11):20 == 0)
+		LOCAL:1 = 0
+
+	;放弃てたら無条件で禁止
+	SIF TFLAG:16 == 2
+		LOCAL:1 = 1
+
+
+	;战斗が長引いてると、問答無用で回復禁止(30ターン以上)
+	SIF TFLAG:11 >= 30
+		LOCAL:1 = 1
+
+	;≡≡≡ 結果 ≡≡≡
+	IF LOCAL:1 == 0 && LOCAL:0 >= RAND:450
+		MP減少量 = MP減少量 * -5
+	ELSE
+		MP減少量 = MP減少量 * 1
+	ENDIF
+
+
+RETURN MP減少量
+;=================================================
+;C决定時の扶他射精処理
+;=================================================
+@EXTASY_扶他射精(ARG:0, FLAG:20)
+;ARG:0	角色ID
+
+;-MEMO-
+;処理が長いので分けました
+
+
+;LOCAL
+;0	HP減少量
+
+	;部位敏感度によるHP減少量
+	IF ABL:(ARG:0):Ｃ感觉 == 0
+		LOCAL:0 = 100
+	ELSEIF ABL:(ARG:0):Ｃ感觉 == 1
+		LOCAL:0 = 200
+	ELSEIF ABL:(ARG:0):Ｃ感觉 == 2
+		LOCAL:0 = 400
+	ELSE
+		LOCAL:0 = 800
+	ENDIF
+
+	;C感度による補正
+	IF TALENT:(ARG:0):Ｃ感度 == 2
+		LOCAL:0 *= 3
+	ELSEIF TALENT:(ARG:0):Ｃ感度 == 1
+		LOCAL:0 *= 2
+	ELSEIF TALENT:(ARG:0):Ｃ感度 == -1
+		LOCAL:0 /= 2
+	ENDIF
+	LOCAL:0 *= (ABL:(ARG:0):射精中毒 + 1)
+
+	;不可思议之根・具象による耐性
+	IF TALENT:(ARG:0):不可思议之根 == 1 || TALENT:(ARG:0):具象 == 1
+		;必ず1200以下にまで抑えられるのは不可思议之根のみ
+		IF LOCAL:0 > 2400 && TALENT:(ARG:0):不可思议之根 == 1
+			LOCAL:0 = 1200
+		ELSE
+			LOCAL:0 /= 2
+		ENDIF
+	ENDIF
+
+	;勃起度合いによる補正
+	IF GET_ERECTION_LEVEL_C(ARG:0) <= 40
+		LOCAL:0 /= 3
+	ELSEIF GET_ERECTION_LEVEL_C(ARG:0) <= 60
+		LOCAL:0 /= 2
+	ELSEIF GET_ERECTION_LEVEL_C(ARG:0) <= 100
+
+	ELSEIF GET_ERECTION_LEVEL_C(ARG:0) > 100
+		LOCAL:0 = LOCAL:0 * GET_ERECTION_LEVEL_C(ARG:0) / 100
+	ENDIF
+
+	;射精した
+	SIF FLAG:20 == 0
+		CALL PRINT_MESSAGE(ARG:0, 451, LOCAL:0, CALLNAME:(ARG:0), "")
+
+	;HPが残っていて绝伦でなければHPダメージ
+	IF BASE:(ARG:0):HP > 0 && TALENT:(ARG:0):172 < 1
+		BASE:(ARG:0):HP -= LOCAL
+		IF BASE:(ARG:0):HP <= 0
+			BASE:(ARG:0):HP = 0
+			;体力が尽きた
+			SIF FLAG:20 == 0
+				CALL PRINT_MESSAGE(ARG:0, 32, 1, CALLNAME:(ARG:0), "")
+		ENDIF
+	ENDIF
+
+	;射精经验
+	CALL ADD_ABL_EXP(12, ARG:0, 1)
+
+	;射精中毒が3になったら、「扶他」が素質になる
+	IF ABL:(ARG:0):射精中毒 >= 3 && GET_PENIS(ARG:0) == 1
+		;扶他を受け入れた
+		SIF FLAG:20 == 0
+			CALL PRINT_MESSAGE(ARG:0, 454, 0, CALLNAME:(ARG:0), "")
+		CFLAG:(ARG:0):42 = 0
+		TALENT:(ARG:0):121 = 1
+	;「不可思议之根」持ちは33%の確率で回数が減らない
+	ELSEIF TALENT:(ARG:0):121 == 0 && (TALENT:(ARG:0):不可思议之根 == 0 || RAND:3)
+		CFLAG:(ARG:0):42 -= 1
+	ENDIF
+
+	;萎び落ちた
+	IF CFLAG:(ARG:0):42 == 0 && GET_PENIS(ARG:0) < 1
+		;绝伦でなければしなびる
+		IF TALENT:(ARG:0):172 < 1
+			SIF FLAG:20 == 0
+				CALL PRINT_MESSAGE(ARG:0, 452, 0, CALLNAME:(ARG:0), "")
+
+			;勃起度リセット
+			;取れたことを見せるためカラーバー表示も
+			CALL SET_ERECTION_LEVEL_C(ARG:0, 0)
+			CALL SHOW_ERECTION_COLORBAR_C(ARG:0)
+		ELSE
+			CFLAG:(ARG:0):42 += 10
+		ENDIF
+	ENDIF
+
+	;勃起度合い
+	IF GET_PENIS(ARG:0)
+		CALL ERECTION_C(ARG:0, - RAND:(LOCAL:0 / 120 + 1))
+	ENDIF
+
+	;漏出処理
+	IF CFLAG:(ARG:0):204 && ABL:(ARG:0):98 > 1
+		CALL PRINT_MESSAGE(ARG:0, 474, 1, CALLNAME:(ARG:0), SAVESTR:(TFLAG:52))
+		ABL:(ARG:0):98 = MAX(ABL:(ARG:0):98 - 1, 1)
+	ENDIF
+
+
+RETURN
+;=================================================

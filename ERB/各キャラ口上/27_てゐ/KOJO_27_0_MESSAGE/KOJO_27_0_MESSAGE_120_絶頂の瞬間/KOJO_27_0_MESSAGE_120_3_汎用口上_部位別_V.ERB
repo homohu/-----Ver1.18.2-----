@@ -1,0 +1,147 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 3 汎用口上 部位別 V
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_120_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 丧失中
+	IF CFLAG:29
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（小穴……♥　喜欢被抠挖……♥　高潮的地方更多地抠挖……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴……♥　被当成免费便器，高潮了……♥♥」\n"
+		CASEELSE
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+			; 連続絶頂時 or 寸止め時 追加口上
+			IF GETBIT(ARG:3, 4) || CFLAG:820
+				SELECTCASE KOJO_MODE
+				; 淫乱, 发情
+				CASE "淫乱", "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「高潮了，已经在高潮了♥♥　停下♥　我的腰要融化了♥♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「停下！　快停下！　高潮了，已经高潮了！！」\n"
+				ENDSELECT
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被操控肉体的%CALLNAME:TARGET%，淫荡地动着因高潮而颤抖的腰！\d\n"
+			ENDIF
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯……　小……穴……　高潮了……」\n"
+
+			; 連続絶頂時 追加口上
+			IF GETBIT(ARG:3, 4)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的淫乱小穴……　高潮个不停……　一直在高潮……」\n"
+			ENDIF
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d催眠状态的%CALLNAME:TARGET%，红着脸事务性地报告了高潮\d\n"
+			CALL KOJO_27_0_FIX_MESSAGE
+
+			RETURN 1
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「小穴♥　小穴要去了♥♥　啊哈啊啊，好舒服♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻咿…咿！？　里面，酥酥麻麻的…好难受…！？」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 連続絶頂時 or 寸止め時 追加口上
+	IF GETBIT(ARG:3, 4) || CFLAG:820
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小…穴♥　一抽一抽的…好开心呀♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴要...♥ 小穴要...啊...♥ 要爽过头了，要融化了啦...♥♥」\n\d%CALLNAME:TARGET%为了尽可能延长快感，不断搅动着刚刚高潮过的雌穴...\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要坏掉了！？ 人家那里要坏掉了啦！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊啊！？ 不想高潮！不想高潮了！！ 人家那里变得好奇怪！！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 宠物関連 追加口上
+	; 宠物に身体を捧げている
+	IF TEMP_FLAG:1
+		; 宠物系素質所持時
+		IF TALENT:140
+            CALL KOJO_27_0_ADD_MESSAGE , @"（人家的小穴，被调教得好完美♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊......♥♥ 主人大人♥♥ 交尾，最棒了♥♥」\n"
+		ENDIF
+
+		; [宠物]所持時
+		IF TALENT:140 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好喜欢...♥ 被主人大人玩弄小穴好喜欢...♥♥）\n"
+
+		; [花嫁]所持時
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴高潮要来了♥ 人家是%PETNAME%大人的新娘好幸福♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「你......啊......♥ 交尾，好厉害......呜......♥♥」\n"
+
+		; [奴隶化]所持時
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"「高潮了......♥ 飞机杯下仆小穴......♥ 正在高潮......呜......♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（人家的小穴......♥ 像自慰道具一样被使用着......好愉悦♥♥）\n"
+		ENDIF
+
+	; 宠物以外に身体を弄られている
+	ELSE
+		; 宠物系素質所持時
+		IF TALENT:140
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被主人大人以外的人玩弄小穴要高潮了♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「对不起主人大人♥ %CALLNAME:TARGET%的小穴已经忍不住了♥」\n"
+		ENDIF
+
+		; [宠物]所持時
+		IF TALENT:140 == 1
+
+		; [花嫁]所持時
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被丈夫大人以外的人侵犯而高潮什么的♥ 笨蛋小穴♥♥」\n"
+
+		; [奴隶化]所持時
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊......♥ 高潮了......♥ 没有忍耐力的下仆小穴......啊♥♥」\n"
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 多重絶頂時 追加口上
+	IF ARG:3 && !GETBIT(ARG:3, 4)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「其他地方已经在高潮了♥ 小穴也高潮了......♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴♥　小穴也要去了♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（明明其他地方都高潮了，小穴也要去！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊♥　不要再让我舒服了♥　小穴……也要去去了♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行！那里也要去！要去要去要去了！！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+RETURN 1

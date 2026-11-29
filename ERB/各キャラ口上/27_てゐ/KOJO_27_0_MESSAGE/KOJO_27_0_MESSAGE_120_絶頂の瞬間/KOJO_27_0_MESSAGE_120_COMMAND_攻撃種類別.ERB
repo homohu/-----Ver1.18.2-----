@@ -1,0 +1,42 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 攻击種類別
+; ------------------------------------------------------------------------------
+; 宠物による攻击も含むので、基本的に战斗中分岐は不要
+
+; □ 387 送子鸟見せつけ
+@KOJO_27_0_SYSTEM_MESSAGE_120_COMMAND_387(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「人家只是看着就已经高潮了♥　这到底是怎么回事…♥　呜啊…♥\n　好棒…啊、好舒服♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「为什么…！？　明明没有被碰触！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯咿！？　身体啊…　自己擅自抽动着…！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯啊！？　呜啊啊啊啊！？　为什么被弄到要去了…！？」\n"
+	ENDSELECT
+RETURN 1

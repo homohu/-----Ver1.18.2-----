@@ -1,0 +1,469 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 136 处女丧失
+; ------------------------------------------------------------------------------
+
+; □ X 汎用
+; ◆ 1 丧失の直前
+@KOJO_27_0_SYSTEM_MESSAGE_136_X_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 淫乱時は再生处女判定しない
+	IF KOJO_MODE == "淫乱"
+		; オリジナル地の文を使う
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%CALLNAME:TARGET%对着试图夺取处女的触手，猛地挺腰迎了上去！\d\n"
+	ENDIF
+RETURN 1
+
+
+; ◆ 2 丧失回避
+@KOJO_27_0_SYSTEM_MESSAGE_136_X_X_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 淫乱時は再生处女判定しない
+	IF KOJO_MODE == "淫乱"
+		; オリジナル地の文を使う
+		{
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\d插入的触手小心不破坏%CALLNAME:TARGET%的处女膜，直接将混有媚药的粘液涂抹进子宫\d\n
+		                              \d子宮の熱さに耐えられなくなった%CALLNAME:TARGET%は、触手を押さえつけながら深く腰を落とした！\d\n"
+		}
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"「求你了♥ 把我的孩子小穴……变成大人吧……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「给你♥ 我的处女给你♥♥ 不要欺负我了♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那样太狡猾了♥♥ 我的小穴，明明已经准备好了♥♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d期待失去处女的%CALLNAME:TARGET%，一脸不满足地摩擦着股间\d\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d触手被拔出后，%CALLNAME:TARGET%的秘处溢出大量爱液…\d\n"
+		RETURN 1
+	ENDIF
+
+	; 通常処理
+	; 真の处女
+	IF TALENT:0 == 1
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+			; 媚药での发情か 進行での发情かによって変化
+			IF CFLAG:28 != 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「总……总算撑过去了……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被强制发情的%CALLNAME:TARGET%，一边粗重喘息一边抵抗着膨胀的肉欲\d\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不行……啊……♥ 处女……哦♥ 必须守护……♥」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被众多触手开发至完全发情的%CALLNAME:TARGET%，被舔舐小穴壁的感觉弄得持续发出甜美的声音\d\n"
+			ENDIF
+
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊，好险……）\n"
+		ENDSELECT
+
+	; 再生处女
+	ELSEIF TALENT:0 == 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「怎么可能被破那么多次！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 0 敵の攻击
+; ◆ 0 丧失
+; 触手宮とりばーすで处女丧失の反映タイミングが違う(信息表示前と表示後)
+; 現在のTALENTを参照すると正常に処理出来ないので、前回ループ時の値を参照する
+@KOJO_27_0_SYSTEM_MESSAGE_136_0_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 真の处女
+			IF PREV_TALENT:0 == 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「处女膜…… 想破吗…… 好的…… 请便……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%为了被夺取纯洁而扩张着不知污秽的女性器，暴露在%KOJO_27_0_GET_PREV_ARGS(1)%面前\d\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+				; 地の文表示
+                CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的……第一次……被夺走了……谢谢……您……」\n"
+
+			; 再生处女
+			ELSEIF PREV_TALENT:0 == 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的……处女…… 又……没了……啊……」\n"
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 战意丧失
+	IF CFLAG:29
+		; 真の处女
+		IF PREV_TALENT:0 == 1
+			SELECTCASE KOJO_MODE
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要……、不要啊…… 明明是第一次…… 却是被强迫……的……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d身体止不住的疼痛让帝疯狂地摇晃着腰，沉溺于破瓜的快乐…\d\n"
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊…… 这种……事……不可能……有的……\n　更…… 更美好的…… 呜啊啊啊啊…………」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被粗暴地夺走处女的事实，让%CALLNAME:TARGET%大颗泪珠滚落，悲叹不已…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊…… 啊……啊…… 啊…………」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d力竭无法动弹的状态下被夺走处女的%CALLNAME:TARGET%，一边呻吟一边流泪…\d\n"
+			ENDSELECT
+			RETURN 1
+		ENDIF
+	ENDIF
+
+	; 放弃た
+	IF TFLAG:16 == 2
+		; 真の处女
+		IF PREV_TALENT:0 == 1
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我知道的…… 我知道的…… 但是……、但是啊……哦……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d毫无抵抗地被夺走处女的%CALLNAME:TARGET%，一边呻吟一边流泪…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「抓雌性就是为了做这个…… 理所当然……\n　但是……哦…… 不要……啊…… 讨厌这样……啊啊……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被夺走重要的处女，被当作单纯的肉穴对待，%CALLNAME:TARGET%大颗泪珠滚落，悲叹不已…\d\n"
+			ENDSELECT
+			RETURN 1
+		ENDIF
+	ENDIF
+
+	; 通常時
+	; 真の处女
+	IF PREV_TALENT:0 == 1
+		; おねだり行動中なら地の文前に追加口上
+		IF CFLAG:50 >= 54 && CFLAG:50 <= 58
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 啊♥ 乞求……♥ 明明是演技，却真的……♥」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%红着脸，凝视着被夺走处女、堕为雌性的瞬间…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不、不是的！ 这是演技！ 所以停下，停下啊啊啊！！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「骗人！ 骗骗骗人的！ 是骗人的，稍微想想就知道了吧！？」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%KOJO_27_0_GET_PREV_ARGS(1)%毫不在意辩解，将保持着乞求姿势僵住的%CALLNAME:TARGET%的处女膜一口气贯穿！\d\n"
+			ENDSELECT
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 地の文表示
+        CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好好珍惜的处女……♥ 竟然这么，简单地……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈……♥ 我的处女…… 被夺走了♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊……啊…… 好烫……啊…… 下面，好烫啊……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊……啊…… 这种事，我的第一次……啊……」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊咕呜……！ 我、我的处女可是……很贵的……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕呜……！ 啊啊啊啊！ 不可原谅！ 绝对不可原谅啊啊啊！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「骗人……!? 不要不要不要啊啊啊！ 我的、第一次……啊……!?」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不是为了给这种家伙……才保留处女……的……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咿ﾞ呀……！？ 好疼啊……哦！！ 这种事，不要啊……啊！？」\n"
+		ENDSELECT
+
+	; 再生处女
+	ELSEIF PREV_TALENT:0 == 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「又失去处女了……啊♥ 这种刺激，可能会上瘾♥♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「让再生了又破掉…… 最——差劲！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么……、要再生处女……啊！？ 这种……、只是徒增疼痛……啊！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「失去过一次的东西，再失去一次……也没什么……大不了的……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 0 敵の攻击
+; ◆ 2 丧失回避
+@KOJO_27_0_SYSTEM_MESSAGE_136_0_X_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 放弃中は敵のナメプ (催眠 & 認識操作時は通常処理に任せたいので除外)
+	IF TFLAG:16 == 2 && !(KOJO_27_0_IS_HYPNO() && FLAG:526 == 2)
+		; 地の文書き換え
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%CALLNAME:TARGET%期待着失去处女，但%KOJO_27_0_GET_PREV_PURE_ARGS(1)%小心不伤及膜拔出了性器…\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%CALLNAME:TARGET%觉悟到处女将失，但%KOJO_27_0_GET_PREV_PURE_ARGS(1)%小心不伤及膜拔出了性器…\d\n"
+		ENDSELECT
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么拔出来♥ 给我插到里面嘛♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（得救了……本该，是的♥ 肚子深处，却在渴求着♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（那个……、真的插到深处的话……♥ 我……就要变成雌性了♥♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要做就一口气做完……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「看我害怕的样子取乐？ 恶趣味……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊……啊…… 哈啊……啊…… 处女，我还是处女……啊……」\n"
+		ENDSELECT
+
+		; V絶頂中なら追加口上、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+		IF GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 3)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「拜托……了♥ 夺走我的处女吧……♥ 只是高潮太难受了……♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「只让我高潮，却吊胃口太坏了……♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这样一直被处女高潮的话♥ 绝对会变笨蛋的♥♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（不要啊啊♥ 脑袋♥ 要变奇怪了♥ 绝顶处女小穴，不要疼了♥♥）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（要让我自己主动渴求为止……、一直让我处女高潮……！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「只让我高潮…… 却放置不管……啊……」\n"
+			ENDSELECT
+		ENDIF
+		RETURN 1
+	ENDIF
+
+	; 残MPによって分岐
+	; 残量大の場合は自身による抵抗
+	IF BASE:MP >= (MAXBASE:MP / 100 * 25)
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				; 真の处女
+				IF TALENT:0 == 1
+					; 地の文書き換え
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%CALLNAME:TARGET%像守护处女膜般扭动腰肢，尽情享受能得到的快乐\d\n"
+					CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「好的…… 还是新品小穴，慢慢享受呢……」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「好的…… %CALLNAME:TARGET%还是处女，变得越来越色……」\n"
+
+					; V絶頂中なら追加口上、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+					IF GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 3)
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「好的…… 还是处女，只学会小穴高潮……」\n"
+					ENDIF
+				ENDIF
+				RETURN 1
+			ENDSELECT
+		ENDIF
+
+		; 通常時
+		; 真の处女
+		IF TALENT:0 == 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\m\d与期待失去处女的%CALLNAME:TARGET%相反，插入的性器被干脆地拔出了\d\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「为什么♥ 吊人家胃口♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「真是的♥ 不要做让人失望的事嘛♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「再努力点嘛♥ 明明在等着变成雌性的瞬间♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「还……没关系…… 我的身体还是干净的……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（被这种家伙夺走处女，明明应该讨厌的……啊…… 身体却擅自发热……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（身体…… 下面的深处好烫…… 明明讨厌却在渴求着……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（下次再被交尾的话，能忍耐吗……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「总算守住了……、下次会怎样……」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「别觉得能轻易做色色的事！ 我的防御可是很坚固的！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「才不会给你！ 这是为未来的老公好好保留的！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「怎么可能把第一次给你这种家伙！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「安……安全……、好险……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的处女才没那么廉价！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不是配得上我的对象，处女可不能给」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「怎么可能被那么轻率地破掉！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「插到深处不行，入口也不行」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「真是…… 专盯处女的变态……」\n"
+			ENDSELECT
+			CALL KOJO_27_0_FIX_MESSAGE
+
+			; V絶頂中なら追加口上、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+			IF GETBIT(CFLAG:35, 4) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 3)
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「只让我高潮，还要吊胃口♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（刚才好险……啊…… 高潮了，使不上力……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（没事…… 只是被弄高潮了，我还是处女——）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「太、太好了…… 因为被弄高潮了，使不上力……」\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+
+	; 残量小の場合は敵が膜を破らなかった
+	ELSE
+		; 地の文書き換え
+		; 真の处女
+		IF TALENT:0 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%KOJO_27_0_GET_PREV_PURE_ARGS(1)%在%CALLNAME:TARGET%的处女膜周围涂抹了混有媚药的粘液，缓缓将触手拔出\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d为了在失去处女的同时给予最大的快乐，%CALLNAME:TARGET%的女性器被淫靡地改造着…\d\n"
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				; 真の处女
+				IF TALENT:0 == 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊…… 我的处女小穴…… 您不满意吗……？」\n"
+				ENDIF
+				RETURN 1
+			ENDSELECT
+		ENDIF
+
+		; 通常時
+		; 真の处女
+		IF TALENT:0 == 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要吊胃口了……♥ 欺负我的小穴嘛♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「被寸止了……啊♥ 小穴还是新品呢……♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊啊♥ 肚子……好烫……♥ 抽……搐啊♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（对我做了什么……！？ 好烫！ 好烫啊！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……啊…… 肚子里，酥酥麻麻的……」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要涂奇怪的东西……！ 呜呜，肚子发麻……！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「寸止？ 我，还是处女——」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊…… 我的处女，没事——！？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「你、你…… 在我里面做了什么……！？」\n"
+			ENDSELECT
+
+			; 寸前に絶頂中なら追加口上
+			; 前回値参照出来ないりばーすではMP変動とEP MAXで状态を判断する
+			IF KOJO_27_0_GET_PREV_ARG(0) == 120 || (KOJO_27_0_IS_REVERSE() && BASE:MP != PREV_BASE:1 && BASE:EP == MAXBASE:EP && PREV_BASE:2 != MAXBASE:EP)
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「又只是让我高潮……什么的……♥♥ 帝的处女小穴♥ 改造成交尾用的吧♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（不行……♥ 一边高潮一边失去处女什么的，不能想……♥）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（反正都要被夺走的话，在高潮的时候会不会不痛呢…… 稍微想了一下……）\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 1 自慰
+; ◆ 0 丧失
+@KOJO_27_0_SYSTEM_MESSAGE_136_1_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 真の处女
+	IF TALENT:0 == 1
+		; 道具あり自慰で丧失
+		IF KOJO_27_0_GET_PREV_ARG(0) == 118 && KOJO_27_0_GET_PREV_ARG(2) == 1
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「咿ﾞ呀……！？ 糟、糟糕……！？ 搞砸了……吗……！？」\n"
+			ENDSELECT
+
+		; 通常自慰
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊……啊、我……自己……！？」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「骗人……、难道……做了……！？」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 2 出产
+; ◆ 0 丧失
+@KOJO_27_0_SYSTEM_MESSAGE_136_2_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯咿……！？ 咿咿咿咿……！？ 好疼……、明明不该……疼的！？」\n"
+	ENDSELECT
+RETURN 1

@@ -1,0 +1,45 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 12 敵の通常攻击 (命中) - 攻击種類別 0109 生物工厂 通常
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_12_109(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時・丧失時・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時 拘束中(非丸呑)とそれ以外で地の文が分岐
+	IF (CFLAG:10 || CFLAG:20) && CFLAG:21 == 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「放…开…… 这个……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕… 好晕……」\n"
+		ENDSELECT
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊呜… 像被小鞭子抽打一样……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种细密的攻击会割伤皮肤的，最讨厌了……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

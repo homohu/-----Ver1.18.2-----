@@ -1,0 +1,46 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 69 缩乳药
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_113_69(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	; 出来るだけ専用信息を見せたいので、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE GET_BUST(TARGET)
+	; 绝壁 or 贫乳
+	CASE -2, -1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「是给胸部大的家伙用的药呢！没错！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果不是这种情况真想恶作剧用呢，看起来很有趣」\n"
+		ENDSELECT
+
+	; 普乳
+	CASE 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「总觉得被当成傻瓜了……」\n"
+		ENDSELECT
+
+	; 爆乳 or 巨乳
+	CASE 1, 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有了这个就能和幽灵胸部说再见了！\n　虽然我不讨厌大胸部，但太大就有点……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「喝了的话胸部会缩小的呢……　有点犹豫……」\n"
+		ENDSELECT
+
+	; 超乳以上
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「像笨蛋一样大的胸部能稍微小一点……」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

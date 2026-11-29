@@ -1,0 +1,65 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 453 扶他：ターン終了時发情
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_453(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「是……　%CALLNAME:TARGET%会按照肉棒大人的吩咐去做……」\n"
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 射精中毒 Lv3以上 or 口上パターン【淫乱】
+	IF ABL:12 >= 3 || KOJO_MODE == "淫乱"
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（射精…、射精ぇ♥　想射精♥　想射精♥　想射精♥♥）\n"
+		ENDSELECT
+
+		; 发情していなかった場合追加口上
+		IF !CFLAG:28
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈ぁ♥　肉棒自己变大了ぁ♥」\n"
+		ENDIF
+
+	; 射精中毒 Lv2 or 口上パターン【发情】
+	ELSEIF ABL:12 == 2 || KOJO_MODE == "发情"
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我…　被肉棒…　弄得变奇怪了…！？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒…不听话…！？　自己变大了…ぇ　一跳一跳的ぅ！？」\n"
+		ENDSELECT
+
+		; 发情していなかった場合追加口上
+		IF !CFLAG:28
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊ぁ……♥　肉棒、自己变大了……♥」\n"
+		ENDIF
+
+	; 射精中毒 Lv1以下 or 口上パターン【強気】【普通】
+	ELSEIF ABL:12 <= 1 || KOJO_MODE == "強気" || KOJO_MODE == "普通"
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊…哈啊……身体…好热…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种东西　长在身上…的缘故！」\n"
+		ENDSELECT
+
+		; 发情していなかった場合追加口上
+		IF !CFLAG:28
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕！　公兔的性欲真不是好东西，我算明白了！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜，为什么自己勃起来了よぉ……」\n"
+		ENDIF
+	ENDIF
+RETURN 1

@@ -1,0 +1,65 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0768 パツィルーイ M催眠
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_768(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; パツィルーイ催眠亲吻が命中すると必ず催眠状态となるので催眠口上のみ記述
+	; 催眠種類で分岐
+	SELECTCASE FLAG:526
+	; 拘束・肉体操作系
+	CASE 0
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（操控人类做深吻什么的♥ 恶趣味♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我在亲吻！？ 女孩子之间深吻！ 为什么！？）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（骗人、嘴自己在动！？ 不要！ 我不想做这种事！！）\n"
+		ENDSELECT
+
+	; 发情・感情操作系
+	CASE 1
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（嘿嘿♥ 用嘴巴交尾呢♥ 舌吻、好舒～服♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（喜欢亲吻♥ 最喜欢♥ 和小穴性交一样喜欢♥♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（亲吻♥ 亲吻好厉害♥ 更多吸舌头♥ 唾液、交缠♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（像要把对方的舌头吃掉一样、这么淫荡的亲吻…… 太棒了……）\n"
+		ENDSELECT
+
+	; 無意識・認識操作系
+	CASE 2
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（那样在面前垂着舌头♥ 坏兔子要吃了哦♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（对了…… 我必须变成只用亲吻就能高潮的变态……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（对了、必须亲吻…… 用舌头插入的认真亲吻传播幸福……）\n"
+		ENDSELECT
+	ENDSELECT
+
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

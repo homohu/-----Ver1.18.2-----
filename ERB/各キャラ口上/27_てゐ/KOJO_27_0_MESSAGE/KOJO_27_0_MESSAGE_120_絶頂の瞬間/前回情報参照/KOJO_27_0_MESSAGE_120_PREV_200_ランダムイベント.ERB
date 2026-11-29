@@ -1,0 +1,105 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 前回情報参照 200 ランダムイベント
+; ------------------------------------------------------------------------------
+
+; □ 174 媚药温泉
+; ◆ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_200_174(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠中, 丧失中は通常絶頂処理にお願い
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好厉害♥ 太厉害了♥ 停不下来了♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「喝掉了奇怪的水♥ …啊♥ 啊♥ 呜呜啊啊♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「身体好奇怪♥ 变得好奇怪♥ 为什么…会这样去啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥ 得快点离开这里啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（什么啊这水♥ 只是碰了一下就…♥♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（得快点从洞里出去…才行啊…♥ 却高潮了，根本没力气……♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（越是挣扎…身体就越舒服♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「救…救命啊♥ 这水…不要啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「停下来…♥ 停下来啊♥ 不要自己去了…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「渗进去了♥ 渗进来了♥」\n"
+	ENDSELECT
+
+	; 追加部位別口上
+	SELECTCASE ARG:1
+	; A
+	CASE 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「渗进屁眼里了♥ 呜呜啊♥ 这个好厉害…屁眼变成小穴了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦…啊…啊♥ 嗯哦呼……♥♥」\n\d从直肠吸收了高浓度媚药的%CALLNAME:TARGET%，以含糊不清的舌头诉说着后穴绝顶…\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「屁眼要融化了♥ 屁眼要融化了♥ 屁眼要融化了啊♥♥」\n"
+		ENDSELECT
+
+	; B
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥ 乳头在去♥ 热的东西渗进来乳头在去啊♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳头…乳头自己在动…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「胸啊…！？ 胸好烫啊…！？」\n"
+		ENDSELECT
+
+	; C
+	CASE 2
+		; 扶他
+		IF GET_PENIS(TARGET)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这是什么啊♥ 这是什么啊♥♥ 小肉棒…自己在准备射精了…♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要出来了！？ 小肉棒…自己在要射了啊…！？」\n"
+			ENDSELECT
+
+		; 通常
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「阴蒂…♥ 阴蒂里♥ 热的东西渗进来了♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 小豆豆…自己在变大了♥♥」\n"
+			ENDSELECT
+		ENDIF
+	; V
+	CASE 3
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我的…子宫♥♥ 在被玩弄…在开心地跳动…♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小婴儿的房间♥ 被奇怪的水弄得软软的♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不是吧…！？子宫里…都进去了…♥♥ 从里面渗进来…♥♥）\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

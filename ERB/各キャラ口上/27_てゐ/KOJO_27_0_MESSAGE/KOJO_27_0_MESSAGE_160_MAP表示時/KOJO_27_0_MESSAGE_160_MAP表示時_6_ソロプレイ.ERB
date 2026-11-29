@@ -1,0 +1,42 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 6 ソロプレイ
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_6(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 队伍成员ーが居るなら別会話をしましょう
+	SIF GET_MEMBER_SUM() != 1
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（孤零零一个人的时候，就算被侵犯也没人来救我呢♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（现在没有同伴，要是被袭击的话……♥ 我……♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（独自一人就意味着，舒服的事情也能独占了呀～♪）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（得赶紧找到哪怕一个人，一起并肩作战才行……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（没有同伴的话，可能真的有点不妙呢……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「一只柔弱的小兔子到处乱逛，我觉得有点太勉强了啦」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「像我这么可爱的孩子一个人走路，被袭击了可怎么办呀」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哪里有没有愿意成为同伴的人呢～」\n"
+	ENDSELECT
+RETURN 1

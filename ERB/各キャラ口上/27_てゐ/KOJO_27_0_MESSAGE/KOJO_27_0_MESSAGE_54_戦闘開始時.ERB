@@ -1,0 +1,363 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 54 战斗開始時
+; ------------------------------------------------------------------------------
+
+; □ 0 通常战斗
+@KOJO_27_0_SYSTEM_MESSAGE_54_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+#DIM FOUND_ENEMY_COUNT
+
+	; 先发攻击・偷袭発生時はここで口上を呼び出さない
+	SIF TFLAG:14
+		RETURN 0
+
+	; 遭遇した敵の数をカウント
+	; 本来であればTFLAG:15に格納されているが、バリアントやバージョンによっては値が取れない
+	FOUND_ENEMY_COUNT = 10 - GROUPMATCH(0, TFLAG:1, TFLAG:2, TFLAG:3, TFLAG:4, TFLAG:5, TFLAG:6, TFLAG:7, TFLAG:8, TFLAG:9, TFLAG:10)
+
+	; 敵別専用口上があるならそれを呼び出す(出現した敵が1種類の時のみ)
+	IF TFLAG:1 != 0 && FOUND_ENEMY_COUNT == GROUPMATCH(DA:(TFLAG:1):0, DA:(TFLAG:1):0, DA:(TFLAG:2):0, DA:(TFLAG:3):0, DA:(TFLAG:4):0, DA:(TFLAG:5):0, DA:(TFLAG:6):0, DA:(TFLAG:7):0, DA:(TFLAG:8):0, DA:(TFLAG:9):0, DA:(TFLAG:10):0)
+		CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_54_ENEMY_{DA:(TFLAG:1):0}")
+		SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+			RETURN 1
+	ENDIF
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊…………」\n"
+
+			; 連戦なら追加口上(直前の呼び出し口上が「战斗で勝利」)
+			IF KOJO_27_0_GET_PREV_ARG(0) == 57
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊……　又……」\n"
+			ENDIF
+
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 寝てたけど起きた
+	IF KOJO_27_0_GET_PREV_ARG(0) == 114
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再稍微安静一点靠近的话，我就能%TACHI()%随便袭击了♥　真可惜～♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「睡奸的话做的人可能觉得不错，但被做的那一方可一点都不开心呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果没发现的话，是不是就会在睡着的时候被侵犯了？\n　一直醒不来……被小穴射精弄得软绵绵的……♥　好像也不错……♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还、还好发现了……　如果一直睡着的话现在……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（得赶紧调整姿势……　想办法消除疲劳……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好危险……！　以这么发热的身体一直睡着……什么的，大概受不了……！）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「打扰睡眠什么的，是美容和女人的敌人！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好不容易睡得舒服，真是的……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「适可而止吧！　这边很累的！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「糟糕啊，刚睡醒脑袋转不过来的～」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜……！　好不容易睡着了的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要趁睡袭击的话做得更漂亮点啊」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「趁女孩子睡着袭击什么的！\n　明明是人类……　不是触手！」\n"
+		ENDSELECT
+
+	; 普通に
+	ELSE
+		; 汎用口上
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「什么♥　那么想吃掉我吗♥♥」\n"
+			IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「现在被做色色的事的话，可能会轻易堕落哦♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「袭击虚弱的兔子什么的，太过分了♥」\n"
+			ENDIF
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（想战斗也……啊，身体好热……啊……）\n"
+			IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+                CALL KOJO_27_0_ADD_MESSAGE , @"（现在被做舒服的事的话，大概……反抗不了……啊♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（一放松……就……会被做舒服的事……♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（明明必须战斗……却♥　好痒……好痒哦……♥♥）\n"
+			ENDIF
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好啊，来陪你！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊真是的！　从哪里冒出来的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘘嘘！　去那边！　我放过你！」\n"
+			IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「以为我这边虚弱，就想得那么简单呢」\n"
+			ENDIF
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真麻烦」\n"
+			IF BASE:MP <= (MAXBASE:MP / 100 * 33)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不懂客气的人真讨厌～」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「等一下！　我很累的！」\n"
+			ENDIF
+		ENDSELECT
+		CALL KOJO_27_0_FIX_MESSAGE
+
+		; PT人数によって変化する追加口上
+		; PT人数は一人だけ
+		IF GET_MEMBER_SUM()  == 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「别用那种眼神看我♥　会痒起来的嘛♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呼呼……眼睛发直了♥　怎么样？　想和我做爱？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呀，这该不会是被侵犯个够吧？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「可爱的兔子一只……什么的，像鸭子带葱上门一样？」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d眼前的敌人，大概只把自己当作配种用的雌性…\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d如果不抵抗委身于此，或许能度过疯狂交尾的日子…\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d仅仅一个人无法抵抗，可能会被单方面玩弄…\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d在敌人眼中，无防备的兔子就像独自落入陷阱一样吧…\d\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d这样想的瞬间，%CALLNAME:TARGET%的背脊窜过一阵战栗\d\n"
+
+				; [尻穴狂]所持 または りばーす東方触手宮でA感觉LV3以上
+				SIF TALENT:75 || (KOJO_27_0_IS_REVERSE() && ABL:6 >= 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d堕落为肛穴狂的%CALLNAME:TARGET%，期待着肛虐绝顶的快感露出淫荡的笑容\d\n"
+
+
+				; [淫乳]所持 または りばーす東方触手宮でA感觉LV3以上
+				SIF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%感觉到被下流地催大的乳房，为追求快感而火热地发疼\d\n"
+
+				; [淫核]所持 または りばーす東方触手宮でC感觉LV3以上
+				IF TALENT:77 || (KOJO_27_0_IS_REVERSE() && ABL:8 >= 3)
+					; 扶他時
+					IF GET_PENIS(TARGET)
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d想象着被狼狈地射精姿态的%CALLNAME:TARGET%的阴茎，垂着先走液缓缓勃起\d\n"
+					; 通常時
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d被肉欲支配的%CALLNAME:TARGET%的阴核，像展示弱点一样缓缓勃起\d\n"
+					ENDIF
+				ENDIF
+
+				; [淫壺]所持 または りばーす東方触手宮でV感觉LV3以上
+				SIF TALENT:78 || (KOJO_27_0_IS_REVERSE() && ABL:9 >= 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d无法反抗雌性快感的%CALLNAME:TARGET%的肉穴，面对袭来的敌人开始溢出爱液\d\n"
+
+				; [苗床卵巢]所持 && 妊娠していない(寄生含む)
+				SIF TALENT:137 == 3 && !(CFLAG:22 || CFLAG:36)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被完全改造为苗床的卵巢，用小穴内射精的喜悦侵蚀着%CALLNAME:TARGET%的思考\d\n"
+
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「得、得逃……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（为什么在这种时候！？）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%吐着热气，紧紧抱住了发情至极的身体\d\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+				; [尻穴狂]所持 または りばーす東方触手宮でA感觉LV3以上
+				SIF TALENT:75 || (KOJO_27_0_IS_REVERSE() && ABL:6 >= 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d堕落为肛穴狂的%CALLNAME:TARGET%脑海中，浮现出后穴被蹂躏狼狈哭喊的自己\d\n"
+
+				; [淫壺]所持 または りばーす東方触手宮でV感觉LV3以上
+				IF TALENT:78 || (KOJO_27_0_IS_REVERSE() && ABL:9 >= 3)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造为贪婪性交快感器官的%CALLNAME:TARGET%的膣穴，期待着被侵犯溢出爱液\d\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d堕落为性爱狂的%CALLNAME:TARGET%的膣穴，面对袭来的敌人开始发疼\d\n"
+				ENDIF
+
+			CASE "強気"
+				IF BASE:MP >= (MAXBASE:MP / 100 * 33)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「那么，赶紧收拾掉吧」\n"
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「嘛，还是逃跑比较好吧……」\n"
+				ENDIF
+
+			CASEELSE
+				IF BASE:MP >= (MAXBASE:MP / 100 * 33)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（那么，怎么逃跑呢？　一个人战斗太危险了）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「一个人战斗是不可能的啦—」\n"
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（得、得想办法逃走……）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「等一下这个，是不是有点糟糕？」\n"
+				ENDIF
+			ENDSELECT
+
+		; PT人数より敵の数が多い
+		ELSEIF GET_MEMBER_SUM() < TFLAG:15
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+				IF BASE:MP >= (MAXBASE:MP / 100 * 33)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「那么，谁会让我舒服呢♪」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♪　触手好多♪」\n"
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「等一下这个，可能逃不掉了……♥」\n"
+				ENDIF
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d面对袭来的敌人，%CALLNAME:TARGET%感觉到身体的瘙痒越来越强烈\d\n"
+
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这、这个……　还是逃跑比较好……啊」\n"
+			CASE "強気"
+				IF BASE:MP >= (MAXBASE:MP / 100 * 33)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是，成群结队地……」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（虽然不觉得会输，但对方数量太多也……）\n"
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（危险的话还是逃跑比较好……）\n"
+				ENDIF
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「等一下！？　敌人的数量是不是太多了……！？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「寡不敌众啊……　可能糟糕了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……明明没有余力……」\n"
+			ENDSELECT
+
+		; PT人数と敵の数は同数
+		ELSEIF GET_MEMBER_SUM() == TFLAG:15
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嘛总会有办法的吧！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这边和对面数量相同……也就是说不利呢　我又不是战斗人员……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这边和对方数量相同……一个人一只引开……\n　什么的看起来很危险不想做啊—」\n"
+			ENDSELECT
+
+		; PT人数より敵の数は少ない
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「万全的体制……虽然做不到，但应该没问题吧！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来来，兔大人要通过了哦—　让开让开—」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这里真的净是些没用的家伙呢—」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那么，赶紧收拾掉吧！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「能回避的话真想回避啊……什么的」\n"
+			ENDSELECT
+		ENDIF
+
+		; 連戦なら追加口上(直前の呼び出し口上が「战斗で勝利」)
+		IF KOJO_27_0_GET_PREV_ARG(0) == 57
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「让我稍微休息一下吧……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「真是的！　没听说要连战啊！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「等一下，我很累的？」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 1 女王戦
+@KOJO_27_0_SYSTEM_MESSAGE_54_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「看起来就很危险的感觉……　被做了的话会变成什么样呢……♥」\n"
+	CASE "发情"
+		IF BASE:MP >= (MAXBASE:MP / 100 * 66)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「出去……　我要从这里出去……」\n"
+		ELSEIF BASE:MP >= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现、现在战斗的话……　可能，相当糟糕……」\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行……　以这个身体战斗绝对不行……」\n"
+		ENDIF
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「打倒boss就能离开迷宫，这是常识吧—」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「干脆利落地打倒，赶紧回去吧！」\n"
+	CASEELSE
+		IF BASE:MP >= (MAXBASE:MP / 100 * 66)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「打倒这家伙就能回去了吧，大概」\n"
+		ELSEIF BASE:MP >= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还、还是重新整顿一下姿势比较好……」\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现、现在和这种对手战斗是不可能的……」\n"
+		ENDIF
+	ENDSELECT
+RETURN 1
+
+
+; □ 2 守护者戦
+@KOJO_27_0_SYSTEM_MESSAGE_54_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 女王戦におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_54_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; □ X 敵種族別
+; ◆ 005 活藤蔓
+@KOJO_27_0_SYSTEM_MESSAGE_54_ENEMY_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠中・丧失中は汎用口上に任せる
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 敵が1匹、もしくは1種という珍しい状況の為、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「杂草什么的，由本%CALLNAME:TARGET%大人来拔掉—」\n"
+	CASEELSE
+		IF BASE:MP >= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不动脑子就行动的家伙，因为不好捉弄所以很讨厌呢—」\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「即使是这种杂鱼，现在也有点糟糕……」\n"
+		ENDIF
+	ENDSELECT
+
+	; 敵同種複数体なら追加口上
+	IF (10 - GROUPMATCH(0, TFLAG:1, TFLAG:2, TFLAG:3, TFLAG:4, TFLAG:5, TFLAG:6, TFLAG:7, TFLAG:8, TFLAG:9, TFLAG:10)) >= 2
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀哎呀，繁殖得真旺盛　杂鱼才成群结队吗」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「靠种子繁殖的植物嘛，当然会成群结队地有很多呢」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

@@ -1,0 +1,45 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 3 发情
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 发情してない
+	SIF !CFLAG:28
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（只是走路……阴部就摩擦、有感觉了♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（身体……好热…… 谁都行……我……♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜♥ 啊啊♥ 想要……♥ 想要舒服的感觉♥）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（在被谁袭击之前…… 这股燥热、必须想办法……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（总觉得……痒痒的……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜啊…… 身体…… 好热……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜…… 身体……、在渴求着！ 不行的……！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（放松的话、色色的声音会漏出来……♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（疼痛、消不去♥ 谁来……救救我♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不行……♥ 不想因为色色的事开心……♥♥）\n"
+	CASEELSE
+		; 发情以上の口上しか呼ばれないので普通口上なし
+	ENDSELECT
+RETURN 1

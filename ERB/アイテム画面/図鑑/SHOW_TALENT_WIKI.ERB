@@ -1,0 +1,647 @@
+﻿;素質一覧表示
+@SHOW_TALENT_WIKI
+#DIMS SLV,4	;LVにより名称の変わる素質用
+;LOCAL
+;0	ループ用
+;1	表示回数
+;2	表示する素質番号の範囲
+;3	ヘルプを見る素質番号
+;4	ループ用2
+;5	初期素質持ちがいるかどうかの判定
+;6	直前に選択した番号
+;7	素質を見たかどうか
+;10	行削除用カウント1(計算用)
+;11	行削除用カウント2(計算用)
+;12	行削除用カウント3(項目の改行数)
+;13	行削除用カウント4(計算用)
+;14	行削除用カウント5(計算用)
+;15	行削除用カウント6(詳細の改行数)
+
+	$START
+	REDRAW 0
+	LOCAL:10 = LINECOUNT
+
+	DRAWLINE
+	PRINTFORML 要看哪个素质？
+	IF LOCAL:2 == 0 || LOCAL:2 > 300
+		LOCAL:2 = 100
+	ENDIF
+	FOR LOCAL:0, (LOCAL:2 - 100), LOCAL:2
+		IF TALENTNAME:(LOCAL:0) != ""
+			PRINTFORM [{LOCAL:0+1,3}] %TALENTNAME:(LOCAL:0),15,LEFT%
+			LOCAL:1 += 1
+			;3つ表示するごとに改行
+			SIF (LOCAL:1 % 3) == 0 && LOCAL:1 > 0
+				PRINTL
+		ENDIF
+	NEXT
+	LOCAL:1 = 0
+	PRINTL
+	PRINTL
+	PRINTFORM [500] %"前一页",15,LEFT%
+	PRINTFORML [600] %"后一页",15,LEFT%
+	PRINTFORML [  0] 取消
+
+
+
+	$INPUT_LOOP
+	INPUT
+
+	LOCAL:11 = LINECOUNT
+	;項目表示の改行数を記録
+	LOCAL:12 = LOCAL:11 - LOCAL:10
+
+	IF RESULT == 0
+		REDRAW 1
+		LOCAL:6 = 0
+		LOCAL:7 = 0
+		RETURN
+	ELSEIF RESULT == 500
+		IF LOCAL:2 > 100
+			LOCAL:2 -= 100
+		ELSE
+			LOCAL:2 = 300
+		ENDIF
+		CLEARLINE LOCAL:12
+		GOTO START
+	ELSEIF RESULT == 600
+		LOCAL:2 += 100
+		CLEARLINE LOCAL:12
+		GOTO START
+	ELSEIF TALENTNAME:(RESULT-1) != "" && RESULT > 0
+		;行削除(初回)
+		IF LOCAL:7 == 0
+			CLEARLINE LOCAL:12
+		;行削除(2回目～)
+		ELSEIF LOCAL:7 == 1 && LOCAL:6 != RESULT
+			CLEARLINE LOCAL:12 + LOCAL:15 + 3
+		;連打のログ流れ防止
+		ELSEIF LOCAL:6 == RESULT
+			CLEARLINE 1
+			GOTO INPUT_LOOP
+		ENDIF
+		LOCAL:6 = RESULT
+		LOCAL:3 = RESULT-1
+		DRAWLINE
+		SETCOLOR 0x60C0FF
+		PRINTFORML %"["+TALENTNAME:(RESULT-1)+"]",15,LEFT%
+		RESETCOLOR
+		LOCAL:13 = LINECOUNT
+		CALL SHOW_TALENT_EXPLAIN_WIKI(RESULT-1)
+		PRINTL
+		SETCOLOR 0x60C0FF
+		PRINTFORML >> 初期取得者
+		RESETCOLOR
+
+		VARSET SLV
+		IF LOCAL:3 == 100
+			SLV:1 = ■ [小型体型]
+			SLV:2 = ■ [小人体型]
+		ELSEIF LOCAL:3 >= 101 && LOCAL:3 <= 106
+			SELECTCASE LOCAL:3
+			CASE 101
+				LOCALS:0 = Ａ
+			CASE 102
+				LOCALS:0 = Ｂ
+			CASE 103
+				LOCALS:0 = Ｃ
+			CASE 104
+				LOCALS:0 = Ｖ
+			CASE 105
+				LOCALS:0 = 肌
+			CASE 106
+				LOCALS:0 = Ｍ
+			ENDSELECT
+			SLV:0 = ■ [%LOCALS:0%钝感]      (被ダメージ -40％)
+			SLV:1 = ■ [%LOCALS:0%敏感]      (被ダメージ +30％)
+			SLV:2 = ■ [%LOCALS:0%过敏]      (被ダメージ +60％)
+			SLV:3 = ■ [%LOCALS:0%异常过敏]  (被ダメージ+100％)
+		ELSEIF LOCAL:3 == 160
+			SLV:1 = ■ [浄化知识]
+			SLV:2 = ■ [结界知识]
+		ELSEIF LOCAL:3 == 161
+			SLV:1 = ■ [体术熟练度]
+			SLV:2 = ■ [剑术熟练度]
+		ELSEIF LOCAL:3 == 164
+			SLV:1 = ■ [波動感知]
+			SLV:2 = ■ [术式知识]
+		ELSEIF LOCAL:3 == 169
+			SLV:1 = ■ [神气]
+			SLV:2 = ■ [神之血]
+		ELSEIF LOCAL:3 == 213
+			SLV:1 = ■ [羽毛]
+			SLV:2 = ■ [翅膀]
+		ELSEIF LOCAL:3 == 215
+			SLV:1 = ■ [尾巴]
+			SLV:2 = ■ [毛绒尾巴]
+		ENDIF
+
+		IF GROUPMATCH(LOCAL:3,100,101,102,103,104,105,106,160,161,164,213,215)
+			IF LOCAL:3 >= 101 && LOCAL:3 <= 106
+				SETCOLOR 0x2070FF
+				PRINTFORML %SLV:0%
+				RESETCOLOR
+				FOR LOCAL:4, 1, FLAG:2 + 1
+					IF CSVTALENT(LOCAL:4,LOCAL:3) == -1
+						PRINTFORM %CSVNAME(LOCAL:4,0)%　
+						SIF LOCAL:5 == 0
+							LOCAL:5 += 1
+					ENDIF
+					IF LOCAL:4 + 1 == FLAG:2
+						IF LOCAL:5
+							PRINTL
+						ELSE
+							SETCOLOR 0x333333
+							PRINTFORML －－－
+							RESETCOLOR
+						ENDIF
+					ENDIF
+				NEXT
+				LOCAL:5 = 0
+				PRINTL
+			ENDIF
+			PRINTFORML %SLV:1%
+			FOR LOCAL:4, 1, FLAG:2 + 1
+				IF CSVTALENT(LOCAL:4,LOCAL:3) == 1
+					PRINTFORM %CSVNAME(LOCAL:4,0)%　
+					SIF LOCAL:5 == 0
+						LOCAL:5 += 1
+				ENDIF
+				IF LOCAL:4 + 1 == FLAG:2
+					IF LOCAL:5
+						PRINTL
+					ELSE
+						SETCOLOR 0x333333
+						PRINTFORML －－－
+						RESETCOLOR
+					ENDIF
+				ENDIF
+			NEXT
+			LOCAL:5 = 0
+			PRINTL
+			SIF LOCAL:3 >= 101 && LOCAL:3 <= 106
+				SETCOLOR 0xD022D0
+			PRINTFORML %SLV:2%
+			RESETCOLOR
+			FOR LOCAL:4, 1, FLAG:2 + 1
+				IF CSVTALENT(LOCAL:4,LOCAL:3) == 2
+					PRINTFORM %CSVNAME(LOCAL:4,0)%　
+					SIF LOCAL:5 == 0
+						LOCAL:5 += 1
+				ENDIF
+				IF LOCAL:4 + 1 == FLAG:2
+					IF LOCAL:5
+						PRINTL
+					ELSE
+						SETCOLOR 0x333333
+						PRINTFORML －－－
+						RESETCOLOR
+					ENDIF
+				ENDIF
+			NEXT
+			LOCAL:5 = 0
+			PRINTL
+			IF LOCAL:3 >= 101 && LOCAL:3 <= 106
+				SETCOLOR 0xA00000
+				PRINTFORML %SLV:3%
+				RESETCOLOR
+				FOR LOCAL:4, 1, FLAG:2 + 1
+					IF CSVTALENT(LOCAL:4,LOCAL:3) == 3
+						PRINTFORM %CSVNAME(LOCAL:4,0)%　
+						SIF LOCAL:5 == 0
+							LOCAL:5 += 1
+					ENDIF
+					IF LOCAL:4 + 1 == FLAG:2
+						IF LOCAL:5
+							PRINTL
+						ELSE
+							SETCOLOR 0x333333
+							PRINTFORML －－－
+							RESETCOLOR
+						ENDIF
+					ENDIF
+				NEXT
+				LOCAL:5 = 0
+			ENDIF
+		ELSE
+			FOR LOCAL:4, 1, FLAG:2 + 1
+				IF EXISTCSV(LOCAL:4, 0) <= 0
+					CONTINUE
+				ELSEIF CSVTALENT(LOCAL:4,LOCAL:3)
+					PRINTFORM %CSVNAME(LOCAL:4,0)%　
+					SIF LOCAL:5 == 0
+						LOCAL:5 += 1
+				ENDIF
+				IF LOCAL:4 + 1 == FLAG:2
+					IF LOCAL:5
+						PRINTL
+					ELSE
+						SETCOLOR 0x333333
+						PRINTFORML －－－
+						RESETCOLOR
+					ENDIF
+				ENDIF
+			NEXT
+			LOCAL:5 = 0
+		ENDIF
+
+		LOCAL:14 = LINECOUNT
+		;説明表示の改行数を記録
+		LOCAL:15 = LOCAL:14 - LOCAL:13
+		LOCAL:5 = 0
+		PRINTFORML
+		LOCAL:7 = 1
+		GOTO START
+	ELSE
+		CLEARLINE 1
+		REUSELASTLINE 输入的数值不正确 ！
+		GOTO INPUT_LOOP
+	ENDIF
+
+;素質の詳細を表示
+;ARG:0	素質ID
+@SHOW_TALENT_EXPLAIN_WIKI(ARG:0)
+
+;ステータスのコピペ
+SELECTCASE ARG:0
+	CASE 0
+		PRINTFORML 在受到V攻击时丧失、损失大量MP
+		PRINTFORML 有可以复原处女膜的存在
+	CASE 10
+		PRINTFORML 在受到敌人攻击时TP容易下降
+	CASE 11
+		PRINTFORML 在受到敌人攻击时TP容易上升　很难邀请同伴
+		PRINTFORML 又变得难以堕落
+	CASE 12
+		PRINTFORML 减少受到寄生攻击时的MP伤害
+	CASE 13
+		PRINTFORML 会更容易邀请同伴
+	CASE 14
+		PRINTFORML 战斗开始时TP-10
+	CASE 15
+		PRINTFORML 受到性攻击时TP+2 主人公的强度在自己以下的情况下很难邀请同伴
+		PRINTFORML 又变得难以堕落
+	CASE 16
+		PRINTFORML 回避率+3 主人公的强度在自己以下的情况下很难邀请同伴
+	CASE 17
+		PRINTFORML 受到性攻击时MP伤害减少一成
+	CASE 18
+		PRINTFORML 邀请同伴的时候友好度会有很大的影响
+	CASE 20
+		PRINTFORML 很难发生自慰
+		PRINTFORML 睡眠时和战斗中的发情对自慰的抵抗正修正
+	CASE 21
+		PRINTFORML 同伴丧失斗志时     TP没有变化
+	CASE 22
+		PRINTFORML 在各种各样的场合TP变化量变小
+	CASE 23
+		PRINTFORML 探索的成功率上升
+	CASE 24
+		PRINTFORML 弱弹幕·弱攻击的命中率+20
+	CASE 25
+		PRINTFORML HP为0时TP不下降
+	CASE 26
+		PRINTFORML 在自己被拘留的时候和伙伴丧失战意的时候     TP变为0
+	CASE 27
+		PRINTFORML 各种敏感、中毒的能力很难提高
+	CASE 28
+		PRINTFORML 战斗开始时出现在前面的状态
+	CASE 30
+		PRINTFORML 受到V属性攻击时、TP-2
+	CASE 31
+		PRINTFORML 受到V属性攻击时、TP不发生变化
+	CASE 32
+		PRINTFORML 在自己绝顶的时候TP不变化、而且可以减轻绝顶伤害
+	CASE 33
+		PRINTFORML 受到衣服攻击时、TP不会下降　全裸时TP+10
+	CASE 34
+		PRINTFORML 容易脱离敌人的拘束、并且在拘束中TP+2
+	CASE 35
+		PRINTFORML 全裸的时候、命中率+10、MP自动减少2倍
+		PRINTFORML 战斗中的发情对自慰的抵抗加修正
+	CASE 36
+		PRINTFORML 全裸的时候MP自动减少
+	CASE 40
+		PRINTFORML HP伤害增加1成、TP获得2点补正
+	CASE 41
+		PRINTFORML HP伤害减少1成
+	CASE 42
+		PRINTFORML 受到A・V属性攻击时的EP伤害增加2成、MP伤害减轻2成
+	CASE 43
+		PRINTFORML 受到A・V属性攻击时的EP伤害减轻2成
+	CASE 50
+		PRINTFORML 弾幕战斗・道具战斗容易上升
+	CASE 51
+		PRINTFORML 息探查・危机回避容易上升、弾幕战斗・道具战斗不易上升
+	CASE 52
+		PRINTFORML 话术容易上升
+	CASE 53
+		PRINTFORML 消耗武器的攻击力上升1成
+	CASE 54
+		PRINTFORML M属性攻击时EP伤害增加、对手的HP伤害3％
+	CASE 55
+		PRINTFORML 搜索时得到回复道具的概率会上升
+	CASE 56
+		PRINTFORML 睡眠・发情的概率会下降
+	CASE 57
+		IF FLAG:521 == 0
+			PRINTFORML NP容易积存、容易流出爱液。
+		ELSE
+			PRINTFORML NP容易积存、也更敏感。
+		ENDIF
+	CASE 60
+		PRINTFORML 自慰的更频繁
+		PRINTFORML 睡眠时和战斗中的发情对自慰的抵抗负修正
+	CASE 61
+		PRINTFORML 丸呑与拘束中TP不会下降
+	CASE 62
+		PRINTFORML 在完全吞没拘束中TP变化量为2倍
+		PRINTFORML 制作精液浴所需的精液中毒水平+1
+	CASE 63
+		PRINTFORML 即使走到前面、友好度也不会下降、回避率也不会下降
+	CASE 70
+		PRINTFORML 在受到性攻击时TP+2
+		PRINTFORML 对由于战斗中的发情不能行动的抵抗负修正
+	CASE 71
+		PRINTFORML 各种感度很难提高
+	CASE 72
+		PRINTFORML 各种中毒能力容易上升
+	;恶堕　種族が値として入っている
+	CASE 73
+		PRINTFORML 有过堕落的经历
+	CASE 74
+		PRINTFORML 这是输给快乐、堕落为荡妇的烙印
+		PRINTFORML 在绝顶之际TP增加
+		PRINTFORML
+		PRINTFORML 如果是触装或粘装的话、发情时可以一边自慰一边发射弹幕
+	CASE 75
+		PRINTFORML 出口兼入口
+		PRINTFORML A攻击的伤害会增加2倍、淫乱的话在绝顶时MP会恢复
+	CASE 76
+		PRINTFORML 乳晕色情的肥大起来、乳头长得又粗又长
+		PRINTFORML B攻击的伤害会增加2倍、淫乱的话在绝顶时MP会恢复
+	CASE 77
+		PRINTFORML 长得太长的淫核完全暴露了出来、是弱点
+		PRINTFORML C攻击的伤害会增加2倍、淫乱的话在绝顶时MP会恢复
+	CASE 78
+		PRINTFORML 一个无论投入多少精力都不会得到满足的可怜肉洞
+		PRINTFORML V攻击的伤害会增加2倍、淫乱的话在绝顶时MP会恢复
+	CASE 79
+		PRINTFORML 只是一个吻、身体就会不住的发抖
+		PRINTFORML M攻击的伤害会增加2倍、淫乱的话在绝顶时MP会恢复
+	CASE 81
+		PRINTFORML 容易引起百合中毒、和女性型触手很搭
+	CASE 94
+		PRINTFORML 虽然可以判断相遇对象的真伪、但是在污染率高的房间里会消耗掉
+	CASE 100
+		PRINTFORML 回避率+5 受到A・V属性攻击时MP增加2成
+		PRINTFORML 对战斗后的寄生·妊娠有2成的耐性
+		SETCOLOR 0x60C0FF
+		PRINTFORML [小人体型]
+		RESETCOLOR
+		PRINTFORML 回避率+10 受到A・V属性攻击时MP增加3成　寄生耐性
+		PRINTFORML 对战斗后的寄生·妊娠有2成的耐性
+	CASE 101 TO 106
+		PRINTFORML 受到对应属性攻击时、伤害将根据情况减轻4成、保持不变、增加3成、增加6成或翻倍。
+		PRINTFORML 钝感→正常→敏感→过敏→异常过敏
+	CASE 107
+		PRINTFORML 几乎没有奶子。但是为什么B属性的攻击不能无效吗？
+		PRINTFORML 受到B属性攻击时的伤害增加2成
+	CASE 108
+		PRINTFORML 身体の限界まで成長した胸 巨乳暈と极粗乳首で垂れ気味の巨大すぎる乳房
+		PRINTFORML 受到B属性攻击时的伤害减少3成
+	CASE 109
+		PRINTFORML 受到B属性攻击时的伤害增加1成、TP+3
+	CASE 110
+		PRINTFORML 受到B属性攻击时的伤害减少2成
+	CASE 111
+		PRINTFORML 随时间推移、自动回复量将提升1.5倍
+	CASE 112
+		PRINTFORML 随时间推移、自动回复量将下降0.8倍　在遭遇夜袭时会立即醒来
+	CASE 114
+		PRINTFORML 随时间推移、自动回复量在夜晚减半、在早上变为3倍数
+	CASE 115
+		PRINTFORML 随时间推移、自动回复量在白天变为2倍
+	CASE 116
+		PRINTFORML 随时间推移、自动回复量在白天变为2倍
+	CASE 117
+		PRINTFORML 战斗结束时所有人HP恢复2％　健康的话会强化一部分的属性
+	CASE 118
+		PRINTFORML 战斗结束时所有人MP少量恢复1％　健康的话会强化一部分的属性
+	CASE 120
+		PRINTFORML 射精中毒容易上升、扶他很难治好、但是对射精有耐性
+	CASE 121
+		PRINTFORML 女女之间也可以有儿女
+		PRINTFORML 状态异常「扶他」不能解除
+	CASE 122
+		PRINTFORML 男
+		PRINTFORML 是男的。V系攻击无效、有男性器官、不会百合中毒
+	CASE 123
+		PRINTFORML 什么时候背叛同伴都不奇怪的状态。好感度变得重要
+	CASE 124
+		PRINTFORML 根据气息探查和危机回避的水平能回避战斗、但皮肤损伤增加2成
+	CASE 125
+		PRINTFORML 我有禁断的知识……但也只是有。光这玩意是屁用没有的
+	CASE 127
+		PRINTFORML 对射精稍微有耐性      射精时的惩罚减轻
+	CASE 128
+		PRINTFORML 除了一部分敌人对手以外、即使被捕食也会当场复活
+	CASE 130
+		PRINTFORML 胸部绝顶时的MP伤害增加、回复对方的HP
+		PRINTFORML 母乳分泌异常→母乳制造装置
+	CASE 132
+		PRINTFORML 寄受到寄生攻击的时候、被寄生的概率会下降
+	CASE 135
+		PRINTFORML 生蛋的体质、产卵时的惩罚减轻
+	CASE 136
+		PRINTFORML 习惯了产卵的肉体、产卵时的惩罚减轻、产卵攻击的成功率提升
+	CASE 137
+		PRINTFORML 适应迷宫的卵巢危险日、排卵日延长、容易怀孕
+		PRINTFORML 未熟卵巢→成熟卵巢(不表示)→活化卵巢→异常排卵巢→肥大化卵巢→苗床卵巢→妻子苗床卵巢　と成長
+		SETCOLOR 0x60C0FF
+		PRINTFORM [封印卵巢]
+		RESETCOLOR
+		PRINTFORML 怀孕率变为十分之一、但分娩后增加
+		SETCOLOR 0x60C0FF
+		PRINTFORM [未熟卵巢]
+		RESETCOLOR
+		PRINTFORML 危险日・排卵日はなく妊娠率は超低確率
+		SETCOLOR 0x60C0FF
+		PRINTFORM [成熟卵巢](不表示)
+		RESETCOLOR
+		PRINTFORML 危险日3天、排卵日3天
+		SETCOLOR 0x60C0FF
+		PRINTFORM [活化卵巢]
+		RESETCOLOR
+		PRINTFORML 危险日3天、排卵日4天
+		SETCOLOR 0x60C0FF
+		PRINTFORM [异常排卵巢]
+		RESETCOLOR
+		PRINTFORML 危险日4天、排卵日6天
+		SETCOLOR 0x60C0FF
+		PRINTFORM [肥大化卵巢]
+		RESETCOLOR
+		PRINTFORML 危险日6天、排卵日8天
+		SETCOLOR 0x60C0FF
+		PRINTFORM [苗床卵巢]
+		RESETCOLOR
+		PRINTFORML 常時排卵日
+		SETCOLOR 0x60C0FF
+		PRINTFORM [妻子苗床卵巢]
+		RESETCOLOR
+		PRINTFORML 持续排卵期、妊娠率提升、但无法通过寄生侵蚀达成
+	CASE 139
+		PRINTFORML 可以改变自己胸部的大小和体型
+	CASE 140
+		PRINTFORML 肉体已经对对主人效忠
+		PRINTFORML 主人的战斗力増加
+		PRINTFORML 袭击频率更频繁、妊娠率増加
+		PRINTFORML 主人抛弃宠物的概率减少
+		SETCOLOR 0x60C0FF
+		PRINTFORML [花嫁]
+		RESETCOLOR
+		PRINTFORML 已获得宠物资质的角色、可通过事件变更此资质
+		PRINTFORML 活动结束后可以向其他角色报告结婚
+		SETCOLOR 0x60C0FF
+		PRINTFORML [奴隶化]
+		RESETCOLOR
+		PRINTFORML 已获得宠物资质的角色、可通过事件变更此资质
+		PRINTFORML 在精神上也完全屈服、自愿服侍他们
+		PRINTFORML 无法消去
+	CASE 149
+		PRINTFORML 宠物的加入率·好感度加算修正
+		PRINTFORML 对宠物的屈服率很难上升
+	CASE 150
+		PRINTFORML 除了一部分敌人、即使被捕食也要过一段时间才能复活
+	CASE 151
+		PRINTFORML 弹幕攻击的时候、可以射击火焰属性的弹幕
+		PRINTFORML 如果是对火焰有耐性的敌人、就会失去属性
+	CASE 152
+		PRINTFORML 受到寄生攻击时 TP-3 PT不是成员时净化量上升
+	CASE 153
+		PRINTFORML 全裸以外的状态结束战斗时    CP会回复一成
+	CASE 154
+		PRINTFORML 睡觉时很容易注意到敌人
+	CASE 155
+		PRINTFORML 受到性攻击和寄生攻击的时候、TP容易下降
+	CASE 156
+		PRINTFORML 绝顶时恢复MP……
+	CASE 157
+		PRINTFORML 是你的心和身体属于触手的证明
+		PRINTFORML 表现出欲望时好感度上升
+	CASE 158
+		PRINTFORML 母乳堆积过多、早就超过了人的极限的肥大的乳房
+		PRINTFORML 成长为超乳
+	CASE 159
+		PRINTFORML 在绝顶之前没有漏出母乳的话B伤害减少
+		PRINTFORML 以一定概率成为乳勃状态     B属性的EP伤害增加
+	CASE 160
+		PRINTFORML 健康时避免净化失败时触手失控的条件缓和
+		SETCOLOR 0x60C0FF
+		PRINTFORML [结界知识]
+		RESETCOLOR
+		PRINTFORML 净化时的触手暴走回避及结界使用的条件被缓和　身体不好的话就不能发挥作用
+	CASE 161
+		PRINTFORML 非消耗性武器攻击时、会根据战斗素质进行修正
+		SETCOLOR 0x60C0FF
+		PRINTFORML [剑术熟练度]
+		RESETCOLOR
+		PRINTFORML 用剑攻击时、根据战斗素质进行修正
+	CASE 162
+		PRINTFORML 使乳头和乳腺的组织改变、乳房的内部被开发·扩展
+		PRINTFORML 乳奸发生率上升、另外、受到乳奸时的伤害也会增加
+		PRINTFORML 有素质成长
+	CASE 163
+		PRINTFORML 特别精通使用飞道具的战斗。
+		PRINTFORML 消耗武器攻击时修正为命中率
+		PRINTFORML 非消耗武器瞄准的要害成功的话、会用弹幕或者消耗武器的弱攻击进行追击
+	CASE 164
+		PRINTFORML 魔法阵的陷阱回避率上升
+		PRINTFORML 如果是术式知识回避危机1、波动感知加危机回避2完全能回避魔法阵
+	CASE 166
+		PRINTFORML 这就是所谓的无名证
+		PRINTFORML 只是没有广为人知、实力还是未知数
+		PRINTFORML HP・MP・CP・战斗素质・速度随机变化
+		PRINTFORML 各种素质都是随机的、性格也是随机的
+	CASE 167
+		PRINTFORML 害羞会变成快感
+		PRINTFORML 全裸时MP恢复
+		PRINTFORML 如果有【害羞】的话、恢复量就会增加
+		PRINTFORML
+		PRINTFORML 全裸、遇到其他角色或者绝顶的话可以得到
+	CASE 168
+		PRINTFORML EP和CP伤害减少10％
+		PRINTFORML ABCVM感度水平每上升1、减少率就会下降1％
+		PRINTFORML ABCVM感度的合计11以上的话伤害反而会增加
+		SETCOLOR 0x60C0FF
+		PRINTFORML [神之血]
+		RESETCOLOR
+		PRINTFORML EP和CP的伤害减少率从7％开始
+	CASE 170
+		PRINTFORML 阴茎的长度
+		PRINTFORML 短小→普通→巨根→爆根→超巨根
+	CASE 171
+		PRINTFORML 阴茎的粗细
+	CASE 172
+		PRINTFORML 阴茎的精力
+		PRINTFORML 精力薄弱→普通→绝伦→超绝伦
+		PRINTFORML
+		PRINTFORML 绝伦以上扶他不容易萎、射精绝顶HP伤害消失
+	CASE 173
+		PRINTFORML 在这个迷宫里有很多人有着非常可爱的包皮
+		PRINTFORML 剥落→假性包茎→真性包茎
+	CASE 174
+		PRINTFORML 阴茎的新陈代谢好像太好了、就算洗了也不知什么时候脏了
+	CASE 175
+		PRINTFORML 它总是散发着强烈的臭味
+	CASE 176
+		PRINTFORML 寄生・魔法・药品・森林里的蘑菇等。本来不应该有的器官
+	CASE 177
+		PRINTFORML 是一根让人感受到力量的黑竿
+	CASE 178
+		PRINTFORML 阴茎的射精速度
+		PRINTFORML 遅漏→普通→早漏
+	CASE 180
+		PRINTFORML 睾丸的大小
+		PRINTFORML 玉→巨玉→爆玉→超巨玉
+	CASE 181
+		PRINTFORML 睾丸上的毛
+		PRINTFORML 産毛→剛毛
+	CASE 185
+		PRINTFORML 精液量
+		PRINTFORML 少量射精→普通→大量射精→超大量射精
+	CASE 186
+		PRINTFORML 精液的浓度
+		PRINTFORML 精液稀薄→普通→精液浓厚→精液特浓
+	CASE 187
+		PRINTFORML 热得快要烫伤的热乎乎的冒着热气的精液
+	CASE 188
+		PRINTFORML 有点黄。不知道为什么给人不干净的印象
+	CASE 200
+		PRINTFORML 这个游戏被这个人控制着
+	CASE 213
+		PRINTFORML 根据皮肤灵敏度修正回避
+		PRINTFORML 从原修正+3％减去素质灵敏度水平的2倍、变化到+5％～-3％
+		PRINTFORML 皮肤迟钝+5％、皮肤敏感-3％
+		SETCOLOR 0x60C0FF
+		PRINTFORML [翅膀]
+		RESETCOLOR
+		PRINTFORML 除了羽毛之外、还对逃脱率进行了同样的修正
+	CASE 214
+		PRINTFORML 是人外的证明
+		PRINTFORML
+	CASE 215
+		PRINTFORML 根据肌肤敏感度对A・V属性攻击的EP对伤害修正、敏感的话减少
+		PRINTFORML 从原修正+3％减去素质灵敏度水平的2倍、变化到+5％～-3％
+		PRINTFORML 皮肤迟钝+5％、皮肤敏感-3％
+		PRINTFORML イベントにて后天的に取得可能
+		SETCOLOR 0x60C0FF
+		PRINTFORML [毛绒尾巴]
+		RESETCOLOR
+		PRINTFORML 与尾巴相同的EP伤害修正
+		PRINTFORML 再加上睡眠队伍成员恢复量+5％
+		PRINTFORML 可以后天获得
+	CASEELSE
+		PRINTFORML 这个素质的说明未实装
+ENDSELECT
+

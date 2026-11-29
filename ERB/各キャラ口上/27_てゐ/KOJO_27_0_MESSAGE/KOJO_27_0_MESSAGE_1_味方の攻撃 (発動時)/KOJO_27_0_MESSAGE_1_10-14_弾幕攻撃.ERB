@@ -1,0 +1,217 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 10～14 弾幕攻击
+; ------------------------------------------------------------------------------
+
+; □ 10 弾幕攻击 弱攻击
+@KOJO_27_0_SYSTEM_MESSAGE_1_10(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 汎用口上を読み込む
+	CALL KOJO_27_0_SYSTEM_MESSAGE_1_BULLET_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 残りMP 66%以上
+	IF BASE:1 >= (MAXBASE:1 / 100 * 66)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「积少成多嘛！　这种攻击也应该有意义！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「威力虽低，但要好好命中才行！」\n"
+		ENDSELECT
+
+	; 残りMP 33%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 33)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种攻击，应该也有点效果……！」\n"
+		ENDSELECT
+
+	; 残りMP 0%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 0)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的攻击，真的有效果吗……）\n"
+		ENDSELECT
+	ENDIF
+
+	; 2人以上のPTで行動中、他角色行動可能なら追加口上
+	IF GET_MEMBER_SUM() > 1 && ((TARGET != 1 && CHECK_FINE(TARGET)) || (FLAG:10 && FLAG:10 != TARGET && CHECK_FINE(FLAG:10)) || (FLAG:11 && FLAG:11 != TARGET && CHECK_FINE(FLAG:11)))
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「力量弱的我负责支援，必须确实命中」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 11 弾幕攻击 中攻击
+@KOJO_27_0_SYSTEM_MESSAGE_1_11(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 汎用口上を読み込む
+	CALL KOJO_27_0_SYSTEM_MESSAGE_1_BULLET_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 残りMP 66%以上
+	IF BASE:1 >= (MAXBASE:1 / 100 * 66)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「稍微强力一点上了哦～！」\n"
+		ENDSELECT
+
+	; 残りMP 33%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 33)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「威力和命中率，凡事都要平衡呢」\n"
+		ENDSELECT
+
+	; 残りMP 0%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 0)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「接、接招！」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 12 弾幕攻击 強攻击
+@KOJO_27_0_SYSTEM_MESSAGE_1_12(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 霊撃も強攻击から呼び出される
+	; 霊撃
+	IF CFLAG:50 == 19
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这招，怎么样！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「虽然有点累！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「预备！！」\n"
+
+	; 強攻击
+	ELSE
+		; 汎用口上を読み込む
+		CALL KOJO_27_0_SYSTEM_MESSAGE_1_BULLET_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		CALL KOJO_27_0_FIX_MESSAGE
+
+		; 残りMP 66%以上
+		IF BASE:1 >= (MAXBASE:1 / 100 * 66)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「相当强力地上咯～！　要好好命中哦！」\n"
+			ENDSELECT
+
+		; 残りMP 33%以上
+		ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 33)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「重视威力的话，难免会变得粗糙呢」\n"
+			ENDSELECT
+
+		; 残りMP 0%以上
+		ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 0)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊……烫……！」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 13 弾幕攻击 溜め撃ち
+; ◆ 0 チャージ
+@KOJO_27_0_SYSTEM_MESSAGE_1_13_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「快看快看♥　这里有只毫无防备的兔子哦♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（现在的我真没防备呢♥　被抓住的话没法抵抗吧？）\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈……♥　哈……♥　哈……♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「攻击……♥　必须攻击……♥　一击……大的……♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「集……　集中……♥　必须集中……♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不想要舒服……！　不想要舒服……！！）\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d完全发情的%CALLNAME:TARGET%，一边喘着粗气一边拼命想要积蓄力量…\d\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「下次就解决你！　觉悟吧！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哼哼哼……　看着吧！　下次要放大的咯！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"(我的力量不太强……　积蓄力量……　仔细瞄准……)\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一边调整呼吸一边窥视敌人的破绽\d\n"
+	ENDSELECT
+RETURN 1
+
+
+; 13 弾幕攻击 溜め撃ち
+; ◆ 1 発射
+@KOJO_27_0_SYSTEM_MESSAGE_1_13_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这、这招也……　接招♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这样，打倒你♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%勉强积蓄完力量，但攻击的瞬间声音变尖了\d\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「攻击是最好的防御！　给你一发大的！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「比起积蓄力量讨伐敌人，我更喜欢用计谋呢」\n"
+	CASEELSE
+		IF BASE:MP >= (MAXBASE:MP / 100 * 66)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「兔子♪兔子♪　兔子球♪」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「接招！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「大的来了！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「一击！必杀！」\n"
+		ELSEIF BASE:MP >= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「预备！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「快给我倒下！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用这个，想办法！」\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「差不多该倒下了！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不快点击倒的话……」\n"
+		ENDIF
+	ENDSELECT
+RETURN 1
+
+
+; □ 14 弾幕攻击 ばら撒き弾
+@KOJO_27_0_SYSTEM_MESSAGE_1_14(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「符卡规则的话这种很强呢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「威力虽低但命中就是胜利！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「散开的弹幕很难躲吧～？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「劣枪多击」\n"
+	ENDSELECT
+
+	; 2人以上のPTで行動中、他角色行動可能なら追加口上
+	IF GET_MEMBER_SUM() > 1 && ((TARGET != 1 && CHECK_FINE(TARGET)) || (FLAG:10 && FLAG:10 != TARGET && CHECK_FINE(FLAG:10)) || (FLAG:11 && FLAG:11 != TARGET && CHECK_FINE(FLAG:11)))
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「主攻交给其他同伴，我从后方扰乱　效率真高」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有同伴在就能负责支援，真轻松」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ XX 弾幕攻击 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_1_BULLET_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 汎用攻击口上を読み込む
+	CALL KOJO_27_0_SYSTEM_MESSAGE_1_VERSATILE_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 汎用口上
+	; 残りMP 66%以上
+	IF BASE:1 >= (MAXBASE:1 / 100 * 66)
+
+	; 残りMP 33%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 33)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好好瞄准，射击！！」\n"
+		ENDSELECT
+
+	; 残りMP 0%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 0)
+	ENDIF
+RETURN 1

@@ -1,0 +1,27 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 113 探索で道具を見つけた - 53 神酒
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_113_53(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中は何もしないで帰る
+	SIF CFLAG:29
+		RETURN 0
+
+	; 出来るだけ専用信息を見せたいので、優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜哇，看起来很贵的酒」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「神明到处晃悠的话，神酒的珍贵感就淡薄了呢~」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「神酒呢……　比起喝，泼到周围的敌人身上会不会更有效？」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 日本酒, 神酒共通口上 呼び出し
+	; 52 日本酒側で実装
+	CALL KOJO_27_0_SYSTEM_MESSAGE_113_SAKE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+RETURN 1

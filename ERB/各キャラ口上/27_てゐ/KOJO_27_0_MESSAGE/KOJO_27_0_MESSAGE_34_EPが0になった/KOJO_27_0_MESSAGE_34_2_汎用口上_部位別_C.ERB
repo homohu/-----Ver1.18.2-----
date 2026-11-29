@@ -1,0 +1,309 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 34 EPが0になった - 2 汎用口上 部位別 C
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_34_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_34_DESCRIPTION_BEFORE")
+
+	; 睡眠 or 丧失時は喋らずに帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 扶他状态
+	IF GET_PENIS(TARGET)
+
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				RETURN 0
+			ENDSELECT
+		ENDIF
+
+		; C絶頂中なら専用口上記述、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+		IF GETBIT(CFLAG:35, 3) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 2)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒还在高潮♥　又要去了♥♥　又要去了啊啊啊♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒高潮连续来了♥　正在高潮的时候，下一个肉棒高潮又来了♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒还在高潮呢哦！　又要去了呜呜，肉棒要融化了！！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊！　肉棒还在高潮呢！！　要坏了，要坏掉了！！」\n"
+			ENDSELECT
+			RETURN 1
+		ENDIF
+
+		; 通常時
+		; 寸止め回数によって分岐
+		; 1回目の寸止めは自慰誘発でも使っているので、絶頂寸止め以外の表現が必要
+		SELECTCASE CFLAG:820
+		CASE 0 TO 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　肉棒♥　酥酥麻麻麻了♥♥　好舒服♥♥」\n"
+					; 勃起限界突破
+					IF GET_ERECTION_STATE_C(TARGET) == 3
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻♥　嘻咿♥　硬邦邦勃起肉棒♥　随时都能去♥♥」\n"
+					; 勃起状态
+					ELSEIF INRANGE(GET_ERECTION_STATE_C(TARGET), 1, 2)
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　勃起肉棒♥　麻了停不下来♥♥　这个太棒了♥♥」\n"
+					ENDIF
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥　啊哈哈♥　肉棒想要高潮♥　一抽一抽的♥♥」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥♥　好舒服的感觉来了♥♥　淫荡肉棒要坏了♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「精子♥　上来了♥♥　要射精了♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿♥♥　去了♥♥　受虐肉棒去了呜呜♥♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「要来了♥　要来了♥　肉棒要高潮了♥　嗯啊啊啊啊♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「肉……♥♥　肉棒♥♥　要……要去了♥♥　要破裂了♥♥」\n"
+					; 勃起限界突破
+					IF GET_ERECTION_STATE_C(TARGET) == 3
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥　哦嘻咿♥　勃起硬邦邦受虐肉棒♥♥♥\n　去♥　去了♥♥　去了♥♥　去了呜呜呜♥♥♥♥」\n"
+					; 勃起状态
+					ELSEIF INRANGE(GET_ERECTION_STATE_C(TARGET), 1, 2)
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「哦哦勃起肉棒♥♥　变态肉棒♥♥　好舒服♥♥」\n"
+					ENDIF
+				ENDSELECT
+
+			CASE "发情"
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「什么……！？　肉棒，酥酥麻麻的……！？」\n"
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不行！！　肉棒！！　肉棒要去了！！」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「好烫！！　肉棒好烫！！」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥　已经不行了♥　肉棒……好烫♥♥　好烫♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「对不起♥　用色色的肉棒对不起♥　不要让我高潮♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（这种感觉……♥　射精……♥♥　我又要射精了♥♥）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（啊……♥♥　肉棒高潮来了♥♥　又要肉棒高潮来了♥♥♥♥）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　要去了……啊♥　肉棒又要去了♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「嘻咿……♥　嘻咿咿……♥♥　肉棒请原谅♥♥♥♥」\n"
+				ENDSELECT
+
+			CASE "強気"
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜……！？　奇怪的感觉……来了……！？」\n"
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊……！！　不要再玩弄肉棒了……！！」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒……♥　肉棒……♥　好烫……♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服♥　肉……棒……♥♥　舒服……♥　才没有♥♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「这个不行……♥　停不下来了……♥　肉棒舒服的感觉停不下来♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呼♥　呼♥　肉棒……♥　肉棒……♥♥」\n"
+				ENDSELECT
+
+			CASEELSE
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不要……！！　玩弄肉棒有感觉——！？」\n"
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊……！！　肉棒又要变奇怪了！！」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊……♥　肉棒，越来越舒服了……♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「要去了……！！　肉棒舒服的感觉停不下来！！」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（想肉棒高潮♥　想去♥　肉……棒……想高潮♥♥♥）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　笨蛋肉棒又有舒服的感觉来了呜呜♥♥」\n"
+				ENDSELECT
+			ENDSELECT
+
+		CASE 2 TO 3
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉……棒……麻了……只是变得舒服……了……♥　被寸止要变成笨蛋了呜呜呜～♥♥」\n"
+			ENDSELECT
+
+		CASE 4 TO 5
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「已经忍不住了♥♥　想高潮♥♥　想用肉棒高潮♥♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（想用肉棒高潮♥　想用肉棒高潮♥♥　肉棒……高潮……想♥♥♥）\n"
+			ENDSELECT
+
+		CASE 6 TO 8
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「用淫荡肉棒……要、要丢脸地高潮了……所以……啊♥♥　不要再寸止了♥♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈哈♥♥　又是肉棒寸止♥♥♥　脑子要变奇怪了♥♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻咿咿♥♥　让我高潮吧♥♥　再多欺负色色的肉棒♥♥」\n"
+			ENDSELECT
+
+		CASEELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服♥♥　好舒服好舒服♥♥\n　变态受虐肉棒……♥♥　马上就要去了♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「让我高潮♥　让我高潮吧……♥♥\n只要能高潮，肉棒被弄坏……也没关系……♥♥」\n"
+			ENDSELECT
+		ENDSELECT
+
+	; 非扶他状态
+	ELSE
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				RETURN 0
+			ENDSELECT
+		ENDIF
+
+		; C絶頂中なら専用口上記述、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+		IF GETBIT(CFLAG:35, 3) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 2)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「阴蒂还在高潮♥　又要去了♥♥　又要去了啊啊啊♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「阴蒂高潮连续来了♥　正在高潮的时候，下一个阴蒂高潮又来了♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「阴蒂还在高潮呢哦！　又要去了呜呜，那里要融化了！！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊！　阴蒂高潮着呢！！　要坏了，要坏掉了！！」\n"
+			ENDSELECT
+			RETURN 1
+		ENDIF
+
+		; 通常時
+		; 寸止め回数によって分岐
+		; 1回目の寸止めは自慰誘発でも使っているので、絶頂寸止め以外の表現が必要
+		SELECTCASE CFLAG:820
+		CASE 0 TO 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　阴蒂♥　酥酥麻麻麻了♥♥　好舒服♥♥」\n"
+					; 勃起限界突破
+					IF GET_ERECTION_STATE_C(TARGET) == 3
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻♥　嘻咿♥　硬邦邦勃起阴蒂♥　随时都能去♥♥」\n"
+					; 勃起状态
+					ELSEIF INRANGE(GET_ERECTION_STATE_C(TARGET), 1, 2)
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　勃起阴蒂♥　麻了停不下来♥♥　这个太棒了♥♥」\n"
+					ENDIF
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥　啊哈哈♥　色色阴蒂豆想要高潮♥　一抽一抽的♥♥」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥♥　好舒服的感觉来了♥♥　淫荡豆豆要坏了♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿♥♥　去了♥♥　受虐阴蒂去了呜呜♥♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「要来了♥　要来了♥　阴蒂肉要高潮了♥　嗯啊啊啊啊♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「阴……蒂……♥♥　阴蒂……♥♥　要……要去了♥♥　要破裂了♥♥」\n"
+					; 勃起限界突破
+					IF GET_ERECTION_STATE_C(TARGET) == 3
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「哦♥　哦嘻咿♥　勃起硬邦邦阴核♥♥♥\n　去♥　去了♥♥　去了♥♥　去了呜呜呜♥♥♥♥」\n"
+					; 勃起状态
+					ELSEIF INRANGE(GET_ERECTION_STATE_C(TARGET), 1, 2)
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「哦哦勃起阴蒂♥♥　变态阴蒂♥♥　好舒服♥♥」\n"
+					ENDIF
+				ENDSELECT
+
+			CASE "发情"
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「什么……！？　阴蒂，酥酥麻麻的……！？」\n"
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不行！！　阴蒂！！　阴蒂要去了！！」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「好烫！！　阴蒂好烫！！」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不行♥　已经不行了♥　阴蒂……好烫♥♥　好烫♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「对不起♥　用色色的阴蒂对不起♥　不要让我高潮♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（啊……♥♥　阴蒂高潮来了♥♥　又要阴蒂高潮来了♥♥♥♥）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　要去了……啊♥　阴蒂又要去了♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「嘻咿……♥　嘻咿咿……♥♥　阴蒂请原谅♥♥♥♥」\n"
+				ENDSELECT
+
+			CASE "強気"
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜……！？　敏感的地方……一直……！？」\n"
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊……！！　不要再玩弄豆豆了……！！」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「豆豆……♥　豆豆……♥　好烫……♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服♥　阴……蒂……♥♥　舒服……♥　才没有♥♥♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「这个不行……♥　停不下来了……♥　阴蒂舒服的感觉停不下来♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呼♥　呼♥　阴蒂……♥　阴蒂……♥♥」\n"
+				ENDSELECT
+
+			CASEELSE
+				; C感觉 + 素質[淫乱] + 素質[淫核] で分岐
+				SELECTCASE (ABL:8 + TALENT:74 + TALENT:77)
+				CASE 0
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不要……！！　玩弄阴蒂有感觉——！？」\n"
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊……！！　阴蒂又要变奇怪了！！」\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊……♥　阴蒂，越来越舒服了……♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「要去了……！！　阴蒂舒服的感觉停不下来！！」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（想阴蒂高潮♥　想去♥　阴核……想高潮♥♥♥）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　阴蒂又有舒服的感觉来了呜呜♥♥」\n"
+				ENDSELECT
+			ENDSELECT
+
+		CASE 2 TO 3
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「阴……蒂……麻了……只是变得舒服……了……♥　被寸止要变成笨蛋了呜呜呜～♥♥」\n"
+			ENDSELECT
+
+		CASE 4 TO 5
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「已经忍不住了♥♥　想高潮♥♥　想用阴蒂高潮♥♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（想用阴蒂高潮♥　想用阴蒂高潮♥♥　阴核……高潮……想♥♥♥）\n"
+			ENDSELECT
+
+		CASE 6 TO 8
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「用淫荡阴蒂……要、要丢脸地高潮了……所以……啊♥♥　不要再寸止了♥♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈哈♥♥　又是阴蒂寸止♥♥♥　脑子要变奇怪了♥♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻咿咿♥♥　让我高潮吧♥♥　再多欺负色色的阴蒂♥♥」\n"
+			ENDSELECT
+
+		CASEELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服♥♥　好舒服好舒服♥♥\n　变态受虐阴核……♥♥　马上就要去了♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「让我高潮♥　让我高潮吧……♥♥\n只要能高潮，阴蒂被弄坏……也没关系……♥♥」\n"
+			ENDSELECT
+		ENDSELECT
+
+	ENDIF
+RETURN 1

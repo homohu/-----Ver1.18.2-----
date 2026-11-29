@@ -1,0 +1,53 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 63 队友に見捨てられて逃げられた
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_63(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 放弃たor丧失
+	IF TFLAG:16 == 2 || CFLAG:29
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈…色色的…黏糊糊的…独占了……♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「求…　救…我……」\n"
+		ENDSELECT
+
+		; 捕食中の帝を助ける战斗だった場合 追加口上
+		IF TEMP_FLAG:0
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（想被救……　可能太自以为是了……）\n"
+			ENDSELECT
+		ENDIF
+
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「大家都不见了…讨厌舒服的感觉什么的，奇怪吗…？」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「下次见到给我记住！　我会见死不救的—！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊！？　我遇到大麻烦了—！？」\n"
+	ENDSELECT
+RETURN 1

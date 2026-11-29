@@ -1,0 +1,50 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 4 後ろに下がる
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_1_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「快看♥　可爱的兔子要逃掉咯～♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「快看快看♥　鬼先生这边，往拍手的地方来♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「敌……敌人！？　敌人位置太近了！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊，好可怕……　想要更多距离……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「稍微拉开点距离吧」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「本想快点解决的……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「冲太前面危险了，稍微后退」\n"
+	ENDSELECT
+
+	; PT人数による追加口上
+	SELECTCASE GET_MEMBER_SUM()
+	; 1人で行動中
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「孤零零的兔子毫无防备地在附近呢♥　是袭击的好机会，可惜了♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（没人帮忙的状况下，冲这么前面果然不行……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有同伴的话，靠近远离的就不用那么忙了」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没有同伴，像诱饵一样的动作就不需要了吧」\n"
+		ENDSELECT
+
+	; 2人以上で行動中
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「果然诱饵角色不行啊！」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不需要诱饵了吧」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「差不多我也该拉开距离攻击了」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「诱饵到此为止♪　之后交给同伴♪」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「果然我更适合支援角色♪」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

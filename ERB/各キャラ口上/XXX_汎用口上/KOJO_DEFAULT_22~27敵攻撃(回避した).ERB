@@ -1,0 +1,335 @@
+﻿
+; ////////////////////////////
+; / ARG:0   22    敵の通常攻击(回避)
+; / ARG:1         コマンドID
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_22(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;丧失時
+IF CFLAG:29 > 0
+	RETURN 0
+ENDIF
+
+
+    CALL ADD_RAND_MESSAGE, @"「那种攻击打不中的！」"
+    CALL ADD_RAND_MESSAGE, @"「好！　躲开了！」"
+    CALL ADD_RAND_MESSAGE, @"「嘿咻！　嘿」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「以为那种大动作能打中？」"
+        CALL ADD_RAND_MESSAGE, @"「容易躲开的攻击真是帮大忙了」"
+        CALL ADD_RAND_MESSAGE, @"「真是，好险……」"
+        CALL ADD_RAND_MESSAGE, @"「想打中的话请好好瞄准」"
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「那种瞄准方式能打中的东西也打不中」"
+        CALL ADD_RAND_MESSAGE, @"「当然打不中啦，那种攻击」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"（没打中太好了……）"
+        CALL ADD_RAND_MESSAGE, @"「真是，好危险」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「那就是攻击的打算？」"
+	ENDSELECT
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0   23    敵の衣服攻击(回避)
+; / ARG:1         コマンドID
+; / ARG:2         部位
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_23(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;丧失時
+IF CFLAG:29 > 0
+	RETURN 0
+ENDIF
+
+IF BASE:3 < 1
+
+    CALL ADD_RAND_MESSAGE, @"「危险危险」"
+    CALL ADD_RAND_MESSAGE, @"「太甜了！」"
+    CALL ADD_RAND_MESSAGE, @"「怎么可能被打中！」"
+    CALL ADD_RAND_MESSAGE, @"「到处动的话！」"
+    CALL ADD_RAND_MESSAGE, @"「暂缓哦！」"
+
+    CALL ADD_RAND_MESSAGE, @"「这种程度的话！」"
+    CALL ADD_RAND_MESSAGE, @"「不会让你得逞！」"
+    CALL ADD_RAND_MESSAGE, @"「随心所欲！」"
+    CALL ADD_RAND_MESSAGE, @"「没那么简单！」"
+
+    CALL ADD_RAND_MESSAGE, @"「没那么容易！」"
+    CALL ADD_RAND_MESSAGE, @"「不会那么简单被打中的！」"
+    CALL ADD_RAND_MESSAGE, @"「那种程度！」"
+    CALL ADD_RAND_MESSAGE, @"「那种攻击！」"
+
+    CALL ADD_RAND_MESSAGE, @"「以为能起作用？」"
+    CALL ADD_RAND_MESSAGE, @"「接二连三！」"
+    CALL ADD_RAND_MESSAGE, @"「放肆！」"
+
+    CALL ADD_RAND_MESSAGE, @"「瞄准太松！」"
+
+    CALL ADD_RAND_MESSAGE, @"「一目了然！」"
+
+    CALL ADD_RAND_MESSAGE, @"「看穿给你看！」"
+    CALL ADD_RAND_MESSAGE, @"「没用哦！」"
+    CALL ADD_RAND_MESSAGE, @"「再一点就危险了但是……」"
+    CALL ADD_RAND_MESSAGE, @"「不会让你得逞！」"
+    CALL ADD_RAND_MESSAGE, @"「躲给你看！」"
+    CALL ADD_RAND_MESSAGE, @"「做什么好事！」"
+
+
+	RETURN 1
+ENDIF
+
+
+	; 汎用口上
+    CALL ADD_RAND_MESSAGE, @"「怎么可能被脱光」"
+    CALL ADD_RAND_MESSAGE, @"「危险危险」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「没那么简单就脱哦♪」"
+        CALL ADD_RAND_MESSAGE, @"「凡事都有顺序吧？」"
+        CALL ADD_RAND_MESSAGE, @"「不遗漏对方细微变化，观察力很重要哦！」"
+        CALL ADD_RAND_MESSAGE, @"「不喜欢这套衣服吗？」"
+        CALL ADD_RAND_MESSAGE, @"「那样不行。对女孩子要更温柔」"
+        CALL ADD_RAND_MESSAGE, @"「25分。不及格哦，重做」"
+
+
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「别特意瞄准衣服，瞄准本体不是更好？」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「以为脱光了就会老实？」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"（在这种地方被脱光会变成什么样！？）"
+        CALL ADD_RAND_MESSAGE, @"「差、差点被撕破」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   25    敵の拘束攻击(回避)
+; / ARG:1         コマンドID
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_25(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;丧失時
+IF CFLAG:29 > 0
+	RETURN 0
+ENDIF
+
+
+
+    CALL ADD_RAND_MESSAGE, @"「危险危险，不会被抓住」"
+    CALL ADD_RAND_MESSAGE, @"「怎么可能被轻易抓住！」"
+
+    CALL ADD_RAND_MESSAGE, @"「不能被抓住！」"
+    CALL ADD_RAND_MESSAGE, @"「不会让你随心所欲！」"
+    CALL ADD_RAND_MESSAGE, @"「躲开！」"
+    CALL ADD_RAND_MESSAGE, @"「这个攻击得小心……」"
+    CALL ADD_RAND_MESSAGE, @"「这个技能得注意……」"
+    CALL ADD_RAND_MESSAGE, @"「以为能随心所欲就大错特错了！」"
+    CALL ADD_RAND_MESSAGE, @"「瞄准一目了然！」"
+
+    CALL ADD_RAND_MESSAGE, @"「轻举妄动的话会成为那个技能的饵食……！」"
+
+    CALL ADD_RAND_MESSAGE, @"「看穿距离的话！」"
+    CALL ADD_RAND_MESSAGE, @"「再一点就危险了！」"
+
+
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「嘿嘿，想抓住我还早100年！」"
+        CALL ADD_RAND_MESSAGE, @"「前天来吧！」"
+	CASE 性格_沉默
+        CALL ADD_RAND_MESSAGE, @"「真是，大意和疏忽都要不得」"
+        CALL ADD_RAND_MESSAGE, @"「想抓住的话，请好好瞄准」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「好危险呢，被抓住的话会遭遇不幸吧？」"
+        CALL ADD_RAND_MESSAGE, @"「想抓住的话要预判对方的动作」"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「鬼在这里，呵呵」"
+
+        CALL ADD_RAND_MESSAGE, @"「在瞄准哪里？」"
+        CALL ADD_RAND_MESSAGE, @"「暂缓哦？」"
+        CALL ADD_RAND_MESSAGE, @"「别那么着急？」"
+        CALL ADD_RAND_MESSAGE, @"「还没那种心情」"
+        CALL ADD_RAND_MESSAGE, @"「气氛不够！」"
+        CALL ADD_RAND_MESSAGE, @"「积极的接近并不讨厌……」"
+        CALL ADD_RAND_MESSAGE, @"「再好好瞄准看看？」"
+        CALL ADD_RAND_MESSAGE, @"「感觉不错。请继续」"
+
+        CALL ADD_RAND_MESSAGE, @"「在抓住身体之前，先抓住心吧」"
+
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「不可能被这种攻击抓住」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「那种动作谁也抓不到」"
+        CALL ADD_RAND_MESSAGE, @"「瞬间动起来似乎是正确答案」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「呀……！？　差点被抓住……」"
+        CALL ADD_RAND_MESSAGE, @"「啊、好危险……！」"
+	ENDSELECT
+
+	; 防御実行時 追加口上
+	IF CFLAG:50 == 1
+        CALL ADD_RAND_MESSAGE, @"「保护自己似乎是正确答案」"
+        CALL ADD_RAND_MESSAGE, @"「呜！　好险——」"
+        CALL ADD_RAND_MESSAGE, @"「没有防御的话很危险……」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「好危险，没有保护身体的话就被抓住了」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「好好看着对方的动作真是太好了」"
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「没、没有保护身体的话可能就被抓住了……」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   25    敵の拘束攻击(回避)
+; / ARG:1  551    コマンドID:551 沃加诺伊 丸呑
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_25_551(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時・丧失時・放弃時は処理を行わない
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+    CALL ADD_RAND_MESSAGE, @"「怎么可能被青蛙吃掉！」"
+    CALL ADD_RAND_MESSAGE, @"「嘴里不是青蛙而是什么别的东西！？」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   27    敵の其他攻击(回避)
+; / ARG:1  950    コマンドID:950 污染攻击
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_27_950(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠時・丧失時・放弃時は処理を行わない
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+    CALL ADD_RAND_MESSAGE, @"「好脏，被泼到怎么办」"
+
+
+    CALL ADD_RAND_MESSAGE, @"「这种，绝对不要！」"
+    CALL ADD_RAND_MESSAGE, @"「开、开什么玩笑！」"
+    CALL ADD_RAND_MESSAGE, @"「请容我拒绝！」"
+    CALL ADD_RAND_MESSAGE, @"「做可怕的事！」"
+    CALL ADD_RAND_MESSAGE, @"「很恶心吧！」"
+    CALL ADD_RAND_MESSAGE, @"「做、做什么呀！」"
+    CALL ADD_RAND_MESSAGE, @"「不要再做了！」"
+    CALL ADD_RAND_MESSAGE, @"「真是，最差劲！」"
+    CALL ADD_RAND_MESSAGE, @"「……毛骨悚然呢」"
+    CALL ADD_RAND_MESSAGE, @"「尽、尽做些好事！」"
+    CALL ADD_RAND_MESSAGE, @"「住、住手！」"
+    CALL ADD_RAND_MESSAGE, @"「抱歉拒绝」"
+    CALL ADD_RAND_MESSAGE, @"「不知悔改！」"
+
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_爱管闲事
+            CALL ADD_RAND_MESSAGE, @"「想最先被打倒呢」"
+            CALL ADD_RAND_MESSAGE, @"「不会让你得逞！」"
+            CALL ADD_RAND_MESSAGE, @"「没法奉陪！」"
+		CASE 性格_活泼
+            CALL ADD_RAND_MESSAGE, @"「别随心所欲！」"
+
+            CALL ADD_RAND_MESSAGE, @"「呜哇！嘿　好险！　什么呀这个好脏！」"
+		CASE 性格_沉默
+            CALL ADD_RAND_MESSAGE, @"「不、不洁的！知耻吧！」"
+            CALL ADD_RAND_MESSAGE, @"「不会让你得逞！」"
+
+            CALL ADD_RAND_MESSAGE, @"「那招这招真是！」"
+		CASE 性格_积极
+            CALL ADD_RAND_MESSAGE, @"「别随心所欲！」"
+            CALL ADD_RAND_MESSAGE, @"「不让！」"
+		CASE 性格_聪明
+            CALL ADD_RAND_MESSAGE, @"「那招这招真是！」"
+            CALL ADD_RAND_MESSAGE, @"「反正不是什么正经成分吧？」"
+            CALL ADD_RAND_MESSAGE, @"「那招不吃哦」"
+		CASE 性格_老成
+            CALL ADD_RAND_MESSAGE, @"「这、这是男人的！？」"
+            CALL ADD_RAND_MESSAGE, @"「不、不要动摇……」"
+            CALL ADD_RAND_MESSAGE, @"「对不起！这个不行！」"
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「那招这招真是！」"
+            CALL ADD_RAND_MESSAGE, @"「连想都不愿想！」"
+            CALL ADD_RAND_MESSAGE, @"「没法奉陪！」"
+            CALL ADD_RAND_MESSAGE, @"「反正不是什么正经成分吧？」"
+
+            CALL ADD_RAND_MESSAGE, @"「那招不吃哦」"
+		CASE 性格_热血
+            CALL ADD_RAND_MESSAGE, @"「别随心所欲！」"
+		CASE 性格_悠闲
+            CALL ADD_RAND_MESSAGE, @"「没法奉陪！」"
+            CALL ADD_RAND_MESSAGE, @"「连想都不愿想！」"
+            CALL ADD_RAND_MESSAGE, @"「很遗憾，没那种兴趣！」"
+		CASE 性格_消极
+
+            CALL ADD_RAND_MESSAGE, @"「对不起！这个不行！」"
+            CALL ADD_RAND_MESSAGE, @"「这、这是男人的！？」"
+            CALL ADD_RAND_MESSAGE, @"「不、不要动摇……」"
+		CASE 性格_温柔
+
+            CALL ADD_RAND_MESSAGE, @"「对不起！这个不行！」"
+            CALL ADD_RAND_MESSAGE, @"「这、这是男人的！？」"
+            CALL ADD_RAND_MESSAGE, @"「不、不要动摇……」"
+		CASE 性格_随性
+            CALL ADD_RAND_MESSAGE, @"「很遗憾，没那种兴趣！」"
+            CALL ADD_RAND_MESSAGE, @"「别随心所欲！」"
+            CALL ADD_RAND_MESSAGE, @"「想最先被打倒呢」"
+            CALL ADD_RAND_MESSAGE, @"「美人就毁了！」"
+		ENDSELECT
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0   27    敵の其他攻击(回避)
+; / ARG:1  951    コマンドID:951 污染攻击
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_27_951(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; ARG:0 == 27, ARG:1 == 950の污染攻击で処理
+	CALL KOJO_DEFAULT_27_950(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+; ////////////////////////////
+; / ARG:0   27    敵の其他攻击(回避)
+; / ARG:1  952    コマンドID:952 污染攻击
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_27_952(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; ARG:0 == 27, ARG:1 == 950の污染攻击で処理
+	CALL KOJO_DEFAULT_27_950(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+; ////////////////////////////
+; / ARG:0   27    敵の其他攻击(回避)
+; / ARG:1  953    コマンドID:953 污染攻击
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_27_953(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; ARG:0 == 27, ARG:1 == 950の污染攻击で処理
+	CALL KOJO_DEFAULT_27_950(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+

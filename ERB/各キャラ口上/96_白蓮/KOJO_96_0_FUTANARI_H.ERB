@@ -1,0 +1,3759 @@
+﻿
+;[FUTANARI_ADDITION.ERB] 睡眠時扶他レイプ・扶他セックス・道具ねだり時の体要求
+;ARG:2,ARG:3にそれぞれ（交わってる）相手,　自分自身　の角色IDが入っている
+;名前参照はそれぞれ　%CALLNAME:(ARG:2)%,　%CALLNAME:(ARG:3)%
+;とは言ってもARG:3には必ず口上キャラ自身のID（= TARGET）が入るので%CALLNAME:(ARG:3)%は使わなくても問題ない
+;LOCAL:6はレイプ・セックスイベント中の处女丧失で = 1　になるので、扶他レイプ開始時のCASE 0経由でCASE 4にきたか
+;直接CASE 4に来たかの分岐に使える
+;XX_XXを口上の番号に変えてご利用下さい。
+@KOJO_96_0_FUTANARI(ARG:0,ARG:1,ARG:2,ARG:3,ARG:4)
+SELECTCASE ARG:0
+	;NPC時扶他化
+	CASE 0
+		SELECTCASE ARG:1
+			;ARG:3が扶他化
+			CASE 0
+
+		ENDSELECT
+	;扶他レイプ開始時
+	CASE 1
+		SELECTCASE ARG:1
+			;处女で犯される
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不行、不行！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不行、不行！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「我、我、还没和任何人、不行啊啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「我、我、还没和任何人、不行啊啊啊！」
+				ENDIF
+
+			;处女を犯す
+			CASE 1
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「你、是第一次对吧……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「你、是第一次对吧……」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「但是，对不起……。我、忍不住了…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「但是，对不起……。我、忍不住了…」
+				ENDIF
+			;なし
+			CASE 2
+
+			;なし
+			CASE 3
+
+			;非处女で犯されるor处女丧失後　CASE 0からここに来たりもする
+			CASE 4
+				;イベント中に处女丧失
+				IF LOCAL:6 == 1
+                    PRINTFORML 「还、还要做吗！？」
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「刚才、才夺走了我的第一次…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「刚才、才夺走了我的第一次…！」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不、不行！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不、不行！」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「请、请冷静下来！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「请、请冷静下来！」
+					ENDIF
+				ENDIF
+			;非处女を犯すor处女奪った後
+			CASE 5
+				;イベント中に处女奪った
+				IF LOCAL:6 == 1
+                    PRINTFORML 「呵呵，第一次不是已经被我夺走了吗」
+                    PRINTFORM 「抵抗也没用哦？ 我会再做的
+					CALL HEARTCB(0xD02830)
+					IF FLAG:AUTOMODE
+                        PRINTFORML 」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 」
+					ENDIF
+				ELSE
+                    PRINTFORML 「对不起，忍不住了…」
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「让我噗嗤噗嗤地…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「让我噗嗤噗嗤地…」
+					ENDIF
+				ENDIF
+
+		ENDSELECT
+	;扶他レイプ抵抗成功
+	CASE 2
+		SELECTCASE ARG:1
+			;处女丧失後　抵抗成功時
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「请、请不要再继续了……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「请、请不要再继续了……」
+				ENDIF
+			;处女奪った後　抵抗成功される
+			CASE 1
+                PRINTFORM 
+			;非处女で犯される　抵抗成功時
+			CASE 2
+                PRINTFORML 「不、不行！」
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「请冷静下来！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「请冷静下来！」
+				ENDIF
+
+			;非处女を犯す　抵抗成功される
+			CASE 3
+                PRINTFORML 「……不行、吗？」
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「明明很舒服的…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「明明很舒服的…」
+				ENDIF
+			;处女丧失後　抵抗成功後
+			CASE 4
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「啊，好危险…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「啊，好危险…」
+				ENDIF
+			;处女奪った後　放弃る
+			CASE 5
+                PRINTFORML 「呵呵，请放心」
+                PRINTFORM 「这次会让你舒服很多的…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　抵抗成功後
+			CASE 6
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不行啊，这种…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不行啊，这种…」
+				ENDIF
+			;非处女を犯す　放弃る
+			CASE 7
+
+		ENDSELECT
+	;扶他レイプ抵抗失敗
+	CASE 3
+		SELECTCASE ARG:1
+
+			;处女丧失後　抵抗失敗時
+			CASE 0
+                PRINTFORML 「咕……啊……！」
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「怎、怎么会……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「怎、怎么会……」
+				ENDIF
+			;处女奪った後　抵抗失敗時
+			CASE 1
+                PRINTFORM 「呵呵，噗嗤噗嗤地，进去了哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 来，要动了哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 没关系，马上就会舒服的…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　抵抗失敗時
+			CASE 2
+                PRINTFORML 「我、我明白了…」
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「我、我不会再乱动了，请不要弄疼我…？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「我、我不会再乱动了，请不要弄疼我…？」
+				ENDIF
+			;非处女を犯す　抵抗失敗時
+			CASE 3
+                PRINTFORM 「看，滑溜溜地
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 呵呵，很舒服对吧？ 腰，在动了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不用那样求我…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 马上，就～会噗哟噗哟地给你做的
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;犯される側（主人公）が触手服装備時
+			;处女丧失後　抵抗失敗後　触手服を着ている
+			CASE 4
+                PRINTFORM 「咿啊啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 停、停下
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不行不行不行啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　抵抗失敗後　触手服を弄る
+			CASE 5
+                PRINTFORM 「这么坏的孩子，要惩罚呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 叫得那么舒服的样子
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　抵抗失敗後　触手服を着ている
+			CASE 6
+                PRINTFORM 「咿！？ 那、那个是、哈啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不行
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 蠕蠕地、不行啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　抵抗失敗後　触手服を弄る
+			CASE 7
+                PRINTFORM 「呵呵，抵抗也没用哦
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「看，这样……呵呵，看，这么快就湿透了
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;犯される側（主人公）が触手服装備時その後
+			;处女丧失後　抵(ry後　触手服を弄られたあと挿入れられる直前
+			CASE 8
+                PRINTFORM 「咿呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 咿呜呜呜
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不、行。明明、不行…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　抵(ry後　触手服を弄ったあと挿入れる直前
+			CASE 9
+                PRINTFORM 「呵呵，已经湿透了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「看，又要进去了哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM …呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 露出那么舒服的表情
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　抵(ry後　触手服を弄られたあと挿入れられる直前
+			CASE 10
+                PRINTFORM 「哈——
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 哈——
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊…呜…啊…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 被触手服弄到高潮多次，气息奄奄连抵抗都做不到了的%CALLNAME:(TARGET)%再次被袭击。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 被触手服弄到高潮多次，气息奄奄连抵抗都做不到了的%CALLNAME:(TARGET)%再次被袭击。
+				ENDIF
+			;非处女を犯す　抵(ry後　触手服を弄ったあと挿入れる直前
+			CASE 11
+                PRINTFORM 「呵呵，去了好几次呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 这么湿…这样滑溜溜地就能进去了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「看，噗嗤噗嗤地进去了哦…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好好感受，多多高潮吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;犯される側（主人公）が触手服以外の服着用だとここ　服が破けた時の口上がこれの後に来るので注意
+			;处女丧失後　抵抗失敗時　服剥かれる
+			CASE 12
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不要、不要脱啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不要、不要脱啊啊！」
+				ENDIF
+			;处女奪った後　抵抗失敗時　服を剥く
+			CASE 13
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 来，脱脱吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　抵抗失敗時　服剥かれる
+			CASE 14
+                PRINTFORM 「不、不要…脱的话、不要啊…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　抵抗失敗時　服を剥く
+			CASE 15
+                PRINTFORM 「来，脱了吧
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 会让你舒服很多的
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;犯される側（主人公）が触手服以外の服剥いたあと挿入れる直前
+			;处女丧失後　抵抗失敗後　服剥かれたあと挿入れられる直前
+			CASE 16
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不要…已经讨厌了…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不要…已经讨厌了…」
+				ENDIF
+			;处女奪った後　抵抗失敗後　服を剥いたあと挿入れる直前
+			CASE 17
+                PRINTFORM 「看，要进去了哦…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 会让你舒服很多的呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　抵抗失敗後　服剥かれたあと挿入れられる直前
+			CASE 18
+                PRINTFORM 「已、已经、逃不掉了…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　抵抗失敗後　服を剥いたあと挿入れる直前
+			CASE 19
+                PRINTFORM 「看啊看啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 已经逃不掉了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;犯される側（主人公）が裸　挿入れる直前
+			;处女丧失後　抵抗失敗後　挿入れられる直前
+			CASE 20
+                PRINTFORM 「又、又要、被…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　抵抗失敗後　挿入れる直前
+			CASE 21
+                PRINTFORM 「看，又会做的哦
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 你也在期待对吧？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 你也在期待对吧？」
+				ENDIF
+			;非处女で犯される　抵抗失敗後　挿入れられる直前
+			CASE 22
+                PRINTFORM 「已、已经、我…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　抵抗失敗後　挿入れる直前
+			CASE 23
+                PRINTFORM 「呵呵，不用做形式上的抵抗了
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「已经裸着了……在期待对吧？
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		ENDSELECT
+	;扶他レイプ抵抗放棄
+	CASE 4
+		SELECTCASE ARG:1
+			;处女丧失後　挿入れられる直前
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「已、已经我、怎样都…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「已、已经我、怎样都…」
+				ENDIF
+			;处女奪った後　挿入れる直前
+			CASE 1
+                PRINTFORM 「呵呵…、已经死心了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「看啊看啊，噗嗤噗嗤地进去了哦
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　挿入れられる直前
+			CASE 2
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「我、我明白了…、请随意…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「我、我明白了…、请随意…」
+				ENDIF
+			;非处女を犯す　挿入れる直前
+			CASE 3
+                PRINTFORM 「看啊看啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 又会让你舒服的哦
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		ENDSELECT
+	;扶他レイプEPダメ～射精　一回目　お帰りまで
+	CASE 5
+		SELECTCASE ARG:1
+
+		;強い絶頂中田氏
+			;处女丧失後　EPダメ直後
+			CASE 0
+                PRINTFORM 「初、初夜、明明是初夜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我、我
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我、啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「咿啊啊啊啊啊啊
+				CALL HEARTCB(0xD02830, 4)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　EPダメ直後
+			CASE 1
+                PRINTFORM 「呵呵呵，明明是第一次却去了呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 嗯、好厉害…、我也要、噗地射出来了
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　EPダメ直後
+			CASE 2
+                PRINTFORM 「要去了、要去了呜呜
+				CALL HEARTCB(0xD02830, 2)
+                PRINTFORM 要去了呜呜呜
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 咕噜咕噜地、要来了哦哦
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　EPダメ直後
+			CASE 3
+                PRINTFORM 「嗯嗯…紧紧收缩着…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要射出来了
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我也要、噗地
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　阴茎締め付け（強）
+			CASE 4
+                PRINTFORM 「咿啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM ～～～～
+				CALL HEARTCB(0xD02830)
+                PRINTFORM ～～～～
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　阴茎締め付け（強）
+			CASE 5
+                PRINTFORM 「嗯啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好厉害、好厉害咿咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 噗地、要来了呜呜呜
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　阴茎締め付け（強）
+			CASE 6
+                PRINTFORM 「啊～～～～
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊～～～～～
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　阴茎締め付け（強）
+			CASE 7
+                PRINTFORM 「咿、好厉害
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 想要射出来呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 可以哦，噗地射出来吧
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　射精後
+			CASE 8
+                PRINTFORM 「啊…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「里面、噗地…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　射精後
+			CASE 9
+                PRINTFORM 「嗯…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 第一次的小穴里面…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 射了好多…
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　射精後
+			CASE 10
+                PRINTFORM 「
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM ～～～～
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　射精後
+			CASE 11
+                PRINTFORM 「看，噗～地…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 你也很舒服对吧
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 看，一颤一颤地…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;強い絶頂外田氏
+			;处女丧失後　EPダメ直後
+			CASE 12
+                PRINTFORM 「要去了呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是初夜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要去了呜呜呜
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不行啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面不行啊啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　EPダメ直後
+			CASE 13
+                PRINTFORM 「呵呵呵
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 明明是第一次，却要去了吗？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 明明是第一次，却要去了吗？」
+				ENDIF
+                PRINTFORM 「看啊看啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 热～热的精液，会浇你很多的呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　EPダメ直後
+			CASE 14
+                PRINTFORM 「咿呀啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好厉、好厉害咿咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 抽
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要抽了呜呜呜
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　EPダメ直後
+			CASE 15
+                PRINTFORM 「咿呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 一缩一缩地…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要射了
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好多
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 变得黏糊糊的
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　阴茎締め付け（強）
+			CASE 16
+                PRINTFORM 「～～～～
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「～～～
+				CALL HEARTCB(0xD02830, 5)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　阴茎締め付け（強）
+			CASE 17
+                PRINTFORM 「呼啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾呜呜呜地
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 来了
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要来了呜呜
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　阴茎締め付け（強）
+			CASE 18
+                PRINTFORM 「啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 咿啊啊啊啊啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　阴茎締め付け（強）
+			CASE 19
+                PRINTFORM 「呼啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 升上来了啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　射精後
+			CASE 20
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呜…啊…。好多、黏糊糊地…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呜…啊…。好多、黏糊糊地…」
+				ENDIF
+			;处女奪った後　射精後
+			CASE 21
+                PRINTFORM 「呵呵，一片雪白…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 舒服吗？ 一颤一颤地…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　射精後
+			CASE 22
+                PRINTFORM 「哈咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 哈咿
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　射精後
+			CASE 23
+                PRINTFORM 「呵呵呵，舒服吗？
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「说不舒服什么的，说不出口吧
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明去了那么多次那么舒服的样子
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;絶頂中田氏
+			;处女丧失後　EPダメ直後
+			CASE 24
+                PRINTFORM 「咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 更
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不、哈咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM ～～～～～
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　EPダメ直後
+			CASE 25
+                PRINTFORM 「呵呵，一颤一颤地…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 去了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　EPダメ直後
+			CASE 26
+                PRINTFORM 「不行啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要、要去了呜呜呜
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　EPダメ直後
+			CASE 27
+                PRINTFORM 「呵呵，去了呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 舒服得一颤一颤地发抖…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　阴茎締め付け
+			CASE 28
+                PRINTFORM 「啊～～～
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊～～～～
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　阴茎締め付け
+			CASE 29
+                PRINTFORM 「呼啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾地…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 很好哦，里面，会噗噗地射很多的呢
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　阴茎締め付け
+			CASE 30
+                PRINTFORM 「要去了、要去了呜呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不、不要动了啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　阴茎締め付け
+			CASE 31
+                PRINTFORM 「嗯啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 又、要来了啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好多
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 噗～地射出来哦
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　射精後
+			CASE 32
+                PRINTFORM 「啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 噗～地、被射出来了…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　射精後
+			CASE 33
+                PRINTFORM 「嗯…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 太好了…、你怎么样呢…？
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「……呵呵，也许不用问也知道呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「明明是第一次却去了，被里面热热的东西噗噗地射，这么高兴
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　射精後
+			CASE 34
+                PRINTFORM 「哈呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 哈呜呜呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好烫的
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 被射出来、了
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　射精後
+			CASE 35
+                PRINTFORM 「呵呵，一颤一颤地挣扎得那么厉害…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 明明是被强迫的，有那么舒服吗？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 明明是被强迫的，有那么舒服吗？」
+				ENDIF
+                PRINTFORM 「那样的话，再给你做吧
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;絶頂外田氏
+			;处女丧失後　EPダメ直後
+			CASE 36
+                PRINTFORM 「
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 那、那样
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 第一次、
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是的、～～～～～～
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　EPダメ直後
+			CASE 37
+                PRINTFORM 「呵呵，刚才，去了对吧？ 明明是第一次…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「明明是第一次，还是被强迫的，却这么有感觉…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 真是淫荡呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　EPダメ直後
+			CASE 38
+                PRINTFORM 「呼啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 更
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 抽
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要抽了呜呜呜
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　EPダメ直後
+			CASE 39
+                PRINTFORM 「呵呵，怎么了？
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 抖得那么厉害…、去了吗？
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　阴茎締め付け
+			CASE 40
+                PRINTFORM 「～～～～
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面、不行、不行啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　阴茎締め付け
+			CASE 41
+                PRINTFORM 「呼啊、啾～地…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好多、要浇给你了
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「让你变得黏糊糊的呢…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　阴茎締め付け
+			CASE 42
+                PRINTFORM 「咿……～～～
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　阴茎締め付け
+			CASE 43
+                PRINTFORM 「嗯…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好多
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 让你变得黏糊糊的啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　射精後
+			CASE 44
+                PRINTFORM 「啊……呜……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 变得黏糊糊的了…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後　射精後
+			CASE 45
+                PRINTFORM 「嗯……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 看，好好地帮你射到外面了呢…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 一片雪白，真漂亮呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　射精後
+			CASE 46
+                PRINTFORM 「呼啊啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 这么、多…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 黏糊糊地…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　射精後
+			CASE 47
+                PRINTFORM 「哈
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 咿…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好多
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 射出来了啊啊…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;中田氏
+			;处女丧失後　EPダメ直後
+			CASE 48
+                PRINTFORM 「咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 咿呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不行
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 射出来不行啊啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 射出来不行啊啊啊！」
+				ENDIF
+			;处女奪った後　EPダメ直後
+			CASE 49
+                PRINTFORM 「咿啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾呜呜、
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要射了、要射了呜呜
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　EPダメ直後
+			CASE 50
+                PRINTFORM 「咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 请停下来啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 请停下来啊啊！」
+				ENDIF
+			;非处女を犯す　EPダメ直後
+			CASE 51
+                PRINTFORM 「咿呀啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好厉害咿咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好厉
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要射出来了哦哦
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　射精後
+			CASE 52
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「里、里面、好多、被射出来了…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「里、里面、好多、被射出来了…」
+				ENDIF
+			;处女奪った後　射精後
+			CASE 53
+                PRINTFORM 「呼啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 哈啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「对不起…好多、射出来了…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　射精後
+			CASE 54
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「里、里面、好多…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「里、里面、好多…」
+				ENDIF
+			;非处女を犯す　射精後
+			CASE 55
+                PRINTFORM 「嗯啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 对、对不起…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 还没、去对吧…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;外田氏
+			;处女丧失後　EPダメ直後
+			CASE 56
+                PRINTFORM 「呼啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 里面、不行、不行啊啊啊！！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 里面、不行、不行啊啊啊！！」
+				ENDIF
+			;处女奪った後　EPダメ直後
+			CASE 57
+                PRINTFORM 「咿、要射…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 嗯
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 会浇你很多的、呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される　EPダメ直後
+			CASE 58
+                PRINTFORM 「咿
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要去了、吗
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面、不要…咿呀
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す　EPダメ直後
+			CASE 59
+                PRINTFORM 「呼啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 对不、起
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 马上、要射…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 好多
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要浇给你了啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　射精後
+			CASE 60
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呜啊……、黏糊糊地……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呜啊……、黏糊糊地……」
+				ENDIF
+			;处女奪った後　射精後
+			CASE 61
+                PRINTFORM 「嗯嗯
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 已经、一片雪白了呢♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 已经、一片雪白了呢♪」
+				ENDIF
+			;非处女で犯される　射精後
+			CASE 62
+                PRINTFORM 「呜、啊……。被浇了好多…」
+			;非处女を犯す　射精後
+			CASE 63
+                PRINTFORM 「咿喵啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 忍、忍不住了、对不起…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;お帰り
+			;处女丧失後
+			CASE 64
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呜、呜呜……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呜、呜呜……」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「结、结束、了吗…？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「结、结束、了吗…？」
+				ENDIF
+			;处女奪った後
+			CASE 65
+                PRINTFORM 「哈呼
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 太好了呢…、谢谢您
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 66
+                PRINTFORM 「哈—
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 哈—
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 结、结束了、吗…？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 结、结束了、吗…？」
+				ENDIF
+			;非处女を犯す
+			CASE 67
+                PRINTFORM 「嗯嗯……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 对、对不起、忍不住、了…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		ENDSELECT
+	;扶他レイプ追加攻击　触手服（二回目）　終わりまで
+	CASE 6
+		SELECTCASE ARG:1
+		;開始時
+			;处女丧失後
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不要、不要再来了啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不要、不要再来了啊啊！」
+				ENDIF
+			;处女奪った後
+			CASE 1
+                PRINTFORM 「呵呵……还远远不能满足吧
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 因为是个淫荡的孩子呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「来，还～要好多好多呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 2
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不要、请不要来了啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不要、请不要来了啊啊！」
+				ENDIF
+			;非处女を犯す
+			CASE 3
+                PRINTFORM 「看啊看啊…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 这么想要呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 还远远不够呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;犯す側扶他化
+			;处女丧失後
+			CASE 4
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「啊、呜……又要、被…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「啊、呜……又要、被…」
+				ENDIF
+			;处女奪った後
+			CASE 5
+                PRINTFORM 「呵呵，变得这么大了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「再用这个噗嗤噗嗤地给你做呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 6
+                PRINTFORM 「这、这么、变大了…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 用这个、我又要…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す
+			CASE 7
+                PRINTFORM 「呵呵，变得这么大了呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 露出那么贪婪的眼神…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;触手愛撫　
+			;处女丧失後
+			CASE 8
+                PRINTFORM 「咿啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不要、滑溜溜地不要啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「要融化了、滑溜溜地动着不行啊啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後
+			CASE 9
+                PRINTFORM 「呵呵，叫得那么娇媚……
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「还没做那么多呢，就这么舒服了吗？ 真是淫荡呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「看啊看啊，还～要给你做呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 10
+                PRINTFORM 「咿啊啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不要、不要啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不、不要、请让这个停下来啊啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す
+			CASE 11
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 腰扭得那么厉害……有那么舒服吗？
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「那样的话，让你更舒服吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;触手愛撫　犯す側射精中毒经验値高めだとこちらも
+			;处女丧失後
+			CASE 12
+                PRINTFORM 「不要啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 滑溜溜地、不要啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「要被弄坏了呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 又要噗噗地射了啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後
+			CASE 13
+                PRINTFORM 「不·行·哦
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「我想噗噗地射好多呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 来，用蠕蠕先生好好舒服起来吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 14
+                PRINTFORM 「啊啊啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊啊啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不行啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 又要、被弄、被弄坏了啊啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す
+			CASE 15
+                PRINTFORM 「不愿意吗？ 是骗人的吧
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 因为，用蠕蠕先生这么有感觉不是吗
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「看，对说谎的孩子，要射好多好多才行呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;妊娠確定で終了
+			;处女丧失後
+			CASE 16
+                PRINTFORM 「这、这样……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是第一次、我、孩子、要有了…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後
+			CASE 17
+                PRINTFORM 「嗯……呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 变得这么鼓鼓的呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「明明第一次就那么有感觉…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我的孩子、有了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 18
+                PRINTFORM 「哈
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 哈～～
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「这、这样、灌进来……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要、要怀上、了呜…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す
+			CASE 19
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 舒服了很多呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「我也、很舒服哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 灌了这么多……我的孩子、可能有了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;気絶で終了
+			;处女丧失後
+			CASE 20
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「……啊……啊……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「……啊……啊……」
+				ENDIF
+			;处女奪った後
+			CASE 21
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 晕过去了吗？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 晕过去了吗？」
+				ENDIF
+                PRINTFORM 「明明是第一次却娇媚地感觉到晕过去…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 真是太可爱了
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 22
+                PRINTFORM 「～～～～
+				CALL HEARTCB(0xD02830, 8)
+                PRINTFORM ……啊……
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す
+			CASE 23
+                PRINTFORM 「呵呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 晕过去了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「虽然还没满足……、但这么有感觉，我很高兴哦
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;拘束脱出で終了
+			;处女丧失後
+			CASE 24
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不要、不要啊啊！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不要、不要啊啊！」
+				ENDIF
+			;处女奪った後
+			CASE 25
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「啊……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「啊……」
+				ENDIF
+                PRINTFORM 「有什么关系嘛，再舒服一些吧…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 26
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「想、想办法逃出去……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「想、想办法逃出去……」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「请冷静下来，好吗？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「请冷静下来，好吗？」
+				ENDIF
+			;非处女を犯す
+			CASE 27
+                PRINTFORM 「……啊呜……
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「逃掉了呢…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		ENDSELECT
+	;扶他レイプ追加攻击　发情（二回目）　終わりまで
+	CASE 7
+		SELECTCASE ARG:1
+		;再開直前
+			;处女丧失後
+			CASE 0
+                PRINTFORM 「又、又要……做了吗……？
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我、我明明是第一次、明明不该接受的…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後
+			CASE 1
+                PRINTFORM 「哈呼…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 还、还没呢……、我还没满足呢…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「刚被夺走第一次很痛苦吧，但再陪我一会儿呢…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 2
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「还、还要做吗…？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「还、还要做吗…？」
+				ENDIF
+                PRINTFORM 「我、我要坏掉了呜…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す
+			CASE 3
+                PRINTFORM 「对不起，我还没满足呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM ……再来一次呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;レイプ再開
+			;处女丧失後
+			CASE 4
+                PRINTFORM 「咿啊啊！？
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不、不要、不要啊啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女奪った後
+			CASE 5
+                PRINTFORM 「要动了哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 看，已经不痛了吧？ 很舒服对吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯される
+			CASE 6
+                PRINTFORM 「嗯
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啊啊啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不要啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 请、请原谅我啊啊啊
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯す
+			CASE 7
+                PRINTFORM 「呵呵，一颤一颤地
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 没关系哦，会让你更舒服的
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;阴茎が消えて満足
+			;处女丧失後
+			CASE 8
+
+			;处女奪った後
+			CASE 9
+
+			;非处女で犯される
+			CASE 10
+
+			;非处女を犯す
+			CASE 11
+
+		;満足
+			;处女丧失後
+			CASE 12
+
+			;处女奪った後
+			CASE 13
+
+			;非处女で犯される
+			CASE 14
+
+			;非处女を犯す
+			CASE 15
+
+		;阴茎が消えた
+			;处女丧失後
+			CASE 16
+
+			;处女奪った後
+			CASE 17
+
+			;非处女で犯される
+			CASE 18
+
+			;非处女を犯す
+			CASE 19
+
+		;体力が尽きる
+			;处女丧失後
+			CASE 20
+
+			;处女奪った後
+			CASE 21
+
+			;非处女で犯される
+			CASE 22
+
+			;非处女を犯す
+			CASE 23
+
+		ENDSELECT
+	;扶他セックス開始時～了承直後　表示される順番が 1or3→0or2→5or7→4or6→9or11
+	CASE 8
+		SELECTCASE ARG:1
+		;
+			;处女を頂く　お願いする
+			CASE 1
+                PRINTFORM 
+			;非处女に挿入れる　お願いする
+			CASE 3
+                PRINTFORM 
+			;处女　聞き入れる
+			CASE 0
+                PRINTFORM 
+			;非处女で受け入れる　聞き入れる
+			CASE 2
+                PRINTFORM 
+		;
+			;处女を頂く　聞き入れてもらえた
+			CASE 5
+
+			;非处女に挿入れる　聞き入れてもらえた
+			CASE 7
+
+			;处女　挿入される（处女丧失）
+			CASE 4
+
+			;非处女で受け入れる　挿入される
+			CASE 6
+
+		;
+			;处女を頂いた
+			CASE 9
+
+			;非处女に挿入れた
+			CASE 11
+
+		ENDSELECT
+	;扶他セックスEPダメ～射精　一回目　お帰りまで
+	CASE 9
+		SELECTCASE ARG:1
+		;強い絶頂中田氏
+			;处女丧失後　EPダメ直後
+			CASE 0
+
+			;处女を頂いた　EPダメ直後
+			CASE 1
+
+			;非处女で受け入れた　EPダメ直後
+			CASE 2
+
+			;非处女に挿入れた　EPダメ直後
+			CASE 3
+
+			;处女丧失後　阴茎締め付け（強）
+			CASE 4
+
+			;处女を頂いた　阴茎締め付け（強）
+			CASE 5
+
+			;非处女で受け入れた　阴茎締め付け（強）
+			CASE 6
+
+			;非处女に挿入れた　阴茎締め付け（強）
+			CASE 7
+
+			;处女丧失後　射精後
+			CASE 8
+
+			;处女を頂いた　射精後
+			CASE 9
+
+			;非处女で受け入れた　射精後
+			CASE 10
+
+			;非处女に挿入れた　射精後
+			CASE 11
+
+		;強い絶頂外田氏
+			;处女丧失後　EPダメ直後
+			CASE 12
+
+			;处女を頂いた　EPダメ直後
+			CASE 13
+
+			;非处女で受け入れた　EPダメ直後
+			CASE 14
+
+			;非处女に挿入れた　EPダメ直後
+			CASE 15
+
+			;处女丧失後　阴茎締め付け（強）
+			CASE 16
+
+			;处女を頂いた　阴茎締め付け（強）
+			CASE 17
+
+			;非处女で受け入れた　阴茎締め付け（強）
+			CASE 18
+
+			;非处女に挿入れた　阴茎締め付け（強）
+			CASE 19
+
+			;处女丧失後　射精後
+			CASE 20
+
+			;处女を頂いた　射精後
+			CASE 21
+
+			;非处女で受け入れた　射精後
+			CASE 22
+
+			;非处女に挿入れた　射精後
+			CASE 23
+
+		;絶頂中田氏
+			;处女丧失後　EPダメ直後
+			CASE 24
+
+			;处女を頂いた　EPダメ直後
+			CASE 25
+
+			;非处女で受け入れた　EPダメ直後
+			CASE 26
+
+			;非处女に挿入れた　EPダメ直後
+			CASE 27
+
+			;处女丧失後　阴茎締め付け
+			CASE 28
+
+			;处女を頂いた　阴茎締め付け
+			CASE 29
+
+			;非处女で受け入れた　阴茎締め付け
+			CASE 30
+
+			;非处女に挿入れた　阴茎締め付け
+			CASE 31
+
+			;处女丧失後　射精後
+			CASE 32
+
+			;处女を頂いた　射精後
+			CASE 33
+
+			;非处女で受け入れた　射精後
+			CASE 34
+
+			;非处女に挿入れた　射精後
+			CASE 35
+
+		;絶頂外田氏
+			;处女丧失後　EPダメ直後
+			CASE 36
+
+			;处女を頂いた　EPダメ直後
+			CASE 37
+
+			;非处女で受け入れた　EPダメ直後
+			CASE 38
+
+			;非处女に挿入れた　EPダメ直後
+			CASE 39
+
+			;处女丧失後　阴茎締め付け
+			CASE 40
+
+			;处女を頂いた　阴茎締め付け
+			CASE 41
+
+			;非处女で受け入れた　阴茎締め付け
+			CASE 42
+
+			;非处女に挿入れた　阴茎締め付け
+			CASE 43
+
+			;处女丧失後　射精後
+			CASE 44
+
+			;处女を頂いた　射精後
+			CASE 45
+
+			;非处女で受け入れた　射精後
+			CASE 46
+
+			;非处女に挿入れた　射精後
+			CASE 47
+
+		;中田氏
+			;处女丧失後　EPダメ直後
+			CASE 48
+
+			;处女を頂いた　EPダメ直後
+			CASE 49
+
+			;非处女で受け入れた　EPダメ直後
+			CASE 50
+
+			;非处女に挿入れた　EPダメ直後
+			CASE 51
+
+			;处女丧失後　射精後
+			CASE 52
+
+			;处女を頂いた　射精後
+			CASE 53
+
+			;非处女で受け入れた　射精後
+			CASE 54
+
+			;非处女に挿入れた　射精後
+			CASE 55
+
+		;外田氏
+			;处女丧失後　EPダメ直後
+			CASE 56
+
+			;处女を頂いた　EPダメ直後
+			CASE 57
+
+			;非处女で受け入れた　EPダメ直後
+			CASE 58
+
+			;非处女に挿入れた　EPダメ直後
+			CASE 59
+
+			;处女丧失後　射精後
+			CASE 60
+
+			;处女を頂いた　射精後
+			CASE 61
+
+			;非处女で受け入れた　射精後
+			CASE 62
+
+			;非处女に挿入れた　射精後
+			CASE 63
+
+		ENDSELECT
+	;扶他セックス追加攻击　触手服（二回目）　終わりまで
+	CASE 10
+		SELECTCASE ARG:1
+		;開始時
+			;处女丧失後
+			CASE 0
+                PRINTFORM 
+			;处女を頂いた
+			CASE 1
+                PRINTFORM 
+			;非处女で受け入れた
+			CASE 2
+                PRINTFORM 
+			;非处女に挿入れた
+			CASE 3
+                PRINTFORM 
+		;犯す側扶他化
+			;处女丧失後
+			CASE 4
+
+			;处女を頂いた
+			CASE 5
+
+			;非处女で受け入れた
+			CASE 6
+
+			;非处女に挿入れた
+			CASE 7
+
+		;触手愛撫　
+			;处女丧失後
+			CASE 8
+
+			;处女を頂いた
+			CASE 9
+
+			;非处女で受け入れた
+			CASE 10
+
+			;非处女に挿入れた
+			CASE 11
+
+		;触手愛撫　犯す側射精中毒经验値高めだとこちらも
+			;处女丧失後
+			CASE 12
+
+			;处女を頂いた
+			CASE 13
+
+			;非处女で受け入れた
+			CASE 14
+
+			;非处女に挿入れた
+			CASE 15
+
+		;妊娠確定で終了
+			;处女丧失後
+			CASE 16
+
+			;处女を頂いた
+			CASE 17
+
+			;非处女で受け入れた
+			CASE 18
+
+			;非处女に挿入れた
+			CASE 19
+
+		;気絶で終了
+			;处女丧失後
+			CASE 20
+
+			;处女を頂いた
+			CASE 21
+
+			;非处女で受け入れた
+			CASE 22
+
+			;非处女に挿入れた
+			CASE 23
+
+		;拘束脱出で終了
+			;处女丧失後
+			CASE 24
+
+			;处女を頂いた
+			CASE 25
+
+			;非处女で受け入れた
+			CASE 26
+
+			;非处女に挿入れた
+			CASE 27
+
+		ENDSELECT
+	;扶他セックス追加攻击　发情（二回目）　了承直後orお断りまで　表示される順番が 1or3→(OK 0or2→5or7→4or6→9or11)(NG 8or10→13or15)
+	CASE 11
+		SELECTCASE ARG:1
+		;
+			;处女を頂いた　お願いする
+			CASE 1
+                PRINTFORM 
+			;非处女に挿入れた　お願いする
+			CASE 3
+                PRINTFORM 
+			;处女丧失後　聞き入れる
+			CASE 0
+                PRINTFORM 
+			;非处女で受け入れた　聞き入れる
+			CASE 2
+                PRINTFORM 
+		;
+			;处女を頂いた　聞き入れてもらえた
+			CASE 5
+
+			;非处女に挿入れた　聞き入れてもらえた
+			CASE 7
+
+			;处女丧失後　挿入される
+			CASE 4
+
+			;非处女で受け入れた　挿入される
+			CASE 6
+
+		;
+			;处女を頂いた　挿入された
+			CASE 9
+
+			;非处女に挿入れた　挿入された
+			CASE 11
+
+		;
+			;处女丧失後　お断りする
+			CASE 8
+
+			;非处女で受け入れた　お断りする
+			CASE 10
+
+			;处女を頂いた　お帰り
+			CASE 13
+
+			;非处女に挿入れた　お帰り
+			CASE 15
+
+		ENDSELECT
+	;阴茎伝染
+	CASE 12
+		SELECTCASE ARG:1
+			;うつされる側　レイプ
+			CASE 0
+
+			;阴茎無くなる側　レイプ
+			CASE 1
+
+			;うつされる側　セックス
+			CASE 2
+
+			;阴茎無くなる側　セックス
+			CASE 3
+
+		ENDSELECT
+	;扶他セックス追加攻击　发情（二回目）　事後
+	CASE 13
+		SELECTCASE ARG:1
+		;阴茎消滅＆満足
+			;处女丧失後
+			CASE 0
+
+			;处女頂いた後
+			CASE 1
+
+			;非处女で犯される
+			CASE 2
+
+			;非处女を犯す
+			CASE 3
+
+		;満足
+			;处女丧失後
+			CASE 4
+
+			;处女頂いた後
+			CASE 5
+
+			;非处女で犯される
+			CASE 6
+
+			;非处女を犯す
+			CASE 7
+
+		;阴茎消滅
+			;处女丧失後
+			CASE 8
+
+			;处女頂いた後
+			CASE 9
+
+			;非处女で犯される
+			CASE 10
+
+			;非处女を犯す
+			CASE 11
+
+		;体力が尽きた
+			;处女丧失後
+			CASE 12
+
+			;处女頂いた後
+			CASE 13
+
+			;非处女で犯される
+			CASE 14
+
+			;非处女を犯す
+			CASE 15
+
+		ENDSELECT
+	;道具-お代は体で-　了承直後orお断りまで
+	CASE 14
+		SELECTCASE ARG:1
+		;
+			;处女を犯す身体要求時　好感度高
+			CASE 1
+
+			;处女を犯す身体要求時　好感度中
+			CASE 5
+
+			;处女を犯す身体要求時　好感度低
+			CASE 9
+
+			;非处女を犯す身体要求時　好感度高
+			CASE 3
+			;非处女を犯す身体要求時　好感度中
+			CASE 7
+			;非处女を犯す身体要求時　好感度低
+			CASE 11
+
+		;
+			;处女で犯される要求を飲む　好感度高
+			CASE 0
+			;处女で犯される要求を飲む　好感度中
+			CASE 4
+			;处女で犯される要求を飲む　好感度低
+			CASE 8
+
+			;非处女で犯される要求を飲む　好感度高
+			CASE 2
+                PRINTFORM 「我、我明白了，如果是你的话…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL %CALLNAME:(TARGET)%开心地染红了脸颊接受了那个要求…。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW %CALLNAME:(TARGET)%开心地染红了脸颊接受了那个要求…。
+				ENDIF
+			;非处女で犯される要求を飲む　好感度中
+			CASE 6
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「我、我明白了…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「我、我明白了…」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL %CALLNAME:(TARGET)%并没有怎么抵抗就接受了要求…。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW %CALLNAME:(TARGET)%并没有怎么抵抗就接受了要求…。
+				ENDIF
+			;非处女で犯される要求を飲む　好感度低
+			CASE 10
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「……！ 明、明白了…！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「……！ 明、明白了…！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL %CALLNAME:(TARGET)%带着苦涩的决断般的表情接受了要求…。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW %CALLNAME:(TARGET)%带着苦涩的决断般的表情接受了要求…。
+				ENDIF
+
+			;处女を犯す要求を飲んでくれた　好感度高
+			CASE 13
+			;处女を犯す要求を飲んでくれた　好感度中
+			CASE 17
+			;处女を犯す要求を飲んでくれた　好感度低
+			CASE 21
+
+			;非处女を犯す要求を飲んでくれた　好感度高
+			CASE 15
+			;非处女を犯す要求を飲んでくれた　好感度中
+			CASE 19
+			;非处女を犯す要求を飲んでくれた　好感度低
+			CASE 23
+
+		;
+			;处女で犯され处女丧失直後　好感度高
+			CASE 12
+			;处女で犯され处女丧失直後　好感度中
+			CASE 16
+			;处女で犯され处女丧失直後　好感度低
+			CASE 20
+
+			;非处女で犯され挿入直後　好感度高
+			CASE 14
+                PRINTFORM 「咿啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾呜地进来了啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯され挿入直後　好感度中
+			CASE 18
+                PRINTFORM 「嗯咕呜呜…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要、要来了…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯され挿入直後　好感度低
+			CASE 22
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「……！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「……！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「这样、就满足了吗…？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「这样、就满足了吗…？」
+				ENDIF
+			;处女を犯し相手处女丧失直後　好感度高
+			CASE 25
+			;处女を犯し相手处女丧失直後　好感度中
+			CASE 29
+			;处女を犯し相手处女丧失直後　好感度低
+			CASE 33
+
+			;非处女を犯し挿入直後　好感度高
+			CASE 27
+			;非处女を犯し挿入直後　好感度中
+			CASE 31
+			;非处女を犯し挿入直後　好感度低
+			CASE 35
+
+		;
+			;お断り　处女　好感度高
+			CASE 24
+			;お断り　处女　好感度中
+			CASE 28
+			;お断り　处女　好感度低
+			CASE 32
+
+			;お断り　非处女　好感度高
+			CASE 26
+			;お断り　非处女　好感度中
+			CASE 32
+			;お断り　非处女　好感度低
+			CASE 36
+
+			;处女に断られる　好感度高
+			CASE 37
+			;处女に断られる　好感度中
+			CASE 41
+			;处女に断られる　好感度低
+			CASE 45
+
+			;非处女に断られる　好感度高
+			CASE 39
+			;非处女に断られる　好感度中
+			CASE 43
+			;非处女に断られる　好感度低
+			CASE 47
+
+
+		ENDSELECT
+	;道具-お代は体で-　EPダメ～射精
+	CASE 15
+		SELECTCASE ARG:1
+		;EPダメ後　絶頂後阴茎締め付け直前　中田氏前
+			;处女丧失後EPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度高
+			CASE 0
+                PRINTFORM 「哈啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是第一次
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 更
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要去了啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後EPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度中
+			CASE 8
+                PRINTFORM 「骗人、骗人的呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我、明明是第一次
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後EPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度低
+			CASE 16
+                PRINTFORM 「
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明应该、很痛的
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不行、不行啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯されEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度高
+			CASE 2
+                PRINTFORM 「好厉害
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾咕啾咕好厉害呜
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「我
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我咿咿
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「要、去了
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要去了呜呜呜
+				CALL HEARTCB(0xD02830, 4)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯されEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度中
+			CASE 10
+                PRINTFORM 「咿啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不、行
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 已经不行了啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯されEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度低
+			CASE 18
+                PRINTFORM 「请、请原谅我
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不行了
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 真的不行了啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯したEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度高
+			CASE 1
+                PRINTFORM 「啊、一颤一颤地…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是第一次，却要去了对吧？
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「可以哦，多多地去吧…、我也、更
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯したEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度中
+			CASE 9
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呵呵，明明是第一次，却要去了吗？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呵呵，明明是第一次，却要去了吗？」
+				ENDIF
+                PRINTFORM 「可以哦，我也…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯したEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度低
+			CASE 17
+                PRINTFORM 「呵呵，怎么了？
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「明明说着不要，明明是第一次，却露出那么舒服的表情…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「想去吗？ 可以哦，我也会在里面噗地射出来的
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯したEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度高
+			CASE 3
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要去了吗？ 可以哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 一起、呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯したEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度中
+			CASE 11
+                PRINTFORM 「呵呵呵，舒服吗？ 我也…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯したEPダメ後　絶頂後阴茎締め付け直前　中田氏前　好感度低
+			CASE 19
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呵呵，叫得那么娇媚…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呵呵，叫得那么娇媚…」
+				ENDIF
+                PRINTFORM 「想去的话请便？ 不过，也让我随心所欲吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;EPダメ後　絶頂後阴茎締め付け直前　外田氏前
+			;处女丧失後EPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度高
+			CASE 4
+                PRINTFORM 「呼啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 喵啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「第一次
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是的
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「不、不行啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 噗地
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 射给我吧
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後EPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度中
+			CASE 12
+                PRINTFORM 「抽
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要抽了呜呜
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「对、对不起
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後EPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度低
+			CASE 20
+                PRINTFORM 「嗯啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不、行
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面不行啊啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+
+			;非处女で犯されEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度高
+			CASE 6
+                PRINTFORM 「要、去了呜呜呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 射出来
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 让我变得黏糊糊的吧
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯されEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度中
+			CASE 14
+                PRINTFORM 「咿啊啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM ～～～～～
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「对、对不起
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 外面、外面求求你了呜
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯されEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度低
+			CASE 22
+                PRINTFORM 「咿……～～～～
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 不行、不行！ 里面不行啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯したEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度高
+			CASE 5
+                PRINTFORM 「嗯…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是第一次，却这么紧紧地…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「没关系哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 会好好射到外面的…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯したEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度中
+			CASE 13
+                PRINTFORM 「呵呵
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 一颤一颤地，去了呢？ 明明是第一次
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「我也会、浇你很多的…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯したEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度低
+			CASE 21
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「呵呵，明明是第一次却去了呢…、真是淫荡呢♪」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「呵呵，明明是第一次却去了呢…、真是淫荡呢♪」
+				ENDIF
+                PRINTFORM 「会射到外面很多的呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯したEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度高
+			CASE 7
+                PRINTFORM 「呵呵，有感觉了呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 那么娇媚地去了那么多次
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「让你变得黏糊糊的、浇你很多呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯したEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度中
+			CASE 15
+                PRINTFORM 「呵呵，去了呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 那么，差不多我也…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「没关系哦，会浇你很多的…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯したEPダメ後　絶頂後阴茎締め付け直前　外田氏前　好感度低
+			CASE 23
+                PRINTFORM 「哎呀哎呀，这么卑微地，马上就去了什么的
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「看，会浇你很多的呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 变得雪白吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;絶頂後阴茎締め付け中田氏直前
+			;处女丧失後　絶頂後阴茎締め付け　中田氏直前　好感度高
+			CASE 24
+                PRINTFORM 「啊啊啊啊啊啊
+				CALL HEARTCB(0xD02830, 3)
+                PRINTFORM 里面、里面请给我吧
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「是你的话、没关系的啊啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　絶頂後阴茎締め付け　中田氏直前　好感度中
+			CASE 32
+                PRINTFORM 「咿、～～～～～
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 初、初夜、明明、是的…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女丧失後　絶頂後阴茎締め付け　中田氏直前　好感度低
+			CASE 40
+                PRINTFORM 「啊、啊～～～～～
+				CALL HEARTCB(0xD02830, 5)
+                PRINTFORM 里、里面不行、不行、不行了呜呜
+				CALL HEARTCB(0xD02830, 5)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯され　絶頂後阴茎締め付け　中田氏直前　好感度高
+			CASE 26
+                PRINTFORM 「～～～～～
+				CALL HEARTCB(0xD02830, 3)
+                PRINTFORM ～～～～～
+				CALL HEARTCB(0xD02830, 4)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「射给我吧
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面、噗地给我吧
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 是你的话、可以的啊啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯され　絶頂後阴茎締め付け　中田氏直前　好感度中
+			CASE 34
+                PRINTFORM 「啊啊啊
+				CALL HEARTCB(0xD02830, 2)
+                PRINTFORM 咿……～～～～
+				CALL HEARTCB(0xD02830, 3)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「里、里面、被射、了……
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女で犯され　絶頂後阴茎締め付け　中田氏直前　好感度低
+			CASE 42
+                PRINTFORM 「啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 咿
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「里面不行！ 不行啊啊啊啊
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯した　絶頂後阴茎締め付け　中田氏直前　好感度高
+			CASE 25
+                PRINTFORM 「呼啊啊啊
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 啾呜呜呜地要来了啊啊
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「要射了哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我的孩子、请收下吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯した　絶頂後阴茎締め付け　中田氏直前　好感度中
+			CASE 33
+                PRINTFORM 「嗯嗯嗯
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 明明是初夜、却去了吗…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「我也要、射了、哦…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;处女を犯した　絶頂後阴茎締め付け　中田氏直前　好感度低
+			CASE 41
+                PRINTFORM 「哎呀哎呀，第一次就去了的、淫乱的人呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「对这样的你、会灌很多的呢
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 请多多地去吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯した　絶頂後阴茎締め付け　中田氏直前　好感度高
+			CASE 27
+                PRINTFORM 「啊、呵呵♪ 叫得那么大声…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 去了呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「我也要、射了…
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 里面、好多
+				CALL HEARTCB(0xD02830, 2)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯した　絶頂後阴茎締め付け　中田氏直前　好感度中
+			CASE 35
+                PRINTFORM 「嗯嗯嗯
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 被这么啾呜呜地…
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 「要射了呜
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 我
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 要射了呜呜呜
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+			;非处女を犯した　絶頂後阴茎締め付け　中田氏直前　好感度低
+			CASE 43
+                PRINTFORM 「哎呀哎呀，已经去了吗？ 真是淫荡呢
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+                PRINTFORM 那么，我也要去了哦
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 看，里面、会灌很多的、请多多地去吧
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+		;絶頂後阴茎締め付け　外田氏直前
+			;处女丧失後　絶頂後阴茎締め付け　外田氏直前　好感度高
+			CASE 28
+			;处女丧失後　絶頂後阴茎締め付け　外田氏直前　好感度中
+			CASE 36
+			;处女丧失後　絶頂後阴茎締め付け　外田氏直前　好感度低
+			CASE 44
+
+			;非处女で犯され　絶頂後阴茎締め付け　外田氏直前　好感度高
+			CASE 30
+			;非处女で犯され　絶頂後阴茎締め付け　外田氏直前　好感度中
+			CASE 38
+			;非处女で犯され　絶頂後阴茎締め付け　外田氏直前　好感度低
+			CASE 46
+
+			;处女を犯した　絶頂後阴茎締め付け　外田氏直前　好感度高
+			CASE 29
+			;处女を犯した　絶頂後阴茎締め付け　外田氏直前　好感度中
+			CASE 37
+			;处女を犯した　絶頂後阴茎締め付け　外田氏直前　好感度低
+			CASE 45
+
+			;非处女を犯した　絶頂後阴茎締め付け　外田氏直前　好感度高
+			CASE 31
+			;非处女を犯した　絶頂後阴茎締め付け　外田氏直前　好感度中
+			CASE 39
+			;非处女を犯した　絶頂後阴茎締め付け　外田氏直前　好感度低
+			CASE 47
+
+		;絶頂なし中田氏直前
+			;处女丧失後　絶頂なし中田氏直前　好感度高
+			CASE 48
+			;处女丧失後　絶頂なし中田氏直前　好感度中
+			CASE 56
+			;处女丧失後　絶頂なし中田氏直前　好感度低
+			CASE 64
+
+			;非处女で犯され　絶頂なし中田氏直前　好感度高
+			CASE 50
+			;非处女で犯され　絶頂なし中田氏直前　好感度中
+			CASE 58
+			;非处女で犯され　絶頂なし中田氏直前　好感度低
+			CASE 66
+
+			;处女を犯した　絶頂なし中田氏直前　好感度高
+			CASE 49
+			;处女を犯した　絶頂なし中田氏直前　好感度中
+			CASE 57
+			;处女を犯した　絶頂なし中田氏直前　好感度低
+			CASE 65
+
+			;非处女を犯した　絶頂なし中田氏直前　好感度高
+			CASE 51
+			;非处女を犯した　絶頂なし中田氏直前　好感度中
+			CASE 59
+			;非处女を犯した　絶頂なし中田氏直前　好感度低
+			CASE 67
+
+		;絶頂なし外田氏直前
+			;处女丧失後　絶頂なし外田氏直前　好感度高
+			CASE 52
+			;处女丧失後　絶頂なし外田氏直前　好感度中
+			CASE 60
+			;处女丧失後　絶頂なし外田氏直前　好感度低
+			CASE 68
+
+			;非处女で犯され　絶頂なし外田氏直前　好感度高
+			CASE 54
+			;非处女で犯され　絶頂なし外田氏直前　好感度中
+			CASE 62
+			;非处女で犯され　絶頂なし外田氏直前　好感度低
+			CASE 70
+
+			;处女を犯した　絶頂なし外田氏直前　好感度高
+			CASE 53
+			;处女を犯した　絶頂なし外田氏直前　好感度中
+			CASE 61
+			;处女を犯した　絶頂なし外田氏直前　好感度低
+			CASE 69
+
+			;非处女を犯した　絶頂なし外田氏直前　好感度高
+			CASE 55
+			;非处女を犯した　絶頂なし外田氏直前　好感度中
+			CASE 63
+			;非处女を犯した　絶頂なし外田氏直前　好感度低
+			CASE 71
+
+		;絶頂あり中田氏後
+			;处女丧失後　絶頂あり中田氏後　好感度高
+			CASE 72
+			;处女丧失後　絶頂あり中田氏後　好感度中
+			CASE 80
+			;处女丧失後　絶頂あり中田氏後　好感度低
+			CASE 88
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不、不要……明明……不……该……去……的……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不、不要……明明……不……该……去……的……」
+				ENDIF
+			;非处女で犯され　絶頂あり中田氏後　好感度高
+			CASE 74
+			;非处女で犯され　絶頂あり中田氏後　好感度中
+			CASE 82
+			;非处女で犯され　絶頂あり中田氏後　好感度低
+			CASE 90
+
+			;处女を犯した　絶頂あり中田氏後　好感度高
+			CASE 73
+			;处女を犯した　絶頂あり中田氏後　好感度中
+			CASE 81
+			;处女を犯した　絶頂あり中田氏後　好感度低
+			CASE 89
+
+			;非处女を犯した　絶頂あり中田氏後　好感度高
+			CASE 75
+			;非处女を犯した　絶頂あり中田氏後　好感度中
+			CASE 83
+			;非处女を犯した　絶頂あり中田氏後　好感度低
+			CASE 91
+
+		;絶頂あり外田氏後
+			;处女丧失後　絶頂あり外田氏後　好感度高
+			CASE 76
+			;处女丧失後　絶頂あり外田氏後　好感度中
+			CASE 84
+			;处女丧失後　絶頂あり外田氏後　好感度低
+			CASE 92
+
+			;非处女で犯され　絶頂あり外田氏後　好感度高
+			CASE 78
+			;非处女で犯され　絶頂あり外田氏後　好感度中
+			CASE 86
+			;非处女で犯され　絶頂あり外田氏後　好感度低
+			CASE 94
+
+			;处女を犯した　絶頂あり外田氏後　好感度高
+			CASE 77
+			;处女を犯した　絶頂あり外田氏後　好感度中
+			CASE 85
+			;处女を犯した　絶頂あり外田氏後　好感度低
+			CASE 93
+
+			;非处女を犯した　絶頂あり外田氏後　好感度高
+			CASE 79
+			;非处女を犯した　絶頂あり外田氏後　好感度中
+			CASE 87
+			;非处女を犯した　絶頂あり外田氏後　好感度低
+			CASE 95
+
+		;絶頂なし中田氏後
+			;处女丧失後　絶頂なし中田氏後　好感度高
+			CASE 96
+			;处女丧失後　絶頂なし中田氏後　好感度中
+			CASE 104
+			;处女丧失後　絶頂なし中田氏後　好感度低
+			CASE 112
+
+			;非处女で犯され　絶頂なし中田氏後　好感度高
+			CASE 98
+			;非处女で犯され　絶頂なし中田氏後　好感度中
+			CASE 106
+			;非处女で犯され　絶頂なし中田氏後　好感度低
+			CASE 114
+
+			;处女を犯した　絶頂なし中田氏後　好感度高
+			CASE 97
+			;处女を犯した　絶頂なし中田氏後　好感度中
+			CASE 105
+			;处女を犯した　絶頂なし中田氏後　好感度低
+			CASE 113
+
+			;非处女を犯した　絶頂なし中田氏後　好感度高
+			CASE 99
+			;非处女を犯した　絶頂なし中田氏後　好感度中
+			CASE 107
+			;非处女を犯した　絶頂なし中田氏後　好感度低
+			CASE 115
+
+		;絶頂なし外田氏後
+			;处女丧失後　絶頂なし外田氏後　好感度高
+			CASE 100
+			;处女丧失後　絶頂なし外田氏後　好感度中
+			CASE 108
+			;处女丧失後　絶頂なし外田氏後　好感度低
+			CASE 116
+
+			;非处女で犯され　絶頂なし外田氏後　好感度高
+			CASE 102
+			;非处女で犯され　絶頂なし外田氏後　好感度中
+			CASE 110
+			;非处女で犯され　絶頂なし外田氏後　好感度低
+			CASE 118
+
+			;处女を犯した　絶頂なし外田氏後　好感度高
+			CASE 101
+			;处女を犯した　絶頂なし外田氏後　好感度中
+			CASE 109
+			;处女を犯した　絶頂なし外田氏後　好感度低
+			CASE 117
+
+			;非处女を犯した　絶頂なし外田氏後　好感度高
+			CASE 103
+			;非处女を犯した　絶頂なし外田氏後　好感度中
+			CASE 111
+			;非处女を犯した　絶頂なし外田氏後　好感度低
+			CASE 119
+
+
+		ENDSELECT
+
+ENDSELECT
+
+RETURN

@@ -1,0 +1,266 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - XX 战斗攻击 汎用
+; ------------------------------------------------------------------------------
+
+; □ 攻击汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_1_VERSATILE_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM CHARA_ID
+#DIM DAMAGE
+
+	; 敵専用口上を読み込む
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_{DA:(TFLAG:53):0}")
+
+	; 汎用口上
+	; MPMAX
+	IF BASE:1 == MAXBASE:1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「吃我这招！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「尝尝绝好调的攻击！」\n"
+		ENDSELECT
+
+	; 残りMP 66%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 66)
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「就算身体状态有点奇怪…这种程度的话！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「必须、好好命中…才行　摇摇晃晃…的…」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被打中会很痛的！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「别因为对手是小兔子就小瞧我！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「别用下流的眼神看我！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「看招！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘿！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「快点倒下吧！」\n"
+		ENDSELECT
+
+	; 残りMP 33%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 33)
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「身体、酥酥麻麻的　没法…好好、集中…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊…打中吧！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「趁还有气力，必须尽量攻击……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有点累了，得好好瞄准才行呢！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不妙…疲劳让身体动作变迟钝了……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「看招…！」\n"
+		ENDSELECT
+
+	; 残りMP 0%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 0)
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「攻…攻击…♥　必须攻击…♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…状态不好…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「你这种家伙，我马上打倒…！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「得想办法打倒…这样下去就糟了…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（摇摇晃晃…没法好好瞄准……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「必须好好瞄准的，眼睛却模糊了——」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不快点击倒，我的气力就撑不住了——）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「快点…快点击倒啊…！」\n"
+		ENDSELECT
+	ENDIF
+
+	; 絶頂中なら追加口上
+	IF CFLAG:35
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（刚去了，气喘吁吁——！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（刚去了，没法集中……）\n"
+		ENDSELECT
+	ENDIF
+
+	; 低EPなら追加口上
+	; りばーすでは専用地の文が表示される
+	IF BASE:EP < 1000
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（快点结束，好想自慰♥）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（身体的燥热，碍事…！）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没法……好好……集中……」\n"
+		ENDSELECT
+	ENDIF
+
+	; 寸前に敵の通常攻击(命中)を受けているなら追加口上
+	IF KOJO_27_0_GET_PREV_ARG(0) == 12
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「一直被打太不甘心了！我会好好还手的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被打的部分会好好还给你的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好了，现在轮到我了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这次轮到这边！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还给你！」\n"
+		ENDSELECT
+	ENDIF
+
+	; 対象の敵が誰かを拘束している
+	IF DA:(TFLAG:53):10 || DA:(TFLAG:53):20
+		SIF DA:(TFLAG:53):10
+			CHARA_ID = DA:(TFLAG:53):10
+		SIF DA:(TFLAG:53):20
+			CHARA_ID = DA:(TFLAG:53):20
+
+		; 好感度によって分岐
+		; 好感度:低
+		IF CFLAG:CHARA_ID:5 < 0
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（用被抓的%KOJO_27_0_CALLNAME_FROM_ID(CHARA_ID)%当诱饵，应该能命中）\n"
+			ENDSELECT
+
+		; 好感度:警戒
+		ELSEIF CFLAG:CHARA_ID:5 < 50
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(CHARA_ID)%，再稍微按住那家伙一下！」\n"
+			ENDSELECT
+
+		; 好感度:通常
+		ELSEIF CFLAG:CHARA_ID:5 < 200
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「放开%KOJO_27_0_CALLNAME_FROM_ID(CHARA_ID)%！」\n"
+			ENDSELECT
+
+		; 好感度:高
+		ELSEIF CFLAG:CHARA_ID:5 >= 200
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「立刻放开%KOJO_27_0_CALLNAME_FROM_ID(CHARA_ID)%！」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+
+	; 多分この攻击で相手を倒せるなら追加口上(りばーすには関数が無いので実行しない)
+	IF !KOJO_27_0_IS_REVERSE()
+
+		; ダメージ期待値を取得
+		CALL CHECK_ATTACKED_DAMAGE(TARGET, ARG:1, TFLAG:53)
+		DAMAGE = RESULT
+
+		IF DAMAGE > DA:(TFLAG:53):1
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嘿！倒下吧！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「得从虚弱的家伙开始打倒」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这就，最后一击！」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 攻击口上 敵種類別
+; ◆ 003 守护者
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜，不愧是像Boss的家伙…好强的威压感…）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「打倒你，我就回去！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击口上 敵種類別
+; ◆ 005 活藤蔓
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「植物对手的话有盐就好了呢！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種類別 攻击口上
+; ◆ 007 蠕虫
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「扭来扭去太难瞄准了」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種類別 攻击口上
+; ◆ 011 海葵
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_11(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「接招！海葵混蛋！」\n"
+	CASEELSE
+	ENDSELECT
+RETURN 1
+
+
+; 敵種類別 攻击口上
+; ◆ 030 双头鳗
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_30(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「再老实点！太难瞄准了！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是！抓不住的家伙！别滑溜溜的！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種類別 攻击口上
+; ◆ 045 送子鸟
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_45(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 武器別口上
+	SELECTCASE TFLAG:67
+	; 火炎放射器
+	CASE 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「把你做成烤鸟！」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1
+
+
+; 敵種類別 攻击口上
+; ◆ 052 猎犬
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_52(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这只笨狗！我来管教管教你！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是！这只废狗！！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵種類別 攻击口上
+; ◆ 056 活人偶
+@KOJO_27_0_SYSTEM_MESSAGE_1_ATTACK_ENEMY_55(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM DAMAGE
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「只是大而已，迟钝得很，没什么大不了的」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「接招！木偶！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「体型大的家伙，容易瞄准真是帮大忙了」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「太大了，能不能有效都担心呢」\n"
+	ENDSELECT
+
+	; 多分この攻击で相手を倒せるなら追加口上(りばーすには関数が無いので実行しない)
+	IF !KOJO_27_0_IS_REVERSE()
+
+		; ダメージ期待値を取得
+		CALL CHECK_ATTACKED_DAMAGE(TARGET, ARG:1, TFLAG:53)
+		DAMAGE = RESULT
+
+		IF DAMAGE > DA:(TFLAG:53):1
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「就像徒有其表的大树，只是大而已」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「只是大而已没什么大不了的～，来来下次攻击就是最后了～」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1

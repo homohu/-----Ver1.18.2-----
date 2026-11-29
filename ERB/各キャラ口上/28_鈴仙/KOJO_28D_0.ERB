@@ -1,0 +1,445 @@
+﻿;口上本体
+@KOJO_UDONdaughter(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;全部ひろがな。ただ幼さからというよりも精神的に不安定というほうが強い（パワポケのし　あ　わ　せ　みたいな表現）
+	;文字色設定
+	SETCOLOR CFLAG:700
+
+	CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;战意丧失は21以上なら一部を除いて逃がす
+;ここで逃がさないもの（＝除外してRETURNさせないもの）
+;战斗中（20以下）MP0(33)服が破ける(35)ターン終了時自慰(48)自慰信息(118)自慰で絶頂失敗(119)
+;战意丧失中に絶頂(122)母乳を吸われる(123)出产系イベント(127と129)丧失中に苏醒药を使われた(144)
+SIF CFLAG:29 && ARG:0 != 33 && ARG:0 != 35 &&  ARG:0 != 48 && ARG:0 != 118 && ARG:0 != 119 && ARG:0 != 122 && ARG:0 != 123 && ARG:0 != 127 && ARG:0 != 129 && ARG:0 != 144 && ARG:0 > 20
+	RETURN
+
+;睡眠
+SIF CFLAG:25 && ARG:0 != 41
+	RETURN
+
+SELECTCASE ARG:0
+	;战斗行動
+	CASE 1
+		CALL BATTLE_MIKATA_KOUDOU_HATUDOU_KOJO_UDONdaughter(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;HPダメージ
+	CASE 12
+		;战意丧失or放弃
+		IF CFLAG:29 || TFLAG:16 == 2
+IF FLAG:AUTOMODE
+                PRINTFORML 「……不要……不要啊……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「……不要……不要啊……」
+ENDIF
+
+		;MP1/4以下＆拘束中
+		ELSEIF MAXBASE:MP/4 >= BASE:MP && CFLAG:20
+IF FLAG:AUTOMODE
+                PRINTFORML 「住手……住手，拜托了……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「住手……住手，拜托了……」
+ENDIF
+
+		;HP1/4以下or拘束中
+		ELSEIF (BASE:HP - ARG:2 < MAXBASE:HP/4) || CFLAG:20
+IF FLAG:AUTOMODE
+                PRINTFORML 「好……痛……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「好……痛……」
+ENDIF
+
+		;其他
+		ELSE
+			IF RAND:2 == 0
+IF FLAG:AUTOMODE
+                PRINTFORML 「没、没关系」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「没、没关系」
+ENDIF
+
+			ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「没问题」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「没问题」
+ENDIF
+
+			ENDIF
+		ENDIF
+	;EPダメージ
+	CASE 14
+		;战意丧失or放弃でランダムor感情操作催眠
+		IF RAND:3 == 0 && (CFLAG:29 || TFLAG:16 == 2 || (CFLAG:43 > 1 && FLAG:526 == 1))
+            PRINTFORM 「是……我，啊
+			CALL HEARTCB(0xD02830)
+            PRINTFORM 请随意，使用我吧……
+			CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+		;MP1/4以下or发情中or战意丧失or放弃or感情操作催眠
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:29 || TFLAG:16 == 2 || (CFLAG:43 > 1 && FLAG:526 == 1)
+			IF RAND:2 == 0
+                PRINTFORM 「啊呜，啊呜，呜呜……身体，变得奇怪了……
+				CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+			ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「原谅我……已经，原谅我吧……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「原谅我……已经，原谅我吧……」
+ENDIF
+
+			ENDIF
+		;EPダメージ4500以上ランダム
+		ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+IF FLAG:AUTOMODE
+                PRINTFORML 「这种，东西……我，变得奇怪了……！？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「这种，东西……我，变得奇怪了……！？」
+ENDIF
+
+		;EPダメージ＞残りEP
+		ELSEIF ARG:3 > BASE:EP
+            PRINTFORM 「啊……我，我，是……
+			CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+		;EPダメージ1500以上or残りEP3000未満
+		ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+IF FLAG:AUTOMODE
+                PRINTFORML 「……我，我啊」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「……我，我啊」
+ENDIF
+
+		;其他
+		ELSE
+			IF RAND:2 == 0
+IF FLAG:AUTOMODE
+                PRINTFORML 「好恶心……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「好恶心……」
+ENDIF
+
+			ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「请，不要过来……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「请，不要过来……」
+ENDIF
+
+			ENDIF
+		ENDIF
+	;拘束攻击
+	CASE 15
+		;战意丧失or放弃or催眠
+		IF CFLAG:29 || TFLAG:16 == 2 || CFLAG:43 > 1
+IF FLAG:AUTOMODE
+                PRINTFORML 「像我这样……反正……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「像我这样……反正……」
+ENDIF
+
+		;MP1/4以下or发情中
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+IF FLAG:AUTOMODE
+                PRINTFORML 「咿！」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「咿！」
+ENDIF
+
+		ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「黏糊糊的……不要，啊……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「黏糊糊的……不要，啊……」
+ENDIF
+
+		ENDIF
+	;寄生攻击
+	CASE 16
+		;发情中or战意丧失or放弃or感情操作催眠
+		IF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2 || (CFLAG:43 > 1 && FLAG:526 == 1)
+			IF RAND:2 == 0
+                PRINTFORM 「啊……
+				CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 精液，进来了……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 精液，进来了……」
+ENDIF
+
+			ELSE
+                PRINTFORM 「不痛，的……因为，很舒服……
+				CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+			ENDIF
+		ELSE
+			IF RAND:2 == 0
+IF FLAG:AUTOMODE
+                PRINTFORML 「住手，拜托了……不要射出来……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「住手，拜托了……不要射出来……」
+ENDIF
+
+			ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「呜……啊……有什么，奇怪的……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「呜……啊……有什么，奇怪的……」
+ENDIF
+
+			ENDIF
+		ENDIF
+	;通常攻击、服攻击、性攻击回避
+	CASE 22, 23, 24
+		;MP1/4以下or发情中
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+IF FLAG:AUTOMODE
+                PRINTFORML 「……啊，好危险」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「……啊，好危险」
+ENDIF
+
+		ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「呼……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「呼……」
+ENDIF
+
+		ENDIF
+	;拘束・寄生・其他攻击回避
+	CASE 25 TO 27
+		;放弃時スルー
+		IF TFLAG:16 == 2
+			RETURN
+		ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「不行……！」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「不行……！」
+ENDIF
+
+		ENDIF
+	;攻击されて起きた
+	CASE 41
+IF FLAG:AUTOMODE
+                PRINTFORML 「咿！？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「咿！？」
+ENDIF
+
+	;カウンター待機
+	CASE 50
+IF FLAG:AUTOMODE
+                PRINTFORML 「……咕嘟」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「……咕嘟」
+ENDIF
+
+	;カウンター発動
+	CASE 51
+IF FLAG:AUTOMODE
+                PRINTFORML 「不要啊！」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「不要啊！」
+ENDIF
+
+	;自慰発生時　フラグだけ回収するので战意丧失でも来る
+	;いろんな自慰からここに来るのでフラグ追加はここだけ書いておけば大丈夫？
+	;書くときは色んな自慰から飛んでくるのを考慮して書かないといけない
+	CASE 118
+		CFLAG:805 = 3
+	;自慰で絶頂失敗　フラグだけ消去するので战意丧失でも来る
+	CASE 119
+		CFLAG:805 = 0
+
+	;PTに勧誘された
+	CASE 140
+		;孫以降ではなくてかつメンバーに铃仙がいる
+		IF CFLAG:104 == 1 && (NO:1 == 28 || (NO:(FLAG:10) == 28 && CFLAG:(FLAG:10):104 == 0) || (NO:(FLAG:11) == 28 && CFLAG:(FLAG:11):104 == 0))
+			;铃仙が战意丧失、主人公時は瀕死状态含む
+			IF (NO:1 == 28 && (CFLAG:1:29 || (MAXBASE:1:HP/2 > BASE:1:HP && MAXBASE:1:MP/8 >= BASE:1:MP))) || (NO:(FLAG:10) == 28 && CFLAG:(FLAG:10):104 == 0 && CFLAG:(FLAG:10):29) || (NO:(FLAG:11) == 28 && CFLAG:(FLAG:11):104 == 0 && CFLAG:(FLAG:11):29 == 0)
+				;成功
+				IF ARG:2 == 1
+					;通常
+					IF ARG:1 == 0
+						;MP1/4以下or发情中か妊娠中
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3
+IF FLAG:AUTOMODE
+                PRINTFORML 「必须努力……要让妈妈认可我……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「必须努力……要让妈妈认可我……」
+ENDIF
+
+						ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「……在这里努力的话，妈妈会认可我吗」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「……在这里努力的话，妈妈会认可我吗」
+ENDIF
+
+						ENDIF
+					;共闘
+					ELSE
+						;MP1/4以下or发情中か妊娠中
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3
+IF FLAG:AUTOMODE
+                PRINTFORML 「为了，妈妈……！」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「为了，妈妈……！」
+ENDIF
+
+						ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「妈妈……我来救您！」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「妈妈……我来救您！」
+ENDIF
+
+						ENDIF
+					ENDIF
+				ENDIF
+			ELSE
+				;成功
+				IF ARG:2 == 1
+					;通常
+					IF ARG:1 == 0
+						;MP1/4以下or发情中か妊娠中
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3
+IF FLAG:AUTOMODE
+                PRINTFORML 「妈妈……拜托了，拜托了，我……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「妈妈……拜托了，拜托了，我……」
+ENDIF
+
+						ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「妈妈……我是，我是，您的……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「妈妈……我是，我是，您的……」
+ENDIF
+
+						ENDIF
+					;共闘
+					ELSE
+						;MP1/4以下or发情中か妊娠中
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3
+IF FLAG:AUTOMODE
+                PRINTFORML 「如果，妈妈，这样说的话……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「如果，妈妈，这样说的话……」
+ENDIF
+
+						ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「妈妈……我来救您！」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「妈妈……我来救您！」
+ENDIF
+
+						ENDIF
+					ENDIF
+				ENDIF
+			ENDIF
+		ELSE
+			;成功
+			IF ARG:2 == 1
+				;通常
+				IF ARG:1 == 0
+					;MP1/4以下or发情中か妊娠中
+					IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3
+IF FLAG:AUTOMODE
+                PRINTFORML 「拜托了……不要抛弃我……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「拜托了……不要抛弃我……」
+ENDIF
+
+					ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「……试着……做做看」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「……试着……做做看」
+ENDIF
+
+					ENDIF
+				;共闘
+				ELSE
+					;MP1/4以下or发情中か妊娠中
+					IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3
+IF FLAG:AUTOMODE
+                PRINTFORML 「……试着……做做看」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「……试着……做做看」
+ENDIF
+
+					ELSE
+IF FLAG:AUTOMODE
+                PRINTFORML 「是、是……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「是、是……」
+ENDIF
+
+					ENDIF
+				ENDIF
+			ENDIF
+		ENDIF
+	ENDSELECT
+
+RETURN

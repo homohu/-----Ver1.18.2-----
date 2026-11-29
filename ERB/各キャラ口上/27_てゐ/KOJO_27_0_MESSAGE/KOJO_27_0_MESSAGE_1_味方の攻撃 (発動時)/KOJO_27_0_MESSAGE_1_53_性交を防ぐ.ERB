@@ -1,0 +1,50 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 53 性交を防ぐ
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_1_53(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 今のところ处女時口上のみ、それ以外は帰る(再生处女も帰る)
+	SIF TALENT:0 != 1
+		RETURN 0
+
+	; 丧失中
+	IF CFLAG:29
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这里……　必须……守护……」\n"
+
+		; 催眠中(無意識・認識操作系) 追加口上
+		IF KOJO_27_0_IS_HYPNO() && FLAG:526 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"\m\g正常认知被扭曲的%CALLNAME:TARGET%自己撑开秘肉，展示了应守护的处女之证…\g\n"
+		ENDIF
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想夺走我的第一次，力量还不足吧」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哼哼，我的处女很贵的哦♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「只有这里……　绝对不行…」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（处女必须想办法守护住！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被这种家伙，夺走我的第一次……　怎么可能！）\n"
+	ENDSELECT
+RETURN 1

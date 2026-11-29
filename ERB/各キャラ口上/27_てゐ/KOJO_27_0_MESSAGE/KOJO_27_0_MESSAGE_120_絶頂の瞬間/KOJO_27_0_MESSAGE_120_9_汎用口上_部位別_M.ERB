@@ -1,0 +1,52 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 9 汎用口上 部位別 M
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_120_9(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯…♥　呜嗯…嗯♥　……♥　！！！！♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（嘴巴……！？　不、不是吧！？　人家、嘴巴也高潮了……！？）\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 連続絶頂時 追加口上
+	IF GETBIT(ARG:3, 6)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯嗯♥♥　嗯哦哦…♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘴巴停不下来♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（嘴巴高潮停不下来♥　嘴巴被侵犯了♥♥）\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%从痉挛的舌头中喷出唾液，浪叫着不断绝顶…\d\n"
+		CASEELSE
+		ENDSELECT
+	ENDIF
+RETURN 1

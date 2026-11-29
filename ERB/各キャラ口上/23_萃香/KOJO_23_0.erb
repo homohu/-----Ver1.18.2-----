@@ -1,0 +1,5418 @@
+;萃香の口上です。改変可。
+;
+
+;◇一言メモ
+;『ELSE』は明記しているところ以外は全般的に「それ以外」「其他」を意味してますよ
+
+;【この口上限定のFLAG】
+;801～808⇒道具発見済みフラグ
+;899～893⇒探索者発見済みフラグ（丧失状态）（899から逆順に使用）
+;889～883⇒探索者発見済みフラグ（通常）（889から逆順に使用）
+
+
+
+;口上選択時のタイトル
+@KOJO_TITLE_23_0
+RESULTS = すいかのこうじょう【荷取口上セルフ改変】
+
+
+;口上選択時の詳細説明
+@KOJO_DETAIL_23_0
+PRINTFORML 这是由初心者创作的萃香口上。
+PRINTFORML 比起幼态，更重视鬼的气质。
+PRINTFORML 详情请见README。
+
+
+;デフォルトの文字色を返す関数
+;これが無い場合、デフォルトは系统カラー（白文字）になります
+@KOJO_DEFAULT_COLOR_23_0
+
+;文字色設定
+	;娘以降（たぶん作らないです…申し訳ない）
+;	IF CFLAG:104
+;		RETURN RGBCOLOR(100, 250, 200)
+	;本人（奥莲姬色。カボチャ色っぽいかも）
+;	ELSE
+		RETURN RGBCOLOR(255, 150, 60)
+;	ENDIF
+
+;口上本体
+@KOJO_23_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;孫以降は汎用口上送り
+;（この部分は灵梦口上を参考にさせていただきました）
+;IF CFLAG:104 >= 2
+;	RESETCOLOR
+;	RETURN 0
+;ENDIF
+
+;デフォルトの地の文を表示するコマンドです
+;ただし、オープニング・エンディング（現在未実装）・ゲームオーバー（現在未実装）は元の文を排除します
+;（この部分も灵梦口上を参考にさせていただきました）
+SIF ARG:0 != 203
+	CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;战意丧失時はCASE21以上149以下か160以上なら一部を除いて逃がす（口上表示させない）
+;↓ここで逃がさないもの（＝除外してRETURN 1させないもの）↓
+;战斗中（20以下） MP0(33) 服が破ける(35) ターン終了時自慰(48) 战斗開始(54) 逃走成功(55) 战斗敗北(56) 誰かに取り残される(63)
+;自慰信息(118) 自慰で絶頂失敗(119) 战意丧失中に絶頂(122) 母乳を吸われる(123) 妊娠(125) 寄生(126) 出产系イベント(127と129)
+;处女丧失(136) PTに勧誘された(140) 丧失中に苏醒药を使われた(144) 捕食とか復活とかゲームオーバーとかオープニング（150～159)
+;遗物発見(フラグのみ回収する・202) エンディング(204、206、208、210) 性欲発散される(458)
+;（この記述は「触手宮テンプレート优昙华院口上版＋α」のものを元にしています）【テンプレ元から除外するものを増やしているので注意！】
+SIF CFLAG:29 && ARG:0 != 33 && ARG:0 != 48 && ARG:0 != 54 && ARG:0 != 55 && ARG:0 != 56 && ARG:0 != 63 && ARG:0 != 118 && ARG:0 != 119 && ARG:0 != 122 && ARG:0 != 123 && ARG:0 != 125 && ARG:0 != 126 && ARG:0 != 127 && ARG:0 != 129 && ARG:0 != 136 && ARG:0 != 140 && ARG:0 != 144 && ARG:0 != 202 && ARG:0 != 204 && ARG:0 != 206 && ARG:0 != 208 && ARG:0 != 210 && ARG:0 != 458 && ((ARG:0 > 20 && ARG:0 < 150) || ARG:0 >= 160)
+	RETURN 1
+
+
+
+;そのキャラの口上の文字色を反映します
+SETCOLOR CFLAG:700
+
+
+;↓↓↓　　ここから口上のメイン処理　　↓↓↓
+
+;睡眠用口上（睡眠中に攻击を受けた場合が主）
+;ただし叩き起こされたとき・逃走成功時・MAP上で寝てる場合は例外処理
+;（この記述は「触手宮テンプレート优昙华院口上版＋α」のものを元に改編しています）
+IF CFLAG:25 && ARG:0 != 41  && ARG:0 != 55 && ARG:0 != 160
+	IF RAND:4 == 0
+		IF FLAG:AUTOMODE
+            PRINTFORML 「咕……咕呜…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW 「咕……咕呜…」
+		ENDIF
+	ELSEIF RAND:3 == 0
+		IF FLAG:AUTOMODE
+            PRINTFORML 「嗯…呼…呜……」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW 「嗯…呼…呜……」
+		ENDIF
+	ELSEIF RAND:2 == 0
+		IF FLAG:AUTOMODE
+            PRINTFORMDL %CALLNAME:TARGET%还在沉睡着…
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMDW %CALLNAME:TARGET%还在沉睡着…
+		ENDIF
+	ELSE
+		IF FLAG:AUTOMODE
+            PRINTFORML 「…咕……嗯喵…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW 「…咕……嗯喵…」
+		ENDIF
+	ENDIF
+		RESETCOLOR
+	;口上記入済み
+	RETURN 1
+ENDIF
+
+SELECTCASE ARG:0
+	CASE 1
+	;战斗中・こちらの行動
+		SELECTCASE ARG:1
+			;防御
+			CASE 1
+				;发情
+				IF CFLAG:28
+                    PRINTFORML （现在，不太妙啊…咕呜❤…）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%浑身颤抖着坚守着
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%浑身颤抖着坚守着
+					ENDIF
+				;拘束・丸呑時
+				ELSEIF CFLAG:20 || CFLAG:21
+					IF FLAG:AUTOMODE
+                        PRINTFORML （在出现破绽之前要忍耐…！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （在出现破绽之前要忍耐…！）
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML （贸然进攻就正中对方下怀…吗…！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （贸然进攻就正中对方下怀…吗…！）
+					ENDIF
+				;其他
+				ELSE
+                    PRINTFORML 「来吧，尽管攻过来。反正也没用的」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%正在挑衅！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%正在挑衅！
+					ENDIF
+				ENDIF
+			CASE 2
+				;道具
+				;PRINTFORMW 「」
+			;弾幕攻击
+			;弱弾幕
+			CASE 10
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「这样就够了…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「这样就够了…❤」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML （现在该考虑的是如何命中…）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （现在该考虑的是如何命中…）
+					ENDIF
+				ELSE
+				;通常
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「看招，吃我一击！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「看招，吃我一击！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「虽然威力小了点…但这样应该能打中吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「虽然威力小了点…但这样应该能打中吧」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;中弾幕
+			CASE 11
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「赶紧被打倒然后滚回去吧！…呜嘻…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「赶紧被打倒然后滚回去吧！…呜嘻…❤」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「还没倒下呢…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「还没倒下呢…！」
+					ENDIF
+				;通常
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「发什么呆呢，会打中你的哦！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「发什么呆呢，会打中你的哦！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「看招看招！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「看招看招！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;強弾幕
+			CASE 12
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「以现在的状态…呜❤…能打中吗…？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「以现在的状态…呜❤…能打中吗…？」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML （以现在的状态能打中吗…？）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （以现在的状态能打中吗…？）
+					ENDIF
+				;通常
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「看——招！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「看——招！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「大玉弹…接招吧！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「大玉弹…接招吧！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+					;发情
+					IF CFLAG:28
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「快点给我退场吧…呜❤…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「快点给我退场吧…呜❤…」
+						ENDIF
+					;ピンチ（MP1/4以下またはHP0）
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「就让我来教教你，惹怒鬼会有什么下场…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「就让我来教教你，惹怒鬼会有什么下场…！」
+						ENDIF
+					;通常
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「快点给我退场吧！不然的话…」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「快点给我退场吧！不然的话…」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「好——了，该认真起来了…！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「好——了，该认真起来了…！」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				;発射
+				ELSE
+					;发情
+					IF CFLAG:28
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「看…招——！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「看…招——！」
+						ENDIF
+					;ピンチ（MP1/4以下またはHP0）
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML （一定要打中啊…！）「…看招——！！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （一定要打中啊…！）「…看招——！！」
+						ENDIF
+					;通常
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「给我消失吧！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「给我消失吧！」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「看招——！！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「看招——！！」
+								ENDIF
+						ENDSELECT
+					ENDIF
+				ENDIF
+			;ばらまき弾
+			CASE 14
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不许动…！　嗯…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不许动…！　嗯…❤」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML （压制住动作的话会轻松些吗…？）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （压制住动作的话会轻松些吗…？）
+					ENDIF
+				;通常
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「如果能雾状射击的话会轻松很多…没办法吗」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「如果能雾状射击的话会轻松很多…没办法吗」
+					ENDIF
+				ENDIF
+			;贯通弹
+			CASE 15
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「烦死了！全部打倒！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「烦死了！全部打倒！」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「正因为是危机时刻，才要一并收拾掉！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「正因为是危机时刻，才要一并收拾掉！」
+					ENDIF
+				;通常
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「这样就一网打尽了…就是这么回事！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「这样就一网打尽了…就是这么回事！」
+					ENDIF
+
+				ENDIF
+			;消耗武器
+			;弱攻击～強攻击
+			;（扱いが苦手設定なので全部同じ）
+			CASE 20 TO 22
+				;发情
+				IF CFLAG:28
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML （现在不想被靠近…嗯咕❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （现在不想被靠近…嗯咕❤）
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「别往这边来啊…咿呜❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「别往这边来啊…咿呜❤」
+							ENDIF
+					ENDSELECT
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML （别过来啊…手会不稳的…！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （别过来啊…手会不稳的…！）
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML （不想被靠近…用这个射击吧）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （不想被靠近…用这个射击吧）
+							ENDIF
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「别躲啊？打不中的！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「别躲啊？打不中的！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「这种家伙我不太擅长对付呢…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「这种家伙我不太擅长对付呢…」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;節約攻击
+			CASE 23
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「现在要节约…咕啊…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「现在要节约…咕啊…❤」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「危机时刻更要精打细算…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「危机时刻更要精打细算…！」
+					ENDIF
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「那个，这样这样…对吗…？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「那个，这样这样…对吗…？」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「节约吗…不合我的性子，但现在很重要吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「节约吗…不合我的性子，但现在很重要吧」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;みだれうち
+			CASE 24
+				;发情
+				IF CFLAG:28
+                    PRINTFORML 「唔…不，好烦躁！全部射出去！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%正在胡乱射击！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%正在胡乱射击！
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+                    PRINTFORML 「改变现状！…看招看招看招看招！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%正在胡乱射击！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%正在胡乱射击！
+					ENDIF
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「烦死了！全部射出去！」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%正在胡乱射击！
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%正在胡乱射击！
+							ENDIF
+						CASE 1
+                            PRINTFORML 「可恶，不知道怎么用啊！！」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%正在发脾气乱撒弹幕！
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%正在发脾气乱撒弹幕！
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;一点集中
+			CASE 25
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「啊呜…❤　…可、不会输的…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「啊呜…❤　…可、不会输的…！」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「危险时刻更要冷静…射击！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「危险时刻更要冷静…射击！」
+					ENDIF
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「一定会打中的…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「一定会打中的…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「射击也练得差不多了嘛～！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「射击也练得差不多了嘛～！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+
+			;非消耗武器
+			;弱攻击
+			CASE 30
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「对付你这种家伙这样就够了…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「对付你这种家伙这样就够了…❤」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「对付你这种家伙这样就够了…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「对付你这种家伙这样就够了…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML （糟了，是不是有点太轻了…？）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （糟了，是不是有点太轻了…？）
+							ENDIF
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「戳你一下！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「戳你一下！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「看招！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「看招！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;中攻击
+			CASE 31
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「这种程度可打不倒我…呜呼…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「这种程度可打不倒我…呜呼…❤」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「这种程度可打不倒我…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「这种程度可打不倒我…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「还——早着呢！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「还——早着呢！」
+							ENDIF
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嘛这点程度…够了吧！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嘛这点程度…够了吧！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜呀——！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜呀——！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+
+			;強攻击
+			CASE 32
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「可、可恶…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「可、可恶…❤」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「别让我费工夫啊…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「别让我费工夫啊…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「赶紧滚到一边去！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「赶紧滚到一边去！」
+							ENDIF
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「连月亮都能粉碎的这股力量…接招吧！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「连月亮都能粉碎的这股力量…接招吧！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「鬼的一击…要尝尝吗！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「鬼的一击…要尝尝吗！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;下段狙い
+			CASE 33
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「能不能自己摔倒然后趴下呢…不行吗」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「能不能自己摔倒然后趴下呢…不行吗」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「危险时刻更要活用技巧…就是那里！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「危险时刻更要活用技巧…就是那里！」
+					ENDIF
+				;其他
+				ELSE
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「脚下有空档！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「脚下有空档！」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不会这样就倒下了吧？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不会这样就倒下了吧？」
+						ENDIF
+					ENDSELECT
+				ENDIF
+			;急所狙い
+			CASE 34
+				;发情
+				IF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「为了不让你做奇怪的事，让你睡过去吧！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「为了不让你做奇怪的事，让你睡过去吧！」
+					ENDIF
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「被打中的话，就乖乖听话！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「被打中的话，就乖乖听话！」
+					ENDIF
+				;其他
+				ELSE
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「你的弱点是…这里吗？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「你的弱点是…这里吗？」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「给我粉碎吧！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「给我粉碎吧！」
+						ENDIF
+					ENDSELECT
+				ENDIF
+			;拘束離脱
+			CASE 42
+				;（ARG:3が0＝判定前　1＝絶頂による脱出失敗　2＝脱出完了　3＝拘束が緩む　4＝絶頂以外で脱出失敗）
+				IF ARG:3 == 0
+					;絶頂中（確実に失敗　丸呑・通常共通）
+					IF CFLAG:35 != 0
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML （哈呜…❤　力气在流失～…）
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW （哈呜…❤　力气在流失～…）
+								ENDIF
+							CASEELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「糟…啊❤…咿…❤」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「糟…啊❤…咿…❤」
+								ENDIF
+						ENDSELECT
+					;丸呑拘束
+					ELSEIF CFLAG:21
+						;ピンチ（MP1/4以下またはHP0）
+						IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+                            PRINTFORML （再这样下去…会被吃掉的…！？）
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「…快给我出来！你这家伙～！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「…快给我出来！你这家伙～！！」
+							ENDIF
+						;发情
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咕呜…❤好滑腻…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咕呜…❤好滑腻…！」
+							ENDIF
+						;其他
+						ELSE
+							SELECTCASE RAND:2
+								CASE 0
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「可恶…！　快给我出来！」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「可恶…！　快给我出来！」
+									ENDIF
+								CASEELSE
+									IF FLAG:AUTOMODE
+                                        PRINTFORML 「再不出来的话就从内部破坏掉你——！」
+										TWAIT FLAG:AUTOMODE * 400, 0
+									ELSE
+                                        PRINTFORMW 「再不出来的话就从内部破坏掉你——！」
+									ENDIF
+							ENDSELECT
+						ENDIF
+					;通常の拘束
+					ELSE
+						;发情
+						IF CFLAG:28
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「不要啊❤放开我…❤」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「不要啊❤放开我…❤」
+								ENDIF
+							CASE 1
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「哈啊…哈啊…不、不要贴上来啊❤」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「哈啊…哈啊…不、不要贴上来啊❤」
+								ENDIF
+						ENDSELECT
+						;ピンチ（MP1/4以下またはHP0）
+						ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+                            PRINTFORML （再这样下去确实不妙…！）
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「…快放开我！你这家伙～！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「…快放开我！你这家伙～！！」
+							ENDIF
+						;其他
+						ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「别贴着我！退开——！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「别贴着我！退开——！」
+								ENDIF
+							CASEELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「放开我！你这家伙！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「放开我！你这家伙！」
+								ENDIF
+						ENDSELECT
+						ENDIF
+					ENDIF
+				ENDIF
+			;（脱出のための）蓄力
+			CASE 43
+				;溜めようとしたけど絶頂で失敗
+				IF CFLAG:35 != 0
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「哈…咿…❤」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （可恶…力气凝聚不起来…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （可恶…力气凝聚不起来…❤）
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不行啦❤力气要流失了…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不行啦❤力气要流失了…❤」
+							ENDIF
+					ENDSELECT
+				;发情中
+				ELSEIF CFLAG:28
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML （呼…呼…❤　给我等着瞧…）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （呼…呼…❤　给我等着瞧…）
+							ENDIF
+						CASE 1
+                            PRINTFORML 「咿…嘿…！」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%一边因快感颤抖一边积蓄着力量！
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%一边因快感颤抖一边积蓄着力量！
+							ENDIF
+					ENDSELECT
+				;ピンチ（MP1/4以下またはHP0）
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML （如果能一口气挣脱的话，还有胜算…！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （如果能一口气挣脱的话，还有胜算…！）
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML （贸然挣扎消耗体力是下策吗…）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （贸然挣扎消耗体力是下策吗…）
+						ENDIF
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML （给我等着瞧吧…！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （给我等着瞧吧…！）
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML （盲目挣扎也是徒劳吗…）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （盲目挣扎也是徒劳吗…）
+						ENDIF
+					ENDSELECT
+				ENDIF
+			;放弃
+			CASE 44
+				IF ARG:2 == 0
+                    PRINTFORML 「我、我投降…快停下吧……」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%放弃了…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%放弃了…
+					ENDIF
+				ENDIF
+			;行動取消自慰
+			CASE 46
+				;（催眠時を弾く）
+				IF !CFLAG:43
+					SELECTCASE RAND:3
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「可恶…现在不是做这种事的时候…呼咿❤！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「可恶…现在不是做这种事的时候…呼咿❤！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML （不行…停不下来…❤）「咕…嗯啊…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （不行…停不下来…❤）「咕…嗯啊…❤」
+							ENDIF
+						CASE 2
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊呜呜…好羞耻…咕呜呜…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊呜呜…好羞耻…咕呜呜…❤」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;Ａを守る
+			CASE 50
+				;发情または丧失
+				IF CFLAG:28 || CFLAG:29
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「屁股不行啊…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「屁股不行啊…❤」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「别碰屁股！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「别碰屁股！」
+					ENDIF
+				ENDIF
+			;Ｂを守る
+			CASE 51
+				;发情または丧失
+				IF CFLAG:28 || CFLAG:29
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要…别碰我…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要…别碰我…❤」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「…别看我的胸！也别碰！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「…别看我的胸！也别碰！」
+					ENDIF
+				ENDIF
+			;Ｃを守る
+			CASE 52
+				;发情または丧失
+				IF CFLAG:28 || CFLAG:29
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要…别想要玩弄我…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要…别想要玩弄我…❤」
+					ENDIF
+				ELSE
+					;（扶他状态で分岐）
+					IF CFLAG:42
+						IF FLAG:AUTOMODE
+                            PRINTFORML （咕…摸不清套路所以很难防守…！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （咕…摸不清套路所以很难防守…！）
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这种地方被玩弄的话…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这种地方被玩弄的话…！」
+						ENDIF
+					ENDIF
+				ENDIF
+			;Ｖを守る
+			CASE 53
+				;发情または丧失
+				IF CFLAG:28 || CFLAG:29
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不、不要啊！别过来啊…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不、不要啊！别过来啊…！」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哪有那么容易让你得逞…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哪有那么容易让你得逞…！」
+					ENDIF
+				ENDIF
+			;Ａにおねだり
+			CASE 54
+				;催眠時（精神操作モード）
+				IF FLAG:526 == 1 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「屁股…想要屁股被…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「屁股…想要屁股被…❤」
+					ENDIF
+				;发情中または丧失中または放弃状态
+				ELSEIF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+                    PRINTFORML 「求求你了…屁股好…❤」（扭动扭动❤）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%被情欲冲昏头脑摇着屁股…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%被情欲冲昏头脑摇着屁股…
+					ENDIF
+				ELSE
+				;それ以外
+                    PRINTFORML （屁股的话嘛，风险应该比较小…吧？）
+                    PRINTFORML 「………好…了…
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%翘起屁股展示着
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%翘起屁股展示着
+					ENDIF
+				ENDIF
+			;Ｂにおねだり
+			CASE 55
+				;催眠時（精神操作モード）
+				IF FLAG:526 == 1 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「胸部…玩弄我的胸部吧…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「胸部…玩弄我的胸部吧…❤」
+					ENDIF
+				;发情中または丧失中または放弃状态
+				ELSEIF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+                    PRINTFORML 「啊呜…忍不住了…❤」（揉捏揉捏❤）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%被情欲冲昏头脑揉着胸部…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%被情欲冲昏头脑揉着胸部…
+					ENDIF
+				ELSE
+                    PRINTFORML （比起其他地方，这样应该还算好吧…？）
+                    PRINTFORML 「…………嗯…
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%挺起胸部展示着
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%挺起胸部展示着
+					ENDIF
+				ENDIF
+			;Ｃにおねだり
+			CASE 56
+				;催眠時（精神操作モード）
+				IF FLAG:526 == 1 && CFLAG:43 >= 1
+					;扶他で分岐
+					IF CFLAG:42
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「肉棒…好难受啊…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「肉棒…好难受啊…❤」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「阴蒂好痒…好难受啊…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「阴蒂好痒…好难受啊…❤」
+						ENDIF
+					ENDIF
+				;发情中または丧失中または放弃状态
+				ELSEIF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+					;扶他で分岐
+					IF CFLAG:42
+                        PRINTFORML 「肉棒…一跳一跳的好难受…❤」（摇晃摇晃❤）
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%被情欲冲昏头脑摇晃着阴茎…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%被情欲冲昏头脑摇晃着阴茎…
+						ENDIF
+					ELSE
+                        PRINTFORML 「阴蒂…一跳一跳的好难受啊…❤」（颤抖颤抖❤）
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%被情欲冲昏头脑前后摇晃着腰…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%被情欲冲昏头脑前后摇晃着腰…
+						ENDIF
+					ENDIF
+				ELSE
+                    PRINTFORML （对身体影响最小的是…这里吗…）
+                    PRINTFORML 「…………咕…
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%挺起腰展示着
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%挺起腰展示着
+					ENDIF
+				ENDIF
+			;Ｖにおねだり
+			CASE 57
+				;催眠時（精神操作モード）
+				IF FLAG:526 == 1 && CFLAG:43 >= 1
+					;妊娠（本人自觉後）
+					IF CFLAG:36 >= 3
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「侵犯我吧…用肉棒惩罚萝莉孕妇吧…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「侵犯我吧…用肉棒惩罚萝莉孕妇吧…❤」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「侵犯我吧…把萃香的萝莉小穴噗嗤噗嗤地…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「侵犯我吧…把萃香的萝莉小穴噗嗤噗嗤地…❤」
+						ENDIF
+					ENDIF
+				;发情中または丧失中または放弃状态
+				ELSEIF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+					;妊娠（本人自觉後）
+					IF CFLAG:36 >= 3
+                        PRINTFORML 「明明怀孕了…却好想要…❤」（张开❤）
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%被情欲冲昏头脑张开着女性器…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%被情欲冲昏头脑张开着女性器…
+						ENDIF
+					ELSE
+                        PRINTFORML 「看啊…插进来吧…❤」（张开❤）
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%被情欲冲昏头脑张开着女性器…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%被情欲冲昏头脑张开着女性器…
+						ENDIF
+					ENDIF
+				ELSE
+					IF CFLAG:36 >= 3
+					;妊娠（本人自觉後）
+                        PRINTFORML （既然已经怀孕了，风险应该降低了…吧？）
+                        PRINTFORML 「…………嗯…咕…
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%张开双腿展示着
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%张开双腿展示着
+						ENDIF
+					ELSE
+                        PRINTFORML （风险虽然很高…但相应的也容易让对方大意…！）
+                        PRINTFORML 「…………嗯…咕…
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%张开双腿展示着
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%张开双腿展示着
+						ENDIF
+					ENDIF
+				ENDIF
+			;～ここから催眠中の行動～
+			;FLAG:526が――0：肉体操作（デフォはこれ、嫌々する）　1：感情操作（エロ大好きモード）　2：認識操作（変態行為をしている自觉がない）
+			;发情状态・丧失中の場合は催眠内容にかかわらずエロ大好きモード(1)に移行します
+			;平常行動
+			CASE 71
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「我、我才不会被你这种家伙操纵…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「我、我才不会被你这种家伙操纵…！」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+                    PRINTFORML 「诶嘿嘿❤亲到了呢～❤」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%正淫荡地笑着…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%正淫荡地笑着…
+					ENDIF
+				ELSEIF FLAG:526 == 2
+                    PRINTFORML 「你的催眠怎么可能对我有效，笨蛋！」（扭动扭动❤）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%正淫荡地扭着腰…　看来效果相当好
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%正淫荡地扭着腰…　看来效果相当好
+					ENDIF
+				ENDIF
+			;自慰
+			CASE 72
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要啊…我不想做这种事…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要啊…我不想做这种事…❤」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哈啊…哈啊…自慰～好舒服❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哈啊…哈啊…自慰～好舒服❤」
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「现在开始要自慰了！给我好好看着！」（咕啾咕啾❤）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「现在开始要自慰了！给我好好看着！」（咕啾咕啾❤）
+					ENDIF
+				ENDIF
+			CASE 73
+			;队友に襲い掛かる
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜哇！快、快躲开！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜哇！快、快躲开！」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「女孩子们，来亲亲热热吧❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「女孩子们，来亲亲热热吧❤」
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「好——了，现在要用合体攻击打倒你了！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「好——了，现在要用合体攻击打倒你了！」
+					ENDIF
+				ENDIF
+			;お着替え
+			CASE 74
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「要脱的话自己动手，操纵别人来脱…恶趣味的家伙…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「要脱的话自己动手，操纵别人来脱…恶趣味的家伙…！」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「要做爱吗？太好了❤」（脱脱…）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「要做爱吗？太好了❤」（脱脱…）
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「脱衣攻击可是鬼的拿手好戏！给我好好看着吓一跳吧！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「脱衣攻击可是鬼的拿手好戏！给我好好看着吓一跳吧！」
+					ENDIF
+				ENDIF
+			;逃げる
+			CASE 75
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咕…明明脑子里想的是逃跑…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咕…明明脑子里想的是逃跑…！」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呐～…%CALLNAME:TARGET%，好想做很多色色的事啊❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呐～…%CALLNAME:TARGET%，好想做很多色色的事啊❤」
+					ENDIF
+				ELSEIF FLAG:526 == 2
+                    PRINTFORML 「有本事就跟上来试试！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 说着%CALLNAME:TARGET%朝对手冲了过去…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 说着%CALLNAME:TARGET%朝对手冲了过去…
+					ENDIF
+				ENDIF
+			;寝る
+			CASE 76
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要…好困…什么…啊……呼噜…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要…好困…什么…啊……呼噜…」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「想睡奸吗？…知道了～！我睡了所以请随意吧❤…咕呜…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「想睡奸吗？…知道了～！我睡了所以请随意吧❤…咕呜…❤」
+					ENDIF
+				ELSEIF FLAG:526 == 2
+                    PRINTFORML 「什么？已经到睡觉时间了？　…那没办法了，睡了！」
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「睡觉的时候想舔还是想插都随你！那晚安了！…呼噜…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「睡觉的时候想舔还是想插都随你！那晚安了！…呼噜…」
+					ENDIF
+				ENDIF
+			;精神抵抗
+			CASE 77
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「这种拙劣的催眠…怎么可能让鬼停下动作…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「这种拙劣的催眠…怎么可能让鬼停下动作…！」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咦？不能做爱的吗？…呜，不知道…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咦？不能做爱的吗？…呜，不知道…！」
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「奇怪…总觉得哪里不太对…呜、头好…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「奇怪…总觉得哪里不太对…呜、头好…！」
+					ENDIF
+				ENDIF
+			;踏みつけ
+			CASE 80
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「看、看招！催眠什么的才没关系呢！」（砰砰哐当！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「看、看招！催眠什么的才没关系呢！」（砰砰哐当！）
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「可以吗？踩太重了我可不管哦？」（咯吱！嘎吱！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「可以吗？踩太重了我可不管哦？」（咯吱！嘎吱！）
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「让你见识我的必杀技…『踩踩足交地狱』！」（咯吱咯吱！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「让你见识我的必杀技…『踩踩足交地狱』！」（咯吱咯吱！）
+					ENDIF
+				ENDIF
+			;ビンタ
+			CASE 81
+				IF FLAG:526 == 0
+                    PRINTFORML 「打一顿就没问题了…啊！？手握不起来？！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%就那样张着手拍了过去！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%就那样张着手拍了过去！
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「每次拍打都会颤抖…可爱的小鸡鸡❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「每次拍打都会颤抖…可爱的小鸡鸡❤」
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「赶紧给我软下去！这根硬邦邦的勃起鸡巴！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「赶紧给我软下去！这根硬邦邦的勃起鸡巴！」
+					ENDIF
+				ENDIF
+			;折る
+			CASE 82
+				IF FLAG:526 == 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「恶心！别过来！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「恶心！别过来！」
+					ENDIF
+				ELSEIF FLAG:526 == 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不可以调皮哦❤等下会让你好好舒服的所以忍耐一下❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不可以调皮哦❤等下会让你好好舒服的所以忍耐一下❤」
+					ENDIF
+				ELSEIF FLAG:526 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「给我折断吧！这么粗的鸡巴！」（咔嚓！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「给我折断吧！这么粗的鸡巴！」（咔嚓！）
+					ENDIF
+				ENDIF
+			;亲吻
+			;（ここから96までは催眠じゃなくても出るぞ！※失敗談）
+			CASE 83
+				IF FLAG:526 == 0 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不、不要…停下啊…！…唔咕！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不、不要…停下啊…！…唔咕！」
+					ENDIF
+				ELSEIF FLAG:526 == 1 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「嗯…啾❤…咂噗❤…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「嗯…啾❤…咂噗❤…」
+					ENDIF
+				ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML （啾噗啾噗…噗哈）「怎么样，被我的深吻技术吓得说不出话了吧！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （啾噗啾噗…噗哈）「怎么样，被我的深吻技术吓得说不出话了吧！」
+					ENDIF
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML （总觉得，好像要上瘾了…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （总觉得，好像要上瘾了…❤）
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯…❤」（再深一点，到里面去…）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯…❤」（再深一点，到里面去…）
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;手淫
+			CASE 84
+				IF FLAG:526 == 0 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜哇，好恶心…黏糊糊湿漉漉的…呜诶…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜哇，好恶心…黏糊糊湿漉漉的…呜诶…」
+					ENDIF
+				ELSEIF FLAG:526 == 1 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「脉动着，好雄壮…❤　好想快点被啪啪啪啊～❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「脉动着，好雄壮…❤　好想快点被啪啪啪啊～❤」
+					ENDIF
+				ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「秘仪『肉棒抚弄』！尝尝鬼之技吧，美妙的鸡巴！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「秘仪『肉棒抚弄』！尝尝鬼之技吧，美妙的鸡巴！」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML （我…为什么要做这种事…但是…好想摸…❤）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （我…为什么要做这种事…但是…好想摸…❤）
+					ENDIF
+				ENDIF
+			;フェラ
+			CASE 85
+				IF FLAG:526 == 0 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「那、那个不行！不要！快停下！……嗯咕呜呜呜——！！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「那、那个不行！不要！快停下！……嗯咕呜呜呜——！！」
+					ENDIF
+				ELSEIF FLAG:526 == 1 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呀啊❤好臭的鸡巴❤…臭味全部啾啾吸掉吧♪」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呀啊❤好臭的鸡巴❤…臭味全部啾啾吸掉吧♪」
+					ENDIF
+				ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「用嘴穴让你咻咻地口内射精！给我尽情地射出来！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「用嘴穴让你咻咻地口内射精！给我尽情地射出来！」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML （）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （）
+					ENDIF
+				ENDIF
+			;パイズリ
+			CASE 86
+				IF FLAG:526 == 0 && CFLAG:43 >= 1
+                    PRINTFORML 「不要…别把脸凑过来…咿啊！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 被强迫乳交而泪眼汪汪…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 被强迫乳交而泪眼汪汪…
+					ENDIF
+				ELSEIF FLAG:526 == 1 && CFLAG:43 >= 1
+					;乳系スキル持ちで分岐
+					;贫乳系スキル
+					IF TALENT:107 || TALENT:109
+                        PRINTFORML 「喜欢贫乳什么的，真是萝莉控呢～❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「那，要上了哦❤　…好——的，贫乳乳交～❤」（摩擦摩擦摩擦…❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「那，要上了哦❤　…好——的，贫乳乳交～❤」（摩擦摩擦摩擦…❤）
+						ENDIF
+					;巨乳系スキル
+					ELSEIF TALENT:108 || TALENT:110 || TALENT:158
+                        PRINTFORML 「喜欢晃悠悠的胸部什么的，真是爱撒娇呢～❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「那，要上了哦❤　…好——的，巨乳乳交～❤」（噗呲噗呲噗呲…❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「那，要上了哦❤　…好——的，巨乳乳交～❤」（噗呲噗呲噗呲…❤）
+						ENDIF
+					ELSE
+                        PRINTFORML 「喜欢鬼的胸部什么的，真是不知道害怕呢～❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「那，要上了哦❤　…看——好了，是乳交鬼哦～，嘎嗷❤」（咻库咻库咻库…❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「那，要上了哦❤　…看——好了，是乳交鬼哦～，嘎嗷❤」（咻库咻库咻库…❤）
+						ENDIF
+					ENDIF
+				ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「用我全力的乳交让你幸福地射精吧！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「用我全力的乳交让你幸福地射精吧！」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML （为什么要做这种事呢…但是，稍微一下的话应该可以吧…❤）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （为什么要做这种事呢…但是，稍微一下的话应该可以吧…❤）
+					ENDIF
+				ENDIF
+			;队友に襲われてる
+			CASE 95
+				;解放してくれた
+				IF ARG:3 == 2
+					;（萃香側が）发情もしくは丧失中もしくは催眠（感情操作モード）
+					IF CFLAG:28 || CFLAG:29 || FLAG:526 == 1 && CFLAG:43 >= 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「已经够了吗？什么嘛好失望～…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「已经够了吗？什么嘛好失望～…」
+						ENDIF
+					;（萃香側が）催眠（認識操作モード）
+					ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「好，分散开来攻击敌人！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「好，分散开来攻击敌人！」
+						ENDIF
+					;其他
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML （好极了！趁现在重整态势…！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （好极了！趁现在重整态势…！）
+						ENDIF
+					ENDIF
+				;自力で脱出を？
+				ELSEIF ARG:3 == 1
+					;（萃香側が）发情もしくは催眠（感情操作モード）
+					IF CFLAG:28 || FLAG:526 == 1 && CFLAG:43 >= 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「只攻那边太狡猾了！攻守交换❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「只攻那边太狡猾了！攻守交换❤」
+						ENDIF
+					;（萃香側が）催眠（認識操作モード）
+					ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「效果不太好呢…暂时解散！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「效果不太好呢…暂时解散！」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呼，终于能分开了吗…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呼，终于能分开了吗…」
+						ENDIF
+					ENDIF
+				;犯されっぱなし
+				ELSE
+					;（萃香側が）发情もしくは丧失中もしくは催眠（感情操作モード）
+					IF CFLAG:28 || CFLAG:29 || FLAG:526 == 1 && CFLAG:43 >= 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「亲亲热热的好开心❤更多♪更激烈地来❤❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「亲亲热热的好开心❤更多♪更激烈地来❤❤」
+						ENDIF
+					;（萃香側が）催眠（認識操作モード）
+					ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「好，有效了！那家伙被我们的『百合性爱展示攻击』吸引住了！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「好，有效了！那家伙被我们的『百合性爱展示攻击』吸引住了！」
+						ENDIF
+					;其他
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不要…在这种时候…咿啊啊啊❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不要…在这种时候…咿啊啊啊❤」
+						ENDIF
+					ENDIF
+				ENDIF
+			;队友を襲ってる
+			;※ARG:2がキャラクターID　ARG:3が状況
+			CASE 96
+				;催眠（肉体操作）
+				IF FLAG:526 == 0 && CFLAG:43 >= 1
+					;推倒た瞬間
+					IF ARG:3 == 3 || ARG:3 == 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「咕…不、不是的！不是我的错！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「咕…不、不是的！不是我的错！」
+						ENDIF
+					;扶他挿入
+					ELSEIF ARG:3 == 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「可、可恶…这种时候做爱是危险的…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「可、可恶…这种时候做爱是危险的…！」
+						ENDIF
+					;通常（百合レイプ）
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呀、腰自己动了…哈呜…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呀、腰自己动了…哈呜…❤」
+						ENDIF
+					ENDIF
+				;催眠（感情操作
+				ELSEIF FLAG:526 == 1 && CFLAG:43 >= 1
+					;推倒た瞬間（3＝扶他　2＝通常）
+					IF ARG:3 == 3 || ARG:3 == 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呼嘿嘿♪…认命吧～❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呼嘿嘿♪…认命吧～❤」
+						ENDIF
+					;扶他挿入
+					ELSEIF ARG:3 == 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「看招❤看招❤鬼的鸡巴很舒服吧～♪」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「看招❤看招❤鬼的鸡巴很舒服吧～♪」
+						ENDIF
+					;通常（百合レイプ）
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜呀呜呀♪让你充分高潮❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜呀呜呀♪让你充分高潮❤」
+						ENDIF
+					ENDIF
+				;催眠（認識操作）
+				ELSEIF FLAG:526 == 2 && CFLAG:43 >= 1
+						;推倒た瞬間
+					IF ARG:3 == 3 || ARG:3 == 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「好！现在开始两人合体攻击！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「好！现在开始两人合体攻击！」
+						ENDIF
+					;扶他挿入
+					ELSEIF ARG:3 == 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这就是我们『性爱展示攻击』！给我好好看着！」（噗啾噗滋噗噗❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这就是我们『性爱展示攻击』！给我好好看着！」（噗啾噗滋噗噗❤）
+						ENDIF
+					;通常（百合レイプ）
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这就是我们『公开小穴贴合攻击』！给我好好看着！」（咯哩咯哩哩❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这就是我们『公开小穴贴合攻击』！给我好好看着！」（咯哩咯哩哩❤）
+						ENDIF
+					ENDIF
+				;催眠以外
+				ELSE
+					;推倒た瞬間
+					IF ARG:3 == 3 || ARG:3 == 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「哈啊…呜…抱歉…实、实在忍不住了…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「哈啊…呜…抱歉…实、实在忍不住了…❤」
+						ENDIF
+					;扶他挿入
+					ELSEIF ARG:3 == 1
+                        PRINTFORML 「哈…哈…❤　…啊哈啊、哈啊啊❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%正一心一意地摇着腰…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%正一心一意地摇着腰…
+						ENDIF
+					;通常（百合レイプ）
+					ELSE
+                        PRINTFORML 「哈…哈…❤　…啊哈啊、哈啊啊❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%正一心一意地互相顶着股间…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%正一心一意地互相顶着股间…
+						ENDIF
+					ENDIF
+				ENDIF
+		ENDSELECT
+	;HPダメージ
+	CASE 12
+		;催眠状态（感情操作）
+		IF FLAG:526 == 1 && CFLAG:43 >= 1
+			SELECTCASE RAND:3
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呀啊♪去了——❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呀啊♪去了——❤」
+					ENDIF
+				CASE 1
+                    PRINTFORML 「嗯啊♪哈嗯♪…好、好舒服❤」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 被玩坏的%CALLNAME:TARGET%的大脑将疼痛也转化为了快感…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 被玩坏的%CALLNAME:TARGET%的大脑将疼痛也转化为了快感…
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「更多❤把变态萃香再多打打变成抖M吧～❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「更多❤把变态萃香再多打打变成抖M吧～❤」
+					ENDIF
+			ENDSELECT
+		;丧失中または放弃状态
+		ELSEIF CFLAG:29 || TFLAG:16 == 2
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咕…呜………」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咕…呜………」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「啊、嘎………！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「啊、嘎………！」
+					ENDIF
+			ENDSELECT
+		;发情
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:3
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「你、你这个虐待狂…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「你、你这个虐待狂…！」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哦、哦呼…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哦、哦呼…」
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咕呼…不、不会屈服的…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咕呼…不、不会屈服的…❤」
+					ENDIF
+			ENDSELECT
+		;HPがない
+		ELSEIF BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜叽…可、可恶…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜叽…可、可恶…！」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML （呼…哈…）「…这家伙……！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （呼…哈…）「…这家伙……！」
+					ENDIF
+			ENDSELECT
+		;とっても痛い
+		ELSEIF ARG:2 >= 1500
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML （咕…刚才那一下确实有效…！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （咕…刚才那一下确实有效…！）
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咳、哈……咕呜呜…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咳、哈……咕呜呜…！」
+					ENDIF
+			ENDSELECT
+		;割と痛い
+		ELSEIF ARG:2 >= 500
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咕啊！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咕啊！」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜…好痛～……」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜…好痛～……」
+					ENDIF
+			ENDSELECT
+		;少し痛い
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哼，这种程度只是擦伤而已」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哼，这种程度只是擦伤而已」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「这种程度可打不倒我…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「这种程度可打不倒我…！」
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;EPダメージ
+	CASE 14
+		;ARG:2に属性（0＝A攻击　1＝B攻击　2＝C攻击　3＝V攻击）が入っています
+		;A攻击された
+		IF ARG:2 == 0
+			;催眠状态（感情操作）
+			IF FLAG:526 == 1 && CFLAG:43 >= 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「哦吼❤后穴责罚来了❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「哦吼❤后穴责罚来了❤」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「萃香的屁眼❤请多用用❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「萃香的屁眼❤请多用用❤」
+						ENDIF
+				ENDSELECT
+			;丧失中または放弃状态
+			ELSEIF CFLAG:29 || TFLAG:16 == 2
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不要啊…屁股要坏掉了…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不要啊…屁股要坏掉了…」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「哦、咿…哦咿咿…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「哦、咿…哦咿咿…」
+						ENDIF
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦、哦哦❤屁股❤要裂开了！❤❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦、哦哦❤屁股❤要裂开了！❤❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜叽咿咿咿咿咿咿❤❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜叽咿咿咿咿咿咿❤❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呼咿！…咿咿咿…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呼咿！…咿咿咿…❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不、不要…屁股❤不要咯吱咯吱的…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不、不要…屁股❤不要咯吱咯吱的…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呼啊！咿啊啊…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呼啊！咿啊啊…❤」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯叽、嗯叽…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯叽、嗯叽…❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咕、没用的…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咕、没用的…❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呀呜…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呀呜…！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;通常
+			ELSE
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯、啊啊啊～～！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯、啊啊啊～～！！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦咕！嗯咕咿咿！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦咕！嗯咕咿咿！！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「屁股…咕、好难受…咕呃…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「屁股…咕、好难受…咕呃…」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呼啊！咿啊啊…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呼啊！咿啊啊…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呼嗯咿！？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呼嗯咿！？」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯叽咿…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯叽咿…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「没、没用的…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「没、没用的…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊…！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;B攻击された
+		ELSEIF ARG:2 == 1
+			;催眠状态（感情操作）
+			IF FLAG:526 == 1 && CFLAG:43 >= 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呀嗯❤再温柔一点嘛❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呀嗯❤再温柔一点嘛❤」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「好想被紧紧揉捏啊…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「好想被紧紧揉捏啊…❤」
+						ENDIF
+				ENDSELECT
+			;丧失中または放弃状态
+			ELSEIF CFLAG:29 || TFLAG:16 == 2
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不要啊……别碰…那里…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不要啊……别碰…那里…」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「啊…呜呜…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「啊…呜呜…」
+						ENDIF
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「唔啾啾呜～～！！❤❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「唔啾啾呜～～！！❤❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「胸部啊啊！变得好奇怪呜呜❤❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「胸部啊啊！变得好奇怪呜呜❤❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯啾呜呜！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯啾呜呜！！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊啊❤…那样玩弄的话…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊啊❤…那样玩弄的话…❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯呜…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯呜…❤」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊哈…哈…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊哈…哈…❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜啾…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜啾…❤」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;通常
+			ELSE
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊啊啊！！胸部要坏掉了呜…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊啊啊！！胸部要坏掉了呜…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「唔啾呜呜呜～～！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「唔啾呜呜呜～～！！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯啾呜呜…好痛……快放开…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯啾呜呜…好痛……快放开…！」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要…啊呜…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要…啊呜…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯呜…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯呜…！」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊、啊啊…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊、啊啊…」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼…别碰胸部！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼…别碰胸部！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;C攻击された
+		ELSEIF ARG:2 == 2
+			;催眠状态（感情操作）
+			IF FLAG:526 == 1 && CFLAG:43 >= 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF TFLAG:42
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦哦哦❤要出来了❤要射了呜呜❤❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦哦哦❤要出来了❤要射了呜呜❤❤」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯咿咿不要啊❤现在那里很敏感的❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯咿咿不要啊❤现在那里很敏感的❤」
+							ENDIF
+						ENDIF
+					CASEELSE
+						IF TFLAG:42
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要啊❤别玩弄那里呜呜❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要啊❤别玩弄那里呜呜❤」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要啊❤别抓那里呜呜❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要啊❤别抓那里呜呜❤」
+							ENDIF
+						ENDIF
+				ENDSELECT
+			;丧失中または放弃状态
+			ELSEIF CFLAG:29 || TFLAG:16 == 2
+				SELECTCASE RAND:2
+					CASE 0
+						IF TFLAG:42
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「别玩弄那里…要变得奇怪了呜…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「别玩弄那里…要变得奇怪了呜…」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「别碰那里…要变大了呜…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「别碰那里…要变大了呜…」
+							ENDIF
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「已经不要了……咿啊…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「已经不要了……咿啊…！」
+						ENDIF
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							;扶他で分岐
+							IF TFLAG:42
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「啊啊❤要出来了❤这样的忍不住咿咿❤」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「啊啊❤要出来了❤这样的忍不住咿咿❤」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「咿呜！咿呜呜呜啊～！❤❤」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「咿呜！咿呜呜呜啊～！❤❤」
+								ENDIF
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML （呜啊啊…脑袋要融化了…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （呜啊啊…脑袋要融化了…❤）
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要…被舔了呜…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要…被舔了呜…❤」
+							ENDIF
+						CASE 1
+							;扶他で分岐
+							IF TFLAG:42
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「不要啊啊！要出来了呜！❤」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「不要啊啊！要出来了呜！❤」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「呜嗯～～…❤」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「呜嗯～～…❤」
+								ENDIF
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咿喵❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咿喵❤」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯咿！」（敏、敏感的地方被…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯咿！」（敏、敏感的地方被…❤）
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咿…呜…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咿…呜…❤」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;通常
+			ELSE
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咿呜呜呜！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咿呜呜呜！！」
+							ENDIF
+						CASE 1
+							;扶他で分岐
+							IF TFLAG:42
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「那里啊啊！要断掉了呜呜！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「那里啊啊！要断掉了呜呜！」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「那里啊啊！要坏掉了呜呜！！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「那里啊啊！要坏掉了呜呜！！」
+								ENDIF
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜、刺激太…啊呜啊…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜、刺激太…啊呜啊…！」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「别、别揉那里、啊啊啊！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「别、别揉那里、啊啊啊！！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哈…咿呜！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哈…咿呜！」
+							ENDIF
+						CASEELSE
+							;扶他で分岐
+							IF TFLAG:42
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「别…呀啊！别摩擦…！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「别…呀啊！别摩擦…！」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「别…呀啊！别捏…！」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「别…呀啊！别捏…！」
+								ENDIF
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「别…别碰…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「别…别碰…！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;V攻击された
+		ELSEIF ARG:2 == 3
+			;催眠状态（感情操作）
+			IF FLAG:526 == 1 && CFLAG:43 >= 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「哦哦…❤好紧❤小穴被塞得满满的❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「哦哦…❤好紧❤小穴被塞得满满的❤」
+						ENDIF
+					CASEELSE
+                        PRINTFORML 「哦哦❤…咿、嗯咿❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORML （小穴壁❤被狠狠摩擦着❤好舒服咿咿❤❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （小穴壁❤被狠狠摩擦着❤好舒服咿咿❤❤）
+						ENDIF
+				ENDSELECT
+			;丧失中または放弃状态
+			ELSEIF CFLAG:29 || TFLAG:16 == 2
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不要啊…！哦、哦哦…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不要啊…！哦、哦哦…」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「拔出来…快拔出来……」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「拔出来…快拔出来……」
+						ENDIF
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦❤…嗯咿❤…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦❤…嗯咿❤…」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦哦哦！小穴被撑得满满的！！❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦哦哦！小穴被撑得满满的！！❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦哦…好粗咿咿❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦哦…好粗咿咿❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「小穴里❤被狠狠插入着呜❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「小穴里❤被狠狠插入着呜❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咿…呜…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咿…呜…❤」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嗯呜…才、才没有舒服…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嗯呜…才、才没有舒服…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜呜……❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜呜……❤」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;通常
+			ELSE
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜咿咿！要、要裂开了呜呜！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜咿咿！要、要裂开了呜呜！！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「进、进不去的…快停下呜…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「进、进不去的…快停下呜…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜咿咿…嗯咿！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜咿咿…嗯咿！」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呀啊啊！小穴被撑开了呜！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呀啊啊！小穴被撑开了呜！！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊咿咿！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊咿咿！」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「那、那里…不要啊…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「那、那里…不要啊…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜咿…呜」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜咿…呜」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;ABCV以外の攻击
+		ELSE
+			;催眠状态（感情操作）
+			IF FLAG:526 == 1 && CFLAG:43 >= 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜嗯❤萃香腰要软掉了呜❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜嗯❤萃香腰要软掉了呜❤」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「嗯啊❤这个好厉害～呜❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「嗯啊❤这个好厉害～呜❤」
+						ENDIF
+				ENDSELECT
+			;丧失中または放弃状态
+			ELSEIF CFLAG:29 || TFLAG:16 == 2
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「咿呜…救命呜…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「咿呜…救命呜…」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「…………」（…已经、不想再被当成玩具了…）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「…………」（…已经、不想再被当成玩具了…）
+						ENDIF
+				ENDSELECT
+			;发情
+			ELSEIF CFLAG:28
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊…啊啊…❤」（脑袋里全是舒服的感觉…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊…啊啊…❤」（脑袋里全是舒服的感觉…❤）
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「救命呜❤我要变得奇怪了呜呜呜❤❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「救命呜❤我要变得奇怪了呜呜呜❤❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦咿！咿咿呜❤❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦咿！咿咿呜❤❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜…哈啊…啊哈❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜…哈啊…啊哈❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜啾呜❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜啾呜❤」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊哈…呜嗯❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊哈…呜嗯❤」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…❤」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呀啊…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呀啊…❤」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;通常
+			ELSE
+				;EPダメージ10000オーバー
+				IF ARG:3 >= 10000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要啊！…啊啊啊啊～～！！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要啊！…啊啊啊啊～～！！！」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜咿！咿咿咿！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜咿！咿咿咿！！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ5000以上
+				ELSEIF ARG:3 >= 5000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「咿啊啊呜呜呜！！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「咿啊啊呜呜呜！！」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜嗯！嗯呜！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜嗯！嗯呜！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜…咿…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜…咿…」
+							ENDIF
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜…呜～呜…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜…呜～呜…！」
+							ENDIF
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜嗯…呜」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜嗯…呜」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哼、才没有感觉呢…！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哼、才没有感觉呢…！」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		ENDIF
+	;敵の拘束攻击命中
+	CASE 15
+		;催眠状态（感情操作）
+		IF FLAG:526 == 1 && CFLAG:43 >= 1
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「已经准备好了哦❤请多疼爱一些❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「已经准备好了哦❤请多疼爱一些❤」
+					ENDIF
+				CASEELSE
+                    PRINTFORML （被抓住了的话、就会被填满小穴❤）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%期待着…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%期待着…
+					ENDIF
+			ENDSELECT
+		;丧失中または放弃
+		ELSEIF CFLAG:29 || TFLAG:16 == 2
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要啊！快停下……！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要啊！快停下……！」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要…我不会反抗了、快放开我…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要…我不会反抗了、快放开我…」
+					ENDIF
+			ENDSELECT
+		;发情時
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 「什、不、不妙…！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORML （如果能集中精神、应该能躲开的…❤）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （如果能集中精神、应该能躲开的…❤）
+					ENDIF
+				CASEELSE
+                    PRINTFORML 「咿！？…呀呜！」
+					IF FLAG:AUTOMODE
+                        PRINTFORML （大意了…这种状态的对手不可能不瞄准…！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （大意了…这种状态的对手不可能不瞄准…！）
+					ENDIF
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜…」（逃不掉了…！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜…」（逃不掉了…！）
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜哇、糟了…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜哇、糟了…！」
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;敵の寄生攻击命中
+	CASE 16
+		;催眠状态（感情操作）
+		IF FLAG:526 == 1 && CFLAG:43 >= 1
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哦哦哦❤小穴里❤受孕的汁液咚咚地进来了呜呜呜❤❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哦哦哦❤小穴里❤受孕的汁液咚咚地进来了呜呜呜❤❤」
+					ENDIF
+				CASEELSE
+					;（寄生・妊娠中分岐セリフ）
+					IF CFLAG:22 && CFLAG:36 == 0 || CFLAG:36 >= 3
+                        PRINTFORML 「啊呜❤被灌入小子宫里了❤
+                        PRINTFORML 肚子里的宝宝也很开心的样子呜❤」
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「让我怀孕吧❤给淫乱的小鬼更多惩罚的播种❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「让我怀孕吧❤给淫乱的小鬼更多惩罚的播种❤」
+						ENDIF
+					ENDIF
+			ENDSELECT
+		;丧失中または放弃状态
+		ELSEIF CFLAG:29 || TFLAG:16 == 2
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「啊、啊啊…这样、太过分了…呜呜……」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「啊、啊啊…这样、太过分了…呜呜……」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要…里面不要啊啊！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要…里面不要啊啊！」
+					ENDIF
+			ENDSELECT
+		;发情
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「啊啊！！中出了❤精液被射出来了呜！❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「啊啊！！中出了❤精液被射出来了呜！❤」
+					ENDIF
+						;（寄生・妊娠中分岐セリフ）
+						IF CFLAG:22 && CFLAG:36 == 0 || CFLAG:36 >= 3
+							IF FLAG:AUTOMODE
+                                PRINTFORML （不要再让我怀孕了…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （不要再让我怀孕了…❤）
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML （怀孕果然还是不行…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （怀孕果然还是不行…❤）
+							ENDIF
+						ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜呜…里、里面…满满的…！❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜呜…里、里面…满满的…！❤」
+					ENDIF
+						;（寄生・妊娠中分岐セリフ）
+						IF CFLAG:22 && CFLAG:36 == 0 || CFLAG:36 >= 3
+							IF FLAG:AUTOMODE
+                                PRINTFORML （这个隆起的肚子看不见吗、这家伙…）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （这个隆起的肚子看不见吗、这家伙…）
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML （啊…发出噗嗤噗嗤的声音…到底要射多少啊…
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （啊…发出噗嗤噗嗤的声音…到底要射多少啊…
+							ENDIF
+						ENDIF
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「难、难道…射精…！？…呜啊啊啊！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「难、难道…射精…！？…呜啊啊啊！」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「什、有什么东西进来了…！！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「什、有什么东西进来了…！！」
+					ENDIF
+					;（寄生・妊娠中分岐セリフ）
+						IF CFLAG:22 && CFLAG:36 == 0 || CFLAG:36 >= 3
+							IF FLAG:AUTOMODE
+                                PRINTFORML （连怀孕期间都不放过吗…！！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （连怀孕期间都不放过吗…！！）
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML （是想让我怀孕吗…这家伙…！！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （是想让我怀孕吗…这家伙…！！）
+							ENDIF
+						ENDIF
+			ENDSELECT
+		ENDIF
+	;敵の特殊攻击
+	CASE 17
+		;催眠状态（感情操作）かつ催眠攻击・污染攻击以外
+		IF FLAG:526 == 1 && CFLAG:43 >= 1 && !(ARG:1 == 22 || ARG:1 == 25 || ARG:1 == 950 || ARG:1 == 951 || ARG:1 == 952 || ARG:1 == 953)
+			;指定されたもの以外はスルー
+		ELSE
+			;ARG:1に個別の敵の攻击内容
+			;沙烟・烟幕
+			IF ARG:1 == 10 || ARG:1 == 11
+				;丧失中
+				IF CFLAG:29
+                    PRINTFORML 「咳咳、咳咳咳……！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%被直接呛到了…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%被直接呛到了…
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咳咳……是致盲粉吗、真狡猾！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咳咳……是致盲粉吗、真狡猾！」
+					ENDIF
+				ENDIF
+			;眠粉菇・山毛榉の花粉（睡眠誘発）
+			ELSEIF ARG:1 == 12 || ARG:1 == 14
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「咳咳……呜、糟了…是、催眠粉吗……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「咳咳……呜、糟了…是、催眠粉吗……」
+				ENDIF
+			;眠粉菇・山毛榉の花粉（催淫誘発）
+			ELSEIF ARG:1 == 13 || ARG:1 == 15
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「咳咳……呜！？下、下面好热…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「咳咳……呜！？下、下面好热…
+				ENDIF
+			;吸收攻击（絶頂含む）
+			ELSEIF ARG:1 == 18 || ARG:1 == 19
+				;丧失中・放弃状态
+				IF CFLAG:29 || TFLAG:16 == 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「啊啊…被吸了、不要啊～…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「啊啊…被吸了、不要啊～…」
+					ENDIF
+				;发情中
+				ELSEIF CFLAG:28
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呀、有什么东西在吸…呜咿❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呀、有什么东西在吸…呜咿❤」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜…好恶心…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜…好恶心…！」
+					ENDIF
+				ENDIF
+			;催眠攻击ヒット
+			ELSEIF ARG:1 == 22 || ARG:1 == 25
+				;肉体操作（無理矢理モード）
+				IF CFLAG:526 == 0
+					;深い催眠（深度3以上）
+					IF CFLAG:43 >= 3
+						;发情中・丧失中・放弃状态
+						IF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要啊…我不会再反抗了…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要啊…我不会再反抗了…」
+							ENDIF
+						ELSE
+                            PRINTFORML 「呜…用了奇怪的术…！」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%憎恨地瞪着对方
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%憎恨地瞪着对方
+							ENDIF
+						ENDIF
+					ELSE
+						;发情中・丧失中・放弃状态
+						IF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「什、什么…要做什么…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「什、什么…要做什么…」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「什、什么…！」（身体动不了…！？）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「什、什么…！」（身体动不了…！？）
+							ENDIF
+						ENDIF
+					ENDIF
+				;精神操作（エロ大好きモード）
+				ELSEIF CFLAG:526 == 1
+					;深い催眠（深度3以上）
+					IF CFLAG:43 >= 3
+                        PRINTFORML 「不要看…我会变成最喜欢那里的变态的呜…❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%的身体燥热到了极点！
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%的身体燥热到了极点！
+						ENDIF
+					ELSE
+                        PRINTFORML 「哈、哈…好热…身体、好热…❤」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%用炽热的眼神看着敌人…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%用炽热的眼神看着敌人…
+						ENDIF
+					ENDIF
+				;認識操作（理解できないモード）
+				ELSEIF CFLAG:526 == 2
+					;深い催眠（深度3以上）
+					IF CFLAG:43 >= 3
+                        PRINTFORML 「差不多该放弃了吧。你的催眠对我没用！」（气喘吁吁❤）
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%张开双腿摆着姿势…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%张开双腿摆着姿势…
+						ENDIF
+					ELSE
+                        PRINTFORML 「…？什么都没发生嘛、是虚张声势还是什么？」（吞咽）
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%摆出了奇怪的姿势。看来催眠起效了…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%摆出了奇怪的姿势。看来催眠起效了…
+						ENDIF
+					ENDIF
+				ENDIF
+			;～～ここから追加扩张分（攻击コマンド一覧参照）～～
+			;污染攻击（全身）（顔と胸）（顔）纏めて
+			ELSEIF ARG:1 == 950 || ARG:1 == 951 || ARG:1 == 952
+				;催眠状态（感情操作）
+				IF FLAG:526 == 1 && CFLAG:43 >= 1
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「啊哈❤好浓的汁液这么多…❤」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「啊哈❤好浓的汁液这么多…❤」
+							ENDIF
+						CASE 1
+                            PRINTFORML 「哇♪射了好多呢～❤」（舔舔…❤）
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%正在舔舐白浊液…
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%正在舔舐白浊液…
+							ENDIF
+					ENDSELECT
+				;丧失中・放弃状态
+				ELSEIF CFLAG:29 || TFLAG:16 == 2
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜呃呃…呕呃…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜呃呃…呕呃…」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「好臭…好臭呜…呕呃…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「好臭…好臭呜…呕呃…」
+							ENDIF
+					ENDSELECT
+				;发情中
+				ELSEIF CFLAG:28
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「呜、好臭…呜」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （果然对这么臭的东西不可能有欲望…）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （果然对这么臭的东西不可能有欲望…）
+							ENDIF
+						CASE 1
+                            PRINTFORML 「呜呃、好脏…」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （但是有点…❤不、不可能…！）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （但是有点…❤不、不可能…！）
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜、好臭…呜」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜、好臭…呜」
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜呃、好脏…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜呃、好脏…」
+							ENDIF
+					ENDSELECT
+				ENDIF
+			;污染攻击（口内）
+			ELSEIF ARG:1 == 953
+				;催眠状态（感情操作）
+				IF FLAG:526 == 1 && CFLAG:43 >= 1
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML （一滴都不会放过…❤）（啾啾…❤）
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%正在自己吸取体液…
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%正在自己吸取体液…
+							ENDIF
+						CASE 1
+                            PRINTFORML 「嗯～呜❤嗯嗯嗯❤」（咕嘟咕嘟…❤）
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%美味地喝着…
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%美味地喝着…
+							ENDIF
+					ENDSELECT
+				;丧失中・放弃状态
+				ELSEIF CFLAG:29 || TFLAG:16 == 2
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「嗯呜！呜呜呜…呜…」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL %CALLNAME:TARGET%流下了眼泪…
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW %CALLNAME:TARGET%流下了眼泪…
+							ENDIF
+						CASE 1
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「呜…呕…呜咽…呕呃…」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「呜…呕…呜咽…呕呃…」
+							ENDIF
+					ENDSELECT
+				;发情中
+				ELSEIF CFLAG:28
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「什、什么东西…呜呃…绝对不会原谅！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「什、什么东西…呜呃…绝对不会原谅！」
+							ENDIF
+						CASE 1
+                            PRINTFORML 「呕、呜呕…咳咳、咳咳、咳咳！！…呜呕…」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （这、这么浓的东西、一口气射出来正常吗…❤）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （这、这么浓的东西、一口气射出来正常吗…❤）
+							ENDIF
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「什、什么东西…呜呃…绝对不会原谅！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「什、什么东西…呜呃…绝对不会原谅！」
+							ENDIF
+						CASE 1
+                            PRINTFORML 「呕、呜呕…咳咳、咳咳、咳咳！！…呜呕…」
+							IF FLAG:AUTOMODE
+                                PRINTFORML （这、这种东西、现在就想吐出来…）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW （这、这种东西、现在就想吐出来…）
+							ENDIF
+					ENDSELECT
+				ENDIF
+			ENDIF
+		ENDIF
+	;攻击回避
+	;※22～27までがそれぞれ攻击を避けた時の処理。26（寄生攻击）以外は全部同じ口上としてまとめて処理。
+	CASE 22 TO 25, 27
+		;丧失時
+		IF CFLAG:29 || TFLAG:16 == 2
+			;（丧失時は喋らせない）
+		;发情時
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:3
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「这种程度现在的我还能躲开！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「这种程度现在的我还能躲开！」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「以为这种状态下我就会大意吗？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「以为这种状态下我就会大意吗？」
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML （每、每次躲避、身体都越来越热…❤）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （每、每次躲避、身体都越来越热…❤）
+					ENDIF
+			ENDSELECT
+		;ピンチ（MP1/4以下またはHP0）
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「哼…呜！」
+					IF FLAG:AUTOMODE
+                        PRINTFORML （虽然有点不稳、但这种程度的话…！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （虽然有点不稳、但这种程度的话…！）
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「连受伤的对手都打不中吗～？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「连受伤的对手都打不中吗～？」
+					ENDIF
+				CASE 2
+                    PRINTFORML 「！…还、还有余裕、还有余裕」
+					IF FLAG:AUTOMODE
+                        PRINTFORML （果然有点、危险呢…）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （果然有点、危险呢…）
+					ENDIF
+			ENDSELECT
+		;其他
+		ELSE
+			SELECTCASE RAND:4
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「来来来怎么了！？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「来来来怎么了！？」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「嘿！…哈」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「嘿！…哈」
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「太弱了、完全不够看」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「太弱了、完全不够看」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML （咻）「在看哪里呢…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （咻）「在看哪里呢…」
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;敵を一体撃破
+	CASE 31
+		;ピンチ（MP1/4以下またはHP0）
+		IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「让我费这么多功夫…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「让我费这么多功夫…！」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呼、哈…」（还能继续吗…？）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呼、哈…」（还能继续吗…？）
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「好、下一个…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「好、下一个…！」
+					ENDIF
+			ENDSELECT
+		;其他
+		ELSE
+			SELECTCASE RAND:4
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「就算不能全力也没问题！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「就算不能全力也没问题！」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「太弱！太脆！太软了！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「太弱！太脆！太软了！」
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「好、下一个！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「好、下一个！」
+					ENDIF
+				CASE 3
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「认识到自己的无力了吗！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「认识到自己的无力了吗！」
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;MPが0（丧失）になった
+	CASE 33
+		;发情中または催眠状态（感情操作）
+		IF CFLAG:28 || FLAG:526 == 1 && CFLAG:43 >= 1
+            PRINTFORML （啊…啊…❤脑袋已经、晕乎乎的了…不行了…❤）
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %CALLNAME:TARGET%的身体脱力、瘫软了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %CALLNAME:TARGET%的身体脱力、瘫软了…
+			ENDIF
+		;其他
+		ELSE
+            PRINTFORML （…鬼的力量…无法企及…要向这种、屈服…什…么…）
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %CALLNAME:TARGET%的身体脱力、瘫软了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %CALLNAME:TARGET%的身体脱力、瘫软了…
+			ENDIF
+		ENDIF
+	;CPダメージ（服が破かれる）
+	CASE 35
+		;丧失中または放弃状态
+		IF CFLAG:29 || TFLAG:16 == 2
+			IF FLAG:AUTOMODE
+                PRINTFORML 「不要…不要那样对我…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「不要…不要那样对我…」
+			ENDIF
+		;催眠状态（感情操作）
+		ELSEIF FLAG:526 == 1 && CFLAG:43 >= 1
+			SELECTCASE ARG:1
+			;全裸にされる
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「是萃香酱的裸体哦❤请好好看着呢～❤」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「是萃香酱的裸体哦❤请好好看着呢～❤」
+				ENDIF
+			;半裸にされる
+			CASE 1
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「那么想看萃香酱的脱衣秀吗～？好开心～❤」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「那么想看萃香酱的脱衣秀吗～？好开心～❤」
+				ENDIF
+			;破れ始める
+			CASE 2
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「就一点点哦ー？嗯哼哼～❤」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「就一点点哦ー？嗯哼哼～❤」
+				ENDIF
+			ENDSELECT
+		;发情中
+		ELSEIF CFLAG:28
+			SELECTCASE ARG:1
+			;全裸にされる
+			CASE 0
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML （啊、不妙…下次肯定会被袭击…❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （啊、不妙…下次肯定会被袭击…❤）
+						ENDIF
+					CASE 1
+                        PRINTFORML （绝对会被做…！小穴被填满…子宫被撞击…❤）
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「！？…不行、不能想象…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「！？…不行、不能想象…！」
+						ENDIF
+				ENDSELECT
+			;半裸にされる
+			CASE 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML （奇、奇怪的地方、没被发现吧…？）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （奇、奇怪的地方、没被发现吧…？）
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「不要啊…不要看…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「不要啊…不要看…❤」
+						ENDIF
+				ENDSELECT
+			;破れ始める
+			CASE 2
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜…手、无法抵抗！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜…手、无法抵抗！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「大、大意了吗…❤」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「大、意了吗…❤」
+						ENDIF
+				ENDSELECT
+			ENDSELECT
+		ELSE
+			SELECTCASE ARG:1
+			;全裸にされる
+			CASE 0
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「可恶…这、这个、下流胚！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「可恶…这、这个、下流胚！」
+						ENDIF
+					CASE 1
+                        PRINTFORML 「哼、哼！反而更容易行动了！」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 大概一半是虚张声势…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 大概一半是虚张声势…
+						ENDIF
+				ENDSELECT
+			;半裸にされる
+			CASE 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「只要看不见奇怪的地方就没问题！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「只要看不见奇怪的地方就没问题！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜哇！…这群变态…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜哇！…这群变态…！」
+						ENDIF
+				ENDSELECT
+			;破れ始める
+			CASE 2
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「呜！衣服…！」
+						IF FLAG:AUTOMODE
+                            PRINTFORML （不瞄准身体本身…也就是说…！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （不瞄准身体本身…也就是说…！）
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML （还、还好…还、还好）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （还、还好…还、还好）
+						ENDIF
+				ENDSELECT
+			ENDSELECT
+		ENDIF
+	;战斗開始
+	CASE 54
+		;丧失中
+		IF CFLAG:29
+            PRINTFORML 「啊、啊啊…」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %CALLNAME:TARGET%很害怕…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %CALLNAME:TARGET%很害怕…
+			ENDIF
+		;みんな寝込み
+		ELSEIF TFLAG:14 == 3
+			IF FLAG:AUTOMODE
+                PRINTFORML 「呼呼…呼噜…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「呼呼…呼噜…」
+			ENDIF
+		;BOSS戦
+		ELSEIF ARG:1
+			;ピンチ（MP1/4以下またはHP0）
+			IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「形势不利…但还是要打倒你…！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「形势不利…但还是要打倒你…！」
+				ENDIF
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「你就是头目吗…打倒你！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「你就是头目吗…打倒你！」
+				ENDIF
+			ENDIF
+		;偷袭
+		ELSEIF TFLAG:14 == 2
+			;发情中
+			IF CFLAG:28
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「现、现在不行…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「现、现在不行…！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「别、别过来！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「别、别过来！」
+						ENDIF
+				ENDSELECT
+			;ピンチ（MP1/4以下またはHP0）
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜、糟了…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜、糟了…！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「这种时候…可恶！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「这种时候…可恶！」
+						ENDIF
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「什、糟了？！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「什、糟了？！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「偷袭！？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「偷袭！？」
+						ENDIF
+					CASE 2
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「大意了吗…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「大意了吗…！」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		;先制
+		ELSEIF TFLAG:14 == 1
+			;发情中
+			IF CFLAG:28
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「在被做奇怪的事之前消灭你！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「在被做奇怪的事之前消灭你！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML （不快点打倒的话不知道会被做什么…！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （不快点打倒的话不知道会被做什么…！）
+						ENDIF
+				ENDSELECT
+			;ピンチ（MP1/4以下またはHP0）
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「好、总算抢到了先手…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「好、总算抢到了先手…！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「在被消灭之前消灭你！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「在被消灭之前消灭你！」
+						ENDIF
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「做好死的觉悟了吗…？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「做好死的觉悟了吗…？」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「就这样压扁你！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「就这样压扁你！」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「那么、要怎么处置你呢！？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「那么、要怎么处置你呢！？」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		;通常の战斗開始
+		ELSEIF TFLAG:14 == 0
+			;发情中
+			IF CFLAG:28
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜…不快点击倒的话…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜…不快点击倒的话…」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML （呜、这种时候…❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （呜、这种时候…❤）
+						ENDIF
+				ENDSELECT
+			;ピンチ（MP1/4以下またはHP0）
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「本想避开战斗…没办法、来吧！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「本想避开战斗…没办法、来吧！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「能行吗…？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「能行吗…？」
+						ENDIF
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「手痒了呢…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「手痒了呢…！」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「全部打倒！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「全部打倒！」
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「打飞你们、觉悟吧！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「打飞你们、觉悟吧！」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;逃走成功
+	CASE 55
+		;睡眠
+		IF CFLAG:25
+            PRINTFORML 「嗯…呼…？…嗯喵…」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %CALLNAME:TARGET%被同伴拖着得救了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %CALLNAME:TARGET%被同伴拖着得救了
+			ENDIF
+		;战意丧失
+		ELSEIF CFLAG:29
+            PRINTFORML 「啊…得救了…」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %CALLNAME:TARGET%由衷地安心了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %CALLNAME:TARGET%由衷地安心了…
+			ENDIF
+		;发情
+		ELSEIF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML （总算逃掉了吗…呜嗯…❤）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （总算逃掉了吗…呜嗯…❤）
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「没被抓住、还算好吧…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「没被抓住、还算好吧…」
+					ENDIF
+			ENDSELECT
+		;ピンチ（MP1/4以下またはHP0）
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「好危险…差一点就…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「好危险…差一点就…」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呼…呼…可恶、如果力量能发挥出来的话那种家伙…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呼…呼…可恶、如果力量能发挥出来的话那种家伙…！」
+					ENDIF
+			ENDSELECT
+		;其他
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不得不逃跑…有点不甘心呢…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不得不逃跑…有点不甘心呢…」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「…下次绝对打飞你们！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「…下次绝对打飞你们！」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「盲目消耗可不好…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「盲目消耗可不好…」
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;敵に敗北
+	CASE 56
+		IF FLAG:AUTOMODE
+            PRINTFORML 「什…什么…全灭什么的…骗人的…呜呜…」
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW 「什…什么…全灭什么的…骗人的…呜呜…」
+		ENDIF
+	;敵に勝利
+	CASE 57
+		;发情時
+		IF CFLAG:28
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「在想下流的事吧？真遗憾！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「在想下流的事吧？真遗憾！」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜呼…总算解决了吗…❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜呼…总算解决了吗…❤」
+					ENDIF
+			ENDSELECT
+		;ピンチ（MP1/4以下またはHP0）
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「对你们这种程度的 handicap 就足够了…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「对你们这种程度的 handicap 就足够了…！」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呼、赢了吗…」（下次不妙吗…？）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呼、赢了吗…」（下次不妙吗…？）
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哈…累了…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哈…累了…」
+					ENDIF
+			ENDSELECT
+		;其他
+		ELSE
+			SELECTCASE RAND:5
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「真以为能敌过鬼吗？真是愚蠢的家伙们」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「真以为能敌过鬼吗？真是愚蠢的家伙们」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哼、理所当然的结果」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哼、理所当然的结果」
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「敢跟鬼打架还能活着、感恩吧！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「敢跟鬼打架还能活着、感恩吧！」
+					ENDIF
+				CASE 3
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「先说好了、我还没用全力呢？全力的话早就让你们灰飞烟灭了」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「先说好了、我还没用全力呢？全力的话早就让你们灰飞烟灭了」
+					ENDIF
+				CASEELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「真是…碍事的家伙们」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「真是…碍事的家伙们」
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;誰かを残して逃走
+	CASE 62
+		;催眠
+		IF CFLAG:43
+			;（ﾑｺﾞｰﾝ）
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTFORML 「糟了！…没有返回的空隙…吗」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「糟了！…没有返回的空隙…吗」
+			ENDIF
+		ENDIF
+	;誰かに取り残された
+	CASE 63
+		;战意丧失または放弃状态
+		IF CFLAG:29 || TFLAG:16 == 2
+            PRINTFORML 「诶、不要…别丢下我…！」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %CALLNAME:TARGET%被同伴抛弃了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %CALLNAME:TARGET%被同伴抛弃了…
+			ENDIF
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTFORML 「等、等等…骗…！？等等我～！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「等、等等…骗…！？等等我～！」
+			ENDIF
+		ENDIF
+	;迷宮内で誰かに会った
+	CASE 101
+		;相手側が丧失中
+		;※（ARG:1にキャラクターID　ARG:2が1で丧失判定）
+		;※丧失遭遇フラグは「CFLAG:89?」で統一
+		IF ARG:2
+			;灵梦
+			IF NO:(ARG:1) == 1 && CFLAG:(ARG:1):104 == 0
+				;（以前に丧失状态の灵梦を見ていた場合。以降同じ）
+				IF CFLAG:899
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「…灵梦………」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「…灵梦………」
+					ENDIF
+				;（初めて丧失状态の灵梦を見た場合。以降同じ）
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「灵、灵梦！？振作点！…呼吸…还有、吗。太好了…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「灵、灵梦！？振作点！…呼吸…还有、吗。太好了…」
+					ENDIF
+                    PRINTFORML 「…没想到灵梦、会变成这样…！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%对意料之外的事态惊慌失措…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%对意料之外的事态惊慌失措…
+					ENDIF
+					;（丧失遭遇フラグ立て。以降同じ）
+					CFLAG:899 = 1
+					;（同時に通常の遭遇フラグも立てる）
+					CFLAG:889 = 1
+				ENDIF
+			;紫
+			ELSEIF NO:(ARG:1) == 22 && CFLAG:(ARG:1):104 == 0
+				IF CFLAG:898
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「还没恢复吗…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「还没恢复吗…」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「…紫…紫她…！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「…紫…紫她…！」
+					ENDIF
+                    PRINTFORML （紫不是轻易会被打败的家伙…那些家伙可能比想象中更危险…！）
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%感到背脊一阵发凉
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%感到背脊一阵发凉
+					ENDIF
+					CFLAG:898 = 1
+					CFLAG:888 = 1
+				ENDIF
+			;萃香の…
+			ELSEIF NO:(ARG:1) == 23
+				;「の…」っていうか本人（そんなことがあるのかどうかわからないけど一応設定。）
+				IF CFLAG:(ARG:1):104 == 0
+					IF CFLAG:897
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「…我倒下了。怎么看都搞不懂…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「…我倒下了。怎么看都搞不懂…」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「…这个倒下的家伙、是我吗…？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「…这个倒下的家伙、是我吗…？」
+						ENDIF
+						IF FLAG:AUTOMODE
+                            PRINTFORML （什么？到底发生了什么…！？）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （什么？到底发生了什么…！？）
+						ENDIF
+						CFLAG:897 = 1
+						CFLAG:887 = 1
+					ENDIF
+				;娘
+				ELSEIF CFLAG:(ARG:1):104 == 1
+					IF CFLAG:896
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「得想办法让她恢复才行…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「得想办法让她恢复才行…」
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「…喂、没事吧！？」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「…喂、没事吧！？」
+						ENDIF
+                        PRINTFORML 「…勉强、还活着吗…」
+						IF FLAG:AUTOMODE
+                            PRINTFORML （连前同僚也不放过吗…可恶！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （连前同僚也不放过吗…可恶！）
+						ENDIF
+						CFLAG:896 = 1
+						CFLAG:886 = 1
+					ENDIF
+				;孫・曾孫・玄孫…（以下続く）
+				ELSE
+					IF CFLAG:895
+						IF FLAG:AUTOMODE
+                            PRINTFORML （虽然不是亲生的、但放着不管心里也不舒服）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （虽然不是亲生的、但放着不管心里也不舒服）
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「…这家伙没印象…是孙女吗、还是更下面的…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「…这家伙没印象…是孙女吗、还是更下面的…」
+						ENDIF
+						IF FLAG:AUTOMODE
+                            PRINTFORML （不管怎么说、都不妙啊…）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （不管怎么说、都不妙啊…）
+						ENDIF
+						CFLAG:895 = 1
+						CFLAG:885 = 1
+					ENDIF
+				ENDIF
+			;天子
+			ELSEIF NO:(ARG:1) == 63 && CFLAG:(ARG:1):104 == 0
+				IF CFLAG:894
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「放着不管也不会死…也不能这么说」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「放着不管也不会死…也不能这么说」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「天人…是吧？这家伙…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「天人…是吧？这家伙…」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML （明明应该有着极其结实的身体…怎么回事…）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （明明应该有着极其结实的身体…怎么回事…）
+					ENDIF
+					CFLAG:894 = 1
+					CFLAG:884 = 1
+				ENDIF
+			;勇仪
+			ELSEIF NO:(ARG:1) == 80 && CFLAG:(ARG:1):104 == 0
+				IF CFLAG:893
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「勇仪……」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「勇仪……」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「勇…勇仪！？喂、没事吧！振作点！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「勇…勇仪！？喂、没事吧！振作点！」
+					ENDIF
+                    PRINTFORML 「没想到、勇仪会…变成这样…」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%惊慌失措…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%惊慌失措…
+					ENDIF
+					CFLAG:893 = 1
+					CFLAG:883 = 1
+				ENDIF
+			;そのほかの人
+			;幽幽子がそのほか扱いになるけど仕方ないよね！
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜哇、这也太惨了…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜哇、这也太惨了…」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「真是惨状啊…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「真是惨状啊…」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		;相手が会話できる状态
+		;※遭遇フラグは「CFLAG:88?」で統一
+		ELSE
+			;灵梦
+			IF NO:(ARG:1) == 1 && CFLAG:(ARG:1):104 == 0
+				;（以前に灵梦に会っていた場合。以降同じ）
+				IF CFLAG:889
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「灵梦～、那边没问题吧？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「灵梦～、那边没问题吧？」
+					ENDIF
+				;（初めて灵梦に会った場合。以降同じ）
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哦！灵梦、原来你在这里啊！没事吧？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哦！灵梦、原来你在这里啊！没事吧？」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「嘛不管怎么说、见到你就安心了…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「嘛不管怎么说、见到你就安心了…」
+					ENDIF
+					;（通常の遭遇フラグを立てる）
+					CFLAG:889 = 1
+				ENDIF
+			;紫
+			ELSEIF NO:(ARG:1) == 1 && CFLAG:(ARG:1):104 == 0
+				IF CFLAG:888
+                    PRINTFORML 「呀、又见面了呢紫」
+					IF FLAG:AUTOMODE
+                        PRINTFORML （遇到走路的紫、还挺少见的呢…）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （遇到走路的紫、还挺少见的呢…）
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「紫！你也在这里吗…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「紫！你也在这里吗…」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「看起来还挺精神的嘛。嘛紫的话应该不会被干掉吧」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「看起来还挺精神的嘛。嘛紫的话应该不会被干掉吧」
+					ENDIF
+					;
+					CFLAG:888 = 1
+				ENDIF
+			;萃香の…
+			ELSEIF NO:(ARG:1) == 23
+				;「の…」っていうか本人（そんなことがあるのかどうかわからないけど一応設定。）
+				IF CFLAG:(ARG:1):104 == 0
+					IF CFLAG:887
+                        PRINTFORML 「…………」（盯…）
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%投来怀疑的目光…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%投来怀疑的目光…
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「……这、这家伙是…？！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「……这、这家伙是…？！」
+						ENDIF
+						IF FLAG:AUTOMODE
+                            PRINTFORML （外表完全是我。…不怎么可能…）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （外表完全是我。…不怎么可能…）
+						ENDIF
+						CFLAG:887 = 1
+					ENDIF
+				;娘
+				ELSEIF CFLAG:(ARG:1):104 == 1
+					IF CFLAG:886
+						IF FLAG:AUTOMODE
+                            PRINTFORML （不过长得真像我啊…）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （不过长得真像我啊…）
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「没想到、会在这里遇到自己的女儿呢…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「没想到、会在这里遇到自己的女儿呢…」
+						ENDIF
+						CFLAG:886 = 1
+					ENDIF
+				;孫・曾孫・玄孫…（以下続く）
+				ELSE
+					IF CFLAG:885
+						IF FLAG:AUTOMODE
+                            PRINTFORML （这孩子…女儿？不对、孙女…吧？）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW （这孩子…女儿？不对、孙女…吧？）
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「………已经搞不懂什么了！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「………已经搞不懂什么了！」
+						ENDIF
+						CFLAG:885 = 1
+					ENDIF
+				ENDIF
+			;天子
+			ELSEIF NO:(ARG:1) == 63 && CFLAG:(ARG:1):104 == 0
+				IF CFLAG:884
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「啊、天人…天子、不对。天子、是吧」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「啊、天人…天子、不对。天子、是吧」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「……抱歉。我不擅长记人名呢…」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「……抱歉。我不擅长记人名呢…」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「诶～那个、啊！什么时候的天人啊。好久不见～」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「诶～那个、啊！什么时候的天人啊。好久不见～」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「…哎呀抱歉抱歉。天界的事完全忘了呢…哈哈哈」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「…哎呀抱歉抱歉。天界的事完全忘了呢…哈哈哈」
+					ENDIF
+					CFLAG:884 = 1
+				ENDIF
+			;勇仪
+			ELSEIF NO:(ARG:1) == 80 && CFLAG:(ARG:1):104 == 0
+				IF CFLAG:883
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「哦～勇仪、那边还精神吗？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「哦～勇仪、那边还精神吗？」
+					ENDIF
+				ELSE
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「勇仪！在这种地方做什么呢？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「勇仪！在这种地方做什么呢？」
+					ENDIF
+                    PRINTFORML 「…是吗、勇仪也被卷入异变了吗…」
+					IF FLAG:AUTOMODE
+                        PRINTFORML （连勇仪这样的老手都被召唤来了…那些家伙不能小看啊…）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （连勇仪这样的老手都被召唤来了…那些家伙不能小看啊…）
+					ENDIF
+					CFLAG:883 = 1
+				ENDIF
+			;そのほかの人
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「你也是被卷入异变的吗…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「你也是被卷入异变的吗…」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「看来、和这边一样的遇难者呢」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「看来、和这边一样的遇难者呢」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;探索で道具ゲット
+	CASE 113
+		;ARG:1に道具ID（IDは『キャラ一覧など』フォルダの『EraData Summary』を参照。後半部は他の口上などを参考に。）
+		;CFLAG:80?は道具発見済みかどうかのフラグに使っています（灵梦口上を参考）。
+		;主人公時のみコメント
+		IF TARGET == 1
+			;战意丧失以外のみコメント
+			IF CFLAG:29 == 0
+				SELECTCASE ARG:1
+					;十字弓～イチゴクロス入手
+					CASE 1 TO 5
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「远程武器吗…不太擅长呢」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「远程武器吗…不太擅长呢」
+						ENDIF
+					;博丽的御札入手
+					CASE 6
+						IF CFLAG:801
+							;「灵梦が队友にいる」かつ「灵梦が战意丧失中ではない」
+							IF FLAG:10 == 1 && CFLAG:(FLAG:10):104 == 0 && CFLAG:(FLAG:10):29 == 0 || FLAG:11 == 1 && CFLAG:(FLAG:11):104 == 0 && CFLAG:(FLAG:11):29 == 0
+                                PRINTFORML 「灵梦、又掉下来了哦！这个也捡起来了」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「话说回来是谁撒的…」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「话说回来是谁撒的…」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「又掉下来了吗…」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「又掉下来了吗…」
+								ENDIF
+							ENDIF
+						ELSE
+							;「灵梦が队友にいる」かつ「灵梦が战意丧失中ではない」
+							IF FLAG:10 == 1 && CFLAG:(FLAG:10):104 == 0 && CFLAG:(FLAG:10):29 == 0 || FLAG:11 == 1 && CFLAG:(FLAG:11):104 == 0 && CFLAG:(FLAG:11):29 == 0
+                                PRINTFORML 「灵梦～、这是灵梦的吧？」
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「诶？没掉？…但确实是博丽神社的？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「诶？没掉？…但确实是博丽神社的？」
+								ENDIF
+								CFLAG:801 = 1
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「灵梦那里的符咒啊。看起来有效但不太会用呢…」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「灵梦那里的符咒啊。看起来有效但不太会用呢…」
+								ENDIF
+								CFLAG:801 = 1
+							ENDIF
+						ENDIF
+					;スペカ入手
+					CASE 7
+						IF CFLAG:802
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「…难道、不是认识的人的吗…？想太多了？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「…难道、不是认识的人的吗…？想太多了？」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦哦、符卡！…话说、到底是谁的呢…？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦哦、符卡！…话说、到底是谁的呢…？」
+							ENDIF
+							CFLAG:802 = 1
+						ENDIF
+					;木棍・长刀・白狼刀・龙鱼电钻入手
+					CASE 10, 11, 12, 14, 16,
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「好、近战武器」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「好、近战武器」
+							ENDIF
+					;魔法棒入手
+					CASE 13
+						IF CFLAG:803
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「好像和之前的不一样？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「好像和之前的不一样？」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「花里胡哨看起来很脆弱的棒子啊…」（挥挥…）
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「花里胡哨看起来很脆弱的棒子啊…」（挥挥…）
+							ENDIF
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「嘛拿着吧、嗯。…说不定意外地强」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「嘛拿着吧、嗯。…说不定意外地强」
+							ENDIF
+							CFLAG:803 = 1
+						ENDIF
+					;阴阳玉入手
+					CASE 15
+						IF CFLAG:804
+							;「灵梦が队友にいる」かつ「灵梦が战意丧失中ではない」
+							IF FLAG:10 == 1 && CFLAG:(FLAG:10):104 == 0 && CFLAG:(FLAG:10):29 == 0 || FLAG:11 == 1 && CFLAG:(FLAG:11):104 == 0 && CFLAG:(FLAG:11):29 == 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「又找到了～。全部带走哦」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「又找到了～。全部带走哦」
+								ENDIF
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「…有这么多吗…？嘛全部带走就好了」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「…有这么多吗…？嘛全部带走就好了」
+								ENDIF
+							ENDIF
+						ELSE
+							;「灵梦が队友にいる」かつ「灵梦が战意丧失中ではない」
+							IF FLAG:10 == 1 && CFLAG:(FLAG:10):104 == 0 && CFLAG:(FLAG:10):29 == 0 || FLAG:11 == 1 && CFLAG:(FLAG:11):104 == 0 && CFLAG:(FLAG:11):29 == 0
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「灵梦～、这是灵梦的吧？」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「灵梦～、这是灵梦的吧？」
+								ENDIF
+								CFLAG:804 = 1
+							ELSE
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「这个球、好像在哪里见过…是什么来着…」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「这个球、好像在哪里见过…是什么来着…」
+								ENDIF
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「啊对了、是放在博丽神社的玉！…带回去还给神社吧」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「啊对了、是放在博丽神社的玉！…带回去还给神社吧」
+								ENDIF
+								CFLAG:804 = 1
+							ENDIF
+						ENDIF
+					;酒関連入手
+					CASE 29, 52, 53, 57
+						IF CFLAG:805
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「又找到一个！没有这个可不行呢～♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「又找到一个！没有这个可不行呢～♪」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦！是酒啊～！！太感谢了！酒♪酒♪」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦！是酒啊～！！太感谢了！酒♪酒♪」
+							ENDIF
+							CFLAG:805 = 1
+						ENDIF
+					;伊吹瓢入手
+					CASE 33
+						IF CFLAG:806
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「诶？又找到了…应该没那么容易找到才对啊…咦？？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「诶？又找到了…应该没那么容易找到才对啊…咦？？」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「哦～、在这种地方！还以为丢了呢～！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「哦～、在这种地方！还以为丢了呢～！」
+							ENDIF
+							CFLAG:806 = 1
+						ENDIF
+					;绿茶・玉露入手
+					CASE 50, 51
+						IF CFLAG:807
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「是茶啊、捡起来放进去吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「是茶啊、捡起来放进去吧」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「茶啊…偶尔也不错呢、能让人平静」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「茶啊…偶尔也不错呢、能让人平静」
+							ENDIF
+							CFLAG:807 = 1
+						ENDIF
+					;替换的衣物入手
+					CASE 54
+						IF CFLAG:808
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「又找到了吗。…不是陷阱吧？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「又找到了吗。…不是陷阱吧？」
+							ENDIF
+						ELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「这是…衣服吗！在这里有多少都不够的样子、带走吧」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「这是…衣服吗！在这里有多少都不够的样子、带走吧」
+							ENDIF
+							CFLAG:808 = 1
+						ENDIF
+					CASEELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「嗯、这个也能用吧」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「嗯、这个也能用吧」
+						ENDIF
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;絶頂
+	CASE 120
+		;催眠（認識操作）状态
+		IF FLAG:526 == 2 && CFLAG:43 >= 1
+			SELECTCASE RAND:2
+				CASE 0
+					;（扶他分岐セリフ）
+					IF CFLAG:42
+                        PRINTFORML （抽搐、噗噜❤）「什么？鬼射精是理所当然的」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%面无表情地射精着…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%面无表情地射精着…
+						ENDIF
+					ELSE
+                        PRINTFORML （抽搐、噗咻❤）「什么？鬼潮吹是理所当然的」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%面无表情地潮吹着…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%面无表情地潮吹着…
+						ENDIF
+					ENDIF
+				CASE 1
+                    PRINTFORML 「呜…要去了！…呜啊啊啊！」
+                    PRINTFORML 「……看到了吗这个变态高潮的样子！害怕了吧！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL %CALLNAME:TARGET%很骄傲…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW %CALLNAME:TARGET%很骄傲…
+					ENDIF
+			ENDSELECT
+		;催眠（感情操作）状态
+		ELSEIF FLAG:526 == 1 && CFLAG:43 >= 1
+			SELECTCASE RAND:4
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「去了！西瓜去了❤好舒服～～！❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「去了！西瓜去了❤好舒服～～！❤」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「西瓜、要去了❤变态高潮来了呜呜—！❤❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「西瓜、要去了❤变态高潮来了呜呜—！❤❤」
+					ENDIF
+				CASE 2
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「现在、要、高潮了…！…呼啊啊啊啊啊～～❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「现在、要、高潮了…！…呼啊啊啊啊啊～～❤」
+					ENDIF
+				CASE 3
+					;（扶他分岐セリフ）
+					IF CFLAG:42
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「嗯哦哦❤精液来了…要出来了呜呜！！」（噗噜噜、噗咕噗咕…！）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「嗯哦哦❤精液来了…要出来了呜呜！！」（噗噜噜、噗咕噗咕…！）
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「要、要去了❤看西瓜的潮吹、要去了呜呜！！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「要、要去了❤看西瓜的潮吹、要去了呜呜！！」
+						ENDIF
+					ENDIF
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:6
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「忍耐…不住…呜啊啊啊！❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「忍耐…不住…呜啊啊啊！❤」
+					ENDIF
+				CASE 1
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「已、已经…要去了呜呜呜！！❤」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「已、已经…要去了呜呜呜！！❤」
+					ENDIF
+				CASE 2
+					IF CFLAG:42
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜…要、要出来了…呼啊啊呜❤」（噗噗噗❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜…要、要出来了…呼啊啊呜❤」（噗噗噗❤）
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜…要、要去了…呼啊啊呜❤」（噗咻、噗咻❤）
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜…要、要去了…呼啊啊呜❤」（噗咻、噗咻❤）
+						ENDIF
+					ENDIF
+				CASE 3
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「啊啊…呜啊啊啊！！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「啊啊…呜啊啊啊！！」
+					ENDIF
+				CASE 4
+                    PRINTFORML 「嗯啊…哈啊～～！！」
+					IF FLAG:AUTOMODE
+                        PRINTFORML （这、这样就要去了…！）
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW （这、这样就要去了…！）
+					ENDIF
+				CASE 5
+                    PRINTFORML 「不要…咿啊啊啊啊！！」
+					IF CFLAG:42
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%射精高潮了！
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%射精高潮了！
+						ENDIF
+					ELSE
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%喷出爱液高潮了！
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%喷出爱液高潮了！
+						ENDIF
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;丧失中の絶頂
+	CASE 122
+		SELECTCASE RAND:3
+			CASE 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「已经不要了…不要啊啊啊啊！！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「已经不要了…不要啊啊啊啊！！」
+				ENDIF
+			CASE 1
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不想去！不想去呜呜呜！！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不想去！不想去呜呜呜！！」
+				ENDIF
+			CASE 2
+                PRINTFORML 「呜…咿…啊啊…！」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL %CALLNAME:TARGET%流着泪高潮了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW %CALLNAME:TARGET%流着泪高潮了…
+				ENDIF
+		ENDSELECT
+	;房间浄化
+	CASE 130
+
+	;捕食されきった（リタイア）
+	CASE 152
+        PRINTFORML （啊、要坏了…马上就要坏了、我）
+		IF FLAG:AUTOMODE
+            PRINTFORML （就这样被玩坏、变成玩具…啊哈哈…）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （就这样被玩坏、变成玩具…啊哈哈…）
+		ENDIF
+		IF FLAG:AUTOMODE
+            PRINTFORML （鬼的力量…也有不行的时候呢…啊哈……哈………）
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORMW （鬼的力量…也有不行的时候呢…啊哈……哈………）
+		ENDIF
+	;復活（丧失から復帰）
+	CASE 158
+		SELECTCASE ARG:1
+			;誰かから助けてもらった
+			CASE 0
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜啊…得、得救了…谢谢」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜啊…得、得救了…谢谢」
+						ENDIF
+					CASE 1
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「哈…哈…嗯、勉强能站起来了…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「哈…哈…嗯、勉强能站起来了…！」
+						ENDIF
+				ENDSELECT
+			;敵に打ち捨てられて助かった
+			CASE 1
+				SELECTCASE RAND:2
+					CASE 0
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「呜…哈…呜、哈啊…」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「呜…哈…呜、哈啊…」
+						ENDIF
+						IF FLAG:AUTOMODE
+                            PRINTFORML 「…呜……我…还、还活着…！」
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMW 「…呜……我…还、还活着…！」
+						ENDIF
+                        PRINTFORML 「这份恩情…一定、会还…一定！！」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%露出杀意…
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%露出杀意…
+						ENDIF
+					CASE 1
+                        PRINTFORML （啪嗒）「………呜…呜…这里是…？」
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL %CALLNAME:TARGET%勉强得救了
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW %CALLNAME:TARGET%勉强得救了
+						ENDIF
+				ENDSELECT
+		ENDSELECT
+	;MAPにて
+	CASE 160
+		;開始時一発目
+		IF DAY == 1 && TIME:0 == 0
+            PRINTFORML 「那么、往哪边走呢…」
+		;ランダム（たまに喋る系统。3回に1回の頻度になってるはず）
+		ELSEIF RAND:3 == 0
+			;睡眠中
+			IF CFLAG:25
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「（呼呼）……吃我一招…50文、踢……（呼呼）」
+					CASE 1
+					;（发情分岐セリフ）
+						IF CFLAG:28
+                            PRINTFORML 「嗯、…嗯呜…❤」
+                            PRINTFORMDL %CALLNAME:TARGET%烦恼地扭动着身体……
+						ELSE
+                            PRINTFORML 「……嗯姆喵…嗯姆嗯姆……」
+						ENDIF
+					CASE 2
+                        PRINTFORML 「……圣诞老人？…什么…原来是社长啊……呼呼…」
+					CASE 3
+                        PRINTFORML 「…Zzz…下一首、曲子是…伸伸缩缩…耳垂的主题……呼呼…」
+					CASE 4
+                        PRINTFORML 「………没中…没中的话、是醋…惩罚…呼呼…」
+				ENDSELECT
+			;发情中
+			ELSEIF CFLAG:28
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML （呜不行…一放松就会想象奇怪的事情…❤）
+					CASE 1
+                        PRINTFORML 「不快点治好的话…会变成无法挽回的事…」
+					;（妊娠・寄生追加セリフ）
+						IF CFLAG:22 && CFLAG:36 == 0 || CFLAG:36 >= 3
+                            PRINTFORML （…不已经变成这样了吗…这是…）
+                            PRINTFORMDL %CALLNAME:TARGET%看着自己隆起的肚子…
+						ENDIF
+					CASE 2
+						;（扶他分岐セリフ）
+						IF CFLAG:42
+                            PRINTFORML 「哈啊…哈啊…！不行、那种事…！」
+                            PRINTFORMDL %CALLNAME:TARGET%非常想玩弄自己的阴茎…
+						ELSE
+                            PRINTFORML （现、现在自慰的话一定很舒服吧…❤）
+                            PRINTFORML 「…不不行、不能这么轻易被…！」
+						ENDIF
+					CASE 3
+                        PRINTFORML 「燥热、退不下去…！……呜呜…❤」
+					CASE 4
+                        PRINTFORML （啊啊…想做……想做H的事…！❤）
+                        PRINTFORMDL %CALLNAME:TARGET%从股间垂下爱液…
+				ENDSELECT
+			;扶他
+			ELSEIF CFLAG:42
+				SELECTCASE RAND:5
+					CASE 0
+						;（扶他永久化時分岐セリフ）
+						IF ABL:12 == 3
+                            PRINTFORML 「可恶、已经取不下来了吗…！」
+                            PRINTFORMDL %CALLNAME:TARGET%正在想办法…
+						ELSE
+                            PRINTFORML 「迟早会取下来的吧、这个…」
+						ENDIF
+					CASE 1
+                        PRINTFORML 「真烦人…这个…」
+					CASE 2
+						;（裸分岐セリフ）
+						IF BASE:CP == 0
+                            PRINTFORML 「呜…用手遮也有极限啊…」
+						ELSE
+                            PRINTFORML 「嘛、有衣服能遮住就还算好了…」
+						ENDIF
+					CASE 3
+						;（裸分岐セリフ）
+						IF BASE:CP == 0
+                            PRINTFORML （长出了这种东西还全裸徘徊果然不妙…！）
+						ELSE
+                            PRINTFORML 「有衣服、就算好的了…嗯」
+						ENDIF
+					CASE 4
+						;（扶他永久化時分岐セリフ）
+						IF ABL:12 == 3
+                            PRINTFORML （硬硬）「呜诶、已经没办法了吗…」
+						ELSE
+                            PRINTFORML （揉揉）「还能、治好…的意思吗？」
+						ENDIF
+				ENDSELECT
+			;眠い（要睡觉以上）
+			ELSEIF FLAG:7 >= 7
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORML 「………………………………呼……」
+                        PRINTFORML （哈）「…没睡哦。完全没睡。一点都没睡。嗯」
+					CASE 1
+                        PRINTFORML 「啊…呼啊…在这种地方勉强是禁忌」
+							;（寄生・妊娠中追加セリフ）
+							IF CFLAG:22 && CFLAG:36 == 0 || CFLAG:36 >= 3
+                                PRINTFORML （而且、怀着身孕…呢…）
+							ENDIF
+					CASE 2
+                        PRINTFORML （困了的话危险也会增加…要快点确保睡觉的地方…）
+					CASE 3
+                        PRINTFORML 「呜…疲劳…不妙啊…」
+							;（裸追加セリフ）
+							IF BASE:CP <= 0
+                                PRINTFORML （没衣服还疲劳倒下的话、十有八九会被侵犯吧…）
+							ENDIF
+				ENDSELECT
+			;寄生・妊娠中
+			ELSEIF CFLAG:22 && CFLAG:36 == 0 || CFLAG:36 >= 3
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「哈啊…哈啊…比平时累5倍…」
+					CASE 1
+                        PRINTFORML 「呜…呜诶～…好恶心…」
+                        PRINTFORML （是『孕吐』吗…比宿醉还难受……）
+					CASE 2
+                        PRINTFORML （…果然和平时不一样…！）
+                        PRINTFORMDL %CALLNAME:TARGET%怨恨地看着自己的肚子…
+				ENDSELECT
+			;全裸
+			ELSEIF BASE:CP <= 0
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORML 「哈啾……哈啾！…呜～、果然裸着会感冒啊…」
+					CASE 1
+                        PRINTFORML （感觉被什么看着…）
+					CASE 2
+                        PRINTFORML （…没有敌人的话就不用保持战斗姿态了吧）
+                        PRINTFORMDL 萃香用手遮着身体…
+					CASE 3
+                        PRINTFORML 「就算醉得一塌糊涂、也没裸过啊…好羞耻…」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:5
+					CASE 0
+                        PRINTFORML 「嗯～、果然伊舞状态不好呢～」
+					CASE 1
+                        PRINTFORML 「酒啊～！想喝酒～、想开酒会～…」
+					CASE 2
+                        PRINTFORML 「这里密闭感太强了不喜欢啊」
+					CASE 3
+                        PRINTFORMDL 萃香环顾四周警戒着…
+					CASE 4
+                        PRINTFORML 「不热也不冷…但湿气很重呢」
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;オープニング
+	CASE 203
+		IF TARGET == 1
+			DRAWLINE
+            PRINTFORMDL 至今为止的萃香、过着随心所欲地游荡喝酒的轻松日常。
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 昨天也结束了日常的酒宴、像往常一样入睡了。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 昨天也结束了日常的酒宴、像往常一样入睡了。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「呼～……呼呼～……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「呼～……呼呼～……」
+			ENDIF
+            PRINTFORMD 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 但是、今天不同了。醒来伸懒腰时、那里是迷宫之中。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 但是、今天不同了。醒来伸懒腰时、那里是迷宫之中。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「嗯…嗯嗯～…！……诶？这里、哪里？…洞窟？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「嗯…嗯嗯～…！……诶？这里、哪里？…洞窟？」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「…总觉得好可疑…先做做准备运动吧！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「…总觉得好可疑…先做做准备运动吧！」
+			ENDIF
+            PRINTFORMD 
+            PRINTFORMDL 然而、无法发挥平时的怪力。而且连萃集的能力也被封印了。
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 甚至片刻不离手的伊吹瓢也消失了。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 甚至片刻不离手的伊吹瓢也消失了。
+			ENDIF
+            PRINTFORMD 
+			IF FLAG:AUTOMODE
+                PRINTFORML 「到底是谁…把我叫到这种地方、偷走伊吹瓢、还封印能力…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「到底是谁…把我叫到这种地方、偷走伊吹瓢、还封印能力…」
+			ENDIF
+            PRINTFORML 「…嘛算了。不管对手是谁、被这样对待怎么可能沉默！」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 萃香为了逃出迷宫、以及打飞元凶、站了起来。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 萃香为了逃出迷宫、以及打飞元凶、站了起来。
+			ENDIF
+			DRAWLINE
+		ENDIF
+
+
+ENDSELECT
+
+
+
+;↑↑↑　　ここまで口上のメイン処理　　↑↑↑
+
+
+
+;表示が終わったら文字の色をリセットしておきましょう
+RESETCOLOR
+
+;自分で口上を書いた場合は RETURN 1 になります　　基本的にこのままにしておいてください
+RETURN 1
+

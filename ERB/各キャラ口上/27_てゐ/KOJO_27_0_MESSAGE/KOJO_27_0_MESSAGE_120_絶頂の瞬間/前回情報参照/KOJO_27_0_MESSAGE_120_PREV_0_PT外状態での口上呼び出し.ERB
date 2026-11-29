@@ -1,0 +1,181 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 前回情報参照 0 PT外状态での口上呼び出し
+; ------------------------------------------------------------------------------
+; PT外状态での口上呼び出し(遭遇時会話など)が発生した場合、1ターン前のARG:0～ARG:6は突飛な口上を呼び出さないよう0に固定される
+; ここではARG:0～ARG:6が0になっている場合のみ動作する口上を記述する、情報参照が可能な場合は別途分岐を作成する事
+
+; □ ROOT
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_0_0_0_0_0_0_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; りばーす東方触手宮では不具合の可能性がある為無効化
+	SIF KOJO_27_0_IS_REVERSE()
+		RETURN 0
+
+	; 行動不能時にレイプされた(ARGで管理出来ないのでいろいろと判定 内容は以下の通り)
+	; ※ 非战斗中, 非队伍成员ー, 丧失 or 催眠 or 拘束中, 行動中のPTがレイプ可能条件を満たす(扶他か战意丧失)
+	IF !TFLAG:13 && !(CHECK_MEMBER_FROM_ID(TARGET)) && (CFLAG:29 || KOJO_27_0_IS_HYPNO() || CFLAG:504) && (GET_PENIS(1) && (FLAG:520 == 2 || (FLAG:10 == 0 || (FLAG:11 == 0 && (CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10))) || ((CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10)) && (CFLAG:(FLAG:11):29 || GET_PENIS(FLAG:11))))))
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, "KOJO_27_0_SYSTEM_MESSAGE_120_PREV_0_0_0_0_0_0_0_RAPE_HYPNO")
+		; 丧失中
+		ELSEIF CFLAG:29
+			CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, "KOJO_27_0_SYSTEM_MESSAGE_120_PREV_0_0_0_0_0_0_0_RAPE_STEAL")
+		; 拘束中
+		ELSE
+			CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, "KOJO_27_0_SYSTEM_MESSAGE_120_PREV_0_0_0_0_0_0_0_RAPE_BIND")
+		ENDIF
+	ENDIF
+RETURN RESULT
+
+
+; ◆ 行動不能時にレイプされた
+; ◇ 催眠中
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_0_0_0_0_0_0_0_RAPE_HYPNO(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 部位別
+			SELECTCASE ARG:1
+			CASE 3
+                CALL KOJO_27_0_ADD_MESSAGE , @"「小肉棒…好舒服…我的…小穴…要去了…」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠的力量改造成精液便所的%CALLNAME:TARGET%，虽然已经绝顶却依然淫荡地扭动着腰\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「舒服吗…？」\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+		; 部位別
+		SELECTCASE ARG:1
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 啊～♥♥ 要去了♥ 小肉棒要去了呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊♥ 呜啊啊啊♥ 不行了♥ 忍不住了♥ 要射了♥ 要射出来了呜呜♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小肉棒要去了♥ 小肉棒要去了♥ 小肉棒要去了呜呜♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「喜欢…♪ 好舒服…最喜欢了…♪」\n"
+		ENDSELECT
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「身体…自己在动… 为什么…会做这种事…啊！？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 行動不能時にレイプされた
+; ◇ 丧失中
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_0_0_0_0_0_0_0_RAPE_STEAL(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜… 啊…啊……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 行動不能時にレイプされた
+; ◇ 拘束中
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_0_0_0_0_0_0_0_RAPE_BIND(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 呼…呜♥ 我…被认识的人侵犯了…还去了…啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呃呼呼，谢谢款待～♥」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「绝对…一定要报复回来…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「比起被那种怪物侵犯还不如算了……」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「仗着我动不了就为所欲为…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「为什么…要做这种事啊…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊！？ 我不是敌人啊…！？」\n　快清醒过来啊…！！」\n"
+	ENDSELECT
+
+	; 部位別 追加口上
+	SELECTCASE ARG:1
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（抖成这样♥ 高潮的表情肯定被看得一清二楚了吧♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（什么嘛，明明只是用肉棒在自慰而已♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「乳头啊，精液弄得黏黏的♥♥」\n"
+		ENDSELECT
+
+	CASE 3
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊♥ 出来了♥ 体内射♥ 在体内射出来了♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要啊♥ 我啊，被怪物以外的人侵犯…还在扭腰…♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行…♥ 被肉棒…弄得好舒服…♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜… 啊… 给我有点分寸！这蠢货肉棒！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜… 傻乎乎地射出来…」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

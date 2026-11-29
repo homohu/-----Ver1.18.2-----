@@ -1,0 +1,87 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 56 战斗で敗北
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_56(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 捕食中の帝を助ける战斗だった場合
+	IF TEMP_FLAG:0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「对不起呢，把你们卷进来了……♥　%KOJO_27_0_CALLNAME_FROM_ID(FLAG:10)%♥"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+			IF FLAG:11
+                CALL KOJO_27_0_ADD_MESSAGE , @"　%KOJO_27_0_CALLNAME_FROM_ID(FLAG:11)%♥」\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"」\n"
+			ENDIF
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「对不起……　都是我的错……　%KOJO_27_0_CALLNAME_FROM_ID(FLAG:10)%……"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+			IF FLAG:11
+                CALL KOJO_27_0_ADD_MESSAGE , @"　%KOJO_27_0_CALLNAME_FROM_ID(FLAG:11)%……」\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"」\n"
+			ENDIF
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 催眠深度によって変化
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「凄惨……地……败北了……　我……　从今以后，是大家的交尾宠物……了……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d力尽的%CALLNAME:TARGET%被操控着，说出了不愿的誓言…\d\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（以为赢了吧？　很遗憾，我从一开始就是鸡巴便器）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被催眠术扭曲思考的%CALLNAME:TARGET%，虽然败北却充满了奇妙的幸福感…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「感谢您的……使用……　请再，使用……我……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「能成为触手大人的俘虏，%CALLNAME:TARGET%很幸福……」\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（我……　从今以后会怎样呢……♥\n　果然会被做成苗床吧♥　可能会被当成性欲处理用的宠物♥♥）\n"
+
+		; [尻穴狂]所持 または りばーす東方触手宮でA感觉LV3以上
+		IF TALENT:75 || (KOJO_27_0_IS_REVERSE() && ABL:6 >= 3)
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊哈♥　输了♥　性处理便器，确定了♥♥\n　因为你们而坏掉的屁股洞♥　要一直被挖弄到高潮发狂为止♥♥）\n"
+		ENDIF
+
+		; [淫壺]所持 または りばーす東方触手宮でV感觉LV3以上
+		IF TALENT:78 || (KOJO_27_0_IS_REVERSE() && ABL:9 >= 3)
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊哈哈♥　输♥　输了♥♥\n　我……要被做成触手的精液厕所了♥　直到发疯为止，小穴被噗嗤噗嗤地♥♥\n　啊♥　啊啊♥　快点♥　雌穴咕噗咕噗快点♥♥♥）\n"
+		ENDIF
+
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（在这种地方倒下的话，直到脑袋变笨……都会被高潮的……哦♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（就这样……被当成玩具吗……♥　明明不愿意……却，战栗不已……♥）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不应该是……这样的……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（得想办法找破绽……　逃走……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「给我等着……哦……\n　比我……　更强的……　还有很多……啊……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（我们%TACHI()%……　在这种地方……　在，做什么呢……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不打会输的仗……明明是我的主义来着……）\n"
+	ENDSELECT
+RETURN 1

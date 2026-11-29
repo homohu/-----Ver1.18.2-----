@@ -1,0 +1,202 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 前回情報参照 114 睡眠開始時
+; ------------------------------------------------------------------------------
+
+; □ ROOT
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_114(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 自分が主人公の場合 PTの誰かに襲われた
+	IF NO:1 == 27
+		CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, "KOJO_27_0_SYSTEM_MESSAGE_120_PREV_114_SLEEP_0")
+	; 自分が队伍成员ーの場合 主人公を襲った
+	ELSE
+		CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, "KOJO_27_0_SYSTEM_MESSAGE_120_PREV_114_SLEEP_1")
+	ENDIF
+RETURN RESULT
+
+
+; ◆ PTの誰かに襲われた
+; ※ CFLAG:951にレイプ犯No
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_114_SLEEP_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 好感度：それほど高くない
+	IF CFLAG:(CFLAG:951):5 < 400 && CFLAG:951 != 0
+		; 睡姦絶頂1回目
+		IF !CFLAG:35
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我就勉强陪你吧…♥ 我也要玩得开心啊♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「输给肉棒之后，谁都行吗，一副想被侵犯的脸♥ 真可悲♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要…！ 伙伴之间，为什么要…这种事啊…！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（呜… 带着舒服的表情侵犯我…）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我可不是%KOJO_27_0_CALLNAME_FROM_ID(CFLAG:951)%的飞机杯啊…」\n"
+			ENDSELECT
+		; 触手による強制連続性交
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥ 要去了♥♥ 被%KOJO_27_0_CALLNAME_FROM_ID(CFLAG:951)%的肉棒顶得去了♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(CFLAG:951)%的肉棒，好舒服♥ 我的小穴都要被捣烂了♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来嘛♥ 再射多一点♥ 你不是想这样侵犯我的嘛♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要再来了…！ 求求你…求求你了…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要再射了… 我的…里面…要坏掉了…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「稍微有点分寸啊…！ 啊啊啊，又在里面变大了…！」\n"
+			ENDSELECT
+		ENDIF
+
+	; 好感度：普通(or 犯人不明)
+	ELSEIF CFLAG:(CFLAG:951):5 < 800 || CFLAG:951 == 0
+		; 睡姦絶頂1回目
+		IF !CFLAG:35
+
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哼？ 憋成这样来袭击伙伴的吗？\n　来嘛…好♥ 再贴紧一点，精液…哗哗地射进来♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「忍不住的话…也没办法啦…」\n"
+			ENDSELECT
+		; 触手による強制連続性交
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊啊啊♥ 又…♥ 又要去了呜呜♥\n　肉棒…被弄太多次了♥ 小穴要被捣烂了♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「让我休息一下… 高潮个不停…好难受…」\n"
+			ENDSELECT
+		ENDIF
+	; 好感度：高い
+	ELSE
+		; 睡姦絶頂1回目
+		IF !CFLAG:35
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(CFLAG:951)%的小肉棒♥ 在抖动…乱撞♥ 射这么多，要溢出来了♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(CFLAG:951)%的…小肉棒…好舒服地在…抖动…」\n"
+			ENDSELECT
+		; 触手による強制連続性交
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好喜欢小穴射精♥ …啊♥ 又在里面了♥ 咕嘟咕嘟♥\n　好舒服♥ 被射精的同时去♥ 太棒了呜呜♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呼啊♥ 又…又被弄去了…」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; ◆ 主人公を襲った
+@KOJO_27_0_SYSTEM_MESSAGE_120_PREV_114_SLEEP_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 好感度：それほど高くない
+	IF CFLAG:5 < 400
+		; 睡姦絶頂1回目
+		IF !CFLAG:35
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「就一下…就一下下啦…」\n"
+			ENDSELECT
+		; 触手による強制連続性交
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊！？ 又…又要射了！ 要射出来了！」\n"
+			ENDSELECT
+		ENDIF
+
+	; 好感度：普通
+	ELSEIF CFLAG:5 < 800
+			; 睡姦絶頂1回目
+			IF !CFLAG:35
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「对着毫无防备的小穴…射这么多♥\n　要出来了…溢出来了…♥ 看吧…啊♥ 看吧啊♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呼…啊…好滑！ 好舒服！ 要射了！ 就这样在体内射出来！」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「对不起… 实在…忍不住了…」\n"
+				ENDSELECT
+			; 触手による強制連続性交
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥ 又来了♥ 小肉棒射精来了啊啊啊♥♥」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「小穴♥ 太舒服了…♥ 肉棒要融化了…」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「我的精液… 里面…变得黏黏糊糊的…♪」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「%CALLNAME:1%的… 小穴… 太舒服了，好狡猾…♪」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「要射了♥ 又…要在里面射了…」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊～～♥ 啊啊～♥ 要去了♥ 要要要去去了♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「又要射了♥ 要射出来了\n　再继续下去的话…♥ 要坏掉了呜呜…♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「停不下来！？ 强行性交…停不下来啊！！」\n"
+				ENDSELECT
+			ENDIF
+
+	; 好感度：高い
+	ELSE
+		; 睡姦絶頂1回目
+		IF !CFLAG:35
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%CALLNAME:1%的里面…♥ 好舒服啊…♥」\n"
+			ENDSELECT
+		; 触手による強制連続性交
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要融化了…♥ 我的小肉棒，被弄得黏黏糊糊的…♥」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1

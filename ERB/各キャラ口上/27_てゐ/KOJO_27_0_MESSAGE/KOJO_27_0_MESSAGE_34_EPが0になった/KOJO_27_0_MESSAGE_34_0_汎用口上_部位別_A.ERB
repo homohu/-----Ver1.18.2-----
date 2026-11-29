@@ -1,0 +1,133 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 34 EPが0になった - 0 汎用口上 部位別 A
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_34_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_34_DESCRIPTION_BEFORE")
+
+	; 睡眠 or 丧失時は喋らずに帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; A絶頂中なら専用口上記述、前回値参照出来ないりばーすでは絶頂フラグと敵の性攻击部位を参照
+	IF GETBIT(CFLAG:35, 1) || (KOJO_27_0_IS_REVERSE() && CFLAG:35 && TFLAG:63 == 0)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「屁股还在高潮♥　又要去了♥♥　又要去了啊啊啊♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「后穴高潮连续来了♥　正在高潮的时候，下一个后穴高潮又来了♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「屁股还在高潮呢哦！　又要去了呜呜，屁股要融化了！！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊！　屁股还在高潮呢！！　要坏了，要坏掉了！！」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 通常時
+	; 寸止め回数によって分岐
+	; 1回目の寸止めは自慰誘発でも使っているので、絶頂寸止め以外の表現が必要
+	SELECTCASE CFLAG:820
+	CASE 0 TO 1
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+			; A感觉 + 素質[淫乱] + 素質[尻穴狂] で分岐
+			SELECTCASE (ABL:6 + TALENT:74 + TALENT:75)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥　啊♥　好厉害♥♥　屁股原来这么舒服啊♥♥」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　酥酥麻麻来了♥　被挖后穴要去了♥　要去了♥♥」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「诶嘿嘿♥♥　去了♥♥　菊穴去了呜呜♥♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呜呜♥　后穴小穴好舒服要去了♥　已经要去了呜呜呜♥♥♥」\n"
+			ENDSELECT
+
+		CASE "发情"
+			; A感觉 + 素質[淫乱] + 素質[尻穴狂] で分岐
+			SELECTCASE (ABL:6 + TALENT:74 + TALENT:75)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「骗人的吧……　我，用屁股有感觉……？　不要啊啊啊啊！！」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊啊！　不想高潮！　不想用屁股高潮！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「对不起♥　用色色的屁股对不起♥　请原谅我高潮吧♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「去了♥　去了♥　去了呜呜呜♥♥　原谅我♥♥　原谅色色的屁股♥♥♥」\n"
+			ENDSELECT
+
+		CASE "強気"
+			; A感觉 + 素質[淫乱] + 素質[尻穴狂] で分岐
+			SELECTCASE (ABL:6 + TALENT:74 + TALENT:75)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「什么……！？　屁股的洞酥酥麻麻的……！？」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「用屁股洞这么有感觉不要啊！　不想高潮！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「没有感觉♥　用屁股有感觉什么的……绝对没有♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呼♥　呼♥　屁股……♥　屁股啊啊……♥♥」\n"
+			ENDSELECT
+
+		CASEELSE
+			; A感觉 + 素質[淫乱] + 素質[尻穴狂] で分岐
+			SELECTCASE (ABL:6 + TALENT:74 + TALENT:75)
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「骗、骗人的吧……！？　为什么用屁股洞，这么——！？」\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊……！！　用屁股有感觉好奇怪！！」\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"「要去了……！！　又要用屁股疯狂有感觉了……！！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来了♥　屁股又有舒服的感觉来了呜呜♥♥」\n"
+			ENDSELECT
+		ENDSELECT
+
+	CASE 2 TO 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然是后穴交尾……却……只是变得舒服……了……♥\n　被寸止要变成笨蛋了呜呜呜～♥♥」\n"
+		ENDSELECT
+
+	CASE 4 TO 5
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经忍不住了♥♥　想高潮♥♥　想用屁股高潮♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（后穴交尾……♥　想高潮♥　后穴交尾……♥♥　想高潮♥♥\n　屁……股……交尾……♥♥♥♥）\n"
+		ENDSELECT
+
+	CASE 6 TO 8
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用菊穴交尾……要、要丢脸地高潮了……所以……啊♥♥\n　不要再寸止了♥♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈哈♥♥　菊穴寸止♥♥♥　脑子要变奇怪了♥♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嘻咿咿♥♥　让我高潮吧♥♥　再多挖挖屁股的洞♥♥」\n"
+		ENDSELECT
+
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好舒服♥♥　好舒服好舒服♥♥\n　后穴小穴马上就要去了♥♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「让我高潮……♥♥　只要能高潮，用屁股……什么……都可以♥♥」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1

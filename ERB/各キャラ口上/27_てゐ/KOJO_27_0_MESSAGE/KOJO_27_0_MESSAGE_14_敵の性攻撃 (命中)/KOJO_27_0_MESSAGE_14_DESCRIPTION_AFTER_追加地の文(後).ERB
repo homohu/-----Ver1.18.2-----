@@ -1,0 +1,179 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 追加地の文(後)
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文を発生させる場合
+	; 前にランダム口上ストックがあるかもしれないので明示的に次の段落へ
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+
+	; 丧失中 追加地の文
+	IF CFLAG:29
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%发出融化的声音，半张着嘴流着涎水\d\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一脸融化，左右摇着头\d\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d超越极限被给予的快乐让%CALLNAME:TARGET%无力的身体颤抖着\d\n"
+		ENDSELECT
+	ENDIF
+
+	; 催眠中 追加地の文
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%向侵犯自己的对手露出安详的笑容…\d\n"
+		ENDSELECT
+	ENDIF
+
+	; 淫乱系素質持ちなら地の文追加
+	SELECTCASE ARG:2
+	; A
+	CASE 0
+		IF TALENT:75 || (KOJO_27_0_IS_REVERSE() && ABL:6 >= 3)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为只贪求肉欲的器官的淫荡后穴，因融化的快感而痉挛着\d\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d堕为完全发情的媚肉的后穴，为追求更多快感而抽搐着\d\n"
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成只为获得快感的丑陋之穴的%CALLNAME:TARGET%的后穴，下流地接受着肉欲\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被凄惨破坏的%CALLNAME:TARGET%的后穴，将所有刺激转化为快感侵蚀着大脑……\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成持续疼痛的淫荡肉穴的%CALLNAME:TARGET%的后穴，一边抽搐一边贪婪地接受快感\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被丑陋改造的后穴，无视%CALLNAME:TARGET%的意志完全融化于肛虐的喜悦\n"
+			ENDSELECT
+
+			; 催眠中(無意識・認識操作系) 追加口上
+			IF KOJO_27_0_IS_HYPNO() && FLAG:526 == 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成最棒肉便器的%CALLNAME:TARGET%的后穴，为被挖后穴的喜悦而抽搐痉挛着\d\n"
+			ENDIF
+		ENDIF
+
+	; B
+	CASE 1
+		IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被彻底破坏，沦为触碰即绝顶的淫肉的%CALLNAME:TARGET%的胸，淫荡地挺立着乳首贪求肉欲\d\n"
+			CASE "发情"
+				; 乳首勃起中
+				IF GET_ERECTION_STATE_B(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为只贪求肉欲的器官的%CALLNAME:TARGET%的胸，让肥大的乳首勃起的同时因快感颤抖\d\n"
+				; [陷没乳头]
+				ELSEIF TALENT:159
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为只贪求肉欲的器官的%CALLNAME:TARGET%的胸，让肥大的陷没乳头鼓鼓胀起因快感颤抖\d\n"
+				; 乳首勃起なし & 素質なし
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为只贪求肉欲的器官的%CALLNAME:TARGET%的胸，让肥大的乳首挺立因快感颤抖\d\n"
+				ENDIF
+			CASE "強気"
+				; 乳首勃起中
+				IF GET_ERECTION_STATE_B(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成持续疼痛的%CALLNAME:TARGET%的胸，大幅勃起的乳首颤抖着贪求快感\d\n"
+				; [陷没乳头]
+				ELSEIF TALENT:159
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成持续疼痛的%CALLNAME:TARGET%的胸，大幅膨胀的陷没乳头颤抖着贪求快感\d\n"
+				; 乳首勃起なし & 素質なし
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成持续疼痛的%CALLNAME:TARGET%的胸，挺立的乳首颤抖着贪求快感\d\n"
+				ENDIF
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造至发疯般敏感的淫乳被玩弄，%CALLNAME:TARGET%露出融化的表情，享受着直达脑髓的麻痹快感\d\n"
+			ENDSELECT
+
+			; 催眠中(無意識・認識操作系) 追加口上
+			IF KOJO_27_0_IS_HYPNO() && FLAG:526 == 2
+				; 乳首勃起中
+				IF GET_ERECTION_STATE_B(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造至发疯般敏感的%CALLNAME:TARGET%的淫乳，下流地勃起乳首贪求快感\d\n"
+				; [陷没乳头]
+				ELSEIF TALENT:159
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造至发疯般敏感的%CALLNAME:TARGET%的淫乳，让陷没的乳头膨胀贪求快感\d\n"
+				; 乳首勃起なし & 素質なし
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造至发疯般敏感的%CALLNAME:TARGET%的淫乳，淫荡地挺立乳首贪求快感\d\n"
+				ENDIF
+			ENDIF
+		ENDIF
+
+	; C
+	CASE 2
+		IF TALENT:77 || (KOJO_27_0_IS_REVERSE() && ABL:8 >= 3)
+			; 扶他
+			IF GET_PENIS(TARGET)
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d堕入射精狂的%CALLNAME:TARGET%的丑陋成长的肉棒，如乞求般抽搐脉动着\d\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被丑陋改造成只贪求射精快感的器官，如乞求般抽搐脉动着\d\n"
+				CASE "強気"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d持续疼痛的肉棒，淫荡地抽搐主张着快感\d\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被丑陋改造的本不该存在的器官，持续向%CALLNAME:TARGET%的大脑输送发疯般的快感\d\n"
+				ENDSELECT
+
+				; 催眠中(無意識・認識操作系) 追加口上
+				IF KOJO_27_0_IS_HYPNO() && FLAG:526 == 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d只为获得射精快感而存在的扶她阴茎，淫荡地抽搐主张着快感\d\n"
+				ENDIF
+			; 通常
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被彻底破坏，沦为触碰即绝顶的淫肉的%CALLNAME:TARGET%的阴核，激烈勃起贪求肉欲\d\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被丑陋改造淫荡膨胀的淫核，如乞求般抽搐脉动着\d\n"
+				CASE "強気"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成持续疼痛的%CALLNAME:TARGET%的阴核，大幅勃起贪求快感\d\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被淫荡破坏的%CALLNAME:TARGET%的阴核，因给予的刺激激烈充血抽搐痉挛着\d\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造至发疯般敏感的淫核被玩弄，%CALLNAME:TARGET%露出融化的表情，享受着直达脑髓的麻痹快感\d\n"
+				ENDSELECT
+
+				; 催眠中(無意識・認識操作系) 追加口上
+				IF KOJO_27_0_IS_HYPNO() && FLAG:526 == 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造至发疯般敏感的%CALLNAME:TARGET%的阴核，下流地勃起贪求快感\d\n"
+				ENDIF
+			ENDIF
+		ENDIF
+	; V
+	CASE 3
+		IF TALENT:78 || (KOJO_27_0_IS_REVERSE() && ABL:9 >= 3)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d沦为只贪求肉欲的器官的牝穴，如引诱雄兽般湿润发光淫荡抽搐\d\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d堕为完全发情的媚肉的牝穴，将感度增幅数倍无限贪求快感\d\n"
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成只为获得快感的丑陋之穴的%CALLNAME:TARGET%的小穴，下流地接受肉欲\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成持续疼痛的淫荡肉穴的%CALLNAME:TARGET%的小穴，一边抽搐一边贪婪接受快感\d\n"
+			ENDSELECT
+
+			; 催眠中(無意識・認識操作系) 追加口上
+			IF KOJO_27_0_IS_HYPNO() && FLAG:526 == 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被改造成最棒肉便器的%CALLNAME:TARGET%的牝穴，如乞求膣内射精般湿润\d\n"
+			ENDIF
+		ENDIF
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 敵の衣服攻击 & CP0%状态で転送されてきた場合は地の文追加
+	IF ARG:0 == 13 && BASE:CP <= 0
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d触手正肆意玩弄着一丝不挂的%CALLNAME:TARGET%的身体\d\n"
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+RETURN 1

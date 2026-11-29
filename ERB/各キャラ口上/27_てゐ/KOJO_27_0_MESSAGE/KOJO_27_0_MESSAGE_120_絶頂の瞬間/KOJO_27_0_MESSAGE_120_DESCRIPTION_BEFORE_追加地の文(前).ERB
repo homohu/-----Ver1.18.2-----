@@ -1,0 +1,241 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 追加地の文(前)
+; ------------------------------------------------------------------------------
+
+; □ 追加地の文(前)
+@KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM TEMP
+#DIM LCOUNT
+
+	; 寸止め時追加文
+	IF CFLAG:820
+		; 1回目の寸止めは自慰誘発でも使っているので、絶頂寸止め以外の表現が必要
+		; 今のところいい文章が思いつかないので最上位寸止め時のみ追加
+		SELECTCASE CFLAG:820
+;		CASE 0
+;		CASE 1
+;			CALL KOJO_27_0_ADD_MESSAGE, @"\d性欲が高まった状态で与えられる快感に、%CALLNAME:TARGET%は甘く蕩けきった声をあげた\d\n"
+;		CASE 2 TO 3
+;			CALL KOJO_27_0_ADD_MESSAGE, @"\d絶頂を阻害され火照る身体は、快感を幾重にも倍増させた\d\n"
+;		CASE 4 TO 5
+;			CALL KOJO_27_0_ADD_MESSAGE, @"\d幾度となく寸止めを繰り返され、蓄積した快感は爆発の瞬間を待ち望んでいる…\d\n"
+;		CASE 6 TO 8
+;			CALL KOJO_27_0_ADD_MESSAGE, @"\d絶頂を許されず疼き続ける身体は、わずかな刺激ですら最高の快楽に変えてしまう…\d\n"
+;		CASEELSE
+		CASE 9 TO __INT_MAX__
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d终于从寸止中解放出来的%CALLNAME:TARGET%，满脸涎水和鼻涕，露出痴笑，身体痉挛不止\d\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 通常の地の文表示
+	; 回復時の信息は一部カスタ舞ズ
+	IF ARG:2 < 0
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				; 催眠深度によって変化
+				SELECTCASE CFLAG:43
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\M\c\c\d思维被搅得一团糟的%CALLNAME:TARGET%，一边哭喊一边持续高潮…\n%CALLNAME:TARGET%的精神被强行恢复了！\d\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\M\c\c\d深信自己只是肉便器的%CALLNAME:TARGET%，淫荡地笑着持续高潮…\n%CALLNAME:TARGET%的精神恢复了！\d\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\M\c\c\d%CALLNAME:TARGET%从张开的嘴角漏出高潮的呻吟，为身为肉便器的喜悦而战栗…\n%CALLNAME:TARGET%的精神恢复了！\d\n"
+				ENDSELECT
+			ENDSELECT
+		ENDIF
+
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\M\c\c\d淫荡地被破坏的性感带传来的刺激，将%CALLNAME:TARGET%的大脑尽数填满雌性的本能…\n%CALLNAME:TARGET%的精神恢复了！\d\n"
+		ENDSELECT
+	ELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 睡眠時に队伍成员ーを襲う + 触手による強制連続性交中
+	; 部位別判定不要 Cのみの描写でOK
+	IF KOJO_27_0_GET_PREV_ARG(0) == 114 && NO:1 != 27 && CFLAG:35
+		SELECTCASE KOJO_MODE
+		CASE "淫乱", "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%ARGS:0%将濒临射精的扶她阴茎强行顶入%CALLNAME:1%的膣内\d\n"
+		CASEELSE
+		ENDSELECT
+
+	; 触手スーツ装着時
+	ELSEIF KOJO_27_0_GET_PREV_ARG(0) == 440 && GROUPMATCH(KOJO_27_0_GET_PREV_ARG(1), 4, 8, 10, 12, 17)
+		SELECTCASE KOJO_27_0_GET_PREV_ARG(1)
+		; 04 A開発開始
+		CASE 4
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%被无情地挖弄着后穴，发出无声的惨叫！\d\n"
+		; 08 B開発開始
+		CASE 8
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%弯下身子护住被淫荡改造的双乳，做着徒劳的抵抗，对抗着超乎想象的快感…\d\n"
+		; 10 C開発開始
+		CASE 10
+			; 扶他時
+			IF GET_PENIS(TARGET)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d即便在绝顶之中，扶她阴茎仍被激烈地撸动，%CALLNAME:TARGET%口齿不清地娇喘着，痛苦地扭动！\d\n"
+			; 通常時
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d即便在绝顶之中，阴核仍被激烈地刺激，%CALLNAME:TARGET%口齿不清地娇喘着，痛苦地扭动！\d\n"
+			ENDIF
+		; 12 V開発開始
+		CASE 12
+			; [淫壺]所持 または りばーす東方触手宮でV感觉LV3以上
+			IF TALENT:78 || (KOJO_27_0_IS_REVERSE() && ABL:9 >= 3)
+				SELECTCASE KOJO_MODE
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%从彻底屈服的雌穴中喷出大量潮水，发出不成体统的娇声，狼狈地扭动着腰肢…\d\n"
+				ENDSELECT
+			; 通常処理
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%在被毫不留情地开发的雌穴感觉下，发出娇声主动沉下腰…\d\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%在被毫不留情地开发的雌穴感觉下，一边发出否定的娇声，一边无意识地沉下腰…\d\n"
+				ENDSELECT
+			ENDIF
+		; 17 全身開発開始
+		CASE 17
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一边滴滴答答地流着涎水，一边抱住被侵蚀的身体，勉强维持着即将消散的理性…\d\n"
+		ENDSELECT
+
+	; 扶他治疗(治疗される側)V or 出会い頭治疗(治疗される側)V
+	; 扶他治疗時は間違いなく扶他なので、部位はC確定、阴核側の描写不要
+	ELSEIF (KOJO_27_0_GET_PREV_ARG(0) == 459 && KOJO_27_0_GET_PREV_ARG(1) == 0) || (KOJO_27_0_GET_PREV_ARG(0) == 465 && KOJO_27_0_GET_PREV_ARG(1) == 6)
+		; 扶他治疗をはじめてからの射精回数をカウント
+		TEMP = 0
+		FOR LCOUNT, 1, VARSIZE("KOJO_27_0_MESSAGE_LOG")
+			SIF KOJO_27_0_GET_PREV_PURE_ARG(0, LCOUNT) == 451
+				TEMP++
+			SIF (KOJO_27_0_GET_PREV_PURE_ARG(0, LCOUNT) == 459 && KOJO_27_0_GET_PREV_PURE_ARG(1, LCOUNT) == 0) || (KOJO_27_0_GET_PREV_PURE_ARG(0, LCOUNT) == 465 && KOJO_27_0_GET_PREV_PURE_ARG(1, LCOUNT) == 6)
+				BREAK
+		NEXT
+
+		; 扶他治疗をはじめてから1回目の射精
+		IF TEMP == 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一边因雌性的绝顶而颤抖，一边将濒临射精的扶她阴茎深深顶入%KOJO_27_0_GET_PREV_ARGS(0)%的最深处！\d\n"
+
+		; 扶他治疗をはじめてから2回目以降の射精
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d为了彻底蹂躏%KOJO_27_0_GET_PREV_ARGS(0)%的子袋，%CALLNAME:TARGET%将濒临射精的阴茎抵在子宫口上！\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%用绝顶中的扶她阴茎，在沾满精液的雌穴中肆意搅弄！\d\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d为了贪求更多膣内射精的快感，%CALLNAME:TARGET%将绝顶中的扶她阴茎抵在沾满精液的雌穴上！\d\n"
+		ENDIF
+
+	; 扶他治疗(治疗する側)
+	; 部位別判定不要 Vのみの描写でOK
+	ELSEIF KOJO_27_0_GET_PREV_ARG(0) == 461 && KOJO_27_0_GET_PREV_ARG(1) == 0
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d因绝顶而痉挛的膣穴，为了榨取精液而紧紧绞住%KOJO_27_0_GET_PREV_ARGS(0)%的阴茎！\d\n"
+
+	; 媚药炸弹 発動中
+	ELSEIF KOJO_27_0_GET_PREV_ARG(0) == 517 && KOJO_27_0_GET_PREV_ARG(1) == 0
+		SELECTCASE ARG:1
+		CASE 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d炸弹的效力，让%CALLNAME:TARGET%的后穴从身体内侧被媚药浸透！\d\n"
+		CASE 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d炸弹的效力，让%CALLNAME:TARGET%的胸部从身体内侧被媚药浸透！\d\n"
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d炸弹的效力，让%CALLNAME:TARGET%的\@GET_PENIS(TARGET) ? 阴茎 # 阴核\@从身体内侧被媚药浸透！\d\n"
+		CASE 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d炸弹的效力，让%CALLNAME:TARGET%的蜜壶从身体内侧被媚药浸透！\d\n"
+		ENDSELECT
+
+	; 丧失時
+	ELSEIF CFLAG:29
+		SELECTCASE ARG:1
+		CASE 0
+			; [尻穴狂]所持 または りばーす東方触手宮でA感觉LV3以上
+			IF TALENT:75 || (KOJO_27_0_IS_REVERSE() && ABL:6 >= 3)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，被为交尾而改造的后穴折磨着，狼狈地扭动腰肢…\d\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，对后穴传来的暴力快感毫无抵抗，只是颤抖着身体…\d\n"
+			ENDIF
+
+		CASE 1
+			; [淫乳]所持 または りばーす東方触手宮でB感觉LV3以上
+			IF TALENT:76 || (KOJO_27_0_IS_REVERSE() && ABL:7 >= 3)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，被无耻改造过的胸部折磨着，发出凄惨的声音…\d\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，对胸部传来的暴力快感毫无抵抗，只是颤抖着身体…\d\n"
+			ENDIF
+
+		CASE 2
+			; [淫核]所持 または りばーす東方触手宮でC感觉LV3以上
+			IF TALENT:77 || (KOJO_27_0_IS_REVERSE() && ABL:8 >= 3)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，被彻底破坏敏感度的\@GET_PENIS(TARGET) ? 扶她阴茎 # 阴核\@折磨着，发出凄惨的声音…\d\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，对\@GET_PENIS(TARGET) ? 扶她阴茎 # 阴核\@传来的暴力快感毫无抵抗，只是颤抖着身体…\d\n"
+			ENDIF
+
+		CASE 3
+			; [淫壺]所持 または りばーす東方触手宮でV感觉LV3以上
+			IF TALENT:78 || (KOJO_27_0_IS_REVERSE() && ABL:9 >= 3)
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，被为交尾而改造的雌穴肆意挖弄，狼狈地喷出潮水…\d\n"
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d丧失战意的%CALLNAME:TARGET%，对阴部传来的暴力快感毫无抵抗，只是颤抖着身体…\d\n"
+			ENDIF
+
+		ENDSELECT
+
+	; 通常時
+	ELSE
+		SELECTCASE ARG:1
+		CASE 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被强行给予的刺激下，沾满淫汁的后穴微微抽搐，泛起细密的痉挛…\d\n"
+			CASEELSE
+			ENDSELECT
+		CASE 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+				; 乳首勃起中
+				IF GET_ERECTION_STATE_B(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被当作玩具般玩弄，淫荡勃起的乳头无视%CALLNAME:TARGET%的意志肆意暴动着…\d\n"
+				; [陷没乳头]
+				ELSEIF TALENT:159
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被当作玩具般玩弄，淫荡膨胀的凹陷乳头无视%CALLNAME:TARGET%的意志肆意暴动着…\d\n"
+				; 乳首勃起なし & 素質なし
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被当作玩具般玩弄，淫荡挺立的乳头无视%CALLNAME:TARGET%的意志肆意暴动着…\d\n"
+				ENDIF
+			CASEELSE
+			ENDSELECT
+		CASE 2
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+				IF GET_PENIS(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%以炫耀般大大隆起的扶她阴茎的姿势绝顶，腰肢簌簌颤抖…\d\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d喷出忍耐汁的扶她阴茎，在雄性的绝顶之前，先将雌性的绝顶刻入大脑！\n%CALLNAME:TARGET%仰起身体，挺出簌簌颤抖的腰肢！\d\n"
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%以炫耀般大大隆起的阴核的姿势绝顶，腰肢簌簌颤抖…\d\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%沾满爱液淫荡发光的阴核激烈勃起，像主张着绝顶般微微抽搐痉挛！\d\n"
+				ENDIF
+			CASEELSE
+			ENDSELECT
+		CASE 3
+			SELECTCASE KOJO_MODE
+			CASE "淫乱", "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d屈服于快感的膣穴，淫荡地抽搐着，四散飞溅着爱液…\d\n"
+			CASEELSE
+			ENDSELECT
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+RETURN 1

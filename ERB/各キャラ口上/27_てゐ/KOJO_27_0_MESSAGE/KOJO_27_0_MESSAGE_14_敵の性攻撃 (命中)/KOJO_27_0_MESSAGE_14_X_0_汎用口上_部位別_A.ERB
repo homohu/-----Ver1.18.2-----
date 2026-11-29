@@ -1,0 +1,153 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 0 汎用口上 部位別 A
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 战意丧失
+	IF CFLAG:29
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这样的屁股… 也能被当成公共厕所……）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「对不起…… 现在的我… 屁股… 松松垮垮的……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「太好了…… 我的屁股穴… 有派上…用场……」\n"
+				RETURN 1
+			ENDSELECT
+		ENDIF
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d失去战意的%CALLNAME:TARGET%，主动摇着屁股引诱着\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「可以…哦…♥ 我的屁股…随你喜欢…♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ嘻♥ 屁ﾞ股ﾞ～～♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（屁股…♥ 挖弄什么的…不要停…♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「屁股已经不要了…♥ 屁股不要了…哦哦♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（屁股扩张了… 变不回去了…哦…♥）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「屁股…啊… 屁股…啊……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么…是… 屁股这种…地方……」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 放弃た
+	IF TFLAG:16 == 2
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d放弃抵抗的%CALLNAME:TARGET%，主动妖艳地摇着屁股引诱着\d\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈♥ 屁股♥ 变得软绵绵的了♥」\n"
+		CASEELSE
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「身体自己在动♥♥ 屁股色色，停不下来♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥ 不要啊啊♥♥ 为什么腰自己在动♥♥ 屁股…要变得奇怪了♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「咕…啊……、变态……」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d肉体被操控的%CALLNAME:TARGET%，含着触手后穴狼狈地扭着腰…\d\n"
+			ENDSELECT
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			SELECTCASE CFLAG:43
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"（那里不对！ 不要、不要啊！ 不要碰！ 不要玩弄啊！）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（拔出去！ 拔出去啊！ 屁股、要坏掉了啊！）\n"
+			CASE 2
+                CALL KOJO_27_0_ADD_MESSAGE , @"（屁股洞被挖弄的话，总觉得好幸福…）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「%CALLNAME:TARGET%的屁股… 是装精液…用的…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（为了容易插入… 得扩张才行…）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（用屁股交尾… 好像在做坏事… 心跳加速…）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「我的屁股… 舒服吗…？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「到深处… 满满的…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…屁股…舒服得发麻…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…在里面蠕动着，好舒服…」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「…请把我…变成…最喜欢屁股色色的…变态…」\n"
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「屁股♥ 屁股♥ 屁股♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥♥ 我的屁股，被触手鸡鸡弄得好开心…♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「喜欢玩弄屁股吗？ 呵呵，变态～♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊…♥ 那里、屁股…♥ 好舒…♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「屁、屁股♥ 好舒…♥ 好舒服…♥\n　更多、挖弄我♥ 弄得咕啾咕啾…♥ 到深处，搅拌我…♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（屁股的洞…入口被摩擦的话♥ 酥酥麻麻的…！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那…！ 那里不行、不是那…啊…！ 不要碰…啊啊！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「屁股里面♥ 啾噜啾噜的♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「要变笨蛋了…♥ 我的屁股、要变笨蛋了…♥♥」\n"
+		CALL KOJO_27_0_FIX_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻…！ 咕…！ 啊、啊…… 嘻…♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d因%ARGS:1%的后穴责罚漏出甜声的%CALLNAME:TARGET%慌忙捂住了嘴！\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（不要啊… 我… 一点点地，要被变成喜欢屁股的变态了…！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（用屁股有感觉什么的… 骗人！？）\n"
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呜！？ 屁、屁股！？\n　不要碰！ 笨蛋！ 变态！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那边是…、不对的吧…哦！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要碰… 啊…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「为什么、要责罚…屁股…」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; [尻穴狂]所持 または りばーす東方触手宮でA感觉LV3以上
+	IF TALENT:75 || (KOJO_27_0_IS_REVERSE() && ABL:6 >= 3)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊啊♥ 屁股的敏感度♥ 乱七八糟的♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯哦ﾞ哦ﾞ♥ 屁ﾞ股ﾞ的洞♥ 要融化了♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「后面不行♥ 不行啊啊♥♥」\n"
+		ENDSELECT
+	ENDIF
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

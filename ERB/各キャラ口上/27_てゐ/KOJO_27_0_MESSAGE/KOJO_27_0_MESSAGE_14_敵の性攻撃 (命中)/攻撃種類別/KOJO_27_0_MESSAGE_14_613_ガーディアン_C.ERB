@@ -1,0 +1,89 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0613 守护者 C
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_613(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠時
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 扶他と通常時で分岐
+			; 通常時
+			IF !GET_PENIS(TARGET)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「只是被看…… 阴核、就勃起了…… 好舒服…但是…好奇怪……」\n"
+			; 扶他時
+			ELSE
+				; 催眠深度によって変化
+				SELECTCASE CFLAG:43
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜……！？ 对我的小鸡鸡…… 做了什么……！？）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（要坏了！！ 不要再看了……！ 小鸡鸡要坏了！！）\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（想被更近地看…… 想被……小鸡鸡弄得更舒服……）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（被那样看的话…… 身体自己、腰会扭起来…… 停不下来了……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「从里面…… 像被射精一样…… 好厉害、好舒服……」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「被看着有感觉的、我的笨蛋小鸡鸡…… 更多、用眼睛侵犯我……」\n"
+				ENDSELECT
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 扶他と通常時で分岐
+	; 通常時
+	IF !GET_PENIS(TARGET)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「更多…♥ 更多看我……♥ 阴蒂、好舒……♥♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜、不要看……！ 不要看……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「什么啊那眼神！？ 呜啊、小豆豆…勃起了……！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（本来就全被看见了…… 阴核、勃起了一抽一抽的……！？）\n"
+		ENDSELECT
+
+	; 扶他時
+	ELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d被%ARGS:1%瞪视的%CALLNAME:TARGET%的阴茎、瞬间勃起开始抽搐脉动！\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呼啊…♥ 从深处……舒服的感觉涌上来……♥ 要前列腺高潮了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈啊…嗯♥ 那眼神……、勃起停不下来了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊、我…… 被看着、小鸡鸡像笨蛋一样勃起了……♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不、不要用那种眼神看我…… 长着小鸡鸡很羞耻的……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「什么啊！？ 小鸡鸡、自己在暴乱……！？ 啊嘻——……！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（全被看见的小鸡鸡、抽搐停不下来！？ 被看着！ 被看着！！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊啊啊！？ 停下！？ 小鸡鸡停下！」\n"
+		ENDSELECT
+
+		; 地の文表示 手動で表示タイミング制御
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

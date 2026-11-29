@@ -1,0 +1,2513 @@
+﻿;=================================================
+;设置メイン処理
+;
+;=================================================
+@SET_CONFIGURE
+#DIM LCOUNT,3	;ループ用
+
+#DIM ACTIVE, 100	;項目の有効記憶用
+
+#DIM LEVEL	;階層記憶用
+#DIM LEVELNO, 10	;階層番号記憶用
+#DIMS LEVELNAME, 10	;階層項目名記憶用
+
+;设置内でゆっくり显示必要は無いので常時REDRAW 0
+REDRAW 0
+WHILE 1
+	DRAWLINEFORM -
+	PRINTFORML 请选择想要变更的内容
+	PRINTFORML
+
+	;---階層表示---
+	SETCOLOR 0x666666
+	FOR LCOUNT:0, 0, LEVEL
+		;インデント
+		FOR LCOUNT:1, 0, LCOUNT:0
+			PRINTFORM 　
+		NEXT
+		PRINTFORML [  ] %LEVELNAME:(LCOUNT:0)%
+	NEXT
+	RESETCOLOR
+
+	;---階層用パス作成---
+	LOCALS = %""%
+	FOR LCOUNT:0, 0, LEVEL
+		LOCALS = %LOCALS%{LEVELNO:(LCOUNT:0)}_
+	NEXT
+	;---項目表示---
+	FOR LCOUNT:0, 1, 100
+		;返り値初期化
+		VARSET RESULTS, "", 0, 5
+
+		TRYCCALLFORM SET_CONFIGURE_%LOCALS%{LCOUNT:0}(0)
+
+			;無効な項目なら
+			IF RESULTS:0 == ""
+				ACTIVE:(LCOUNT:0) = 0
+				CONTINUE
+			ENDIF
+
+			;选择が無効な項目なら
+			IF RESULT:0 < 0
+				ACTIVE:(LCOUNT:0) = 0
+				SETCOLOR 0x666666
+			ELSE
+				ACTIVE:(LCOUNT:0) = 1
+			ENDIF
+
+			;インデント
+			FOR LCOUNT:1, 0, LEVEL
+				PRINTFORM 　
+			NEXT
+
+			;ボタン
+			IF ACTIVE:(LCOUNT:0) == 0
+				PRINTFORM [  ]
+			ELSE
+				PRINTFORM [{LCOUNT:0,2}]
+			ENDIF
+
+			;項目名
+			PRINTFORM %RESULTS:0, 34, LEFT%
+
+			;现在的设定
+			IF RESULTS:1 != ""
+				PRINTFORM 现在的设定：%RESULTS:1%
+			ENDIF
+			PRINTL
+
+			;補足
+			FOR LCOUNT:1, 2, 5
+				IF RESULTS:(LCOUNT:1) != ""
+					;インデント
+					FOR LCOUNT:2, 0, LEVEL
+						PRINTFORM 　
+					NEXT
+					PRINTFORML 　%RESULTS:(LCOUNT:1)%
+				ENDIF
+			NEXT
+
+			RESETCOLOR
+		CATCH
+			ACTIVE:(LCOUNT:0) = 0
+		ENDCATCH
+	NEXT
+	PRINTL
+	;インデント
+	FOR LCOUNT:0, 0, LEVEL
+		PRINTFORM 　
+	NEXT
+	;返回ボタン
+	IF LEVEL > 0
+		PRINTFORML [ 0] 返回
+	ELSE
+		PRINTFORML [ 0] 结束
+	ENDIF
+	;输入
+	$INPUT_LOOP
+	INPUT
+
+	;返回
+	IF RESULT == 0
+		IF LEVEL > 0
+			LEVEL --
+		ELSE
+			BREAK
+		ENDIF
+	;选择が有効な項目なら
+	ELSEIF RESULT >= 1 && RESULT <= 99 && ACTIVE:(RESULT) == 1
+		LOCAL = RESULT
+		TRYCALLFORM SET_CONFIGURE_%LOCALS%{LOCAL}(1)
+		;下の階層へ
+		IF RESULT > 0
+			TRYCALLFORM SET_CONFIGURE_%LOCALS%{LOCAL}(0)
+			LEVELNO:(LEVEL) = LOCAL
+			LEVELNAME:(LEVEL) = %RESULTS:0%
+			LEVEL ++
+		;トップへ
+		ELSEIF RESULT < 0
+			LEVEL = 0
+		ENDIF
+	ELSE
+		PRINTFORML 输入的值不正确。请重新输入
+		GOTO INPUT_LOOP
+	ENDIF
+WEND
+REDRAW 1
+
+;=================================================
+;设置項目
+;ARG:0 処理ID（0:項目名表示 1:选择されたとき）
+;
+;(ARG:0が0の時)
+;RESULT:0 表示パターン（0:項目の选择有効　-1:項目の选择無効）
+;RESULTS:0 項目名(空の場合は項目非表示)
+;RESULTS:1 现在的设定
+;RESULTS:2～4 補足
+;
+;(ARG:0が1の時)
+;RESULT:0 階層移動（0:移動无 1:１つ下へ移動 -1:トップに返回）
+;
+;=================================================
+;设置項目
+;「表示に関する設定」
+;=================================================
+@SET_CONFIGURE_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 显示设置
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		RETURN 1
+	ENDIF
+
+;=================================================
+;设置項目
+;「チュートリアルに関する設定」
+;=================================================
+@SET_CONFIGURE_1_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 教程设置
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		RETURN 1
+	ENDIF
+
+;=================================================
+;设置項目
+;「閲覧済みフラグのリセット」
+;=================================================
+@SET_CONFIGURE_1_1_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 重置教程中的已查看的标志
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 通过将阅览完毕的标志全部复位
+		PRINTFORML 可以再次确认内容。
+		PRINTFORML 要不要？
+		PRINTFORML [1] 要
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1
+			FOR LOCAL:0, 400, 500
+				FLAG:(LOCAL:0) &= 2
+			NEXT
+			PRINTFORMW 已重置已查看标志
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「查看教程的显示」
+;=================================================
+@SET_CONFIGURE_1_1_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 查看教程的显示
+		IF FLAG:500 == 1
+			RESULTS:1 = 显示
+		ELSE
+			RESULTS:1 = 不显示
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 查看教程的显示・不显示切换
+		PRINTFORML [1] 不显示(默认)
+		PRINTFORML [2] 显示
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1
+			FLAG:500 = 0
+			FOR LOCAL:0, 400, 500
+				FLAG:(LOCAL:0) |= 2
+			NEXT
+			PRINTFORMW 设置为不显示教程
+		ELSEIF RESULT == 2
+			FLAG:500 = 1
+			FOR LOCAL:0, 400, 500
+				FLAG:(LOCAL:0) &= 1
+			NEXT
+			PRINTFORMW 设置为显示教程
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「经验値獲得信息の表示」
+;=================================================
+@SET_CONFIGURE_1_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 经验值获得信息
+		IF FLAG:501 == 1
+			RESULTS:1 = 不显示
+		ELSE
+			RESULTS:1 = 显示
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 切换行动时显示的经验值获得信息的显示/隐藏
+		PRINTFORML [1] 显示(默认)
+		PRINTFORML [2] 不显示
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1
+			FLAG:501 = 0
+			PRINTFORMW 设置为显示
+		ELSEIF RESULT == 2
+			FLAG:501 = 1
+			PRINTFORMW 设置为不显示
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「战斗中信息の表示」
+;=================================================
+@SET_CONFIGURE_1_3(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 战斗中信息表示
+		IF FLAG:504 == 1
+			RESULTS:1 = 高速表示
+		ELSE
+			RESULTS:1 = 通常
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 可以设定战斗中的情报是否高速显示
+		PRINTFORML [1] 通常(默认)
+		PRINTFORML [2] 高速表示　※减少输入的的回数
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:504 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「文本表現の残酷さ」
+;=================================================
+@SET_CONFIGURE_1_4(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 文本表現の残酷さ
+		IF FLAG:507 == 1
+			RESULTS:1 = Hard
+		ELSEIF FLAG:507 == 2
+			RESULTS:1 = Lunatic
+		ELSEIF FLAG:507 == 3
+			RESULTS:1 = LunaticSafe
+		ELSEIF FLAG:507 == -1
+			;実装するかどうか分からないけど、一応
+			RESULTS:1 = Easy
+		ELSE
+			RESULTS:1 = Normal
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 你可以设置文字表达的残酷性
+		SETCOLOR 0xEEEE10
+		PRINTFORML ※Hard会有一部分文章发生变化、Lunatic部分行为被解放
+		RESETCOLOR
+		PRINTFORML [1] Normal(默认)  标准：几乎没有关于痛苦的描绘
+		PRINTFORML [2] Hard                标准：有关于痛苦的描绘
+		PRINTFORML [3] Lunatic             标准：R-18G水平
+		PRINTFORML [4] LunaticSafe         标准：R-18G水平、但是角色不会死
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～3
+		ELSEIF RESULT >= 1 && RESULT <= 4
+			FLAG:507 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+
+;=================================================
+;设置項目
+;「与敌人初次相遇时的文本の表示」
+;=================================================
+@SET_CONFIGURE_1_5(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 与敌人初次相遇时的文本
+		IF FLAG:508 == 1
+			RESULTS:1 = 不显示
+		ELSE
+			RESULTS:1 = 显示
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 显示初遇敌人的文本
+		PRINTFORML [1] 显示(默认)
+		PRINTFORML [2] 不显示
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:508 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「口上などのエフェクトの表示」
+;=================================================
+@SET_CONFIGURE_1_6(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 设置效果
+		IF FLAG:509 == 1
+			RESULTS:1 = 不显示
+		ELSE
+			RESULTS:1 = 显示
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 切换口头等画面的振动和闪光灯等效果
+		PRINTFORML [1] 显示(默认)
+		PRINTFORML [2] 不显示
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1
+			FLAG:509 = 0
+			CALLF ANIME_CONFIG("FORCE", 0)
+			PRINTFORMW 已设置
+		ELSEIF RESULT == 2
+			FLAG:509 = 1
+			 CALLF ANIME_CONFIG("FORCE", 2)
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「敵の名前」
+;=================================================
+@SET_CONFIGURE_1_7(ARG)
+#DIM LCOUNT
+#DIM SUPPORT_DATA
+
+	VARSET SUPPORT_DATA
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 设定敌人的外表
+		IF FLAG:513 == 1
+			RESULTS:1 = 不显示
+		ELSE
+			RESULTS:1 = 显示
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 只将敌人的名字作为种族名称
+		PRINTFORML （）可以选择显示部分的
+		PRINTFORML [1] 显示(默认)
+		PRINTFORML [2] 不显示
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1 || RESULT == 2
+			FLAG:513 = RESULT - 1
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+
+		;名前を再設定
+		FOR LCOUNT, 0, FLAG:1
+			;敵によって必要な補助値が違うので設定
+			SELECTCASE DA:LCOUNT:0
+			;生物工厂 捕食角色ID
+			CASE 4
+				SUPPORT_DATA = DA:LCOUNT:87
+			;娘 親のID
+			CASE 19
+				SUPPORT_DATA = DA:LCOUNT:46
+			;奇美拉 親のID
+			CASE 36
+				SUPPORT_DATA = DA:LCOUNT:47
+			CASEELSE
+				;恶堕・簡易恶堕敌人の場合は元キャラのID
+				IF DA:LCOUNT:99>0
+					SUPPORT_DATA = DA:LCOUNT:46
+				ENDIF
+
+			ENDSELECT
+			TRYCCALLFORM SET_ENEMY_DATA_{DA:LCOUNT:0}(FLAG:1, SUPPORT_DATA)
+				SAVESTR:LCOUNT = %SAVESTR:(FLAG:1)%
+			CATCH
+			ENDCATCH
+		NEXT
+	ENDIF
+
+;=================================================
+;设置項目
+;「アニメーションループ数」
+;=================================================
+@SET_CONFIGURE_1_8(ARG)
+#DIM LCOUNT
+
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 动画循环数
+		IF FLAG:597 == 0
+			RESULTS:1 = 默认（80回）
+		ELSE
+			RESULTS:1 = {FLAG:597}回
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 更改生成的循环数
+		PRINTFORML 1～10000回
+		PRINTFORML 默认为80回
+		PRINTFORML 请输入数字
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT >= 1 && RESULT <= 10000
+			FLAG:597 = RESULT
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+
+	ENDIF
+
+;=================================================
+;设置項目
+;「系统に関する設定」
+;=================================================
+@SET_CONFIGURE_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 系统に関する設定
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		RETURN 1
+	ENDIF
+
+;=================================================
+;设置項目
+;「捕食による最大HP減少」
+;=================================================
+@SET_CONFIGURE_2_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 捕食减少最大HP
+		IF FLAG:502 == 0
+			RESULTS:1 = 救助时恢复八成
+		ELSEIF FLAG:502 >= 1 && FLAG:502 <= 10
+			RESULTS:1 = 救助时恢复{FLAG:502}成
+		ELSEIF FLAG:502 == 11
+			RESULTS:1 = 不恢复
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 救出被捕食的减少最大HP的同伴时、最大HP是否恢复
+		SETCOLOR 0xEEEE10
+		PRINTFORML ※难易度会发生变化、请注意
+		RESETCOLOR
+		PRINTFORML 大约恢复八成
+		PRINTFORML 请输入1到11之间的数字、以恢复成
+		PRINTFORML 输入11将不会恢复
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～11
+		ELSEIF RESULT >= 1 && RESULT <= 11
+			FLAG:502 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「不死身モード」
+;=================================================
+@SET_CONFIGURE_2_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 不死之身模式
+		IF FLAG:503 == 1
+			RESULTS:1 = 主人公ON
+		ELSEIF FLAG:503 == 2
+			RESULTS:1 = 全员ON
+		ELSEIF FLAG:503 == 3
+			RESULTS:1 = 主人公以外ON
+		ELSE
+			RESULTS:1 = OFF
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 被捕食导致最大HP变成0、也可以设定为当场复活
+		SETCOLOR 0xEEEE10
+		PRINTFORML ※因为游戏的平衡会明显受损、所以请只使用想看几次被玩坏的绅士
+		PRINTFORML 　另外、角色丧失不再发生、一部分的结局不能达成
+		RESETCOLOR
+		PRINTFORML [1] 不死之身OFF(默认)
+		PRINTFORML [2] 主人公是不死之身
+		PRINTFORML [3] 全员不死之身
+		PRINTFORML [4] 主人公以外是不死之身
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～4
+		ELSEIF RESULT >= 1 && RESULT <= 4
+			FLAG:503 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「战斗中の対象確認」
+;=================================================
+@SET_CONFIGURE_2_3(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 确认战斗中的对象
+		IF FLAG:505 == 1
+			RESULTS:1 = 省略
+		ELSE
+			RESULTS:1 = 不省略
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 只存在1个对象时、可以设定是否省略战斗命令的对象确认
+		PRINTFORML [1] 不省略(默认)
+		PRINTFORML [2] 省略
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:505 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「消耗武器の残弾自动補充」
+;=================================================
+@SET_CONFIGURE_2_4(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 消耗武器的残弹自动补充
+		IF FLAG:506 == 1
+			RESULTS:1 = 补充
+		ELSE
+			RESULTS:1 = 不补充
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 装备消耗武器的情况下、如果有备用的子弹的话、可以设定战斗后是否自动补充
+		PRINTFORML [1] 不补充(默认)
+		PRINTFORML [2] 补充
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:506 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+
+;=================================================
+;设置項目
+;「娘の人数制限」
+;=================================================
+@SET_CONFIGURE_2_5(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 女儿人数限制
+		IF FLAG:510 == 0
+			RESULTS:1 = 无限制
+		ELSE
+			RESULTS:1 = {FLAG:510}人
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 限制一次性存在的女儿（孙女、曾孙…）的最大人数
+		PRINTFORML 达到上限时、没有加入队伍的女儿将从最早的开始消失
+		PRINTFORML 限制时、也可以直接输入数值
+		PRINTFORML [-1] 不设限(默认)
+		PRINTFORML [ 5] 5人
+		PRINTFORML [10] 10人
+		PRINTFORML [20] 20人
+		PRINTFORML [50] 50人
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == -1
+			FLAG:510 = 0
+			PRINTFORMW 已取消限制
+		ELSEIF RESULT > 0
+			FLAG:510 = RESULT
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「子供の男女比」
+;=================================================
+@SET_CONFIGURE_2_6(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 孩子的男女比例
+		IF FLAG:511 == 0
+			RESULTS:1 = 各一半
+		ELSEIF FLAG:511 == 1
+			RESULTS:1 = 全部都是女孩
+		ELSE
+			RESULTS:1 = 全部都是男孩(怪物)
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 设定从妊娠状态生孩子的时候、女孩子（继承了母亲的素质的角色）出生的概率
+		PRINTFORML [1] 各一半(默认)
+		PRINTFORML [2] 一定是女孩
+		PRINTFORML [3] 一定是男孩(怪物)
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～3
+		ELSEIF RESULT >= 1 && RESULT <= 3
+			FLAG:511 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「男」
+;=================================================
+@SET_CONFIGURE_2_7(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 男人
+		IF FLAG:512 == 0
+			RESULTS:1 = 不出现
+		ELSEIF FLAG:512 == 1
+			RESULTS:1 = 作为敌人出现
+		ELSEIF FLAG:512 == 2 && FLAG:519 == 1
+			RESULTS:1 = 站在自己这边承认女性化
+		ELSEIF FLAG:512 == 2
+			RESULTS:1 = 作为队友出现
+		ELSEIF FLAG:512 == 3 && FLAG:519 == 1
+			RESULTS:1 = 敌我双方都承认女性化
+		ELSEIF FLAG:512 == 3
+			RESULTS:1 = 敌我皆出
+		ENDIF
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 需要男人吗？
+		PRINTFORML [1] 不需要
+		PRINTFORML [2] 只对敌人
+		PRINTFORML [3] 只对友方
+		PRINTFORML [4] 无论是敌方还是友方
+		PRINTFORML
+			IF FLAG:519 == 0
+				PRINTFORML [10] 不允许友方男人的女性化
+			ELSE
+				PRINTFORML [10] 允许友方男人的女性化
+			ENDIF
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1
+		ELSEIF RESULT == 1
+			FLAG:512 = 0
+			PRINTFORMW 是触手游戏吧
+		ELSEIF RESULT >= 2 && RESULT <= 4
+			FLAG:512 = RESULT - 1
+			PRINTFORMW 已设置
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 10
+			IF FLAG:519 == 0
+				FLAG:519 = 1
+			ELSE
+				FLAG:519 = 0
+			ENDIF
+			PRINTFORMW 已设置
+			GOTO INPUT_LOOP
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「旧作キャラ」
+;=================================================
+@SET_CONFIGURE_2_8(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 旧作角色
+		IF FLAG:537 == 0
+			RESULTS:1 = 出现
+		ELSE
+			RESULTS:1 = 不出现
+		ENDIF
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 出现旧作的角色吗？
+		PRINTFORML （随机决定的时候可以不出现旧作角色）
+		PRINTFORML [1] 出现
+		PRINTFORML [2] 不出现
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1
+		ELSEIF RESULT == 1
+			FLAG:537 = 0
+			PRINTFORMW 出旧作角色
+		ELSEIF RESULT == 2
+			FLAG:537 = 1
+			PRINTFORMW 不出旧作角色
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「霊撃」
+;=================================================
+@SET_CONFIGURE_2_9(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 陷阱中的灵击
+		IF FLAG:517 == 0
+			RESULTS:1 = 使用或选择
+		ELSEIF FLAG:517 == 1
+			RESULTS:1 = 自动使用
+		ELSEIF FLAG:517 == 2
+			RESULTS:1 = 不使用
+		ENDIF
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 用灵击回避陷阱还是自动决定？
+		PRINTFORML [1] 每次自己选择
+		PRINTFORML [2] 每次自动使用
+		PRINTFORML [3] 不使用
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT >= 1 && RESULT <= 3
+			FLAG:517 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「オートモード」
+;=================================================
+@SET_CONFIGURE_2_10(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 自动模式
+		IF FLAG:AUTOMODE == 0
+			RESULTS:1 = 不使用
+		ELSEIF FLAG:AUTOMODE >= 1
+			RESULTS:1 = 自动模式中
+		ENDIF
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 要开启自动模式吗？
+		PRINTFORML 不要的话请输入0
+		PRINTFORML 在自动模式下观看时请输入1～10
+		PRINTFORML 1～10是运行速度、数字越少越快
+		PRINTFORML 自动模式出现故障的设置会自动变更。
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			FLAG:AUTOMODE = 0
+			FLAG:3001 = 0
+			PRINTFORML 已关闭自动模式
+		ELSEIF RESULT >= 1 && RESULT <= 10
+			FLAG:AUTOMODE = RESULT
+			FLAG:500 = 0
+			FLAG:501 = 1
+			FLAG:504 = 1
+			FLAG:505 = 1
+			FLAG:508 = 1
+			FLAG:522 = 2
+			FLAG:523 = 1
+			FLAG:528 = 0
+
+				PRINTFORML 已设置
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+				PRINTFORML 设定就这样速度出现以下文字
+				PRINTFORML
+				TWAIT FLAG:AUTOMODE * 400, 0
+				PRINTFORML 也有一口气出现多行的情况
+				PRINTFORML 也有稍微晚一点出来的情况
+				PRINTFORML 如果可以的话请回到主画面
+				PRINTFORML 也可以重新设定速度
+				TWAIT FLAG:AUTOMODE * 400, 0
+
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「口上に関する設定」
+;=================================================
+@SET_CONFIGURE_3(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 口上设置
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		RETURN 1
+	ENDIF
+
+;=================================================
+;设置項目
+;「口上文字颜色变更」
+;=================================================
+@SET_CONFIGURE_3_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 口上文字颜色变更
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL CHANGE_PT_KOJO_COLOR
+	ENDIF
+
+;=================================================
+;设置項目
+;「口上詳細設定」
+;=================================================
+@SET_CONFIGURE_3_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 口上详细设定
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL KOJO_SELECT
+	ENDIF
+
+;=================================================
+;设置項目
+;「パッチに関する設定」
+;=================================================
+@SET_CONFIGURE_4(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 修补程序设置
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		RETURN 1
+	ENDIF
+
+;=================================================
+;设置項目
+;「扶他化イベント」
+;=================================================
+@SET_CONFIGURE_4_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 扶他化事件
+		IF FLAG:520 == 1
+			RESULTS:1 = 有
+		ELSEIF FLAG:520 == 2
+			RESULTS:1 = 只有主人公（主人公用NPC以发泄性欲）
+		ELSEIF FLAG:520 == 3
+			RESULTS:1 = 主人公以外（主人公被NPC用以发泄性欲）
+		ELSE
+			RESULTS:1 = 没有
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 切换是否存在扶他化事件
+		PRINTFORML [1] 没有(默认)
+		PRINTFORML [2] 有(难易度上升)
+		PRINTFORML [3] 只有主人公（主人公用NPC以发泄性欲）
+		PRINTFORML [4] 主人公以外（主人公被NPC用以发泄性欲）
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～4
+		ELSEIF RESULT >= 1 && RESULT <= 4
+			FLAG:520 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「豊乳化イベント」
+;=================================================
+@SET_CONFIGURE_4_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 丰乳化事件
+		IF FLAG:521 == 0
+			RESULTS:1 = 有
+		ELSEIF FLAG:521 == 1
+			RESULTS:1 = 没有
+		ELSEIF FLAG:521 == 2
+			RESULTS:1 = 爆乳まで
+		ELSEIF FLAG:521 == 3
+			RESULTS:1 = 男娘のみ没有
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 怀孕时胸部的成长
+		PRINTFORML [1] 有(默认)
+		PRINTFORML [2] 没有
+		PRINTFORML [3] 直到爆乳
+		PRINTFORML [4] 男娘不会
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 4
+			FLAG:521 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「黄金水」
+;=================================================
+@SET_CONFIGURE_4_3(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 黄金水
+		IF FLAG:522 == 0
+			RESULTS:1 = 爱液
+		ELSEIF FLAG:522 == 2
+			RESULTS:1 = 修补OFF
+		ELSEIF FLAG:522 == 1
+			RESULTS:1 = 黄金水
+		ENDIF
+		IF FLAG:544 == 1
+			RESULTS:1 += "・允许膣内放尿"
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML [1] 爱液(默认)
+		PRINTFORML [2] 黄金水
+		PRINTFORML [3] 小漏补丁OFF
+		PRINTFORML
+		PRINTFORML [4] 膣内放尿OFF
+		PRINTFORML [5] 膣内放尿ON
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～3
+		ELSEIF RESULT >= 1 && RESULT <= 3
+			FLAG:522 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSEIF RESULT >= 4 && RESULT <= 5
+			FLAG:544 = RESULT - 4
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「着せ替えパッチ」
+;设置のフラグはCLOTHフォルダ内のERBで操作
+;=================================================
+@SET_CONFIGURE_4_4(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 更衣设定 ⇒
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		RETURN 1
+	ENDIF
+
+;=================================================
+;设置項目
+;「パッチの动作」
+;=================================================
+@SET_CONFIGURE_4_4_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		;RESULTS:0 = 服装パッチの动作
+		IF GET_CLOTH_CONFIG("动作")
+			RESULTS:1 = ON
+		ELSE
+			RESULTS:1 = OFF
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL SET_CLOTH_CONFIG(1 - GET_CLOTH_CONFIG("动作"),"动作")
+	ENDIF
+
+;=================================================
+;设置項目
+;「服装选择方法」
+;=================================================
+@SET_CONFIGURE_4_4_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 服装选择方法
+		IF GET_CLOTH_CONFIG("选择")
+			RESULTS:1 = 自动（随机）
+		ELSE
+			RESULTS:1 = 手动（输入）
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL SET_CLOTH_CONFIG(1 - GET_CLOTH_CONFIG("选择"),"选择")
+	ENDIF
+
+;=================================================
+;设置項目
+;「服装效果」
+;=================================================
+@SET_CONFIGURE_4_4_3(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 服装效果
+		IF GET_CLOTH_CONFIG("效果")
+			RESULTS:1 = 有
+		ELSE
+			RESULTS:1 = 无
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL SET_CLOTH_CONFIG(1 - GET_CLOTH_CONFIG("效果"),"效果")
+	ENDIF
+
+;=================================================
+;设置項目
+;「各服装のON・OFF」
+;=================================================
+@SET_CONFIGURE_4_4_4(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 服装选择
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL CLOTH_CONFIG_CLOTH_LIST
+	ENDIF
+
+;=================================================
+;设置項目
+;「パッチの动作」
+;=================================================
+@SET_CONFIGURE_4_4_5(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		;RESULTS:0 = 足装備パッチの动作
+		IF GET_FOOT_EQUIP_CONFIG("动作")
+			RESULTS:1 = ON
+		ELSE
+			RESULTS:1 = OFF
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL SET_FOOT_EQUIP_CONFIG(1 - GET_FOOT_EQUIP_CONFIG("动作"),"动作")
+	ENDIF
+
+;=================================================
+;设置項目
+;「服装选择方法」
+;=================================================
+@SET_CONFIGURE_4_4_6(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 脚部装备选择方法
+		IF GET_FOOT_EQUIP_CONFIG("选择")
+			RESULTS:1 = 自动（随机）
+		ELSE
+			RESULTS:1 = 手动（输入）
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL SET_FOOT_EQUIP_CONFIG(1 - GET_FOOT_EQUIP_CONFIG("选择"),"选择")
+	ENDIF
+
+;=================================================
+;设置項目
+;「服装效果」
+;=================================================
+@SET_CONFIGURE_4_4_7(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 脚部装备效果
+		IF GET_FOOT_EQUIP_CONFIG("效果")
+			RESULTS:1 = 有
+		ELSE
+			RESULTS:1 = 无
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL SET_FOOT_EQUIP_CONFIG(1 - GET_FOOT_EQUIP_CONFIG("效果"),"效果")
+	ENDIF
+
+;=================================================
+;设置項目
+;「各服装のON・OFF」
+;=================================================
+@SET_CONFIGURE_4_4_8(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 脚部装备选择
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CALL FOOT_EQUIP_CONFIG_FOOT_EQUIP_LIST
+	ENDIF
+;=================================================
+;设置項目
+;「捕食中キャラの開放」
+;=================================================
+@SET_CONFIGURE_4_5(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 捕食的开放
+		IF FLAG:524 == 0
+			RESULTS:1 = 有
+		ELSE
+			RESULTS:1 = 没有
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 触手先生是…
+		PRINTFORML [1] 饱饱的(默认)
+		PRINTFORML [2] 重视食物的
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:524 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「追加怪物の増加量」
+;=================================================
+@SET_CONFIGURE_4_6(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 触手们的繁殖情况
+		IF FLAG:525 == 0
+			RESULTS:1 = 默认
+		ELSE
+			RESULTS:1 = 许多
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 触手先生是的精液量…
+		PRINTFORML [1] 马马虎虎(默认)
+		PRINTFORML [2] 好像出来了很多
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:525 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「催眠の種類」
+;=================================================
+@SET_CONFIGURE_4_7(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 催眠的种类
+		IF FLAG:526 == 0
+			RESULTS:1 = 拘束・肉体操作系
+		ELSEIF FLAG:526 == 1
+			RESULTS:1 = 发情・感情操作系
+		ELSEIF FLAG:526 == 2
+			RESULTS:1 = 无意识・认知操作系
+		ELSEIF FLAG:526 == 3
+			RESULTS:1 = 每次催眠的变化
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 你喜欢什么样的催眠？
+		PRINTFORML ※ 所在的文章会变化、但口头上只对应一部分
+		PRINTFORML [1] 无法抵抗(默认)
+		PRINTFORML [2] 喜欢触手
+		PRINTFORML [3] 性欲处理系的or没注意到被侵犯了
+		PRINTFORML [4] 在被玩弄前之前不知道会发生什么
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 4
+			FLAG:526 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「敵の種類」
+;ビット演算のためFLAGの内部数値は1.2.4.8.…
+;=================================================
+@SET_CONFIGURE_4_8(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 敌人种类的倾向
+		IF FLAG:527 == 0 && FLAG:542 == 0
+			RESULTS:1 = 全体
+		ELSE
+			SIF FLAG:527 & 1
+				RESULTS:1 += "女性 "
+			SIF FLAG:527 & 2
+				RESULTS:1 += "植物 "
+			SIF FLAG:527 & 4
+				RESULTS:1 += "动物 "
+			SIF FLAG:527 & 8
+				RESULTS:1 += "丸呑 "
+			SIF FLAG:527 & 16
+				RESULTS:1 += "海产 "
+			SIF FLAG:527 & 32
+				RESULTS:1 += "软体 "
+			SIF FLAG:527 & 64
+				RESULTS:1 += "史莱姆 "
+			SIF FLAG:527 & 256
+				RESULTS:1 += "陷阱 "
+			SIF FLAG:542 & 1
+				RESULTS:1 += "A "
+			SIF FLAG:542 & 2
+				RESULTS:1 += "B "
+			SIF FLAG:542 & 4
+				RESULTS:1 += "C "
+			SIF FLAG:542 & 8
+				RESULTS:1 += "V "
+			RESULTS:1 += "系"
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		$INPUT_LOOP
+		PRINTFORML 你喜欢什么样的触手？　（可以复数选择）
+		PRINTFORML [1] 所有
+		PRINTFORM [2] 女性系
+			IF FLAG:527 & 1
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [3] 植物系
+			IF FLAG:527 & 2
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [4] 動物系
+			IF FLAG:527 & 4
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [5] 丸呑系
+			IF FLAG:527 & 8
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [6] 海産系
+			IF FLAG:527 & 16
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [7] 软体系
+			IF FLAG:527 & 32
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [8] 史莱姆系
+			IF FLAG:527 & 64
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [9] 陷阱系
+			IF FLAG:527 & 256
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [10] A系
+			IF FLAG:542 & 1
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [11] B系
+			IF FLAG:542 & 2
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [12] C系
+			IF FLAG:542 & 4
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORM [13] V系
+			IF FLAG:542 & 8
+				PRINTFORML ○
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORML [100] 过滤器
+		PRINTFORML
+		PRINTFORML [0] 決定
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 已设置
+		;1~7
+		ELSEIF RESULT == 1
+			FLAG:527 = 0
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 2
+			IF FLAG:527 & 1
+				FLAG:527 -= 1
+			ELSE
+				FLAG:527 += 1
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 3
+			IF FLAG:527 & 2
+				FLAG:527 -= 2
+			ELSE
+				FLAG:527 += 2
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 4
+			IF FLAG:527 & 4
+				FLAG:527 -= 4
+			ELSE
+				FLAG:527 += 4
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 5
+			IF FLAG:527 & 8
+				FLAG:527 -= 8
+			ELSE
+				FLAG:527 += 8
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 6
+			IF FLAG:527 & 16
+				FLAG:527 -= 16
+			ELSE
+				FLAG:527 += 16
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 7
+			IF FLAG:527 & 32
+				FLAG:527 -= 32
+			ELSE
+				FLAG:527 += 32
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 8
+			IF FLAG:527 & 64
+				FLAG:527 -= 64
+			ELSE
+				FLAG:527 += 64
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 9
+			IF FLAG:527 & 256
+				FLAG:527 -= 256
+			ELSE
+				FLAG:527 += 256
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 10
+			IF FLAG:542 & 1
+				FLAG:542 -= 1
+			ELSE
+				FLAG:542 += 1
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 11
+			IF FLAG:542 & 2
+				FLAG:542 -= 2
+			ELSE
+				FLAG:542 += 2
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 12
+			IF FLAG:542 & 4
+				FLAG:542 -= 4
+			ELSE
+				FLAG:542 += 4
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 13
+			IF FLAG:542 & 8
+				FLAG:542 -= 8
+			ELSE
+				FLAG:542 += 8
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 100
+			CALL ENEMY_FILTER
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「便意」
+;=================================================
+@SET_CONFIGURE_4_9(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 便意
+		IF FLAG:528 == 0
+			RESULTS:1 = OFF
+		ELSEIF FLAG:528 == 1
+			RESULTS:1 = ON
+		ELSEIF FLAG:528 == 2
+			RESULTS:1 = 少女会拉出史莱姆
+		ELSEIF FLAG:528 == 3
+			RESULTS:1 = 少女会拉出漂亮的五颜六色的果冻
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] ON
+		PRINTFORML [3] 史莱姆
+		PRINTFORML [4] 彩色凝胶
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～4
+		ELSEIF RESULT >= 1 && RESULT <= 4
+			FLAG:528 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「着衣」
+;=================================================
+@SET_CONFIGURE_4_10(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 穿衣模式
+		IF FLAG:529 == 0
+			RESULTS:1 = OFF
+		ELSE
+			RESULTS:1 = ON(衣服不容易破)
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] ON(衣服不容易破)
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:529 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「随机发情（など）」
+;=================================================
+@SET_CONFIGURE_4_11(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 随机发情
+		IF !FLAG:530
+			RESULTS:1 = 全部OFF
+		ENDIF
+		SIF GETBIT(FLAG:530,1)
+			RESULTS:1 += "发情 "
+		SIF GETBIT(FLAG:530,3)
+			RESULTS:1 += "推倒"
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML [1] 发情
+		PRINTFORML [3] 推倒
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～3
+		ELSEIF RESULT >= 1 && RESULT <= 3
+			INVERTBIT FLAG:530,RESULT
+			SIF RESULT == 1
+				PRINT 发情
+			SIF RESULT == 3
+				PRINT 推倒
+			IF GETBIT(FLAG:530,RESULT)
+				PRINTL 已启用
+				CALL RANDOM_ESTRUS_INITIALIZE(1)
+				CALL RANDOM_ESTRUS_INITIALIZE(FLAG:10)
+				CALL RANDOM_ESTRUS_INITIALIZE(FLAG:11)
+			ELSE
+				PRINTL 已关闭
+			ENDIF
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「陷没乳头」
+;=================================================
+@SET_CONFIGURE_4_12(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 陷没乳头
+
+		IF FLAG:531 == 0
+			RESULTS:1 = OFF
+		ELSEIF FLAG:531 == 1
+			RESULTS:1 = 全员
+		ELSE
+			RESULTS:1 = 随机
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 保存到全局设置后、第2周以后自动应用相同的设置
+		PRINTFORML
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] 全员陷没乳头
+		PRINTFORML [3] 随机赋予陷没乳头
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 3
+			FLAG:531 = RESULT - 1
+			IF RESULT == 1
+				PRINTFORMW 已设置
+			ELSEIF RESULT == 2
+				FOR LOCAL:1, 1, CHARANUM
+					TALENT:(LOCAL:1):159 = 1
+					PRINTFORML %CALLNAME:(LOCAL:1)%被发现是陷落乳头
+				NEXT
+			ELSEIF RESULT == 3
+				FOR LOCAL:1, 1, CHARANUM
+					IF RAND:2 == 0
+						TALENT:(LOCAL:1):159 = 1
+						PRINTFORML %CALLNAME:(LOCAL:1)%被发现是陷落乳头
+					ENDIF
+				NEXT
+			ENDIF
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「キャラ迷い込み」
+;=================================================
+@SET_CONFIGURE_4_13(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 角色误入迷宫
+
+		IF FLAG:532 == 0
+			RESULTS:1 = OFF
+		ELSEIF GETBIT(FLAG:532, 1) && GETBIT(FLAG:532, 2)
+			RESULTS:1 = 同时使用
+		ELSEIF GETBIT(FLAG:532, 1) && !GETBIT(FLAG:532, 2)
+			RESULTS:1 = 随机
+		ELSEIF GETBIT(FLAG:532, 2) && !GETBIT(FLAG:532, 1)
+			RESULTS:1 = 随机误入
+
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 保存到全局设置后、第2周以后自动应用相同的设置
+		PRINTFORML
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] 随机误入
+		PRINTFORML [3] 出现死去的人的话随机追加
+		PRINTFORML [4] 两种同时发生
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		SELECTCASE RESULT
+			CASE 0
+				PRINTFORML 取消了
+			CASE 1
+				FLAG:532 = 0
+			CASE 2
+				SETBIT FLAG:532, 1
+				CLEARBIT FLAG:532, 2
+			CASE 3
+				SETBIT FLAG:532, 2
+				CLEARBIT FLAG:532, 1
+			CASE 4
+				SETBIT FLAG:532, 1
+				SETBIT FLAG:532, 2
+			CASEELSE
+				GOTO INPUT_LOOP
+		ENDSELECT
+	ENDIF
+;=================================================
+;设置項目
+;「产卵」
+;=================================================
+@SET_CONFIGURE_4_14(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 产卵补丁
+
+		IF FLAG:533 == 0
+			RESULTS:1 = OFF
+		ELSEIF FLAG:533 == 1
+			RESULTS:1 = ON
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 是否进行产卵描写？
+		PRINTFORML
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] ON
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:533 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「卵巢パッチ」
+;=================================================
+@SET_CONFIGURE_4_15(ARG)
+#DIM LCOUNT
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 卵巢补丁
+
+		IF FLAG:535 == 0
+			RESULTS:1 = OFF
+		ELSEIF FLAG:535 == 1
+			RESULTS:1 = ON
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 使用卵巢开发功能吗？
+		PRINTFORML
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] ON
+		PRINTFORML
+		PRINTFORML [10] 使未成熟恢复成熟
+		PRINTFORML [11] 为持有幼稚的角色添加未熟卵巢
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:535 = RESULT - 1
+			PRINTFORMW 已设置
+		;10
+		ELSEIF RESULT == 10
+			FOR LCOUNT, 1, CHARANUM
+				;未熟卵巢を解除
+				IF TALENT:(LCOUNT):137 == -1
+					TALENT:(LCOUNT):137 = 0
+					CFLAG:(LCOUNT):508 = 0
+				ENDIF
+			NEXT
+			PRINTFORMW 已设置
+		;11
+		ELSEIF RESULT == 11
+			FOR LCOUNT, 1, CHARANUM
+				;男娘ではない幼稚持ちに未熟卵巢追加
+				IF TALENT:(LCOUNT):132 == 1 && TALENT:(LCOUNT):122 == 0
+					TALENT:(LCOUNT):137 = -1
+					CFLAG:(LCOUNT):508 = -1
+				ENDIF
+			NEXT
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;恶堕
+;=================================================
+@SET_CONFIGURE_4_16(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 恶堕补丁
+
+		IF FLAG:538 == 0
+			RESULTS:1 = OFF
+		ELSEIF FLAG:538 == 1
+			RESULTS:1 = 非状态変化ON
+		ELSEIF FLAG:538 == 2
+			RESULTS:1 = ON
+		ELSEIF FLAG:538 == 3
+			RESULTS:1 = ON(简易恶堕ON)
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 应用堕落补丁吗？　※EX模式下与选择无关无效
+		PRINTFORML
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] 只有通常堕落ON
+		PRINTFORML [3] 直至转生为特定敌人ON
+		PRINTFORML [4] 简易转生ON
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～4
+		ELSEIF RESULT >= 1 && RESULT <= 4
+			FLAG:538 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;妊娠・寄生・产卵ONOFF
+;=================================================
+@SET_CONFIGURE_4_17(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 妊娠・寄生・产卵的ONOFF
+
+		IF FLAG:515 == 0
+			RESULTS:1 = ON
+		ELSEIF FLAG:515 == 1
+			RESULTS:1 = OFF（用媚药炸弹代替）
+		ELSEIF FLAG:515 == 2
+			RESULTS:1 = 都有（低概率改为媚药炸弹）
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 将妊娠・寄生・产卵用媚药炸弹替换掉吗？
+		PRINTFORML
+		PRINTFORML [1] 妊娠・寄生・产卵ON
+		PRINTFORML [2] 妊娠・寄生・产卵OFF（低概率改为媚药炸弹）
+		PRINTFORML [3] 都有
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 3
+			FLAG:515 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+
+
+;=================================================
+;设置項目
+;B寄生・产卵ONOFF
+;=================================================
+@SET_CONFIGURE_4_18(ARG)
+
+	IF (FLAG:515 == 0 || FLAG:515 == 2)
+		;---項目の表示---
+		IF ARG == 0
+			RESULTS:0 = B寄生C寄生・产卵的ONOFF
+
+			IF FLAG:516 == 0 && FLAG:518 == 0
+				RESULTS:1 = B寄生OFF C寄生OFF(默认)
+			ELSEIF FLAG:516 == 1 && FLAG:518 == 0
+				RESULTS:1 = B寄生ON  C寄生OFF
+			ELSEIF FLAG:516 == 0 && FLAG:518 == 1
+				RESULTS:1 = B寄生OFF C寄生ON
+			ELSEIF FLAG:516 == 1 && FLAG:518 == 1
+				RESULTS:1 = B寄生ON  C寄生ON
+			ENDIF
+
+		;---选择時の処理---
+		ELSEIF ARG == 1
+			PRINTFORML B和C（扶他）的寄生・产卵的产卵许可？
+			PRINTFORML
+			PRINTFORML [1] B寄生OFF
+			PRINTFORML [2] B寄生ON
+			PRINTFORML [3] C寄生OFF
+			PRINTFORML [4] C寄生ON
+			PRINTFORML [5] B寄生OFF C寄生OFF(默认)
+			PRINTFORML [6] B寄生ON  C寄生ON
+			PRINTFORML
+			PRINTFORML [0] 取消
+			$INPUT_LOOP
+			INPUT
+			IF RESULT == 0
+				PRINTFORML 取消了
+			ELSEIF RESULT >= 1 && RESULT <= 2
+				FLAG:516 = RESULT - 1
+				PRINTFORMW 已设置
+			ELSEIF RESULT >= 3 && RESULT <= 4
+				FLAG:518 = RESULT - 3
+				PRINTFORMW 已设置
+			ELSEIF RESULT == 5
+				FLAG:516 = 0
+				FLAG:518 = 0
+				PRINTFORMW 已设置
+			ELSEIF RESULT == 6
+				FLAG:516 = 1
+				FLAG:518 = 1
+				PRINTFORMW 已设置
+			ELSE
+				GOTO INPUT_LOOP
+			ENDIF
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;触手同化
+;=================================================
+@SET_CONFIGURE_4_19(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 触手同化补丁 ⇒
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		RETURN 1
+	ENDIF
+;=================================================
+@SET_CONFIGURE_4_19_1(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 动作补丁
+		IF FLAG:540
+			RESULTS:1 = ON
+		ELSE
+			RESULTS:1 = OFF
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		IF FLAG:540
+			FLAG:540 = 0
+		ELSE
+			FLAG:540 = 1
+		ENDIF
+	ENDIF
+;=================================================
+@SET_CONFIGURE_4_19_2(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 重置同化率
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		CVARSET CFLAG, 163, 0
+		PRINTW 已重置
+	ENDIF
+;=================================================
+;设置項目
+;「无人房间の污染度自动上昇」
+;=================================================
+@SET_CONFIGURE_4_20(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 无人房间的污染度会自动上升
+
+		IF FLAG:541 == 0
+			RESULTS:1 = OFF
+		ELSEIF FLAG:541 == 1
+			RESULTS:1 = ON
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 没有人的房间的污染度会慢慢上升吗？
+		PRINTFORML
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] ON
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:541 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+;=================================================
+;设置項目
+;「攻击フィルター」
+;=================================================
+@SET_CONFIGURE_4_21(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 攻击过滤器
+		IF FLAG:591 == 0
+			RESULTS:1 = 不过滤
+		ELSE
+			SIF FLAG:591 & 1
+				RESULTS:1 += "通常 "
+			SIF FLAG:591 & 2
+				RESULTS:1 += "V "
+			SIF FLAG:591 & 4
+				RESULTS:1 += "A "
+
+			RESULTS:1 += "攻击过滤器"
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		$INPUT_LOOP
+		PRINTFORML 攻击过滤吗？
+		PRINTFORML [1] 不过滤
+		PRINTFORML 不喜欢暴力表达的人用
+		PRINTFORM [2] 通常攻击
+			IF FLAG:591 & 1
+				PRINTFORML  → 性
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORML 面向处女和伪娘
+		PRINTFORM [3] V攻击
+			IF FLAG:591 & 2
+				PRINTFORML  → A
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORML 不喜欢A方面的人
+		PRINTFORM [4] A攻击
+			IF FLAG:591 & 4
+				PRINTFORML  → V
+			ELSE
+				PRINTFORML
+			ENDIF
+		PRINTFORML [0] 決定
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 已设置
+		;1~3
+		ELSEIF RESULT == 1
+			FLAG:527 = 0
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 2
+			IF FLAG:591 & 1
+				FLAG:591 -= 1
+			ELSE
+				FLAG:591 += 1
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 3
+			IF FLAG:591 & 2
+				FLAG:591 -= 2
+			ELSE
+				FLAG:591 += 2
+			ENDIF
+			;相反するのでVフィルターかけたらAフィルターは消える
+			IF FLAG:591 & 4
+				FLAG:591 -= 4
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSEIF RESULT == 4
+			IF FLAG:591 & 4
+				FLAG:591 -= 4
+			ELSE
+				FLAG:591 += 4
+			ENDIF
+			;相反するのでVフィルターかけたらAフィルターは消える
+			IF FLAG:591 & 2
+				FLAG:591 -= 2
+			ENDIF
+			GOTO INPUT_LOOP
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+
+;=================================================
+;设置項目
+;「复乳パッチ」
+;=================================================
+@SET_CONFIGURE_4_22(ARG)
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 复乳パッチ
+
+		IF FLAG:598 == 0
+			RESULTS:1 = OFF
+		ELSEIF FLAG:598 == 1
+			RESULTS:1 = ON
+		ENDIF
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 启用复乳化吗？
+		PRINTFORML
+		PRINTFORML [1] OFF(默认)
+		PRINTFORML [2] ON
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		;1～2
+		ELSEIF RESULT >= 1 && RESULT <= 2
+			FLAG:598 = RESULT - 1
+			PRINTFORMW 已设置
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「ゲームの难易度」
+;=================================================
+@SET_CONFIGURE_96(ARG)
+
+	;★难易度追加パッチ改変
+	IF FLAG:999
+		;---項目の表示---
+		IF ARG == 0
+			RESULTS:0 = 游戏难度
+			IF FLAG:4 == 1
+				RESULTS:1 = Extra
+			ELSE
+				RESULTS:1 = Phantasm
+			ENDIF
+		;---选择時の処理---
+		ELSEIF ARG == 1
+			PRINTFORML 可以设定游戏的难易度
+			PRINTFORML [1] Extra　 　以Normal状态为基准值、以消耗状态开局的项目
+			PRINTFORML [2] Phantasm　Lunatic状态为基准值、以消耗状态开局的项目
+			PRINTFORML
+			PRINTFORML [0] 取消
+			$INPUT_LOOPEX
+			INPUT
+			IF RESULT == 0
+				PRINTFORML 取消了
+			ELSEIF RESULT == 1
+				FLAG:4 = 1
+				FLAG:999 = 1
+				PRINTFORMW 已设置
+			ELSEIF RESULT == 2
+				FLAG:4 = 3
+				FLAG:999 = 2
+				PRINTFORMW 已设置
+			ELSE
+				GOTO INPUT_LOOPEX
+			ENDIF
+		ENDIF
+	;★ここまで
+	ELSE
+		;---項目の表示---
+		IF ARG == 0
+			RESULTS:0 = 游戏难度
+			IF FLAG:4 == -1
+				RESULTS:1 = Very easy
+			ELSEIF FLAG:4 == 0
+				RESULTS:1 = Easy
+			ELSEIF FLAG:4 == 1
+				RESULTS:1 = Normal
+			ELSEIF FLAG:4 == 2
+				RESULTS:1 = Hard
+			ELSE
+				RESULTS:1 = Lunatic
+			ENDIF
+
+		;---选择時の処理---
+		ELSEIF ARG == 1
+			IF FLAG:4 >= 0
+				PRINTFORML 游戏的难度设定
+				PRINTFORML [1] Easy     面向想欺负触手的人
+				PRINTFORML [2] Normal   面向想被欺负或欺负的人
+				PRINTFORML [3] Hard     面向喜欢严格游戏的人
+				PRINTFORML [4] Lunatic  面向一心想要全军覆没的人
+				PRINTFORML
+				PRINTFORML [0] 取消
+				$INPUT_LOOP
+				INPUT
+				IF RESULT == 0
+					PRINTFORML 取消了
+				;1～4
+				ELSEIF RESULT >= 1 && RESULT <= 4
+					FLAG:4 = RESULT - 1
+					PRINTFORMW 已设置
+				ELSE
+					GOTO INPUT_LOOP
+				ENDIF
+			ELSE
+				PRINTFORMW 无法更改为Very easy难度
+			ENDIF
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「现在的设定を默认として保存」
+;=================================================
+@SET_CONFIGURE_97(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 下周目以后继承现状
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		LOCAL:0 = 0
+		PRINTFORML 图鉴和设置设定将在下周目继承
+		PRINTFORML 数据保存到gloval.sav 文件
+		PRINTFORML 是否要保存？
+		PRINTFORML
+		PRINTFORML [1] 全部保存
+		PRINTFORML [2] 只保存设定设置
+		PRINTFORML [3] 只保存图鉴
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1
+			FOR LOCAL:0, 0, 101
+				GLOBAL:(LOCAL:0) = FLAG:(LOCAL:0 + 500)
+			NEXT
+			;敵相遇了かどうか記録　図鑑用
+			CALL SAVE_GLOBAL_ENEMY_WIKI_DATA()
+			SAVEGLOBAL
+			PRINTFORMW 已保存
+		ELSEIF RESULT == 2
+			FOR LOCAL:0, 0, 101
+				GLOBAL:(LOCAL:0) = FLAG:(LOCAL:0 + 500)
+			NEXT
+			SAVEGLOBAL
+			PRINTFORMW 已保存
+		ELSEIF RESULT == 3
+			;敵相遇了かどうか記録　図鑑用
+			CALL SAVE_GLOBAL_ENEMY_WIKI_DATA()
+			SAVEGLOBAL
+			PRINTFORMW 已保存
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「設定の初期化」
+;=================================================
+@SET_CONFIGURE_98(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 设定初始化
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 初始化现在的设定吗？
+		PRINTFORML [1] 实行
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1
+			VARSET FLAG, 0, 500, 601
+			PRINTFORMW 初始化完毕！
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================
+;设置項目
+;「ログ出力」
+;=================================================
+@SET_CONFIGURE_99(ARG)
+
+	;---項目の表示---
+	IF ARG == 0
+		RESULTS:0 = 屏幕日志输出
+
+	;---选择時の処理---
+	ELSEIF ARG == 1
+		PRINTFORML 输出画面日志？
+		PRINTFORML ※如果已存在记录文件、则将覆盖该图像。
+		PRINTFORML [1] 实行
+		PRINTFORML
+		PRINTFORML [0] 取消
+		$INPUT_LOOP
+		INPUT
+		IF RESULT == 0
+			PRINTFORML 取消了
+		ELSEIF RESULT == 1
+			OUTPUTLOG
+			PRINTFORMW 已输出！
+		ELSE
+			GOTO INPUT_LOOP
+		ENDIF
+	ENDIF
+
+;=================================================

@@ -1,0 +1,200 @@
+﻿@PET_INVITE
+#DIM LCOUNT
+#DIM 対象
+VARSET LOCAL
+;LOCAL　队友になる確率
+;LOCAL:1 - 10 队友になる候補確定用
+
+;すでにいる場合はﾅｰｼ
+SIF PET:0
+	RETURN
+
+;-----------------
+;起き上がり候補確定
+;-----------------
+FOR LCOUNT, 1, TFLAG:15 + 1
+	SIF TFLAG:LCOUNT > 0
+		LOCAL:LCOUNT = RAND:100
+NEXT
+MAX LOCAL:1, LOCAL:2, LOCAL:3, LOCAL:4, LOCAL:5, LOCAL:6, LOCAL:7, LOCAL:8, LOCAL:9, LOCAL:10
+FOR LCOUNT, 1 , TFLAG:15 + 1
+	SIF RESULT == LOCAL:LCOUNT
+		対象 = TFLAG:LCOUNT
+NEXT
+;-----------------
+;起き上がり候補確定おわり
+;-----------------
+
+
+;-----------------
+;起き上がり確率判定おわり
+;敌人図鑑の人のおかげでここの処理がめっちゃ簡単になったよ！！
+;-----------------
+SELECTCASE DA:対象:86
+	CASE 6, 7
+		LOCAL = 10
+	CASE 4, 5
+		LOCAL = 15
+	CASE 1, 2, 3
+		LOCAL = 20
+	CASE 0
+		LOCAL = 15
+ENDSELECT
+
+;触手使役术
+SIF TALENT:1:触手使役术 && CFLAG:1:29 == 0
+	LOCAL += 15
+
+SIF FLAG:10 && TALENT:(FLAG:10):触手使役术 && CFLAG:(FLAG:10):29 == 0
+	LOCAL += 15
+
+SIF FLAG:11 && TALENT:(FLAG:11):触手使役术 && CFLAG:(FLAG:11):29 == 0
+	LOCAL += 15
+
+;特別な処理
+SELECTCASE DA:対象:0
+	;催眠兽、マンボウは倒すの大変なので確定で起き上がる
+	;というか、マンボウは倒せるものなのだろうか……？
+	CASE 51, 98
+		LOCAL = 100
+	;追加、宠物専用敵の確率は100固定
+	CASE 70
+		LOCAL = 100
+	;恶堕キャラは高い確率で宠物に
+	CASE 101, 102
+		LOCAL = 50
+	;転生恶堕キャラは必ず宠物に
+	CASE 103, 104, 105
+		LOCAL = 100
+	CASEELSE
+		;簡易転生恶堕キャラも必ず宠物に
+		IF DA:対象:99>0
+			LOCAL = 100
+		ENDIF
+ENDSELECT
+
+;调试なら必ず队友に
+SIF FLAG:9
+	LOCAL = 100000000
+
+SIF DA:対象:88
+	LOCAL = -1
+;-----------------
+;起き上がり確率判定おわり
+;-----------------
+
+
+;-----------------
+;条件満たさなければ戻す
+;-----------------
+IF LOCAL < RAND:100
+	;悪落ちの場合信息
+	IF DA:対象:99 >0
+		PRINTFORML 想办法把%SAVESTR:(対象)%弄昏倒了、
+		PRINTFORML 但肉状的地面吞没了倒下的身体、就这样藏到什么地方去了。
+		IF FLAG:AUTOMODE
+			PRINTFORML 必须进一步削弱目标或设法突破迷宫结构、否则救援成功率趋近于零…
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 必须进一步削弱目标或设法突破迷宫结构、否则救援成功率趋近于零…
+		ENDIF
+	ENDIF
+	RETURN
+ENDIF
+;-----------------
+;条件満たさなければ戻す処理終わり
+;-----------------
+
+
+;-----------------
+;入力及び分岐
+;-----------------
+IF DA:対象:99 >0
+	PRINTFORML 终于老实了的%SAVESTR:対象%站起来看向这边。
+	SELECTCASE DA:対象:99
+		CASE 3
+		PRINTFORML 虽然敌意好像消失了、但那模糊的眼睛看起来不像是清醒过来了……
+		CASE 2
+		PRINTFORML 虽然敌意好像消失了、但连被改变了的身体的真意都看不见……
+		CASEELSE
+		PRINTFORML 空虚的眼睛什么都没有映照、敌意是否消失也不确定……
+	ENDSELECT
+	PRINTFORML 要继续吗？
+ELSE
+
+	IF !TALENT:1:宠物
+		PRINTFORML %SAVESTR:対象%站起来看向这边！
+		PRINTFORML 似乎想要加入队伍……
+		PRINTFORML 要同意吗？
+	ELSE
+		PRINTFORML %SAVESTR:対象%被强大的%CALLNAME:1%迷住了……
+		PRINTFORML 请%CALLNAME:1%当主人也不错
+		PRINTFORML 要同意吗？
+	ENDIF
+ENDIF
+PRINTFORML [1] - 同意
+PRINTFORML [0] - 不要
+$INPUT_LOOP
+IF FLAG:AUTOMODE
+	TINPUT FLAG:AUTOMODE * 400, MAX(RAND:30 - 28 ,0), 0, ""
+ELSE
+	INPUT
+ENDIF
+
+IF RESULT == 0
+	IF FLAG:AUTOMODE
+		PRINTFORML %SAVESTR:対象%悲伤的离开了……
+		TWAIT FLAG:AUTOMODE * 400, 0
+	ELSE
+		IF FLAG:AUTOMODE
+			PRINTFORML %SAVESTR:対象%悲伤的离开了……
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW %SAVESTR:対象%悲伤的离开了……
+		ENDIF
+	ENDIF
+	RETURN
+ELSEIF RESULT != 1
+	GOTO INPUT_LOOP
+ENDIF
+PRINTFORML %SAVESTR:対象%加入了队伍！
+PRINTFORML 要起个民吗？
+PRINTFORML 什么都不输入的话就用种族名
+IF FLAG:AUTOMODE
+	TINPUTS FLAG:AUTOMODE * 3000, "", 0, ""
+ELSE
+	INPUTS
+ENDIF
+IF RESULTS == ""
+	PETNAME = %SAVESTR:対象%
+ELSE
+	PETNAME = %RESULTS%
+ENDIF
+IF FLAG:AUTOMODE
+	PRINTFORML %PETNAME%加入了队伍！
+	TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+	PRINTFORMW %PETNAME%加入了队伍！
+ENDIF
+;恶堕キャラの場合元キャラを記憶
+;入れるタイミングは地味にここしかない
+IF DA:対象:99 >0
+	PET:9 = DA:対象:46
+ELSE
+	PET:9 = 0
+ENDIF
+
+
+CALLFORM PRINT_MESSAGE(1, 514, 3, CALLNAME:1, PETNAME)
+IF DA:対象:99 >0
+	CALLFORM PRINT_MESSAGE(PET:9, 1514, 3, CALLNAME:1, PETNAME)
+ENDIF
+CALL PET_INVITE_2(DA:対象:0)
+
+;恶堕キャラなど名前が可変な場合の対策
+SAVESTR:0 = %PETNAME%
+
+;-----------------
+;入力終わり
+;-----------------
+

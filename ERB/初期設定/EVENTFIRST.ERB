@@ -1,0 +1,447 @@
+﻿;=================================================
+;ニューゲーム時の処理
+;=================================================
+@EVENTFIRST
+#DIM LCOUNT
+#DIM QUICK
+;LCOUNT	ループ用
+;LOCAL:5	处女モードの際の行数
+
+	;開始時の時刻取得
+	TIME:2 = GETMILLISECOND() / 1000
+
+	;最初は１日目
+	DAY = 1
+
+	;最初は1周目
+	FLAG:3 = 1
+
+	;管理する角色人数設定
+	CALL GET_CSVCHARA
+
+	;＝＝＝ グローバルセーブから設定を読み込む ＝＝＝
+	LOADGLOBAL
+	IF RESULT
+		FOR LCOUNT, 0, 101
+			SIF LCOUNT == 84 && GLOBAL:(LCOUNT)
+				GLOBAL:(LCOUNT) = 0
+			FLAG:(LCOUNT + 500) = GLOBAL:(LCOUNT)
+		NEXT
+		;敵相遇了かどうか記録　図鑑用
+		CALL LOAD_GLOBAL_ENEMY_WIKI_DATA(0)
+	ELSE
+		ENEMY_WIKI_REGISTERED:0 = 1 ;移行しない
+	ENDIF
+	IF FLAG:509
+		LOCAL = ANIME_CONFIG("FORCE", 2)
+	ELSE
+		LOCAL = ANIME_CONFIG("FORCE", 0)
+	ENDIF
+
+	;動作環境判別用フラグ
+	;0:触手宮  1:りばーす
+	FLAG:600 = 0
+
+	$INPUT_LOOP_DIF
+	;---难易度設定---
+
+	PRINTFORML 请选择游戏的难易度
+	PRINTFORML （Easy～Lunatic可在「配置」中更改）
+	PRINTFORML [ 0] %"Very easy",12,LEFT%		%"面向想到处走动的人",10,LEFT%
+	PRINTFORML [ 1] %"Easy",12,LEFT%			%"面向想欺负触手的人",10,LEFT%
+	PRINTFORML [ 2] %"Normal",12,LEFT%			%"面向想被欺负或欺负的人",10,LEFT%
+	PRINTFORML [ 3] %"Hard",12,LEFT%			%"面向喜欢严格游戏的人",10,LEFT%
+	PRINTFORML [ 4] %"Lunatic",12,LEFT%			%"面向一心想要全军覆没的人",10,LEFT%
+	IF FLAG:学园 == 0
+		PRINTFORML [ 5] %"Extra",12,LEFT%			%"以在Normal难度下被拘束并尝试逃跑",10,LEFT%
+		PRINTFORML [ 6] %"Phantasm",12,LEFT%		%"以在Lunatic难度下被拘束并尝试逃跑",10,LEFT%
+	ENDIF
+	SIF GET_ENEMY_WIKI_REGISTERED(18)
+		PRINTFORML [ 7] %"Doppel",12,LEFT%			%"以敌人只有拟态怪的模式下来时游戏",10,LEFT%
+	PRINTFORML [10] %"Trap",12,LEFT%			%"敌人几乎不存在、取而代之的是充满陷阱的模式",10,LEFT%
+	PRINTFORML
+	PRINTFORML [81] %"Minigame",12,LEFT%		%"小游戏",10,LEFT%
+	IF FLAG:学园 == 0
+		PRINTFORML [99] %"School",12,LEFT%		%"不是迷宫而是触手袭击学园",10,LEFT%
+	ELSE
+		PRINTFORML [99] %"Dungeon",12,LEFT%		%"进入充满魔物和陷阱的迷宫",10,LEFT%
+	ENDIF
+
+	INPUT
+	IF RESULT >= 0 && RESULT <= 4
+		FLAG:4 = RESULT - 1
+	ELSEIF RESULT == 5
+		FLAG:4 = 1
+		FLAG:999 = 1
+	ELSEIF RESULT == 6
+		FLAG:4 = 3
+		FLAG:999 = 2
+	ELSEIF RESULT == 7
+		FLAG:4 = 3
+		FLAG:998 = 18
+	ELSEIF RESULT == 10
+		FLAG:4 = 3
+		FLAG:997 = 1
+	ELSEIF RESULT == 81
+		FLAG:997 = 81
+		JUMP MINIGAME
+	ELSEIF RESULT == 99
+		IF FLAG:学园 == 0
+			FLAG:学园 = 1
+			GOTO INPUT_LOOP_DIF
+		ELSE
+			FLAG:学园 = 0
+			GOTO INPUT_LOOP_DIF
+		ENDIF
+
+	ELSE
+		CLEARLINE 1
+		REUSELASTLINE 输入的值不正确。请重新输入
+		GOTO INPUT_LOOP_DIF
+	ENDIF
+
+	;＝＝＝ クイックスタート ＝＝＝
+	;大半の設定確認をとばしOP行き
+	FOR LCOUNT, 0, 100
+		IF FLAG:(LCOUNT + 500)
+			QUICK ++
+		ENDIF
+	NEXT
+	IF QUICK > 1
+
+		PRINTFORML
+		PRINTFORML 要使用快速开始吗？
+		PRINTFORML 其他的设定使用保存的设定
+		PRINTFORML ※如果还没有在配置画面上保存过设置、建议选择“否”。
+		PRINTFORML
+		PRINTFORML
+		PRINTFORML [0] 确认
+		PRINTFORML [1] 取消
+
+		INPUT
+		IF RESULT == 1
+
+		ELSE
+			CALL QUICK_START
+			GOTO START_OP
+		ENDIF
+	ENDIF
+	QUICK = 0
+	;＝＝＝ チュートリアル設定 ＝＝＝
+	;チュートリアル確認だけはグローバルセーブの管轄外とする
+	PRINTL
+	PRINTL ～新手教程～
+	PRINTL 这个游戏要素较多
+	PRINTL 第一次玩的人、推荐好好确认游戏中的教程。
+	PRINTL
+	PRINTL
+
+	PRINTFORML 所以要启用教程吗？
+	PRINTFORML [0] 确认
+	PRINTFORML [1] 取消
+
+	INPUT
+	IF RESULT == 1
+		PRINTFORMW 已禁用教程
+		FOR LCOUNT, 400, 500
+			FLAG:(LCOUNT) |= 2
+		NEXT
+	ELSE
+		FLAG:500 = 1
+		PRINTFORMW 已启用教程
+		CALL SHOW_TUTORIAL(0)
+	ENDIF
+
+
+	;--- 初期処理開始 ------------------
+	;キャラ登録番号メモ
+	;0		「あなた」が入っているが、使わない
+	;1		主人公　このキャラを操作する
+	;2～10	其他の队友
+	;敵データは配列DAにて管理する
+
+	TARGET = -1
+	ASSI = -1
+
+	CALL START_CHARA_SELECT
+	CALL SHOW_TUTORIAL(1)
+	CALL OTHER_CHARA_SELECT
+
+
+
+	;主人公の能力ボーナス選択
+	;★EXモードではボーナスがない
+	IF FLAG:999
+
+	ELSE
+		PRINTFORML 作为主人公的初期奖励、可以得到喜欢的能力等级+1或道具
+		PRINTFORML ※原本就已经等级1的能力不能变成等级2
+		PRINTFORML
+		$INPUT_BONUS
+		PRINTFORML 请选择初始奖励
+		FOR LCOUNT, 0, 16
+			IF ABL:1:(LCOUNT)
+				SETCOLOR 0x333333
+				PRINTFORML [{LCOUNT, 2}] %ABLNAME:(LCOUNT)% 不能再提高了
+				RESETCOLOR
+			ELSE
+				IF LCOUNT == 12
+					IF FLAG:520
+						PRINTFORML 获得 [{LCOUNT, 2}] %ABLNAME:(LCOUNT)%提升
+						CONTINUE
+					ELSE
+						CONTINUE
+					ENDIF
+				ENDIF
+				PRINTFORML 获得 [{LCOUNT, 2}] %ABLNAME:(LCOUNT)%提升
+			ENDIF
+		NEXT
+		PRINTFORML [16] 得到几个道具（回复道具等）
+		PRINTFORML [17] 得到宠物（好好照顾它吧）
+		PRINTFORML [18] 获得素質
+		INPUT
+		IF (RESULT >= 0) && (RESULT <= 15) && RESULT != 12 && (ABL:1:(RESULT) == 0)
+			PRINTFORMW %ABLNAME:(RESULT)% 的水平提高了！
+			ABL:1:RESULT += 1
+		ELSEIF RESULT == 12
+			ABL:1:12 += 1
+			CFLAG:1:42 = 10
+		ELSEIF RESULT == 16
+			PRINTFORMW 入手了 绿茶×１、日本酒×１、备用服装×１、烟弹×１！
+			CALL ADD_ITEM(50, 1, 0)
+			CALL ADD_ITEM(52, 1, 0)
+			CALL ADD_ITEM(54, 1, 0)
+			CALL ADD_ITEM(59, 1, 0)
+		ELSEIF RESULT == 17
+			CALL DEBUG_COMMAND_宠物追加
+		ELSEIF RESULT == 18
+			CALL FIRST_TALENT
+			;取消したら返回
+			IF RESULT == 0
+				GOTO INPUT_BONUS
+			ENDIF
+		ELSE
+			REUSELASTLINE 输入的值不正确。请重新输入
+			GOTO INPUT_BONUS
+		ENDIF
+
+		;どのボーナスを選択していても、最初から绿茶と着替えだけは持っている
+		CALL ADD_ITEM(50, 1, 0)
+		CALL ADD_ITEM(54, 1, 0)
+	ENDIF
+
+	;难易度EASYなら更に初期道具追加
+	IF FLAG:4 <= 0
+		CALL ADD_ITEM(3, 1, 0)
+		CALL ADD_ITEM(12, 1, 0)
+		CALL ADD_ITEM(21, 1, 0)
+		CALL ADD_ITEM(51, 1, 0)
+		CALL ADD_ITEM(53, 1, 0)
+		CALL ADD_ITEM(54, 1, 0)
+		CALL ADD_ITEM(57, 1, 0)
+		CALL ADD_ITEM(58, 1, 0)
+		CALL ADD_ITEM(59, 3, 0)
+		CALL ADD_ITEM(61, 1, 0)
+		CALL ADD_ITEM(62, 1, 0)
+		CALL ADD_ITEM(63, 1, 0)
+	ENDIF
+
+	;EXモードなら更に初期道具追加
+	IF FLAG:999
+		CALL ADD_ITEM(59, 2, 0)
+	ENDIF
+
+	PRINTFORML 只有主人公才能自由设定性格
+	CALL SHOW_TUTORIAL(3)
+	CALL CHANGE_PERSONALITY(1)
+
+	;各種初期化処理　敵の初期化は順番の関係で移動
+	CALL CHARA_INITIALIZE
+	CALL MAP_INITIALIZE
+
+	IF NO:1 == 0
+		PRINTFORML 只有主人公才能改变素質
+		PRINTFORML 要变更%CALLNAME:1%的素質吗？
+
+		PRINTFORML [0] 保持默认
+		PRINTFORML [1] 进行变更
+		INPUT
+		IF RESULT == 1
+			CALL TALENT_SET(1)
+		ENDIF
+	ENDIF
+
+	;＝＝＝ 口上 ＝＝＝
+
+	PRINTL
+	PRINTL 如果在游戏开始后更改口上、可能会导致口上特有的特殊处理无法正常运作
+	PRINTL 现在确认各角色的口上设定吗？
+		PRINTFORML [0] 保持默认　(口上存在的角色使用口上)
+		PRINTFORML [1] 进行变更
+		PRINTFORML [2] 口上全OFF
+		INPUT
+	IF RESULT == 1
+		CALL KOJO_SELECT
+		PRINTL
+		DRAWLINE
+		PRINTL
+	ELSEIF RESULT == 2
+		FOR LCOUNT, 1, CHARANUM
+			CFLAG:(LCOUNT):701 = -1
+		NEXT
+		PRINTFORML 所有的口上都设置为OFF
+		FLAG:565 = 2
+	ELSE
+		PRINTFORML 设定完毕
+		FLAG:565 = 0
+	ENDIF
+	PRINTFORML
+
+
+	;追加难易度だとここは出ない
+	IF FLAG:999 == 0
+		CALL CONFIGURE_FIRST_SEX
+	ELSEIF FLAG:学园
+		;普通の服・体操着・スクール水着・セーラー服・半ズボンを初期ON
+		CALL CALL SET_CLOTH_CONFIG( 1, "服装", 1)
+		CALL CALL SET_CLOTH_CONFIG( 1, "服装", 2)
+		CALL CALL SET_CLOTH_CONFIG( 1, "服装", 6)
+		CALL CALL SET_CLOTH_CONFIG( 1, "服装", 9)
+		CALL CALL SET_CLOTH_CONFIG( 1, "服装", 10)
+	ENDIF
+
+PRINTFORML 确认初始设置吗？（开始后可通过配置进行设定）
+	PRINTFORML [0] 单独配置　　：单独设定后开始
+	PRINTFORML [1] 基本配置　　：仅限于从初期就存在的基本系统、魔物
+	PRINTFORML [2] 战斗配置　　：重视直接战斗的严酷的设定
+	PRINTFORML [3] 堕落配置　　：重视因受到责备而引起的身心变化的设定
+	PRINTFORML [4] 默认配置　　　：保持默认状态、或者保持以前设定的状态
+	$INPUT_LOOP_STARTSET
+	INPUT
+IF RESULT == 0
+	;扶他と豊乳化と尿意も最初に選べるように
+	CALL CONFIGURE_FIRST_TALENT
+	CALL CONFIGURE_FIRST_1
+	CALL CLOTH_CONFIG_CLOTH_LIST
+	CALL FOOT_EQUIP_CONFIG_FOOT_EQUIP_LIST
+	CALL SET_CONFIGURE_4_8(1)
+ELSEIF RESULT == 1
+	FLAG:501 = 1
+	FLAG:504 = 0
+	FLAG:505 = 0
+	FLAG:512 = 0
+	FLAG:513 = 1
+	FLAG:520 = 0
+	FLAG:521 = 0
+	FLAG:522 = 2
+	FLAG:528 = 0
+	FLAG:529 = 0
+	FLAG:531 = 0
+	FLAG:533 = 0
+	FLAG:535 = 0
+	FLAG:538 = 0
+
+	FLAG:523 = 1
+	FLAG:534 = 1
+
+			FOR LCOUNT, 5, 20
+				CALL SET_ENEMY_FILTER(LCOUNT, 0)
+			NEXT
+
+			FOR LCOUNT, 21, GET_ENEMY_NO_MAX() + 1
+				IF ENEMY_NAME(LCOUNT) != "虫触手"
+					CALL SET_ENEMY_FILTER(LCOUNT, 1)
+				ENDIF
+			NEXT
+
+ELSEIF RESULT == 2
+	FLAG:501 = 0
+	FLAG:504 = 0
+	FLAG:505 = 0
+	FLAG:512 = 1
+	FLAG:513 = 0
+	FLAG:520 = 0
+	FLAG:521 = 1
+	FLAG:522 = 0
+	FLAG:529 = 1
+	FLAG:531 = 0
+	FLAG:533 = 1
+	FLAG:535 = 0
+	FLAG:538 = 1
+
+	FLAG:523 = 1
+	FLAG:534 = 1
+
+			FOR LCOUNT, 5, 99
+				CALL SET_ENEMY_FILTER(LCOUNT, 0)
+			NEXT
+
+
+ELSEIF RESULT == 3
+	FLAG:501 = 0
+	FLAG:504 = 1
+	FLAG:505 = 1
+	FLAG:512 = 0
+	FLAG:513 = 1
+	FLAG:520 = 1
+	FLAG:521 = 0
+	FLAG:522 = 1
+	FLAG:529 = 0
+	FLAG:531 = 2
+	FLAG:533 = 1
+	FLAG:535 = 1
+	FLAG:538 = 3
+
+	FLAG:523 = 1
+	FLAG:534 = 1
+
+			FOR LCOUNT, 5, 20
+				CALL SET_ENEMY_FILTER(LCOUNT, 0)
+			NEXT
+
+			FOR LCOUNT, 21, 96
+				IF LCOUNT != 49 && LCOUNT != 58 && LCOUNT != 86
+					IF LCOUNT == 37 || LCOUNT == 40 || LCOUNT == 41 || LCOUNT == 44 || LCOUNT == 45 || LCOUNT == 47 || LCOUNT == 52 || LCOUNT == 70 || LCOUNT == 83 || LCOUNT == 89 || LCOUNT == 90 || LCOUNT == 92
+						CALL SET_ENEMY_FILTER(LCOUNT, 0)
+					ELSE
+						CALL SET_ENEMY_FILTER(LCOUNT, 1)
+					ENDIF
+				ENDIF
+			NEXT
+
+ELSEIF RESULT == 4
+;空
+
+ELSE
+	GOTO INPUT_LOOP_STARTSET
+ENDIF
+	$START_OP
+	;初期配置敵の外見を设置と合わせるためここで敵のイニシャライズ
+	CALL ENEMY_INITIALIZE
+
+	;设置に合わせてキャラ再設定
+	CALL CHARA_INITIALIZE_2
+
+	PRINTL
+	;ストーリー
+	PRINTL 要观看开场白吗？
+	CALL ASK_YN
+	IF RESULT == 0
+		IF FLAG:999
+			CALL PRINT_MESSAGE(1, 299, 0, CALLNAME:1, "")
+		ELSE
+			CALL PRINT_MESSAGE(1, 203, 0, CALLNAME:1, "")
+		ENDIF
+	ENDIF
+
+	CALL CHARA_BONDS
+
+	;ゲーム開始時
+	FOR LCOUNT, 1, CHARANUM
+		CALL PRINT_MESSAGE(LCOUNT, 159, 0, CALLNAME:(LCOUNT), "")
+	NEXT
+
+	CALL EVENTFIRST_CHARABONUS
+
+	BEGIN SHOP
+;=================================================

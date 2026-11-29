@@ -1,0 +1,266 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 60 先发攻击・偷袭発生
+; ------------------------------------------------------------------------------
+
+; □ 先发攻击
+@KOJO_27_0_SYSTEM_MESSAGE_60_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	; 战斗開始時で既に喋っている場合は何もしないで帰る
+	SIF !TFLAG:14
+		RETURN 0
+
+	; ボス戦は特殊扱い
+	; 遭遇状态に関わらず既に呼び出されている
+	SIF KOJO_27_0_GET_PREV_ARG(0) == 54 && KOJO_27_0_GET_PREV_ARG(1)
+		RETURN 0
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; PT人数は一人だけ
+	IF GET_MEMBER_SUM() == 1
+		; MPの状态によって分岐
+		; MP25%以下
+		IF BASE:MP <= (MAXBASE:MP / 4)
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「明明是想稍微休息的时候……！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（这边只有一个人而且还破破烂烂的……　得趁没被发现逃走……）\n"
+			ENDSELECT
+
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「虽然状况有利，但一个人战斗好麻烦啊」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「如果能确实逃走的话，赶紧逃！　危险！」\n"
+			ENDSELECT
+		ENDIF
+
+	; PT人数より敵の数が多い
+	ELSEIF GET_MEMBER_SUM() < TFLAG:15
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被袭击也不错，但袭击别人也有另一番乐趣♪」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（即使数量上输了，出其不意的话也有胜机！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现在是机会！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然出其不意了，但敌人数量很多呢……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有机会的话逃跑吧，逃跑吧，我觉得逃跑比较好」\n"
+		ENDSELECT
+
+	; PT人数と敵の数は同数
+	ELSEIF GET_MEMBER_SUM() == TFLAG:15
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现、现在最安全的行动是……」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「先发必胜！　冲冲冲—！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然是机会……　打倒还是逃跑……」\n"
+		ENDSELECT
+
+	; PT人数より敵の数は少ない
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那么，要怎么吃掉呢♪　还是被吃掉？」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（啊、我们这边人数更多……　但万一也有可能……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那么，要怎么处置呢？　这些迟钝的家伙」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呼呼呼……　趁没注意一刀两断！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「数量也好，形势也好，都是我们占优！　觉悟吧！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（敌人数量少而且到处都是破绽，能赢！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「干脆利落地收拾掉吧，我们这边人数更多！」\n"
+		ENDSELECT
+	ENDIF
+
+	; 連戦なら追加口上(战斗開始時口上を間に挟んだ2つ前の呼び出し口上が「战斗で勝利」)
+	IF KOJO_27_0_GET_PREV_ARG(0, 2) == 57
+		; MPの状态によって分岐
+		; MP25%以下
+		IF BASE:MP <= (MAXBASE:MP / 4)
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「适可而止吧，我很累的！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「让我稍微休息一下吧……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜诶……　还有吗—？」\n"
+			ENDSELECT
+
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那么，收拾掉下一个吧！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「什么嘛，还有啊」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，一个接一个真麻烦」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+
+	; 埋伏を行っていた場合追加口上
+	; 1ループ前はARG:0=54(战斗開始時)が呼び出されている筈なのでチェックするのは2ループ前
+	IF KOJO_27_0_GET_PREV_ARG(0, 2) == 134
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（虽然埋伏了但真的没敌人出现也可以嘛……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「飞蛾扑火！　觉悟！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「埋伏大成功！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; キャラクター対応 追加口上
+	FOR LCOUNT, 1, CHARANUM
+		; 自分と娘は除外
+		IF !(NO:LCOUNT == NO:(TARGET) || CFLAG:LCOUNT:104 != 0)
+
+			; PTに居る
+			IF IN_PT(NO:LCOUNT)
+
+				SELECTCASE NO:LCOUNT
+				; 铃仙
+				CASE 28
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「喂%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:LCOUNT))%！　先发攻击哦！　机会啊机会！」\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「敌人在大意！　所以%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:LCOUNT))%、扑上去！」\n"
+					ENDIF
+
+				; 永琳
+				CASE 29
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「敌人在大意！　也就是说机会！　老师，拜托了！」\n"
+						CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"\d说完之后，%CALLNAME:TARGET%迅速缩到%CALLNAME:(GET_ID_FROM_NO(NO:LCOUNT))%身后\d\n"
+					ENDIF
+				ENDSELECT
+
+			; PTに居ない
+			ELSE
+
+			ENDIF
+		ENDIF
+	NEXT
+RETURN 1
+
+
+; □ 敵の偷袭
+@KOJO_27_0_SYSTEM_MESSAGE_60_X_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 战斗開始時で既に喋っている場合は何もしないで帰る
+	SIF !TFLAG:14
+		RETURN 0
+
+	; ボス戦は特殊扱い
+	; 遭遇状态に関わらず既に呼び出されている
+	SIF KOJO_27_0_GET_PREV_ARG(0) == 54 && KOJO_27_0_GET_PREV_ARG(1)
+		RETURN 0
+
+	; 状态异常で喋れない場合は何もしないで帰る
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 隣の房间から突撃したのに先制された
+	IF KOJO_27_0_GET_PREV_ARG(0, 2) == 132
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（糟糕……　身体的燥热让周围都看不见了……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没想到已经有先客了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「等一下！　跑过来的很累的！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不用管我～　……话说，果然不行？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「气势汹汹跑过来结果被偷袭什么的，我%TACHI()%像笨蛋一样不是吗—！？」\n"
+		ENDSELECT
+
+	; 普通に先制された
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想和我做舒服的事的话，再稍微绅士一点来袭击嘛」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被逼入绝境的小兔子的命运是！？　开玩笑的，好期待♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呀♥　不要那么着急嘛♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这、这种时候腿软了……啊）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「骗人的吧！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「得、得赶紧调整姿势……啊」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（那么，怎么制造烟幕呢？）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「得赶紧扭转不利的状况呢！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「难道是所谓的危机？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈哈　趁你不备哦　粗心大意粗心大意」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（如果是能沟通的对手用话术就能想办法……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呃呃！？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再稍微公平地战斗吧？　来来后退后退……　不行？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这个状态……　可能……相当糟糕……」\n"
+		ENDSELECT
+	ENDIF
+
+	; 連戦なら追加口上(战斗開始時口上を間に挟んだ2つ前の呼び出し口上が「战斗で勝利」)
+	; 表示タイミングが限られているので優先口上登録
+	IF KOJO_27_0_GET_PREV_ARG(0, 2) == 57
+		CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还有续杯的准备♥　真是的♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还、还以为已经结束了……」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要来就来！　陪你！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，一个接一个……！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在最不想的时候出现呢……　还以为战斗终于结束了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我%TACHI()%战斗的时候躲起来了……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

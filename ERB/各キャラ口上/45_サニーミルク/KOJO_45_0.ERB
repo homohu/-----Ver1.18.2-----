@@ -1,0 +1,6289 @@
+﻿;*********************************************************
+;　東方触手宮　桑尼ミルク口上
+;	大まかな骨組みは帕露西口上、いくさん口上を、
+;	道具取得時は灵梦口上を
+;	マップ表示時は雏酱口上を参考にさせて頂きました
+;		2012/06/20	ver 0.01
+;	～メモ～
+;	CFLAG:800 トラウマ値
+;	CFLAG:801 ソロスタートフラグ
+;	CFLAG:802 トラウマ発動で1に、平常時は0
+;*********************************************************
+
+
+;口上選択時のタイトル
+@KOJO_TITLE_45_0
+RESULTS = 東方触手宮　桑尼ミルク口上
+
+
+;口上選択時の詳細説明
+;フリーフォーマットです。ご自由にどうぞ
+@KOJO_DETAIL_45_0
+PRINTL ************************************************************************************
+PRINTFORML 帕露西、依玖小姐、上海、半灵、灵梦口上、雏酱
+PRINTFORML 以上口上作为参考。
+PRINTFORML 借此处致以谢意。
+PRINTL ************************************************************************************
+PRINTFORM 
+PRINTFORML 原作里桑尼酱没有被逼入绝境的深刻场景，所以总觉得这是谁啊的状态！
+PRINTFORML 触手 ＝ 妖精 ＝ 桑尼酱
+PRINTFORML 没办法嘛可爱的女孩子被触手袭击是约定俗成的
+PRINTFORML 攻击、被伤害等使用机会较多的指令写得较多
+PRINTFORML 处女丧失饱含爱意
+PRINTFORML 以下为特殊设定
+PRINTFORML ※开场和结局在独自旅行时会发生变化
+PRINTFORML ※讨厌的事情累积过多桑尼酱会变得软弱
+
+;文字色　奥莲姬
+@KOJO_DEFAULT_COLOR_45_0
+RETURN RGBCOLOR(255, 183, 76)
+
+;口上本体
+@KOJO_45_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;地の文はOP、EDを除いて地の文です
+CALL KOJO_45_0_SYSTEM(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;文字色設定
+SETCOLOR CFLAG:700
+
+;*****************************************
+;トラウマ発動中
+;*****************************************
+
+IF CFLAG:800 > 30
+
+	;寝てる
+	IF CFLAG:25 && CFLAG:29 != 1
+	SELECTCASE ARG:0
+		;拘束攻击
+		CASE 12
+			;痛い
+			IF ARG:2 >= 1500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嗯嗯嗯…不要过来…不要过来…」
+					CASE 1
+                        PRINTFORML 「已经不要了…」
+					CASEELSE
+                        PRINTFORML 「……不要……追过来啊」
+				ENDSELECT
+			;少し痛い
+			ELSEIF ARG:2 >= 500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「欺负我也…唔喵……咿咿…」
+					CASE 1
+                        PRINTFORML 「要死了……」
+					CASEELSE
+                        PRINTFORML 「……咳咳…咳咳咳」
+				ENDSELECT
+			;あんまり痛くない
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「……呜呜」
+					CASE 1
+                        PRINTFORML 「……唔喵唔喵」
+					CASEELSE
+                        PRINTFORML 「再…嗯…过分的事…不要…」
+				ENDSELECT
+			ENDIF
+		;EPダメージ
+		CASE 14
+			;絶頂時
+			IF BASE:EP < ARG:3
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嗯嗯嗯———」
+					CASE 1
+                        PRINTFORML 「已…已经不要啊啊啊………」
+					CASEELSE
+                        PRINTFORMDL 桑尼一边颤抖一边难耐地扭动身体，但仍在沉睡……
+				ENDSELECT
+			;EPダメージ3000以上
+			ELSEIF ARG:3 >= 3000
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「呼啊啊……」
+					CASEELSE
+                        PRINTFORML 「…啊啊……」
+				ENDSELECT
+			;EPダメージ3000未満
+			ELSE
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORML 「呀嗯…」
+					CASE 1
+                        PRINTFORML 「嗯……」
+					CASE 2
+                        PRINTFORML 「……啊」
+					CASEELSE
+                        PRINTFORML 「唔喵嗯……」
+				ENDSELECT
+			ENDIF
+		;拘束
+		CASE 15
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「嗯唔……嗯…嗯嗯…」
+				CASE 1
+                    PRINTFORML 「把家…还给我……」
+				CASE 2
+                    PRINTFORML 「放开…放开……唔喵…」
+			ENDSELECT
+		;寄生攻击
+		CASE 16
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「里面……不要啊……」
+				CASE 1
+                    PRINTFORML 「…肚子……好热…………」
+				CASE 2
+                    PRINTFORML 「再…这样…下去…」
+			ENDSELECT
+
+		;丧失
+		;死に口上になっちゃうかな…？
+		CASE 33
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「快点醒来……这样的噩梦…」
+				CASE 1
+                    PRINTFORML 「眼睛什么的…不想睁开……」
+				CASE 2
+                    PRINTFORMDL 桑尼一度睁开了眼睛，但为了说服自己这是梦而不断喃喃自语，最终失去了意识
+			ENDSELECT
+
+		;处女丧失
+		CASE 136
+			SELECTCASE ARG:1
+				;处女を嫌悪感しか觉えないような異形な魔物に散らされちゃう桑尼酱かわいい
+				CASE 0
+					SELECTCASE ARG:3
+						;丧失直前
+						CASE 1
+							SELECTCASE RAND:3
+								CASE 0
+                                    PRINTFORML 「不行！不行！」
+								CASE 1
+                                    PRINTFORML 「不要—！谁来！谁来——！」
+								CASE 2
+                                    PRINTFORML 「不要休息！不要！」
+							ENDSELECT
+                                PRINTFORMDL 桑尼似乎在梦中遭遇了非常可怕的事，开始一边说着梦话一边挣扎
+						;丧失を防ぐ！のは寝てたらできない
+						CASE 2
+						;
+						;あらあら桑尼酱気持ちよく寝たたら気持ちよく射精されちゃったね
+						;起きたらおまたからこぼれたドロドロの白浊液が内腿にもべったりでびっくりだね
+						;呜呼呼、一発でめがさめたんじゃないかな？こんなにたっぷり注ぎ込まれちゃってたら妊娠しちゃったかもね触手さんの赤酱
+						CASEELSE
+                            PRINTFORML 「呀啊啊啊啊啊！」
+                            PRINTFORMDL 桑尼因疼痛而扭曲面容发出悲鸣
+                            PRINTFORML 「对不起对不起请原谅我……」
+                            PRINTFORMDL 桑尼以不像梦话的速度快速说着，眼中含泪向噩梦的主人乞求原谅……
+                            PRINTFORMDL 无力地伸展着双手双脚被触手凌辱的桑尼的身体在被触手贪婪地吞噬的期间
+                            PRINTFORMDL 因疼痛和些许快感时不时发出小小的悲鸣
+                            PRINTFORMDL 代替仍在沉睡的她眼泪的鲜血滴滴答答地落下……
+                            PRINTFORMDL 桑尼的眼睛一度微微睁开，似乎将视线投向了自己的下半身
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 但就像逃避现实一般立刻将意识沉入深深的睡眠……
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 但就像逃避现实一般立刻将意识沉入深深的睡眠……
+							ENDIF
+							IF CFLAG:29
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「这也是梦……晚安……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「这也是梦……晚安……」
+								ENDIF
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+
+	ENDSELECT
+
+	;通常時
+	ELSE
+
+	SELECTCASE ARG:0
+
+		CASE 1
+			SELECTCASE ARG:1
+				;防御
+				CASE 1
+					;发情
+					IF CFLAG:28
+                        PRINTFORML 「绝对不要过来这边！」
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (再这样下去要变得奇怪了…！)
+							CASE 1
+                                PRINTFORMDL 桑尼罕见地露出严肃的表情抱着自己的身体…
+							CASE 2
+                                PRINTFORML 「已经不要了！谁来救救我！」
+						ENDSELECT
+					;全裸
+					ELSEIF !BASE:CP
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这副样子动不了啊……」
+							CASE 1
+                                PRINTFORML 「这副样子又要……」
+							CASE 2
+                                PRINTFORMDL 桑尼连耳朵都变得通红庇护着自己的身体
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (总之必须保护好自己的身体……！)
+							CASE 1
+                                PRINTFORMDL 桑尼一边颤抖一边准备攻击
+							CASE 2
+                                PRINTFORML 「不要过来不要过来！」
+						ENDSELECT
+					ENDIF
+				;道具
+				CASE 2
+                    PRINTFORML 「用、用道具的话！」
+				;前進
+				CASE 3
+					IF FLAG:10 || FLAG:15
+                        PRINTFORML 「不要！靠近那种东西什么的！」
+					ELSE
+                        PRINTFORML （在近距离猛击快速解决的话就不会遭遇可怕的事了吧…？）
+					ENDIF
+				;後退
+				CASE 4
+                    PRINTFORML 「不行不行！再靠近的话要被干掉了！」
+				;逃走
+				CASE 5
+					;发情
+					IF CFLAG:28
+                        PRINTFORML 「求求您了现在请放过我吧—！」
+                        PRINTFORMDL 连耳朵都变得通红的桑尼以内八字的姿势拼命跑开了！
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「再这样下去真的要变得奇怪了…」
+							CASE 1
+                                PRINTFORML 「已经不要可怕的事了！」
+							CASE 2
+                                PRINTFORMDL 桑尼露出拼命的表情跑开了
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「已经不要了—！」
+							CASE 1
+                                PRINTFORML 「总之快逃—！」
+							CASE 2
+                                PRINTFORML 「我一点都不好吃哦—！」
+							CASE 3
+                                PRINTFORML 「不要啊啊啊啊！谁来救救我！」
+						ENDSELECT
+					ENDIF
+
+				;弾幕攻击
+				;弱弾幕
+				CASE 10
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML (总觉得…晕乎乎的……)
+							CASE 1
+                                PRINTFORML 「已经…放弃了……」
+							CASE 2
+                                PRINTFORMDL 从桑尼无力伸出的手中放出了细小的激光！
+							CASE 3
+                                PRINTFORMDL 桑尼放出了微弱的弹幕……
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「总之要命中！」
+							CASE 1
+                                PRINTFORML （比起不做这样的攻击…）
+							CASE 2
+                                PRINTFORMDL 桑尼胡乱地撒播着小小的弹幕
+							CASE 3
+                                PRINTFORMDL 桑尼举起手时四面八方放出细小的激光！
+						ENDSELECT
+					ENDIF
+				;中弾幕
+				CASE 11
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「这样给我倒下吧—！」
+							CASE 1
+                                PRINTFORML （这样的话一定能命中…没关系……吧？）
+							CASE 2
+                                PRINTFORMDL 无力的弹幕以桑尼为中心扩散开来！
+							CASE 3
+                                PRINTFORMDL 桑尼从双手放出了几根微弱的激光
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「被打中会很痛的所以不要过来—！」
+							CASE 1
+                                PRINTFORML 「在后悔之前到那边去—！」
+							CASE 2
+                                PRINTFORMDL 相当密度的弹幕以桑尼为中心漂亮地扩散开来！
+							CASE 3
+                                PRINTFORMDL 桑尼举起手时四面八方放出激光！
+						ENDSELECT
+					ENDIF
+				;強弾幕
+				CASE 12
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「不要过来——！！」
+							CASE 1
+                                PRINTFORML （这打中了也没用的话…）
+							CASE 2
+                                PRINTFORML 「符卡的话！快给我倒下吧！直射日光！」
+							CASE 3
+                                PRINTFORMDL 从桑尼举起的双手中放出了不可靠的极粗激光！
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「给我倒下啊！」
+							CASE 1
+                                PRINTFORML 「快到那边去！直射日光！」
+							CASE 2
+                                PRINTFORML 「符卡发动！进攻性日光！」
+							CASE 3
+                                PRINTFORMDL 桑尼举起手时无数极粗激光发射！
+						ENDSELECT
+					ENDIF
+				;溜め撃ち
+				CASE 13
+					;溜め
+					IF CFLAG:31 == 2
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「在遭遇可怕的事之前逃跑比较好哦！」
+							CASE 1
+                                PRINTFORML （如果连这都打不倒的话…不要不要想那种事！）
+						ENDSELECT
+					;発射
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「去吧！致命闪光——！」
+							CASE 1
+                                PRINTFORML 「给我老实点！闪耀吧！钻石戒指！」
+						ENDSELECT
+					ENDIF
+				;ばら撒き弾
+				CASE 14
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「不—要—靠—近—！」
+						CASE 1
+                            PRINTFORML 「不要再靠近了！」
+					ENDSELECT
+				;贯通弹
+				CASE 15
+					SELECTCASE RAND:4
+						CASE 0
+                            PRINTFORML 「去吧！阳光！爆破——！！」
+						CASE 1
+                            PRINTFORML 「刺穿吧！阳光针——！！」
+						CASE 2
+                            PRINTFORML 「上吧连冰都能击碎我的激光！」
+						CASE 3
+                            PRINTFORML 「所有人一起给我滚到一边去—！」
+					ENDSELECT
+				;消耗武器
+				;弱攻击
+				CASE 20
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (总觉得…晕乎乎的……)
+							CASE 1
+                                PRINTFORML 「已经…放弃了……」
+							CASE 2
+                                PRINTFORML 「不要靠近…不要过来这边…」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「靠近的话会更痛的哦！」
+							CASE 1
+                                PRINTFORML 「不要靠近啊！？」
+							CASE 2
+                                PRINTFORMDL 桑尼胡乱地挥舞着武器！
+						ENDSELECT
+					ENDIF
+				;中攻击
+				CASE 21
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (拿着武器也很勉强……)
+							CASE 1
+                                PRINTFORML 「适可而止吧……」
+							CASE 2
+                                PRINTFORML 「说了不要靠近啊……」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「我会让你后悔袭击我的！」
+							CASE 1
+                                PRINTFORML 「那里那里就是那里—！」
+							CASE 2
+                                PRINTFORML 「这种程度的输出还能应付！」
+						ENDSELECT
+					ENDIF
+				;強攻击
+				CASE 22
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (最大输出的话…)
+							CASE 1
+                                PRINTFORML 「已经不要了—！」
+							CASE 2
+                                PRINTFORML 桑尼泪眼汪汪地胡乱攻击！
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「滋嘎嘎嘎嘎嘎嘎嘎♪」
+							CASE 1
+                                PRINTFORML 「最大输出—！干掉它—！」
+							CASE 2
+                                PRINTFORML 「有了这个感觉不会输给任何对手！」
+						ENDSELECT
+					ENDIF
+				;節約攻击
+				CASE 23
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (冷静…冷静下来啊桑尼)
+							CASE 1
+                                PRINTFORML (正因为这种时候才不能浪费)
+							CASE 2
+                                PRINTFORML (害怕弹药耗尽所以无法全力输出……)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这样没问题吧」
+							CASE 1
+                                PRINTFORML 「作为三妖精头脑的我连这样有计划的攻击都能做到哦！」
+							CASE 2
+                                PRINTFORML 「嗯，这样足够了」
+						ENDSELECT
+					ENDIF
+				;みだれうち
+				CASE 24
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「不要靠近我——！！」
+							CASE 1
+                                PRINTFORML 「所有人都到那边去—！」
+							CASE 2
+                                PRINTFORMDL 桑尼一边抽泣一边持续射击武器！
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「所有人一起扫除掉！」
+							CASE 1
+                                PRINTFORML 「所有人都被干掉就好了！」
+							CASE 2
+                                PRINTFORMDL 桑尼露出拼命的表情持续射击武器！
+						ENDSELECT
+					ENDIF
+				;一点集中
+				CASE 25
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (不这样决定的话…！)
+							CASE 1
+                                PRINTFORML 「全力撞击的话…！」
+							CASE 2
+                                PRINTFORML 「求求你倒下吧！」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这是对被肆意妄为的报复哦！」
+							CASE 1
+                                PRINTFORML 「瞄准弱点是头脑派的基本哦！」
+							CASE 2
+                                PRINTFORML 「这个新必杀技，要在下次战斗中使用…」
+						ENDSELECT
+					ENDIF
+
+				;非消耗武器
+				;弱攻击
+				CASE 30
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (总觉得…晕乎乎的……)
+							CASE 1
+                                PRINTFORML 「已经…放弃了……」
+							CASE 2
+                                PRINTFORML 「不要靠近…不要过来这边…」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「嘿呀——！」
+							CASE 1
+                                PRINTFORML 「不要过来！这个这个！」
+							CASE 2
+                                PRINTFORMDL 桑尼胡乱地挥舞着武器！
+						ENDSELECT
+					ENDIF
+				;中攻击
+				CASE 31
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (咦……这个武器有这么重吗……)
+							CASE 1
+                                PRINTFORML 「再受伤的话就到那边去！」
+							CASE 2
+                                PRINTFORMDL 桑尼喘着粗气用颤抖的手臂紧紧握住了武器
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「好好瞄准仔细挥舞的话就能命中哦！」
+							CASE 1
+                                PRINTFORML 「桑尼拳！」
+							CASE 2
+                                PRINTFORML 「不会再让你继续了！」
+						ENDSELECT
+					ENDIF
+				;強攻击
+				CASE 32
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这样的话就用身体撞碎你！」
+							CASE 1
+                                PRINTFORML (绝对要命中这个…)
+							CASE 2
+                                PRINTFORMDL 桑尼双手握住武器发出悲鸣般的叫声全力挥舞武器
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「用双手拿的话威力不是简单的1＋1哦！」
+                                PRINTFORML 「让你知道相乘效果是1×1！」
+							CASE 1
+                                PRINTFORML 「桑尼拳！桑尼踢！桑尼上勾拳！」
+							CASE 2
+                                PRINTFORML 「把你那根色色的蠕动的东西，彻底敲碎！」
+						ENDSELECT
+					ENDIF
+					;下段狙い
+				CASE 33
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML (总之只要停下脚步就有机会…！)
+							CASE 1
+                                PRINTFORML (创造逃跑的机会啊桑尼！)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「像露娜一样难看地倒下吧！」
+							CASE 1
+                                PRINTFORML 「看啊看啊，脚下空空如也哦♪」
+						ENDSELECT
+					ENDIF
+				;急所狙い
+				CASE 34
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「弱点在那里！放弃吧！」
+							CASE 1
+                                PRINTFORML (只要能击中弱点就一定…)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「偷袭和暗算，卑鄙的事我最拿手！桑尼大人的要害攻击哦！」
+							CASE 1
+                                PRINTFORML 「看招！就算是怪物被打了这里也会痛吧？」
+						ENDSELECT
+					ENDIF
+
+				;拘束離脱
+				CASE 42
+					IF ARG:3 == 0
+						;丸呑
+						IF CFLAG:21
+							;MP1/4以下またはHP0
+							IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「不要啊！放我出去！放我出去啊！！」
+								CASE 1
+                                    PRINTFORML 「救救我！谁来救救我！不要！不要被吃掉！」
+								CASE 2
+                                    PRINTFORMDL 桑尼无力地在滑腻的肉壁上抓着…
+								CASE 3
+                                    PRINTFORML 「不要不要不要不要不要！！」
+                                    PRINTFORML 「被吃掉然后休息什么的绝对不要啊啊啊！」
+							ENDSELECT
+							;发情
+							ELSEIF CFLAG:28
+                                PRINTFORML (被吃掉…好舒服……)
+                                PRINTFORML (我在想什么啊！不快逃的话…！)
+							;其他
+							ELSE
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「放我出去—！放我出去啊—！」
+								CASE 1
+                                    PRINTFORML 「已经不要可怕的事了！吐出来！快吐出来啊！」
+								CASE 2
+                                    PRINTFORMDL 桑尼胡乱地挥舞着手脚挣扎着
+								CASE 3
+                                    PRINTFORMDL 桑尼抓挠着肉壁咬着能想到的一切抵抗方式
+							ENDSELECT
+							ENDIF
+						;拘束
+						ELSE
+							;MP1/4以下またはHP0
+							IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「放开我！求求你了！」
+								CASE 1
+                                    PRINTFORML 「不要再做过分的事了！」
+								CASE 2
+                                    PRINTFORMDL 从拼命抵抗的桑尼的手脚感受不到力量……
+								CASE 3
+                                    PRINTFORML 「已经充分发泄了吧？」
+                                    PRINTFORML 「差不多该放开了…！」
+							ENDSELECT
+							;发情
+							ELSEIF CFLAG:28
+                                PRINTFORML (就这样委身于的话就什么都不知道变得轻松…)
+                                PRINTFORML (不，在变成那样之前必须逃走)
+							;其他
+							ELSE
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「放—开—我—！」
+								CASE 1
+                                    PRINTFORML 「为什么总是做这种事啊—！」
+								CASE 2
+                                    PRINTFORMDL 桑尼胡乱地挥舞着手脚挣扎着
+								CASE 3
+                                    PRINTFORMDL 桑尼发出悲痛的悲鸣挣扎着狠狠咬住了触手！
+							ENDSELECT
+							ENDIF
+						ENDIF
+					ENDIF
+				;蓄力
+				CASE 43
+					;发情
+					IF CFLAG:28
+                        PRINTFORML 「总、总之要创造机会…嗯嗯……」
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML (下次无论如何都要逃走…！)
+							CASE 1
+                                PRINTFORML (错过机会的话又要……)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORMDL 桑尼眼中含泪等待着机会
+							CASE 1
+                                PRINTFORML 「下次…下次必须逃走」
+						ENDSELECT
+					ENDIF
+
+				;放弃
+				CASE 44
+
+					SELECTCASE RAND:6
+						CASE 0
+                            PRINTFORML 「果然妖精还是什么都做不到呢……」
+						CASE 1
+                            PRINTFORML 「至少…快点让我解脱」
+						CASE 2
+                            PRINTFORML 「已经不要可怕的事了……」
+						CASE 3
+                            PRINTFORMDL 桑尼嘟囔着什么试图转移注意力
+						CASE 4
+                            PRINTFORMDL 桑尼试图再次抵抗但立刻被压制住了
+						CASE 5
+                            PRINTFORMDL 啜泣的桑尼的喉咙很快就被用来发出悲鸣
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「醒来的话…这个梦也会结束吧…？」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「醒来的话…这个梦也会结束吧…？」
+							ENDIF
+					ENDSELECT
+				;動けない
+				CASE 45
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「呜咕…」
+						CASE 1
+                            PRINTFORML 「呜、动不了！」
+					ENDSELECT
+
+				;Ａを守る
+				CASE 50
+                    PRINTFORML 「不要碰这种地方！」
+                    PRINTFORMDL 桑尼拼命庇护着臀部
+				;Ｂを守るなんてとんでもない！
+				;ほら桑尼酱、お兄さんにミルクをちょうだい
+				CASE 51
+                    PRINTFORML 「不要摸胸部什么的！」
+                    PRINTFORMDL 桑尼拼命扭动身体试图保护胸部
+				;Ｃを守る
+				CASE 52
+                    PRINTFORML 「那里不要！不要过来！」
+                    PRINTFORMDL 桑尼对爬上大腿的触手的气息感到慌张遮住了前面
+				;Ｖを守る
+				;处女を必死に守る桑尼酱かわいい
+				CASE 53
+					IF TALENT:0
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「不行啊不行！绝对只有那里不行！！」
+						CASE 1
+                            PRINTFORML 「！？！？」
+						CASE 2
+                            PRINTFORML 「绝对不会把第一次给你这种家伙的！！」
+						CASE 3
+                            PRINTFORML 「只有那个真的不要！住手！」
+						CASEELSE
+                            PRINTFORML 「色狼！变态！萝莉控！」
+					ENDSELECT
+                            PRINTFORMDL 为了死守第一次桑尼拼命抵抗着！
+					ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「不要再放进里面了！」
+						CASE 1
+                            PRINTFORML 「不要不要不要不要不要不要不要」
+						CASE 2
+                            PRINTFORML 「不要宝宝！不想要宝宝！」
+					ENDSELECT
+                            PRINTFORMDL 桑尼露出拼命的表情守护着小穴
+					ENDIF
+			ENDSELECT
+		;拘束攻击
+		CASE 5
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「已经…住手……」
+					CASE 1
+                        PRINTFORMDL 桑尼眼神空洞地任人摆布…
+					CASE 2
+                        PRINTFORML 「对不…起……」
+				ENDSELECT
+			ELSE
+			SELECTCASE ARG:3
+				;拘束
+				CASE 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「呀！骗人的！？」
+						CASE 1
+                            PRINTFORML 「不要过来不要过来不要过来！」
+						CASE 2
+                            PRINTFORML 「咿咿咿！好恶心！」
+					ENDSELECT
+				;丸呑
+				CASE 1
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「我一点都不好吃为什么要这样对我！」
+						CASE 1
+                            PRINTFORML 「要被吃掉了！要被吃掉了！」
+						CASE 2
+                            PRINTFORML 「已经不要了！被吃掉好可怕！」
+					ENDSELECT
+			ENDSELECT
+			ENDIF
+
+		;寄生攻击
+		;下のお口からいっぱいいっぱいミルクごくごくしようねー
+		CASE 6
+			;处女はどんどん妊娠させちゃおうねー
+			;丧失中
+			IF CFLAG:29 && TALENT:0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住…手……」
+					CASE 1
+                        PRINTFORMDL 桑尼面对撕裂处女膜直指胎内的触手也无法抵抗…
+					CASE 2
+                        PRINTFORML 「……干脆…休息一次…」
+				ENDSELECT
+			;ただの处女
+			ELSEIF TALENT:0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「这、这次又想做什么！？」
+					CASE 1
+                        PRINTFORMDL 桑尼对爬上大腿的触手的触感发出抽搐的悲鸣
+					CASE 2
+                        PRINTFORML 「是第一次…呐，原谅我…」
+				ENDSELECT
+			;丧失中
+			ELSEIF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住…手……」
+					CASE 1
+                        PRINTFORMDL 桑尼面对试图用欲望填满子宫的触手什么也做不到
+					CASE 2
+                        PRINTFORML 「……啊啊…啊啊啊…」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿、咿咿咿！？」
+					CASE 1
+                        PRINTFORML 「不要啊啊啊！已经不要那个了！」
+					CASE 2
+                        PRINTFORMDL 桑尼发出令人想要捂住耳朵的悲痛悲鸣开始拼命抵抗！
+				ENDSELECT
+			ENDIF
+
+
+		;HPダメージ
+		CASE 12
+			;HPがないor丧失中
+			IF BASE:HP == 0 || CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「……好痛」
+					CASE 1
+                        PRINTFORML 「已经………原谅我吧……」
+					CASEELSE
+                        PRINTFORML 「啊…唔…」
+				ENDSELECT
+			;痛い
+			ELSEIF ARG:2 >= 1500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嘎啊！」
+					CASE 1
+                        PRINTFORML (呜呜…再这样下去意识要…)
+					CASEELSE
+                        PRINTFORML 「！？」
+				ENDSELECT
+			;少し痛い
+			ELSEIF ARG:2 >= 500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「好痛！」
+					CASE 1
+                        PRINTFORML 「好痛痛痛…」
+					CASEELSE
+                        PRINTFORML 「好——痛！」
+				ENDSELECT
+			;あんまり痛くない
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「痛痛痛…」
+					CASE 1
+                        PRINTFORML 「还、还只是擦伤哦！」
+					CASEELSE
+                        PRINTFORML 「这点痛才不…」
+				ENDSELECT
+			ENDIF
+		;EPダメージ
+		CASE 14
+		;丧失時
+			IF CFLAG:29
+					;絶頂時
+				IF BASE:EP < ARG:3
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「原谅我吧啊啊啊！」
+						CASE 1
+                            PRINTFORML 「放过我吧！放过我吧……不要啊啊啊啊！」
+						CASEELSE
+                            PRINTFORMDL 桑尼发出不成言语的声音全身痉挛着……
+					ENDSELECT
+				;其他
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「快让我回家吧……」
+						CASE 1
+                            PRINTFORML 「舒服的感觉不要啊……」
+						CASEELSE
+                            PRINTFORML 「抽泣……呜咽……」
+					ENDSELECT
+				ENDIF
+			ELSE
+				;絶頂時
+				IF BASE:EP < ARG:3
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「已经！已经！要奇怪掉了———」
+						CASE 1
+                            PRINTFORML 「舒服的感觉再这样……啊啊！？」
+						CASEELSE
+                            PRINTFORML 「啊……——————！？」
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「咿呀啊啊」
+						CASEELSE
+                            PRINTFORML 「住、住手啊」
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					;小ダメージを焦らしと取る感性は发情中
+					IF ( BASE:EP - ARG:3 ) < 3000 && CFLAG:28
+                        PRINTFORML 「再一点…再一点就…」
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「呀嗯…」
+							CASE 1
+                                PRINTFORML 「不要碰奇怪的地方…！」
+							CASE 2
+                                PRINTFORML 「已经住手吧！」
+							CASEELSE
+                                PRINTFORML 「总是碰奇怪的地方！这个萝莉控！」
+								;桑尼酱にロリコンって罵られながらも黙々と膨らみかけの揉みがいのないぺったんこの胸を撫で続けて
+								;かまれようがひっかかれようが本能のままにひたすらあえて乳首には触れないように気をつけながら服のうえから触りつづけて
+								;次第に罵り疲れた桑尼酱が静かになすがままになっていく様をじっくりと観察しつつも手は止めず
+								;段々と頬が怒り以外の理由で興奮し染め上がっていくのを、もどかしそうに腿をすり合わせるのを確認したあたりで
+								;一気に腕を服とスカートの中に突っ込んで直接下と上のぽっちを弄りながら「もしかしてきもちいいの？」って耳元で囁きたい
+						ENDSELECT
+					ENDIF
+				ENDIF
+			ENDIF
+		;拘束攻击命中
+		;内容はそのうち…
+		CASE 15
+
+		;寄生攻击命中
+		;だけどV防御中に矛盾でちゃったから一旦封印。そのうちいじろう
+		CASE 16
+			;そう☆しつ
+			IF CFLAG:29
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORMDL 桑尼眼神空洞地凝视着自己下腹部脉动的触手
+					CASE 1
+                        PRINTFORML 「啊啊……啊啊啊……」
+					CASE 2
+                        PRINTFORML 「呜咽…抽泣……」
+					CASEELSE
+                        PRINTFORMDL 从瘫软的桑尼的股间和触手的缝隙间白浊液溢出…
+				ENDSELECT
+	;		ELSEIF TALENT:0
+	;			SELECTCASE RAND:2
+	;			CASE 0
+	;				PRINTFORML 「え……」
+	;				PRINTFORML 「え…？」
+	;				PRINTFORMDW 桑尼は自分の下半身を強引に押し広げる異物の感觉に顔を一気に青ざめさせた
+	;				PRINTFORML 「うそ…うそでしょ…？」
+	;				PRINTFORMDL 桑尼の表情があっというまにぐしゃりと子供のような泣き顔に変わる。
+	;				PRINTFORMDL だが、彼女が泣き出すより早く、突き入れられた触手は容赦なく血の滴る彼女の膣を蹂躙しはじめた…
+	;				PRINTFORML 「痛い痛い痛い！抜いて！はやくそれ抜いてぇ！」
+	;				PRINTFORMDW 今まで以上に激烈的抵抗する彼女の反応を面白がるように触手は桑尼を陵辱し続ける…
+	;				PRINTFORMW 「やだ！やだ！」
+	;				PRINTFORMW 「化物の赤酱なんていらないのに！」
+	;				PRINTFORMW 「誰か…助けて……」
+	;				PRINTFORMDW 下半身にこびり付いた生暖かさの不快感に桑尼は乾いた笑いをこぼした……
+	;				SIF CFLAG:29
+	;					PRINTFORMDW 瞳の光の消えた桑尼の抵抗はみるみるうちに弱々しいものとなりやがてピクリとも動かなくなった……
+	;			CASE 1
+	;				PRINTFORML 「痛ーーーいッ！」
+	;				PRINTFORML 「な……なんなの……？なにしてる…の？」
+	;				PRINTFORMDL 自分の下半身に突き刺さった触手を信じられないといった様子で見つめる桑尼
+	;				PRINTFORMDW そんな彼女に触手は動きで答えた。
+	;				PRINTFORML 「ひっ…やああ！死んじゃう！痛すぎて死んじゃうよぉ！」
+	;				PRINTFORMDL 泣き叫び暴れる桑尼の割れ目をを押し広げ貫いている触手は激烈的前後しながら徐々にその太さを増していく…
+	;				PRINTFORMW 「！？」
+	;				PRINTFORMDL 本能的に危機を感じた桑尼はなんとしてでも触手を自分の体内から引き抜こうとするが絡みついた触手がそれを許さない
+	;				PRINTFORMDL 触手が激烈的脈打つ度に結合部から鮮やかな破瓜血がまざった白浊液がこぼれ、地面へとぽたぽたと滴った
+	;				PRINTFORML 「あ……これって…コイツの赤酱できちゃうの？」
+	;				PRINTFORMDW ズルリと引き抜かれた触手の先端と自らの膣口からドロリとこぼれるゼリー状の液体を桑尼は呆然と見つめている
+	;				SIF CFLAG:29
+	;					PRINTFORMDW 瞳の光の消えた桑尼の抵抗はみるみるうちに弱々しいものとなりやがてピクリとも動かなくなった……
+	;			ENDSELECT
+			ELSE
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORML 「里面不要——！」
+					CASE 1
+                        PRINTFORML 「好恶心！肚子里面好恶心！啊啊……肚子里面……里面…」
+					CASE 2
+                        PRINTFORML 「啊…啊哈哈……身体里面在颤抖……」
+					CASEELSE
+                        PRINTFORMDL 桑尼一边泪如雨下一边凝视着自己下腹部脉动的触手
+				ENDSELECT
+			ENDIF
+		;攻击回避
+		CASE 22 TO 25, 27
+			;发情
+			IF CFLAG:28
+                PRINTFORML 「呀啊！现在不能碰我！」
+			;MP1/4以下またはHP0
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿！？」
+					CASE 1
+                        PRINTFORML 「不要再过来了！」
+					CASEELSE
+                        PRINTFORML (脱落了…)
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呀！？」
+					CASE 1
+                        PRINTFORML 「那边是残像！再这样下去也是浪费放弃吧！」
+					CASEELSE
+                        PRINTFORML 「啊、好险…」
+				ENDSELECT
+			ENDIF
+		;寄生攻击回避
+		;つまり防御したとき？
+		CASE 26
+			;处女だから必死だね
+			IF TALENT:0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「不要啊啊！不要放出奇怪的东西！」
+					CASE 1
+                        PRINTFORML 「不要不要不要！好脏！」
+					CASE 2
+                        PRINTFORML 「不要把那种东西弄上来啊！」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住手！我才不要你的孩子！」
+					CASE 1
+                        PRINTFORML 「哈啊…哈啊……总算勉强…」
+					CASE 2
+                        PRINTFORML 「大、大概没事吧……全部到外面去了吧？」
+				ENDSELECT
+			ENDIF
+		;战意丧失
+		CASE 33
+			;发情
+			IF CFLAG:28
+                PRINTFORML 「好舒呼…好舒呼哦……」
+                PRINTFORMDL 桑尼一边流着口水一边无力地笑了起来……
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「谁来救救我……」
+					CASE 1
+                        PRINTFORML 「果然妖精……是不行的呢…」
+					CASEELSE
+                        PRINTFORML 「已经………」
+				ENDSELECT
+			ENDIF
+		;服の破れ強度
+		CASE 35
+		;丧失中はだまろうね
+		IF CFLAG:29
+		;
+		ELSE
+			SELECTCASE ARG:1
+			;全裸
+			CASE 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呀啊啊！怎么能裸体」
+					CASE 1
+                        PRINTFORML 「不要！这副样子的话又要被袭击了！」
+					CASEELSE
+                        PRINTFORML 「不要啊啊啊！没有能遮的东西吗！？」
+				ENDSELECT
+			;半裸
+			CASE 1
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「再这样下去要被剥光做可怕的事了…」
+					CASE 1
+                        PRINTFORML 「连内衣都破破烂烂…必须快点找到替换的衣服…」
+					CASEELSE
+                        PRINTFORML 「又要被剥光做可怕的事吗…？不要…那种事…」
+				ENDSELECT
+			;破れ始め
+			CASE 2
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿…必、必须快点治好」
+					CASE 1
+                        PRINTFORML 「呀—！破了……」
+					CASEELSE
+                        PRINTFORML 「在洞变大之前必须换衣服！」
+				ENDSELECT
+			ENDSELECT
+		ENDIF
+		;道具使用時
+		;信息はおいおい…
+		CASE 36
+
+
+		;寄生された
+		CASE 40
+		;丧失中
+		IF CFLAG:29
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「已经……不管了……」
+				CASE 1
+                    PRINTFORML 「啊啊啊…好痛……好…痛」
+				CASEELSE
+                    PRINTFORML 「好痛…难受……啊啊……」
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「不要啊啊！？肚子里面有什么东西！？」
+				CASE 1
+                    PRINTFORML 「好痛好痛！不要扩张着进来啊！」
+				CASEELSE
+                    PRINTFORML 「呜诶诶…好过分…为什么要做这种事啊…」
+			ENDSELECT
+		ENDIF
+
+		;殴られて起きる
+		CASE 41
+			;目が觉めたらぐちょんぐちょん
+			IF CFLAG:20 || CFLAG:21
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「啊、咦…为什么我被抓住了…不、不要！放开我！」
+					CASE 1
+                        PRINTFORML 「！？」
+                        PRINTFORMDL 桑尼似乎无法理解状况眼珠乱转。
+					CASEELSE
+                        PRINTFORML 「诶…诶…？」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「太好了…醒过来了…」
+					CASE 1
+                        PRINTFORML 「咿！？什么时候！？」
+					CASEELSE
+                        PRINTFORML 「糟、糟糕！为什么被袭击了！？」
+				ENDSELECT
+			ENDIF
+
+		;羞恥フラグ
+		CASE 46
+			;拘束中、丧失中は静かにね
+			IF CFLAG:20 || CFLAG:21 || CFLAG:29
+			;
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「好羞耻…」
+					CASE 1
+                        PRINTFORML 「呜呜…至少想回到不用为衣服发愁的生活…」
+					CASEELSE
+                        PRINTFORML 「感觉从四面八方都被看着…」
+				ENDSELECT
+			ENDIF
+
+		;汚房间での時間経过
+		CASE 47
+			;拘束中、丧失中は静かにね
+			IF CFLAG:20 || CFLAG:21 || CFLAG:29
+			;
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「适可而止吧！这个色墙壁！」
+					CASE 1
+                        PRINTFORML 「已经住手吧！」
+					CASEELSE
+                        PRINTFORML 「不要总是碰奇怪的地方…！」
+				ENDSELECT
+			ENDIF
+
+		;拘束レベルアップ
+		CASE 52
+			;丧失中
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「………」
+					CASE 1
+                        PRINTFORML 「……啊哈哈」
+					CASEELSE
+                        PRINTFORMDL 桑尼发出痛苦的呻吟声…
+				ENDSELECT
+			;丸呑
+			ELSEIF ARG:2
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「等、等下这不是开玩笑的吧！？」
+					CASE 1
+                        PRINTFORML 「不要啊啊啊！？不要！不要！」
+					CASEELSE
+                        PRINTFORML 「住手啊！出不去了！」
+				ENDSELECT
+			;通常拘束
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿！？」
+					CASE 1
+                        PRINTFORML 「放、放开我—！」
+					CASEELSE
+                        PRINTFORML 「不要啊啊！？不要再过来了！」
+				ENDSELECT
+			ENDIF
+
+		;拘束レベルMAX
+		CASE 53
+			;丧失中
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORMDL 桑尼的口中止不住地流出唾液和呻吟声…
+					CASE 1
+                        PRINTFORML 「……已经…结束了…呢」
+					CASEELSE
+                        PRINTFORMDL 大颗的泪珠不断从桑尼的眼中滑落…
+				ENDSELECT
+			;丸呑
+			ELSEIF ARG:2 && (CFLAG:25 != 1 || CFLAG:29 != 1)
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「就这样被消化掉吗…」
+					CASE 1
+                        PRINTFORML 「……已经…无法得救了吗？」
+					CASEELSE
+                        PRINTFORML 「连身体都动不了…」
+				ENDSELECT
+			;通常拘束
+			ELSEIF CFLAG:25 != 1 || CFLAG:29 != 1
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML (被缠成这样已经…)
+					CASE 1
+                        PRINTFORML 「呐…已经满足了吧？住手啊…」
+					CASEELSE
+                        PRINTFORMDL 无法动弹的桑尼的脸被泪水和粘液弄得一塌糊涂…
+				ENDSELECT
+			ENDIF
+
+		;逃走成功
+		CASE 55
+			;拘束中、丧失中は静かにね
+			IF CFLAG:20 || CFLAG:21 || CFLAG:29
+				;
+			;发情
+			ELSEIF CFLAG:28
+                PRINTFORML 「哈啊哈啊…跑起来总觉得兴奋起来了……」
+			;MP1/4以下またはHP0
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「逃…掉了……太好了…」
+					CASE 1
+                        PRINTFORML 「哈啊…哈啊……」
+                        PRINTFORML 「呜呜呜呜呜！已经不要了！想回家啊！
+					CASEELSE
+                        PRINTFORML 「……哈啊…哈啊…居然要如此拼命」
+				ENDSELECT
+			;其他
+			ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呼…不会再追来了吧？」
+				CASE 1
+                    PRINTFORML 「哈啊，已经不想再被做奇怪的事了」
+				CASEELSE
+                    PRINTFORML 「太好了，逃掉了…」
+			ENDSELECT
+			ENDIF
+		;!!! v0.05.3で逃走口上の仕様が変わったため、勝手に改変
+		CASE 62
+            PRINTFORML 「%CALLNAME:(ARG:2)%都被抓住了怎么可能赢！撤退！撤退！」
+		CASE 63
+			IF TARGET == 1
+				IF CFLAG:21
+                    PRINTFORMDL 吵闹的外面突然安静了下来
+                    PRINTFORMDL 战斗结束了吗？
+                    PRINTFORMDL 不，揉捏桑尼全身的肉壁的势头丝毫未减……
+                    PRINTFORML (难、难道大家丢下我逃走了……！？)
+                    PRINTFORML 「等等！我还活着啊—！」
+					IF BASE:CP
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 桑尼拼命挣扎时肉壁与衣服摩擦的部分融化肌肤暴露出来……
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 桑尼拼命挣扎时肉壁与衣服摩擦的部分融化肌肤暴露出来……
+						ENDIF
+					ENDIF
+                    PRINTFORML 「不要丢下我！真的会被吃掉的！听不到吗！呐！」
+                    PRINTFORMDL 在肉壁中蠢动的几根触手伸长，嗖嗖地开始缠绕桑尼的全身
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要！不要被吃掉！不要抛弃我啊啊啊！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要！不要被吃掉！不要抛弃我啊啊啊！」
+					ENDIF
+				ELSE
+                    PRINTFORML 「……等、等等！要丢下我走吗！？」
+                    PRINTFORML 「过分！救救我！呐！呐我说！」
+                    PRINTFORML 「求求你了救救我！救救我啊！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 察觉到妨碍玩弄桑尼的人已经消失的触手以比以往更猛烈的势头逼近桑尼的身体…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 察觉到妨碍玩弄桑尼的人已经消失的触手以比以往更猛烈的势头逼近桑尼的身体…
+					ENDIF
+                    PRINTFORML 「啊…不、不要……住手……」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 几根触手像是在为桑尼的反应感到愉悦般数次脉动，为了完全捕获小小的身体一口气袭去！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 几根触手像是在为桑尼的反应感到愉悦般数次脉动，为了完全捕获小小的身体一口气袭去！
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要啊啊啊啊啊啊……！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要啊啊啊啊啊啊……！」
+					ENDIF
+				ENDIF
+			ELSE
+				IF CFLAG:21
+                    PRINTFORMDL 放弃营救被吞噬的桑尼的%CALLNAME:1%决定离开这里…
+                    PRINTFORMDL 桑尼似乎察觉到自己被抛弃了，在怪物内部开始激烈地挣扎！
+                    PRINTFORMDL 将悲痛的闷声留在背后%CALLNAME:1%决定逃跑
+				ELSE
+                    PRINTFORML 「……等、等等！要丢下我走吗！？」
+                    PRINTFORML 「过分！救救我！呐！呐我说！」
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「求求你了救救我！救救我啊！啊…不、不要……住手……」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「求求你了救救我！救救我啊！啊…不、不要……住手……」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「不要啊啊啊啊啊啊……！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「不要啊啊啊啊啊啊……！」
+					ENDIF
+				ENDIF
+			ENDIF
+
+		;战斗勝利
+		CASE 57
+			;丧失中は静かにしようねえ
+			IF CFLAG:29 || CFLAG:25
+			;战斗が終わったみたいだけどもうどうでもいいや早く帰りたいこれ以上動けない的な気持ち
+			ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「哈啊啊…打倒一个又有一个没完没了」
+				CASE 1
+                    PRINTFORML 「照这个势头打下去的话可怕的东西会不会消失呢…？」
+				CASEELSE
+                    PRINTFORML 「哈——…总算解决了呢」
+			ENDSELECT
+			ENDIF
+		;誰かに会う
+		CASE 101
+			IF ARG:2
+                PRINTFORMDL …？
+                PRINTFORMDL 似乎听到了谁微弱的呼吸声。
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿？有人在吗？」
+					CASE 1
+                        PRINTFORML （敌人！？…好像不是）
+					CASEELSE
+                        PRINTFORML （什、有什么东西！？）
+				ENDSELECT
+			ENDIF
+
+		;別れる
+		CASE 102
+			;丧失キャラ
+			IF ARG:2
+				SELECTCASE NO:(ARG:1)
+				CASE 46
+                    PRINTFORML 「在这种地方睡觉露娜在搞什么呢…」
+				CASE 47
+                    PRINTFORML 「睁着眼睛睡觉星星真是粗心呢…」
+				CASEELSE
+                    PRINTFORML 「恢复精神的话请自己逃走吧？」
+				ENDSELECT
+			ELSE
+                PRINTFORML (可不是悠闲聊天的时候呢)
+			ENDIF
+		;雑談
+		CASE 103
+				SELECTCASE NO:(ARG:1)
+					;爱丽丝
+					CASE 14
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「爱丽丝小姐在的话我就安心了」
+							CASE 1
+                                PRINTFORML 「出去之后作为庆祝能请我饼干和红茶吗…不行吗？」
+						ENDSELECT
+					;ルナ
+					CASE 46
+						SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「变得相当憔悴了呢」
+						CASE 1
+                            PRINTFORML 「哈啊，想早点回去」
+						ENDSELECT
+					;スター
+					CASE 47
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「星星，总觉得你是不是在享受？」
+							CASE 1
+                                PRINTFORML 「星星真好呢，知道哪里有什么…」
+						ENDSELECT
+					CASEELSE
+						SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「虽然说妖精很悠闲…这不行啊不行」
+						CASE 1
+                            PRINTFORML 「好吃的东西…一直都没吃到」
+						CASE 2
+                            PRINTFORML 「就算平安逃出去也会做噩梦吧…」
+						ENDSELECT
+				ENDSELECT
+		;パーティ加入
+		CASE 109
+			IF CFLAG:29
+                PRINTFORMDL 无法放着眼神空洞横躺着的桑尼不管
+                PRINTFORMDL 这样想的%CALLNAME:1%决定带上桑尼一起走
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呜呜…我是柔弱的妖精请保护我哦？」
+					CASE 1
+                        PRINTFORML 「请多关照—！人多的话一定能逃掉的！」
+					CASEELSE
+                        PRINTFORML 「确实有点心里没底…」
+				ENDSELECT
+			ENDIF
+		CASE 110
+			;队伍成员ーと別れる
+			IF ARG:2
+				IF TARGET == 1
+					;主人公として表示する場合、ARG:1のキャラを見送る
+                    PRINTFORML 「在这里兵分两路吧！」
+				ELSE
+					;それ以外の場合、自分が抜ける
+					;丧失中
+					IF CFLAG:29
+                        PRINTFORMDL 带着瘫软无力躺在地上的桑尼探索很困难
+                        PRINTFORMDL 这样判断的%CALLNAME:1%决定丢下桑尼
+					ELSE
+                        PRINTFORML 「分开行动吗…？」
+                        PRINTFORML 「呜呜…如果有什么事要救我哦？绝对哦？」
+					ENDIF
+				ENDIF
+			ENDIF
+
+		;道具発見
+		CASE 113
+		;丧失中はだまr
+		IF CFLAG:29
+		;
+		ELSE
+			;ARG:1に道具ID
+			SELECTCASE ARG:1
+				;十字弓、魔法弓、十字弓的子弹、魔法弓の弾、マジミサ、ミサ弾
+				CASE 1, 2, 4, 81, 82, 84,
+					IF RAND:2 == 0
+                        PRINTFORML 「这种程度的武器不够用啊…」
+					ELSE
+                        PRINTFORML 「比没有好很多很多…但靠不住呢」
+					ENDIF
+				;木棍、长刀、白狼刀
+				CASE 10, 11 , 12
+					IF RAND:2 == 0
+                        PRINTFORML 「呜呜—，没有更厉害的武器吗？」
+					ELSE
+                        PRINTFORML 「才不要这么弱的东西！」
+					ENDIF
+				;火炎放射器
+				CASE 3, 83
+					IF RAND:2 == 0
+                        PRINTFORML 「烧草的话好像能用…」
+					ELSE
+                        PRINTFORML 「外观很华丽但不太行呢」
+					ENDIF
+				;草莓十字
+				CASE 5, 85
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯…不太清楚怎么用呢这个」
+					ELSE
+                        PRINTFORML 「总之全力向对方扔过去就行了吧…」
+					ENDIF
+				;博丽的御札
+				CASE 6, 86
+					IF RAND:2 == 0
+                        PRINTFORML 「这个确实是灵梦小姐经常用的那个吧？」
+					ELSE
+                        PRINTFORML 「被那些家伙袭击的话只要这么强力就有用！」
+					ENDIF
+				;符卡
+				CASE 7, 87
+					IF RAND:2 == 0
+                        PRINTFORML 「不知道是谁掉的但我会有效利用的」
+					ELSE
+                        PRINTFORML 「为什么这么强力的符卡会…呜呜，不想了不想了」
+					ENDIF
+				;魔法棒
+				CASE 13
+					IF RAND:2 == 0
+                        PRINTFORML 「可爱又强大又优秀呢这个！」
+					ELSE
+                        PRINTFORML 「很童话但意外在战斗中也能用呢！」
+					ENDIF
+				;ドリル
+				CASE 14
+					IF RAND:2 == 0
+                        PRINTFORML 「把你们打成蜂窝…！」
+					ELSE
+                        PRINTFORML 「自己动起来什么的有点可怕呢…」
+					ENDIF
+				;阴阳玉
+				CASE 15
+					IF RAND:2 == 0
+                        PRINTFORML 「想要御神体一军什么的可不是说这种奢侈话的时候呢」
+					ELSE
+                        PRINTFORML 「让我见识一下退治妖怪有功德的御神体的实力吧。虽然是次一点的御神体」
+					ENDIF
+				;绯绯色金之剑
+				CASE 16
+					IF RAND:2 == 0
+                        PRINTFORML 「把你们嗖嗖地爽快地切开！」
+					ELSE
+                        PRINTFORML 「好像发现了什么厉害的东西！？」
+					ENDIF
+				;魔导触媒
+				CASE 20
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯…？总之像护身符一样带着就行了吗这个？」
+					ELSE
+                        PRINTFORML 「…嗯，不太清楚但带着应该没坏处」
+					ENDIF
+				;简易魔法阵
+				CASE 21
+					IF RAND:2 == 0
+                        PRINTFORML 「哦，这就是那个有名的魔法阵呢！」
+                        PRINTFORML 「话说要怎么用呢？」
+					ELSE
+                        PRINTFORML 「用得好应该能强化…但不知道怎么用」
+					ENDIF
+				;使魔
+				CASE 22
+					IF RAND:2 == 0
+                        PRINTFORML 「呀！？敌、敌人！？…不是吗？」
+					ELSE
+                        PRINTFORML 「嗯嗯嗯嗯…这个用得好也许能成为强力武器？」
+					ENDIF
+				;贤者之石头
+				CASE 23
+					IF RAND:2 == 0
+                        PRINTFORML 「好漂亮…光是看着就能忘记讨厌的事…」
+					ELSE
+                        PRINTFORML 「漂亮的宝石呢…这个的话看几个小时也不会腻」
+					ENDIF
+				;飞翼鞋
+				CASE 24
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯，松松垮垮…」
+					ELSE
+                        PRINTFORML 「穿合适的话应该能更敏捷地行动」
+					ENDIF
+				;替身
+				CASE 25
+					IF RAND:2 == 0
+                        PRINTFORML 「爱丽丝小姐对不起。在这种状况下请让我当盾牌用」
+					ELSE
+                        PRINTFORML 「…虽然觉得是爱丽丝小姐的人偶，但长得像我」
+                        PRINTFORML 「让我自己当自己的替身吗？」
+					ENDIF
+				;森罗结界
+				CASE 28
+					IF RAND:2 == 0
+                        PRINTFORML 「什、什么啊…不知为何想起了和莉莉白的那件事…」
+					ELSE
+                        PRINTFORML 「呼啊啊…不知为何困起来了呢」
+					ENDIF
+				;棕精灵
+				CASE 35
+					IF RAND:2 == 0
+                        PRINTFORML 「这也是爱丽丝小姐的人偶吗？」
+					ELSE
+                        PRINTFORML 「相当勤劳呢…不会累吗？」
+					ENDIF
+				;幸运护符
+				CASE 36
+					IF RAND:2 == 0
+                        PRINTFORML 「护身符啊，不太可爱呢」
+					ELSE
+                        PRINTFORML 「嗯，说有什么功德也不太明白」
+					ENDIF
+				;黑咖啡
+				CASE 37
+					IF RAND:2 == 0
+                        PRINTFORML 「牛奶！没有牛奶和糖吗！这样下去苦得根本没法喝！」
+					ELSE
+                        PRINTFORML 「呜诶…这样下去好苦…。茶的话苦点也没关系…」
+					ENDIF
+				;护目镜
+				CASE 38
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯…眼镜的强化版？」
+					ELSE
+                        PRINTFORML 「奇怪的形状…感觉有点像煮饭用的东西」
+					ENDIF
+				;日本酒、神酒
+				CASE 52, 53
+					IF RAND:3 == 0
+                        PRINTFORML 「呀—！是酒啊酒！」
+					ELSEIF RAND:2 == 0
+                        PRINTFORML 「有酒的话在这种地方心灵也能被洗涤…」
+					ELSE
+                        PRINTFORML 「感觉会混入奇怪的液体有点不安…」
+					ENDIF
+				;绿茶、玉露
+				CASE 50, 51
+					IF RAND:2 == 0
+                        PRINTFORML 「为什么热茶会在这种地方…」
+					ELSE
+                        PRINTFORML 「…不、不想了！从哪里怎么做的茶绝对！」
+					ENDIF
+				;替换的衣物
+				CASE 54
+				;全裸
+					IF BASE:3 == 0
+						IF RAND:2 == 0
+                            PRINTFORML 「哈啊…终于能穿衣服了…」
+						ELSE
+                            PRINTFORML 「在被那些家伙袭击之前快点穿上衣服！」
+						ENDIF
+					ELSE
+						IF RAND:2 == 0
+                            PRINTFORML 「这真是太感谢了」
+						ELSE
+                            PRINTFORML 「有换洗衣物的库存就安心了呢」
+						ENDIF
+					ENDIF
+				CASEELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「哦，有什么发现！」
+						CASE 1
+                            PRINTFORML 「嗯？这是什么？」
+						CASEELSE
+                            PRINTFORML 「太好了！发现道具！」
+					ENDSELECT
+				ENDSELECT
+			ENDIF
+		CASE 125
+			;寄生が進行
+		IF CFLAG:29
+			;寄生が進行
+			IF ARG:1 == 8
+                PRINTFORMDL 桑尼的身体时不时不自然地痉挛
+			ELSEIF ARG:1 == 4
+                PRINTFORML 「啊—…啊—…」
+                PRINTFORMDL 桑尼很在意腹部
+			ELSEIF ARG:1 == 1
+                PRINTFORMDL 桑尼突然发出叫声捂着腹部开始在地上打滚！
+                PRINTFORMDL 捂着腹部蜷缩起来的桑尼激烈地持续痉挛着…
+                PRINTFORMDL 痉挛平息时她的意识已经完全飞走了…
+			ENDIF
+		ELSE
+			IF ARG:1 == 8
+                PRINTFORML 「咿！？肚子里面有什么在动…！」
+			ELSEIF ARG:1 == 4
+                PRINTFORML 「已经不要了！肚子里面一直有什么在动…」
+                PRINTFORML 「肚子里面好恶心！咿、又黏糊糊地…！」
+			ELSEIF ARG:1 == 1
+                PRINTFORMDL 桑尼抱头瞪大眼睛开始泪如雨下
+                PRINTFORML 「在动…在动…想要到外面来在闹腾着……」
+                PRINTFORML 「怎么办…再这样下去肚子里的生物要出来了…」
+			ENDIF
+		ENDIF
+
+		;妊娠が進行
+		CASE 126
+			;丧失中
+			IF CFLAG:29
+				IF ARG:1 == 11
+                    PRINTFORML 「……想…吐」
+				ELSEIF ARG:1 == 8
+                    PRINTFORML 「啊哈哈……」
+                    PRINTFORMDL 桑尼用浑浊的眼神茫然地注视着肚子
+				ELSEIF ARG:1 == 3
+                    PRINTFORML 「已经……要生了吗…」
+				ELSEIF ARG:1 == 1
+                    PRINTFORMDL 桑尼一边嘟囔着什么一边一直抚摸着膨胀的腹部…
+				ENDIF
+			;平常時
+			ELSE
+				IF ARG:1 == 11
+                    PRINTFORML 「……这种宿醉一样的感觉…不，不可能」
+				ELSEIF ARG:1 == 8
+						;セーフ
+						IF CFLAG:36 == 1
+                            PRINTFORML 「哈啊…是因为被塞了奇怪的东西心力交瘁吧」
+						;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+						ELSE
+                            PRINTFORML 「……肚子里面在动」
+                            PRINTFORML 「怪物的宝宝…怀上了」
+						ENDIF
+				ELSEIF ARG:1 == 3
+                    PRINTFORML 「妖精，放弃也很重要呢…」
+                    PRINTFORML 「老实养胎老实生下来然后啪啪地解决掉……」
+                    PRINTFORML 「啊、咦？为什么眼泪…」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「终于要生了呢—。想到这样就能轻松了感觉神清气爽」
+                    PRINTFORML 「……不生下来，不怀孕就好了，那样才是最好的」
+                    PRINTFORMDL 桑尼眼神空洞地抚摸着大幅膨胀的腹部像是在掩饰疼痛…
+				ENDIF
+			ENDIF
+
+		CASE 127
+			;寄生出产
+			SELECTCASE ARG:1
+				CASE 0
+                    PRINTFORML 「好痛好痛好痛好痛好痛好痛！！」
+                    PRINTFORML 「肚子！要破了！不要闹腾啊！」
+                    PRINTFORMDL 桑尼一边用拳头胡乱敲打自己的腹部一边喊痛！
+                    PRINTFORMDL 那样的桑尼异形生物毫不在意以跳舞般的节奏扩张小穴口试图爬出
+				CASE 1
+					;
+				CASE 2
+					;
+				ENDSELECT
+
+		CASE 132
+			;房间を移動（突撃）
+			IF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「总之到安全的地方……」
+						CASE 1
+                            PRINTFORML (想快点到外面去……)
+						CASEELSE
+                            PRINTFORML (想再见到太阳……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「可不是悠闲的时候」
+						CASE 1
+                            PRINTFORML 「快步快步」
+						CASEELSE
+							;今最高の　奇跡に
+                            PRINTFORML 「冲进去—！」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 133
+			;房间を移動（慎重）
+			IF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「总之到安全的地方……」
+						CASE 1
+                            PRINTFORML (想快点到外面去……)
+						CASEELSE
+                            PRINTFORML (想再见到太阳……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「打扰了……」
+						CASE 1
+                            PRINTFORML 「悄悄地悄悄地……」
+						CASEELSE
+                            PRINTFORML (蹑手蹑脚……)
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 134
+			;房间を移動（埋伏）
+			IF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「总之到安全的地方……」
+						CASE 1
+                            PRINTFORML (想快点到外面去……)
+						CASEELSE
+                            PRINTFORML (想再见到太阳……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「最好什么都不要来」
+						CASE 1
+                            PRINTFORML 「没有必要自己主动出去」
+						CASEELSE
+                            PRINTFORMDL 桑尼有些不安地摆好架势
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 135
+			;房间を移動（探索）
+			IF TARGET == 1
+			;MP1/4以下またはHP0
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「有什么…有什么能改善状况的东西吗……」
+						CASE 1
+                            PRINTFORML (哪怕稍微有帮助的东西也……)
+						CASEELSE
+                            PRINTFORML (希望不要遇到陷阱……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「有什么吗？」
+						CASE 1
+                            PRINTFORML 「这边好像有什么的预感！」
+						CASEELSE
+                            PRINTFORML 「希望不要发现奇怪的东西…」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;处女丧失
+		CASE 136
+			SELECTCASE ARG:1
+				CASE 0
+					SELECTCASE ARG:3
+						CASE 1
+							SELECTCASE RAND:5
+								CASE 0
+                                    PRINTFORML 「咿！？那、那里只有」
+								CASE 1
+                                    PRINTFORML 「！？！？」
+								CASE 2
+                                    PRINTFORML 「瞄准什么地方啊！」
+								CASE 3
+                                    PRINTFORML 「只有那里请饶了我—！」
+								CASEELSE
+                                    PRINTFORML 「绝对只有那个不行—！」
+							ENDSELECT
+						CASE 2
+							SELECTCASE RAND:3
+								CASE 0
+                                    PRINTFORML 「啊、好险…」
+								CASE 1
+                                    PRINTFORML 「只有尖端所以安全吧，嗯！」
+								CASEELSE
+                                    PRINTFORML (再稍微深一点的话…)
+							ENDSELECT
+						CASEELSE
+                            PRINTFORML 「诶……」
+                            PRINTFORML 「诶…？」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 桑尼对自己下半身被强行扩张的异物感脸色一下子变得铁青
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 桑尼对自己下半身被强行扩张的异物感脸色一下子变得铁青
+							ENDIF
+                            PRINTFORML 「骗人…骗人的吧…？」
+                            PRINTFORMDL 桑尼的表情转眼间像孩子一样皱成一团哭脸。
+                            PRINTFORMDL 但是，在她哭出来之前，刺入的触手已经毫不留情地开始蹂躏她滴血的小穴…
+                            PRINTFORML 「好痛好痛好痛！拔出去！快把那东西拔出去！」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 像是在为比以往更激烈的抵抗感到有趣般触手持续凌辱着桑尼…
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 像是在为比以往更激烈的抵抗感到有趣般触手持续凌辱着桑尼…
+							ENDIF
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要！不要！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要！不要！」
+							ENDIF
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「才不要怪物的宝宝！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「才不要怪物的宝宝！」
+							ENDIF
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「谁来…救救我……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「谁来…救救我……」
+							ENDIF
+							IF CFLAG:29
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 眼中光芒消失的桑尼的抵抗眼看着变得微弱最终一动不动了……
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 眼中光芒消失的桑尼的抵抗眼看着变得微弱最终一动不动了……
+								ENDIF
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+
+		;桑尼酱とお温泉入りたい
+		;小さくて柔らかい背中をタオルでゴシゴシしたり髪の毛をシャンプーでわしゃわしゃしたり
+		;ゆっくりじっくり丁寧にトリートメントして湯船では抱きしめたままのんびり浸かって…ふふ…ふふふふふへへへほへあへ…
+		CASE 149
+		;桑尼酱の死に温泉
+		IF CFLAG:29
+		;
+		ELSE
+			SELECTCASE RAND:5
+				CASE 0
+                    PRINTFORML 「这里唯一的乐趣就是温泉了呢…」
+				CASE 1
+                    PRINTFORML 「如果能洗去讨厌的回忆就好了」
+				CASE 2
+                    PRINTFORML 「清爽多了—！」
+				CASE 3
+                    PRINTFORML 「哈啊…不黏糊糊的真棒呢！」
+				CASEELSE
+                    PRINTFORMDL 桑尼游着泳沉下去悠闲地全力享受着入浴
+			ENDSELECT
+		ENDIF
+
+		;完全捕食
+		;あー…主人公だと相手に関わらず強制的に捕食か…
+		CASE 152
+			SELECTCASE ARG:1
+			CASE 1, 2, 3, 4
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「咿……！？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「咿……！？」
+				ENDIF
+                PRINTFORMDL 桑尼一直瘫软着任由触手摆布，
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 突然，面对像是要包裹全身般改变动作的一群触手发出抽搐的悲鸣。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 突然，面对像是要包裹全身般改变动作的一群触手发出抽搐的悲鸣。
+				ENDIF
+                PRINTFORMDL 触手的团块将桑尼的脚、手腕、脖子、身体、脸依次发出黏糊糊的水声依次缠绕，
+                PRINTFORMDL 转眼间桑尼的肌肤就被完全覆盖尽管如此涌来的触手势头仍未停止。
+                PRINTFORMDL 高亢的长悲鸣反复多次但逐渐被触手之壁阻挡变得细弱闷沉…
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 然后最终桑尼身体所在之处只剩下脉动的触手之茧般的东西。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 然后最终桑尼身体所在之处只剩下脉动的触手之茧般的东西。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 从茧的缝隙中微微窥见的她的羽毛也，慢慢地被拉入茧中，看不见了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 从茧的缝隙中微微窥见的她的羽毛也，慢慢地被拉入茧中，看不见了…
+				ENDIF
+                PRINTFORMD 
+			CASEELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORML (意识…远去……)
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW (意识…远去……)
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML (是休息…对吧？)
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW (是休息…对吧？)
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「好可怕…啊……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「好可怕…啊……」
+				ENDIF
+                PRINTFORMD 
+			ENDSELECT
+
+		;一回休み
+		CASE 154
+			IF FLAG:AUTOMODE
+                PRINTFORML 「啊哈哈…这是休息呢……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「啊哈哈…这是休息呢……」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「复活后像太阳一样的……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「复活后像太阳一样的……」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML (如果是梦就醒来…)
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW (如果是梦就醒来…)
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML (已经…想离开这种地方了……）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW (已经…想离开这种地方了……）
+			ENDIF
+
+		;復活！
+		CASE 158
+			SELECTCASE ARG:1
+				;助けてもらった
+				CASE 0
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「…嗯，噩梦还没醒呢」
+                            PRINTFORML 「还稍微期待了一下睁开眼睛会不会在往常的硬地板上」
+						CASE 1
+                            PRINTFORMDL 桑尼摇摇晃晃地站起来还在发呆
+						CASE 2
+                            PRINTFORML 「咿…是安全的地方…？」
+						CASE 3
+                            PRINTFORML 「……还没有活着的实感」
+						CASEELSE
+                            PRINTFORML 「总觉得全身还有什么缠着的感觉……」
+					ENDSELECT
+				;捨てられた
+				CASE 1
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「咿、咿咿！」
+                            PRINTFORML 「趁现在……！」
+						CASE 1
+                            PRINTFORMDL 桑尼迈着摇晃的脚步拼命逃跑了……
+						CASE 2
+                            PRINTFORML (必须逃…快逃…)
+						CASE 3
+                            PRINTFORML 「还…在还能动的时候…」
+						CASEELSE
+                            PRINTFORML 「救救我…谁来救救我……」
+					ENDSELECT
+			ENDSELECT
+	;MAP表示時に一言
+	CASE 160
+		;睡眠中は静かにしようね
+		IF CFLAG:25
+		;
+		;丧失時
+		ELSEIF CFLAG:29
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「……呜呜…呜啊」
+				CASE 1
+                    PRINTFORML 「………………」
+				CASE 2
+                    PRINTFORMDL 桑尼凝视着虚空…
+			ENDSELECT
+		;はじめてのとらうまさん
+		;トラウマ値下がったらまたみれるけどね！
+		ELSEIF CFLAG:802 == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呜呜呜…！为什么要遭遇这么残酷的事！？」
+				CASE 1
+                    PRINTFORML 「再这样下去…感觉要疯了…」
+				CASE 2
+                    PRINTFORML 「来到这里之后休息反而遭遇更惨…」
+			ENDSELECT
+            PRINTFORMDL 从憔悴至极的桑尼身上感受不到往常的活力……
+			CFLAG:802 = 1
+		;汎用信息、元気があればあれこれ喋るよ！
+		ELSEIF RAND:3 == 0 && (MAXBASE:MP/4 < BASE:MP || BASE:HP != 0)
+			SELECTCASE RAND:11
+				CASE 0
+                    PRINTFORML 「又想在向阳好的地方午睡了…」
+				CASE 1
+                    PRINTFORML 「哪里的谁把这种麻烦的东西…」
+				CASE 2
+                    PRINTFORML 「呜呜，还要探索这里到什么时候…」
+				CASE 3
+                    PRINTFORML 「！？」
+				CASE 4
+                    PRINTFORML 「感觉和这些滑溜溜的东西打交道很久了…」
+				CASE 5
+                    PRINTFORML 「哈啊…」
+				CASE 6
+                    PRINTFORML 「差不多能回去了吗」
+				CASE 7
+                    PRINTFORML 「到底今天是来到这里的第几天呢？」
+				CASE 8
+                    PRINTFORML 「想回去…」
+				CASE 9
+                    PRINTFORML 「出去之后想做的事，有好多」
+				CASEELSE
+                    PRINTFORML 「尽是恶心的生物」
+			ENDSELECT
+
+		;MPが1/4以下またはHP0
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「已经不要了啊…」
+				CASE 1
+                    PRINTFORML 「呜咽…为什么要遭遇这种事……」
+				CASE 2
+                    PRINTFORML 「想回去…想念太阳…」
+			ENDSELECT
+		;朦胧
+		ELSEIF FLAG:7 >= 11
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「不行，眼前发晕…」
+				CASE 1
+                    PRINTFORML 「必须快点找到能安全睡觉的地方…」
+				CASE 2
+                    PRINTFORML 「不睡觉反而危险」
+			ENDSELECT
+		;要睡觉
+		ELSEIF FLAG:7 >= 7
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「困……没有安全的地方吗？」
+				CASE 1
+                    PRINTFORML 「差不多想睡了…」
+				CASE 2
+                    PRINTFORML 「这种状态没法战斗啊—」
+			ENDSELECT
+
+		ELSEIF CFLAG:22
+		;寄生時
+			IF CFLAG:23 == 12
+                PRINTFORML 「…绝对这个里面有什么」
+			ELSEIF CFLAG:23 == 8
+                PRINTFORML 「不快点取出来就晚了…」
+			ELSEIF CFLAG:23 == 4
+                PRINTFORML 「好难受……」
+			ELSEIF CFLAG:23 == 2
+                PRINTFORML 「已经不行了…」
+			ELSE
+                PRINTFORML 「？」
+			ENDIF
+		ELSEIF CFLAG:36
+		;妊娠時
+			IF CFLAG:23 == 11
+                PRINTFORML 「有种不祥的预感…」
+			ELSEIF CFLAG:23 == 9
+                PRINTFORML 「身体状况一直好不起来呢」
+			ELSEIF CFLAG:23 == 5
+                PRINTFORML 「宝宝…不要……」
+			ELSEIF CFLAG:23 == 3
+                PRINTFORML 「肚子，变得这么大了」
+			ELSEIF CFLAG:23 == 1
+                PRINTFORML 「好痛！要死了！好痛好痛好痛好痛！！」」
+			ENDIF
+		ELSEIF BASE:EP <= 1000 || CFLAG:28
+		;絶頂間際or发情
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML (就算自己摸也想变得舒服……)
+				CASE 1
+                    PRINTFORML (什么都行谁来让我舒服一下…)
+				CASE 2
+                    PRINTFORML 「哈啊…哈啊……」
+			ENDSELECT
+		ELSEIF BASE:CP <= 0
+		;全裸
+			IF ITEM:54
+			;替换的衣物所持
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「必须快点换衣服」
+					CASE 1
+                        PRINTFORML 「好羞耻…明明有换洗衣服为什么我是这副样子…」
+					CASE 2
+                        PRINTFORML 「记得应该带着换洗衣服的」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「换洗衣服没有掉吗！？」
+					CASE 1
+                        PRINTFORML 「这副样子会被袭击的！」
+					CASE 2
+                        PRINTFORML 「已经什么都行给我能当衣服穿的东西出来吧」
+				ENDSELECT
+			ENDIF
+		ELSEIF BASE:CP <= MAXBASE:CP / 3
+		;半裸
+			IF ITEM:54
+			;替换的衣物所持
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML （差不多想换衣服了呢）
+					CASE 1
+                        PRINTFORML 「也没必要勉强穿这么破烂的衣服吧…」
+					CASE 2
+                        PRINTFORML 「好像还能再努力一下，又好像现在就想马上换…」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「只要有换洗衣服我马上就能换的」
+					CASE 1
+                        PRINTFORML 「被什么东西袭击的话转眼就会被剥光…」
+					CASE 2
+                        PRINTFORML 「总之必须找到换洗衣服不然很危险！」
+				ENDSELECT
+			ENDIF
+		;きちゃない
+		ELSEIF BASE:DP >= 100
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「黏糊糊的太多了已经没办法了…」
+				CASE 1
+                    PRINTFORML 「呜呜，脏到自己都闻得到味道作为女孩子真是最差劲了…」
+				CASE 2
+                    PRINTFORML 「不泡温泉的话要消沉了」
+			ENDSELECT
+		ELSEIF BASE:DP >= 60
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「明明没打算掉但到处都沾着滑溜溜的东西呢」
+				CASE 1
+                    PRINTFORML 「…感觉有那些家伙的味道」
+				CASE 2
+                    PRINTFORML (差不多该去泡温泉了吧)
+			ENDSELECT
+		ELSEIF BASE:DP >= 30
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「咿…什么时候这么脏了」
+				CASE 1
+                    PRINTFORML 「开始变得有点脏了呢…」
+				CASE 2
+                    PRINTFORML 「平时这种程度的脏污是不会在意的…」
+			ENDSELECT
+		;全部ぬけたら(服着ていて元気があって清潔で眠くない)
+		;汎用一言２
+		ELSE
+			SELECTCASE RAND:7
+				CASE 0
+                    PRINTFORML 「总之唯有前进」
+				CASE 1
+                    PRINTFORML 「必须快点找到出口」
+				CASE 2
+                    PRINTFORML 「已经不想再遭遇可怕的事了…」
+				CASE 3
+                    PRINTFORML 「嗯？错觉吗？」
+				CASE 4
+                    PRINTFORML 「哪里有安全的地方呢」
+				CASE 5
+                    PRINTFORML 「感觉在这里待了很长时间又好像没有」
+				CASE 6
+                    PRINTFORML 「看到太阳的话会恢复精神吗？」
+				CASEELSE
+                    PRINTFORML 「话题也快用完了…这是切实的问题」
+					;マジで切実
+			ENDSELECT
+		ENDIF
+
+
+		;好感度でPT離脱
+		CASE 161
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORMDL 桑尼刚突然消失就听到轻快的脚步声远去
+				CASE 1
+                    PRINTFORML 「和你在一起的话在得救之前我先要遭遇可怕的事！」
+				CASEELSE
+                    PRINTFORML 「想把我当妖精用完就扔暴露无遗！」
+			ENDSELECT
+
+		;好感度でPT離脱される
+		CASE 162
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「没办法嘛！就算我冲在前面也无济于事！」
+				CASE 1
+                    PRINTFORML 「等等！你要丢下我吗！？」
+				CASEELSE
+                    PRINTFORML 「为什么要走啊…笨蛋！笨蛋！」
+			ENDSELECT
+		;各種イベント
+		CASE 200
+			;丧失中はs
+			IF CFLAG:29
+			;
+			ELSE
+			SELECTCASE ARG:1
+				;全快、最大値アップ泉水
+				CASE 130, 132
+					;0飲む？1飲まない？
+					SELECTCASE ARG:2
+						;全回復、最大値＋
+						CASE 0
+                            PRINTFORML 「嗯…好喝」
+						CASE 1
+                            PRINTFORML 「没什么想喝的心情…」
+						ENDSELECT
+				CASE 131, 132
+					;0飲む？1飲まない？
+					SELECTCASE ARG:2
+						;EP1
+						CASE 0
+                            PRINTFORML 「呜诶！？呸呸呸…这是什么水！」
+						CASE 1
+                            PRINTFORML 「没什么想喝的心情…」
+						ENDSELECT
+				;澄清泉水　0で飲む、1で入る、2で無視
+				CASE 133
+					SELECTCASE ARG:2
+						;MP回復
+						CASE 0
+                            PRINTFORML 「这种地方的泉水居然很好喝呢」
+						;EP回復
+						CASE 1
+                            PRINTFORML 「哈啊…凉凉的舒服…」
+						;無視
+						CASE 2
+                            PRINTFORML 「嗯～…现在先不管吧」
+						ENDSELECT
+				;不可思议之泉水　0で飲む、1で入る、2で無視
+				CASE 135
+					SELECTCASE ARG:2
+						;HP・MP・EP全快
+						CASE 0, 1
+                            PRINTFORML 「好喝！这是什么好厉害…哎呀？怎么已经没了—！」
+						;全状态异常治疗
+						CASE 1
+                            PRINTFORML 「呼啊啊…总觉得晕乎乎的身心都被洗涤了…」
+						;無視
+						CASE 2
+                            PRINTFORML 「闷热闷热，已经不想再乱来遭遇可怕的事了」
+					ENDSELECT
+				;天井から史莱姆　1で回避失敗、2で回避成功
+				CASE 136
+					SELECTCASE ARG:2
+						CASE 1
+							IF BASE:CP <= 0
+                                PRINTFORML 「遗憾，你想要的衣服已经没有了」
+							ELSE
+                                PRINTFORML 「不要啊！不要看！」
+							ENDIF
+						CASE 2
+                            PRINTFORML 「呜呜，好险…」
+					ENDSELECT
+				;壁から触手　1で回避失敗、2で回避成功
+				CASE 137
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「呀啊啊啊！？」
+						CASE 2
+                            PRINTFORML 「咿咿咿！？好危险呢…为什么墙壁会袭击人啊…！」
+					ENDSELECT
+				;落穴　1で回避失敗、2で回避成功
+				CASE 138
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「不要啊啊！？等、等等谁…被拖进去……不要啊啊啊！」
+						CASE 2
+                            PRINTFORML 「呀！？…呜、呜哇幸好没掉下去」
+					ENDSELECT
+				;桃色气体　1で回避失敗、2で回避成功
+				CASE 139
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「呼啊啊…软绵绵滑溜溜的～…」
+						CASE 2
+                            PRINTFORML (什、什么啊这次—！？忍住呼吸忍住呼吸…)
+					ENDSELECT
+				;蟲
+				;桑尼酱のお腹がパンパンになるまで卵を産み付けたい
+				CASE 146, 147, 148, 149
+                    PRINTFORML 「呀啊啊啊啊啊！好恶心不要靠近不要过来…啊啊啊啊！？」
+				;落石　1で回避失敗、2で回避成功
+				CASE 150
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「……呜…呜呜…为什么岩石会」
+						CASE 2
+                            PRINTFORML 「呀啊啊！？差点被压扁了…」
+					ENDSELECT
+			ENDSELECT
+			ENDIF
+
+		;ワープ
+		CASE 201
+			SELECTCASE ARG:1
+			;飛ぶ前
+				CASE 0
+                    PRINTFORML 「呀！？敌袭！？」
+			;飛ぶ後
+				CASE 1
+                    PRINTFORML 「大家没事吧？」
+                    PRINTFORML 「啊…咦？这是哪里？」
+                    PRINTFORML 「让我一个人怎么办啊—！？」
+                    PRINTFORMDL 桑尼抱着膝盖抽泣了好一会儿…
+			ENDSELECT
+
+		;遗物
+		;妖精ズはまず遗物を見つけることがなさそうなのでとりあえずパス
+		CASE 202
+			;丧失中
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORMDL 桑尼用胆怯的眼神看着惨剧的痕迹…
+					CASE 1
+                        PRINTFORML 「不要……变成那样……」
+					CASEELSE
+                        PRINTFORML 「……好可怕…」
+				ENDSELECT
+			ELSE
+			SELECTCASE ARG:1
+				;灵梦
+				CASE 1
+                    PRINTFORML 「这难道是…灵梦小姐…！？」
+                    PRINTFORML 「怎么会…不行啊不行！连灵梦小姐都被打败的异变我根本无能为力！」
+
+				;魔理沙
+				CASE 2
+                    PRINTFORML 「感觉像魔理沙小姐拿着的东西难道也被打败了…」
+                    PRINTFORML 「如果是那样的话就不是我能左右的了…」
+				;爱丽丝
+				CASE 14
+                    PRINTFORML 「难道爱丽丝小姐也！？」
+                    PRINTFORML 「已经连饼干和红茶都喝不到了…」
+				;阿求
+				CASE 48
+                    PRINTFORML 「在这里被打倒的像是说过要把妖精当出气筒的人呢」
+                    PRINTFORML 「虽然觉得是个讨厌的家伙但变成这样也很可怜」
+				CASEELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「下次就轮到我了呢…哈啊…」
+						CASE 1
+                            PRINTFORML 「这个人一定比我强得多吧……」
+						CASEELSE
+                            PRINTFORML 「……我还能活多久呢」
+					ENDSELECT
+				ENDSELECT
+			ENDIF
+
+		CASEELSE
+			;汎用
+	ENDSELECT
+	ENDIF
+
+;*************************************
+;通常時
+;*************************************
+
+ELSE
+
+	;睡姦中…じゃなくて睡眠中限定口上、丧失中は通常口上へ
+	;どこでもどんな状況でも幸せそうに寝れる桑尼酱可愛い
+	;目觉めた途端恐ろしい現実に気づいて絶望する桑尼酱はもっと可愛い
+	;目が觉めたらお腹の中のミルクタンクのほうにいっぱいミルクを充填されていて
+	;どろりと入りきらなかったミルクがこぼれているのに気づいてボロボロ泣いちゃう桑尼酱可愛い
+	;睡眠中に处女丧失していて目觉めたら…みたいなのはどうすればいいのかなぁ、とりあえず文章も思い浮かばないし保留だー
+	;ああでもしっかりふいてあげて本人も知らない間に毎日ミルクを食べさせられててある日、自分のお腹のふくらみが普通じゃないことに気づいて
+	;全く見に觉えがないのに妊娠しちゃってこれは異変よ！ルナ！スター！いくわよー！って元気よくお出かけしちゃう桑尼酱かわいい…ってあれえ？
+
+	IF CFLAG:25 && CFLAG:29 != 1
+
+	SELECTCASE ARG:0
+		;拘束攻击
+		CASE 12
+			;痛い
+			IF ARG:2 >= 1500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「！？」
+					CASE 1
+                        PRINTFORML 「咳咳…呜、呜呜…」
+					CASEELSE
+                        PRINTFORML 「……咕」
+				ENDSELECT
+			;少し痛い
+			ELSEIF ARG:2 >= 500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住、住手莉莉！是我不好！我道歉！咿咿咿……」
+                        PRINTFORMDL 桑尼一边打滚一边说着梦话
+					CASE 1
+                        PRINTFORML 「……已经早上了？再睡1小时……呼噜」
+					CASEELSE
+                        PRINTFORML 「唔喵…不要惩罚我—……」
+				ENDSELECT
+			;あんまり痛くない
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「？…呼噜…呼噜…」
+					CASE 1
+                        PRINTFORML 「好痛……唔喵唔喵」
+					CASEELSE
+                        PRINTFORML 「嗯…今天的闹钟好刺激呢…zzz」
+				ENDSELECT
+			ENDIF
+		;EPダメージ
+		CASE 14
+			;絶頂時
+			IF BASE:EP < ARG:3
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嗯嗯嗯———」
+					CASE 1
+                        PRINTFORML 「唔喵！？啊啊…要摔倒了—……」
+					CASEELSE
+                        PRINTFORMDL 桑尼一边颤抖一边难耐地扭动身体但仍在沉睡……
+				ENDSELECT
+			;EPダメージ3000以上
+			ELSEIF ARG:3 >= 3000
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「呼啊啊……」
+					CASEELSE
+                        PRINTFORML 「…啊啊……好色」
+				ENDSELECT
+			;EPダメージ3000未満
+			ELSE
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORML 「呀嗯…」
+					CASE 1
+                        PRINTFORML 「嗯……」
+					CASE 2
+                        PRINTFORML 「……啊」
+					CASEELSE
+                        PRINTFORML 「唔喵嗯……」
+				ENDSELECT
+			ENDIF
+		;拘束
+		CASE 15
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「嗯唔……嗯～？」
+				CASE 1
+                    PRINTFORML 「在空中飞……就像童话…唔喵…」
+				CASE 2
+                    PRINTFORML 「对不——起！…呼噜…呼噜…」
+			ENDSELECT
+		;寄生攻击
+		CASE 16
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呜…呜啊……？」
+				CASE 1
+                    PRINTFORML 「…肚子……好热…………」
+				CASE 2
+                    PRINTFORML 「嗯嗯～……什么？…啊嗯……」
+			ENDSELECT
+
+		;丧失
+		;死に口上になっちゃうかな…？
+		CASE 33
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「快点醒来……这样的噩梦…」
+				CASE 1
+                    PRINTFORML 「眼睛什么的…不想睁开……」
+				CASE 2
+                    PRINTFORMDL 桑尼一度睁开了眼睛但为了说服自己这是梦而不断喃喃自语最终失去了意识
+			ENDSELECT
+
+		;处女丧失
+		CASE 136
+			SELECTCASE ARG:1
+				;处女を嫌悪感しか觉えないような異形な魔物に散らされちゃう桑尼酱かわいい
+				CASE 0
+					SELECTCASE ARG:3
+						;丧失直前
+						CASE 1
+							SELECTCASE RAND:3
+								CASE 0
+                                    PRINTFORML 「……好痒啊…嗯嗯…真是的…zzz」
+								CASE 1
+                                    PRINTFORML 「呀嗯……星星你喝醉了吗？…喵呜喵呜」
+								CASE 2
+                                    PRINTFORML 「咕啾咕啾滑溜溜的～……」
+							ENDSELECT
+                                PRINTFORMDL 桑尼对逼近自身的危机丝毫未察觉的样子
+						;丧失を防ぐ！のは寝てたらできない
+						CASE 2
+						;
+						;あらあら桑尼酱気持ちよく寝たたら気持ちよく射精されちゃったね
+						;起きたらおまたからこぼれたドロドロの白浊液が内腿にもべったりでびっくりだね
+						;呜呼呼、一発でめがさめたんじゃないかな？こんなにたっぷり注ぎ込まれちゃってたら妊娠しちゃったかもね触手さんの赤酱
+						CASEELSE
+                            PRINTFORML 「啊啊啊啊啊……」
+                            PRINTFORMDL 桑尼露出与昏暗触手蠕动的迷宫不相称的幸福睡容却因疼痛发出悲鸣
+                            PRINTFORML 「呜……」
+                            PRINTFORMDL 桑尼眼中含泪被噩梦折磨着……
+                            PRINTFORMDL 无力地伸展着双手双脚被触手凌辱的桑尼的身体在被触手贪婪地吞噬的期间
+                            PRINTFORMDL 因疼痛和些许快感时不时发出小小的悲鸣
+                            PRINTFORMDL 代替仍在沉睡的她眼泪的鲜血滴滴答答地落下……
+                            PRINTFORMDL 桑尼的眼睛一度微微睁开似乎将视线投向了自己的下半身
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 但就像逃避现实一般立刻将意识沉入深深的睡眠……
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 但就像逃避现实一般立刻将意识沉入深深的睡眠……
+							ENDIF
+							IF CFLAG:29
+								IF FLAG:AUTOMODE
+                                    PRINTFORML 「这也是梦……晚安……」
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMW 「这也是梦……晚安……」
+								ENDIF
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+
+	ENDSELECT
+
+	;通常時
+	ELSE
+
+	SELECTCASE ARG:0
+
+		CASE 1
+			SELECTCASE ARG:1
+				;防御
+				CASE 1
+					;发情
+					IF CFLAG:28
+                        PRINTFORML 「现、现在不行—！」
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (再这样下去要变得奇怪了…！)
+							CASE 1
+                                PRINTFORMDL 桑尼罕见地露出严肃的表情抱着自己的身体…
+							CASE 2
+                                PRINTFORML 「已经不要了—！」
+						ENDSELECT
+					;全裸
+					ELSEIF !BASE:CP
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这副样子动不了啊……」
+							CASE 1
+                                PRINTFORML 「真是的！谁都行快给我衣服！」
+							CASE 2
+                                PRINTFORML 「看这边的人都是色狼！」
+                                PRINTFORMDL 桑尼连耳朵都变得通红庇护着自己的身体
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (总之必须保护好自己的身体……！)
+							CASE 1
+                                PRINTFORMDL 桑尼一边颤抖一边准备攻击
+							CASE 2
+                                PRINTFORML 「呜呜—…为什么会变成这样……」
+						ENDSELECT
+					ENDIF
+				;道具
+				CASE 2
+                    PRINTFORML 「道具就是要毫不吝啬地使用！」
+				;前進
+				CASE 3
+                    PRINTFORML 「靠这么近的话就能猛攻了呢！」
+				;後退
+				CASE 4
+                    PRINTFORML 「不行不行！再靠近的话要被干掉了！」
+				;逃走
+				CASE 5
+					;发情
+					IF CFLAG:28
+                        PRINTFORML 「求求您了现在请放过我吧—！」
+                        PRINTFORMDL 连耳朵都变得通红的桑尼以内八字的姿势拼命跑开了！
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「再这样下去真的要变得奇怪了…」
+							CASE 1
+                                PRINTFORML 「咿咿咿！谁来救救我—！」
+							CASE 2
+                                PRINTFORML 「呜哇—！快让我回家啊！」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「救命—！！」
+							CASE 1
+                                PRINTFORML 「有困难的时候总之先逃跑！」
+							CASE 2
+                                PRINTFORML 「我们光之三妖精对逃跑速度很有自信的」
+							CASE 3
+                                PRINTFORML 「就是现在！撤退！」
+						ENDSELECT
+					ENDIF
+
+				;弾幕攻击
+				;弱弾幕
+				CASE 10
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML (总觉得…晕乎乎的……)
+							CASE 1
+                                PRINTFORML 「已经放弃了—」
+							CASE 2
+                                PRINTFORMDL 从桑尼无力伸出的手中放出了细小的激光！
+							CASE 3
+                                PRINTFORMDL 桑尼放出了微弱的弹幕……
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「看招！这个躲不掉吧？」
+							CASE 1
+                                PRINTFORML 「打中就好了打中就好了—！」
+							CASE 2
+                                PRINTFORMDL 桑尼胡乱地撒播着小小的弹幕
+							CASE 3
+                                PRINTFORMDL 桑尼举起手时四面八方放出细小的激光！
+						ENDSELECT
+					ENDIF
+				;中弾幕
+				CASE 11
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「这样给我倒下吧—！」
+							CASE 1
+                                PRINTFORML （这样的话一定能命中…没关系……吧？）
+							CASE 2
+                                PRINTFORMDL 无力的弹幕以桑尼为中心扩散开来！
+							CASE 3
+                                PRINTFORMDL 桑尼从双手放出了几根微弱的激光
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「被打中会很痛的哦？」
+							CASE 1
+                                PRINTFORML 「以为我是妖精就小看我的话会后悔的！」
+							CASE 2
+                                PRINTFORMDL 相当密度的弹幕以桑尼为中心漂亮地扩散开来！
+							CASE 3
+                                PRINTFORMDL 桑尼举起手时四面八方放出激光！
+						ENDSELECT
+					ENDIF
+				;強弾幕
+				CASE 12
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「不要过来——！！」
+							CASE 1
+                                PRINTFORML （这打中了也没用的话…）
+							CASE 2
+                                PRINTFORML 「符卡的话！快给我倒下吧！直射日光！」
+							CASE 3
+                                PRINTFORMDL 从桑尼举起的双手中放出了不可靠的极粗激光！
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:4
+							CASE 0
+                                PRINTFORML 「光啊！看招！」
+							CASE 1
+                                PRINTFORML 「接招！直射日光！」
+							CASE 2
+                                PRINTFORML 「符卡发动！进攻性日光！」
+							CASE 3
+                                PRINTFORMDL 桑尼举起手时无数极粗激光发射！
+						ENDSELECT
+					ENDIF
+				;溜め撃ち
+				CASE 13
+					;溜め
+					IF CFLAG:31 == 2
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「哼哼哼！要用杀手锏了！」
+							CASE 1
+                                PRINTFORML 「让你见识妖精的底力！」
+						ENDSELECT
+					;発射
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「去吧！致命闪光——！」
+							CASE 1
+                                PRINTFORML 「让你见识！闪耀吧！钻石戒指！」
+						ENDSELECT
+					ENDIF
+				;ばら撒き弾
+				CASE 14
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「撒播的话是我的强项—！」
+						CASE 1
+                            PRINTFORML 「上吧上吧—！我的弹幕—！」
+					ENDSELECT
+				;贯通弹
+				CASE 15
+					SELECTCASE RAND:4
+						CASE 0
+                            PRINTFORML 「去吧！阳光！爆破——！！」
+						CASE 1
+                            PRINTFORML 「刺穿吧！阳光针——！！」
+						CASE 2
+                            PRINTFORML 「上吧连冰都能击碎我的激光！」
+						CASE 3
+                            PRINTFORML 「所有人一起我来对付！」
+					ENDSELECT
+				;消耗武器
+				;弱攻击
+				CASE 20
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (总觉得…晕乎乎的……)
+							CASE 1
+                                PRINTFORML 「已经放弃了—」
+							CASE 2
+                                PRINTFORML 「不要靠近…不要过来这边…」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「那里那里♪」
+							CASE 1
+                                PRINTFORML 「啊哈哈！跳舞吧跳舞吧—！」
+							CASE 2
+                                PRINTFORMDL 桑尼胡乱地挥舞着武器！
+						ENDSELECT
+					ENDIF
+				;中攻击
+				CASE 21
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (拿着武器也很勉强……)
+							CASE 1
+                                PRINTFORML 「适可而止吧……」
+							CASE 2
+                                PRINTFORML 「说了不要靠近啊……」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这个好舒服—♪」
+							CASE 1
+                                PRINTFORML 「那里那里就是那里—！」
+							CASE 2
+                                PRINTFORML 「这种程度的输出还能应付！」
+						ENDSELECT
+					ENDIF
+				;強攻击
+				CASE 22
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (最大输出的话…)
+							CASE 1
+                                PRINTFORML 「已经不要了—！」
+							CASE 2
+                                PRINTFORML 桑尼泪眼汪汪地胡乱攻击！
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「滋嘎嘎嘎嘎嘎嘎嘎♪」
+							CASE 1
+                                PRINTFORML 「上吧—！最大输出—！」
+							CASE 2
+                                PRINTFORML 「有了这个感觉不会输给任何对手！」
+						ENDSELECT
+					ENDIF
+				;節約攻击
+				CASE 23
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (冷静…冷静下来啊桑尼)
+							CASE 1
+                                PRINTFORML (正因为这种时候才不能浪费)
+							CASE 2
+                                PRINTFORML (害怕弹药耗尽所以无法全力输出……)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这样没问题吧」
+							CASE 1
+                                PRINTFORML 「作为三妖精头脑的我连这样有计划的攻击都能做到哦！」
+							CASE 2
+                                PRINTFORML 「嗯，这样足够了」
+						ENDSELECT
+					ENDIF
+				;みだれうち
+				CASE 24
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「不要靠近我——！！」
+							CASE 1
+                                PRINTFORML 「所有人都到那边去—！」
+							CASE 2
+                                PRINTFORMDL 桑尼一边抽泣一边持续射击武器！
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「所有人一起扫除掉！」
+							CASE 1
+                                PRINTFORML 「这个好舒服—♪」
+							CASE 2
+                                PRINTFORML 「呜呼呼呼、现在的我感觉不会输给任何敌人！」
+						ENDSELECT
+					ENDIF
+				;一点集中
+				CASE 25
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (不这样决定的话…！)
+							CASE 1
+                                PRINTFORML 「全力撞击的话…！」
+							CASE 2
+                                PRINTFORML 「求求你倒下吧！」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「从第二次开始点眼药水就能击碎岩石来着？」
+							CASE 1
+                                PRINTFORML 「瞄准弱点是头脑派的基本哦！」
+							CASE 2
+                                PRINTFORML 「这个新必杀技，下次战争的话好像能派上用场呢！」
+						ENDSELECT
+					ENDIF
+
+				;非消耗武器
+				;弱攻击
+				CASE 30
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (总觉得…晕乎乎的……)
+							CASE 1
+                                PRINTFORML 「已经…放弃了……」
+							CASE 2
+                                PRINTFORML 「不要靠近…不要过来这边…」
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「嘿呀——！」
+							CASE 1
+                                PRINTFORML 「不要过来！这个这个！」
+							CASE 2
+                                PRINTFORMDL 桑尼胡乱地挥舞着武器！
+						ENDSELECT
+					ENDIF
+				;中攻击
+				CASE 31
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML (咦……这个武器有这么重吗……)
+							CASE 1
+                                PRINTFORML 「再受伤的话就到那边去！」
+							CASE 2
+                                PRINTFORMDL 桑尼喘着粗气用颤抖的手臂紧紧握住了武器
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「好好瞄准仔细挥舞的话就能命中哦！」
+							CASE 1
+                                PRINTFORML 「桑尼拳！」
+							CASE 2
+                                PRINTFORML 「虽然像男孩子但剑术也是拿手好戏！」
+						ENDSELECT
+					ENDIF
+				;強攻击
+				CASE 32
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「这样的话就用身体撞碎你！」
+							CASE 1
+                                PRINTFORML (绝对要命中这个…)
+							CASE 2
+                                PRINTFORMDL 桑尼双手握住武器发出悲鸣般的叫声全力挥舞武器
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「用双手拿的话威力不是简单的1＋1哦！」
+                                PRINTFORML 「让你知道相乘效果是1×1！」
+							CASE 1
+                                PRINTFORML 「桑尼拳！桑尼踢！桑尼上勾拳！」
+							CASE 2
+                                PRINTFORML 「现在正是必杀！妖精一刀流奥义哦！」
+						ENDSELECT
+					ENDIF
+					;下段狙い
+				CASE 33
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML (总之只要停下脚步就有机会…！)
+							CASE 1
+                                PRINTFORML (创造逃跑的机会啊桑尼！)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「像露娜一样难看地倒下吧！」
+							CASE 1
+                                PRINTFORML 「看啊看啊，脚下空空如也哦♪」
+						ENDSELECT
+					ENDIF
+				;急所狙い
+				CASE 34
+					;MP1/4以下またはHP0
+					IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「弱点在那里！放弃吧！」
+							CASE 1
+                                PRINTFORML (只要能击中弱点就一定…)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「偷袭和暗算，卑鄙的事我最拿手！桑尼大人的要害攻击哦！」
+							CASE 1
+                                PRINTFORML 「看招！就算是怪物被打了这里也会痛吧？」
+						ENDSELECT
+					ENDIF
+
+				;拘束離脱
+				CASE 42
+					IF ARG:3 == 0
+						;丸呑
+						IF CFLAG:21
+							;MP1/4以下またはHP0
+							IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「不要啊！放我出去！放我出去啊！！」
+								CASE 1
+                                    PRINTFORML 「救救我！谁来救救我！不要！不要被吃掉！」
+								CASE 2
+                                    PRINTFORMDL 桑尼无力地在滑腻的肉壁上抓着…
+								CASE 3
+                                    PRINTFORML 「不要不要不要不要不要！！」
+                                    PRINTFORML 「被吃掉然后休息什么的绝对不要啊啊啊！」
+							ENDSELECT
+							;发情
+							ELSEIF CFLAG:28
+                                PRINTFORML (被吃掉…好舒服……)
+                                PRINTFORML (我在想什么啊！不快逃的话…！)
+							;其他
+							ELSE
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「放我出去—！放我出去啊—！」
+								CASE 1
+                                    PRINTFORML 「我一点都不好吃也没有营养！吐出来—！」
+								CASE 2
+                                    PRINTFORMDL 桑尼胡乱地挥舞着手脚挣扎着
+								CASE 3
+                                    PRINTFORMDL 桑尼抓挠着肉壁咬着能想到的一切抵抗方式
+							ENDSELECT
+							ENDIF
+						;拘束
+						ELSE
+							;MP1/4以下またはHP0
+							IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「放开我—！感觉要变得奇怪了！」
+								CASE 1
+                                    PRINTFORML 「不要再做过分的事了！」
+								CASE 2
+                                    PRINTFORMDL 从拼命抵抗的桑尼的手脚感受不到力量……
+								CASE 3
+                                    PRINTFORML 「已经充分发泄了吧？」
+                                    PRINTFORML 「差不多原谅我吧—！」
+							ENDSELECT
+							;发情
+							ELSEIF CFLAG:28
+                                PRINTFORML (就这样委身于的话就能得到色色的事吧…)
+                                PRINTFORML (那也不坏呢…)
+							;其他
+							ELSE
+							SELECTCASE RAND:4
+								CASE 0
+                                    PRINTFORML 「放—开—我—！」
+								CASE 1
+                                    PRINTFORML 「不要缠着我—！色狼！变态！」
+								CASE 2
+                                    PRINTFORMDL 桑尼胡乱地挥舞着手脚挣扎着
+								CASE 3
+                                    PRINTFORMDL 桑尼刚哇哇大叫就狠狠咬住了触手！
+							ENDSELECT
+							ENDIF
+						ENDIF
+					ENDIF
+				;蓄力
+				CASE 43
+					;发情
+					IF CFLAG:28
+                        PRINTFORML 「总、总之要创造机会…嗯嗯……」
+					;MP1/4以下またはHP0
+					ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML (下次无论如何都要逃走…！)
+							CASE 1
+                                PRINTFORML (冷静下来啊桑尼，机会一定会来的…一定……)
+						ENDSELECT
+					;其他
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「等着瞧吧！一定会让你说不出话的！」
+							CASE 1
+                                PRINTFORML 「你这个—！」
+						ENDSELECT
+					ENDIF
+
+				;放弃
+				CASE 44
+
+					SELECTCASE RAND:6
+						CASE 0
+                            PRINTFORML 「妖精是不是什么都做不到呢……」
+						CASE 1
+                            PRINTFORML 「至少…快点让我解脱」
+						CASE 2
+                            PRINTFORML 「就这样休息一次吗……
+						CASE 3
+                            PRINTFORMDL 桑尼嘟囔着什么试图转移注意力
+						CASE 4
+                            PRINTFORMDL 桑尼试图再次抵抗但立刻被压制住了
+						CASE 5
+                            PRINTFORMDL 啜泣的桑尼的喉咙很快就被用来发出悲鸣
+						CASEELSE
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「复活后能回到往常的床上吗……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「复活后能回到往常的床上吗……」
+							ENDIF
+					ENDSELECT
+				;動けない
+				CASE 45
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「呜咕…」
+						CASE 1
+                            PRINTFORML 「呜、动不了！」
+					ENDSELECT
+
+				;Ａを守る
+				CASE 50
+                    PRINTFORML 「不要碰这么脏的地方—！」
+                    PRINTFORMDL 桑尼拼命庇护着臀部
+				;Ｂを守るなんてとんでもない！
+				;ほら桑尼酱、お兄さんにミルクをちょうだい
+				CASE 51
+                    PRINTFORML 「为什么人类也好妖怪也好怪物也好都要牛奶牛奶！」
+                    PRINTFORMDL 桑尼拼命扭动身体试图保护胸部
+				;Ｃを守る
+				CASE 52
+                    PRINTFORML 「等、等等暂停暂停！」
+                    PRINTFORMDL 桑尼对爬上大腿的触手的气息感到慌张遮住了前面
+				;Ｖを守る
+				;处女を必死に守る桑尼酱かわいい
+				CASE 53
+					IF TALENT:0
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「不行啊不行！绝对只有那里不行！！」
+						CASE 1
+                            PRINTFORML 「！？！？」
+						CASE 2
+                            PRINTFORML 「绝对不会把第一次给你这种家伙的！！」
+						CASE 3
+                            PRINTFORML 「呀—！你想做什么啊色狼!」
+						CASEELSE
+                            PRINTFORML 「色狼！变态！萝莉控！」
+					ENDSELECT
+                            PRINTFORMDL 为了死守第一次桑尼拼命抵抗着！
+					ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「绝对不会让你生下你的宝宝的！」
+						CASE 1
+                            PRINTFORML 「要下手的话找更成熟的大人去啊萝莉控！」
+						CASE 2
+                            PRINTFORML 「只有这里不行！真的不行！！」
+					ENDSELECT
+                            PRINTFORMDL 桑尼露出拼命的表情守护着小穴
+					ENDIF
+			ENDSELECT
+		;拘束攻击
+		CASE 5
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「已经…住手……」
+					CASE 1
+                        PRINTFORMDL 桑尼眼神空洞地任人摆布…
+					CASE 2
+                        PRINTFORML 「对不…起……」
+				ENDSELECT
+			ELSE
+			SELECTCASE ARG:3
+				;拘束
+				CASE 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「呀！骗人的！？」
+						CASE 1
+                            PRINTFORML 「放开我！放开我—！」
+						CASE 2
+                            PRINTFORML 「咿咿咿！好恶心！」
+					ENDSELECT
+				;丸呑
+				CASE 1
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「不要—！我一点都不好吃哦—！」
+						CASE 1
+                            PRINTFORML 「不要——！要被吃掉了——！」
+						CASE 2
+                            PRINTFORML 「妖精很难吃的—！」
+					ENDSELECT
+			ENDSELECT
+			ENDIF
+
+		;寄生攻击
+		;下のお口からいっぱいいっぱいミルクごくごくしようねー
+		CASE 6
+			;处女はどんどん妊娠させちゃおうねー
+			;丧失中
+			IF CFLAG:29 && TALENT:0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「这次是……什么啊……」
+					CASE 1
+                        PRINTFORMDL 桑尼面对撕裂处女膜直指胎内的触手也无法抵抗…
+					CASE 2
+                        PRINTFORML 「……已经…色色的事…不要…」
+				ENDSELECT
+			;ただの处女
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「这、这次又想做什么！？」
+					CASE 1
+                        PRINTFORMDL 桑尼对爬上大腿的触手的触感发出抽搐的悲鸣
+					CASE 2
+                        PRINTFORML 「不要碰那么脏的地方！」
+				ENDSELECT
+			;丧失中
+			ELSEIF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住…手……」
+					CASE 1
+                        PRINTFORMDL 桑尼面对试图用欲望填满子宫的触手什么也做不到
+					CASE 2
+                        PRINTFORML 「……里面…不要啊…」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「等、等下这不是开玩笑的吧！」
+					CASE 1
+                        PRINTFORML 「不要啊啊啊！已经不要那个了！」
+					CASE 2
+                        PRINTFORML 「为什么总是想做色色的事啊—！」
+				ENDSELECT
+			ENDIF
+
+
+		;HPダメージ
+		CASE 12
+			;HPがないor丧失中
+			IF BASE:HP == 0 || CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「……好痛」
+					CASE 1
+                        PRINTFORML 「已经………原谅我吧……」
+					CASEELSE
+                        PRINTFORML 「啊…唔…」
+				ENDSELECT
+			;痛い
+			ELSEIF ARG:2 >= 1500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嘎啊！」
+					CASE 1
+                        PRINTFORML 「呜嘎！？」
+					CASEELSE
+                        PRINTFORML 「！？」
+				ENDSELECT
+			;少し痛い
+			ELSEIF ARG:2 >= 500
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「好痛！」
+					CASE 1
+                        PRINTFORML 「好痛痛痛…你干的好事！」
+					CASEELSE
+                        PRINTFORML 「好——痛！」
+				ENDSELECT
+			;あんまり痛くない
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「痛痛痛，太粗暴了！」
+					CASE 1
+                        PRINTFORML 「真是的！擦伤了啦！」
+					CASEELSE
+                        PRINTFORML 「喂—！反对暴力！」
+				ENDSELECT
+			ENDIF
+		;EPダメージ
+		CASE 14
+		;丧失時
+			IF CFLAG:29
+					;絶頂時
+				IF BASE:EP < ARG:3
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「咿咿咿咿咿咿！？」
+						CASE 1
+                            PRINTFORML 「谁要放过你啊！？」
+						CASEELSE
+                            PRINTFORMDL 桑尼发出不成言语的声音全身痉挛着……
+					ENDSELECT
+
+				;其他
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「呜诶诶……」
+						CASE 1
+                            PRINTFORML 「舒服的感觉不要啊……」
+						CASEELSE
+                            PRINTFORML 「抽泣……呜咽……原谅我吧……」
+					ENDSELECT
+				ENDIF
+			ELSE
+				;絶頂時
+				IF BASE:EP < ARG:3
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「不要！不要！！感觉好奇怪———」
+						CASE 1
+                            PRINTFORML 「舒服舒服好舒服啊」
+						CASEELSE
+                            PRINTFORML 「啊……——————！？」
+					ENDSELECT
+				;EPダメージ3000以上
+				ELSEIF ARG:3 >= 3000
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「咿呀啊啊」
+						CASEELSE
+                            PRINTFORML 「住、住手啊」
+					ENDSELECT
+				;EPダメージ3000未満
+				ELSE
+					;小ダメージを焦らしと取る感性は发情中
+					IF ( BASE:EP - ARG:3 ) < 3000 && CFLAG:28
+                        PRINTFORML 「不要使坏了…再用力一点……」
+					ELSE
+						SELECTCASE RAND:5
+							CASE 0
+                                PRINTFORML 「呀嗯…」
+							CASE 1
+                                PRINTFORML 「喂、喂！在摸什么地方啊！」
+							CASE 2
+                                PRINTFORML 「住手色狼！」
+							CASE 3
+                                PRINTFORML 「萝莉控！萝莉控！」
+							CASEELSE
+                                PRINTFORML 「不要碰奇怪的地方萝莉控！」
+								;桑尼酱にロリコンって罵られながらも黙々と膨らみかけの揉みがいのないぺったんこの胸を撫で続けて
+								;かまれようがひっかかれようが本能のままにひたすらあえて乳首には触れないように気をつけながら服のうえから触りつづけて
+								;次第に罵り疲れた桑尼酱が静かになすがままになっていく様をじっくりと観察しつつも手は止めず
+								;段々と頬が怒り以外の理由で興奮し染め上がっていくのを、もどかしそうに腿をすり合わせるのを確認したあたりで
+								;一気に腕を服とスカートの中に突っ込んで直接下と上のぽっちを弄りながら「もしかしてきもちいいの？」って耳元で囁きたい
+						ENDSELECT
+					ENDIF
+				ENDIF
+			ENDIF
+
+		;拘束攻击命中
+		;内容はそのうち…
+		CASE 15
+
+
+		;寄生攻击命中
+		;だけどV防御中に矛盾でちゃったから一旦封印。そのうちいじろう
+		CASE 16
+			;そう☆しつ
+			IF CFLAG:29
+				SELECTCASE RAND:4
+					CASE 0
+                        PRINTFORMDL 桑尼眼神空洞地凝视着自己下腹部脉动的触手
+					CASE 1
+                        PRINTFORML 「嘎啊……啊啊啊……」
+					CASE 2
+                        PRINTFORML 「呜咽…抽泣……」
+					CASEELSE
+                        PRINTFORMDL 从瘫软的桑尼的股间和触手的缝隙间白浊液溢出…
+				ENDSELECT
+	;		ELSEIF TALENT:0
+	;			SELECTCASE RAND:2
+	;			CASE 0
+	;				PRINTFORML 「え……」
+	;				PRINTFORML 「え…？」
+	;				PRINTFORMDW 桑尼は自分の下半身を強引に押し広げる異物の感觉に顔を一気に青ざめさせた
+	;				PRINTFORML 「うそ…うそでしょ…？」
+	;				PRINTFORMDL 桑尼の表情があっというまにぐしゃりと子供のような泣き顔に変わる。
+	;				PRINTFORMDL だが、彼女が泣き出すより早く、突き入れられた触手は容赦なく血の滴る彼女の膣を蹂躙しはじめた…
+	;				PRINTFORML 「痛い痛い痛い！抜いて！はやくそれ抜いてぇ！」
+	;				PRINTFORMDW 今まで以上に激烈的抵抗する彼女の反応を面白がるように触手は桑尼を陵辱し続ける…
+	;				PRINTFORMW 「やだ！やだ！」
+	;				PRINTFORMW 「化物の赤酱なんていらないのに！」
+	;				PRINTFORMW 「誰か…助けて……」
+	;				PRINTFORMDW 下半身にこびり付いた生暖かさの不快感に桑尼は乾いた笑いをこぼした……
+	;				SIF CFLAG:29
+	;					PRINTFORMDW 瞳の光の消えた桑尼の抵抗はみるみるうちに弱々しいものとなりやがてピクリとも動かなくなった……
+	;			CASE 1
+	;				PRINTFORML 「痛ーーーいッ！」
+	;				PRINTFORML 「な……なんなの……？なにしてる…の？」
+	;				PRINTFORMDL 自分の下半身に突き刺さった触手を信じられないといった様子で見つめる桑尼
+	;				PRINTFORMDW そんな彼女に触手は動きで答えた。
+	;				PRINTFORML 「ひっ…やああ！死んじゃう！痛すぎて死んじゃうよぉ！」
+	;				PRINTFORMDL 泣き叫び暴れる桑尼の割れ目をを押し広げ貫いている触手は激烈的前後しながら徐々にその太さを増していく…
+	;				PRINTFORMW 「！？」
+	;				PRINTFORMDL 本能的に危機を感じた桑尼はなんとしてでも触手を自分の体内から引き抜こうとするが絡みついた触手がそれを許さない
+	;				PRINTFORMDL 触手が激烈的脈打つ度に結合部から鮮やかな破瓜血がまざった白浊液がこぼれ、地面へとぽたぽたと滴った
+	;				PRINTFORML 「あ……これって…コイツの赤酱できちゃうの？」
+	;				PRINTFORMDW ズルリと引き抜かれた触手の先端と自らの膣口からドロリとこぼれるゼリー状の液体を桑尼は呆然と見つめている
+	;				SIF CFLAG:29
+	;					PRINTFORMDW 瞳の光の消えた桑尼の抵抗はみるみるうちに弱々しいものとなりやがてピクリとも動かなくなった……
+	;			ENDSELECT
+			ELSE
+				SELECTCASE RAND:4
+				CASE 0
+                    PRINTFORML 「里面不要——！」
+				CASE 1
+                    PRINTFORML 「好恶心！肚子里面好恶心！啊啊……肚子里面……里面…」
+				CASE 2
+                    PRINTFORML 「啊…啊哈哈……身体里面在颤抖……」
+				CASEELSE
+                    PRINTFORMDL 桑尼一边泪如雨下一边凝视着自己下腹部脉动的触手
+			ENDSELECT
+			ENDIF
+		;攻击回避
+		CASE 22 TO 25, 27
+			;发情
+			IF CFLAG:28
+                PRINTFORML 「呀啊！现在不能碰我！」
+			;MP1/4以下またはHP0
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿！？」
+					CASE 1
+                        PRINTFORML 「就、就算盯上我也没用哦！」
+					CASEELSE
+                        PRINTFORML (太好了…好像躲开了)
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「遗憾—♪」
+					CASE 1
+                        PRINTFORML 「呼呼，那边是残像哦！」
+					CASEELSE
+                        PRINTFORML 「那种程度连一只毛玉都打不倒哦」
+				ENDSELECT
+			ENDIF
+		;寄生攻击回避
+		;つまり防御したとき？
+		CASE 26
+			;处女だから必死だね
+			IF TALENT:0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「不要啊啊！不要放出奇怪的东西！」
+					CASE 1
+                        PRINTFORML 「不要不要不要！好脏！」
+					CASE 2
+                        PRINTFORML 「到底想做什么啊！」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住手！我才不要你的孩子！」
+					CASE 1
+                        PRINTFORML 「绝对不会让你射到里面的！」
+					CASE 2
+                        PRINTFORML 「要生宝宝的话找更成熟的大人去生！」
+				ENDSELECT
+			ENDIF
+		;战意丧失
+		CASE 33
+			;发情
+			IF CFLAG:28
+                PRINTFORML 「好舒呼…好舒呼哦……」
+                PRINTFORMDL 桑尼一边流着口水一边无力地笑了起来……
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「谁来救救我……」
+					CASE 1
+                        PRINTFORML 「果然妖精……是不行的吗…？」
+					CASEELSE
+                        PRINTFORML 「已经随你便了……」
+				ENDSELECT
+			ENDIF
+
+		;服の破れ強度
+		CASE 35
+		;丧失中はだまろうね
+		IF CFLAG:29
+		;
+		ELSE
+			SELECTCASE ARG:1
+			;全裸
+			CASE 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呀啊啊啊！还给我色狼！」
+					CASE 1
+                        PRINTFORML 「等等！让我这副样子到处跑！？」
+					CASEELSE
+                        PRINTFORML 「不要啊啊啊！我也是女孩子啊！？」
+				ENDSELECT
+			;半裸
+			CASE 1
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呜哇—！这样还不如只穿内衣呢！」
+					CASE 1
+                        PRINTFORML 「这种该遮的地方遮不住的绝妙感觉最糟糕了…」
+					CASEELSE
+                        PRINTFORML 「呜呜…必须快点找到换洗衣服…」
+				ENDSELECT
+			;破れ始め
+			CASE 2
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「明明是最喜欢的却被弄得这么惨！」
+					CASE 1
+                        PRINTFORML 「呀—！破了……」
+					CASEELSE
+                        PRINTFORML 「在家的话能啪地修好但在这地方…」
+				ENDSELECT
+			ENDSELECT
+		ENDIF
+
+		;道具使用時
+		;信息はおいおい…
+		CASE 36
+
+		;寄生された
+		CASE 40
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「啊咕…………」
+					CASE 1
+                        PRINTFORML 「…好痛……好痛…住手…」
+					CASEELSE
+                        PRINTFORML 「好…难受……」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿！？有什么在肚子里面动！？」
+					CASE 1
+                        PRINTFORML 「好痛痛痛痛！很大的什么东西刚才滑溜溜地…」
+					CASEELSE
+                        PRINTFORML 「呜诶…感觉有什么粘在肚子里面…」
+				ENDSELECT
+			ENDIF
+		;殴られて起きる
+		CASE 41
+			;目が觉めたらぐちょんぐちょん
+			IF CFLAG:20 || CFLAG:21
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咿！？为什么我被抓住了！？」
+					CASE 1
+                        PRINTFORML 「等、等等！睡懒觉是我不对放开我——！」
+					CASEELSE
+                        PRINTFORML 「好像不是好心把我搬到床上的气氛呢…」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呜呜嗯…明明睡得很舒服…」
+					CASE 1
+                        PRINTFORML 「已经早上了？呀———！？」
+					CASEELSE
+                        PRINTFORML 「哎呀，谢谢你叫醒我。怎么可能这么说！」
+				ENDSELECT
+			ENDIF
+
+		;羞恥フラグ
+		CASE 46
+			;拘束中、丧失中は静かにね
+			IF CFLAG:20 || CFLAG:21 || CFLAG:29
+			;
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呜呜呜，好羞耻…」
+					CASE 1
+                        PRINTFORML 「不要看这边变态！」
+					CASEELSE
+                        PRINTFORMDL 光的折射聚集的强光遮住了重要部分但看起来很羞耻
+				ENDSELECT
+			ENDIF
+
+		;汚房间での時間経过
+		CASE 47
+			;拘束中、丧失中は静かにね
+			IF CFLAG:20 || CFLAG:21 || CFLAG:29
+			;
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呀啊啊！？墙壁想做什么啊！」
+					CASE 1
+                        PRINTFORML 「这、这个！不要妨碍我！」
+					CASEELSE
+                        PRINTFORML 「给我记住！迟早要净化你！」
+				ENDSELECT
+			ENDIF
+		;拘束レベルアップ
+		CASE 52
+			;丧失中
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「………」
+					CASE 1
+                        PRINTFORML 「……笨蛋」
+					CASEELSE
+                        PRINTFORMDL 桑尼发出痛苦的呻吟声…
+				ENDSELECT
+			;丸呑
+			ELSEIF ARG:2
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呀—！滑溜溜地进去了！？」
+					CASE 1
+                        PRINTFORML 「这是大危机吧…」
+					CASEELSE
+                        PRINTFORML 「不是被越吞越深了吗！？」
+				ENDSELECT
+			;通常拘束
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「等等等等！已经抓住了看不出来吗！？」
+					CASE 1
+                        PRINTFORML 「放开我—！」
+					CASEELSE
+                        PRINTFORML 「缠住了！？」
+				ENDSELECT
+			ENDIF
+
+		;拘束レベルMAX
+		CASE 53
+			;丧失中
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「………」
+					CASE 1
+                        PRINTFORML 「……无法得救…吗」
+					CASEELSE
+                        PRINTFORMDL 大颗的泪珠不断从桑尼的眼中滑落…
+				ENDSELECT
+			;丸呑
+			ELSEIF ARG:2 && (CFLAG:25 != 1 || CFLAG:29 != 1)
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「呀—！这已经是身体相当深处了吧！？」
+					CASE 1
+                        PRINTFORML 「呜呜呜…动不了…怎么办」
+					CASEELSE
+                        PRINTFORML 「这样的话就要动用还能动的头脑了桑尼」
+				ENDSELECT
+			;通常拘束
+			ELSEIF CFLAG:25 != 1 || CFLAG:29 != 1
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「等等—！这个你们能解开吗！？」
+					CASE 1
+                        PRINTFORML (连手脚都动不了可能是大危机…)
+					CASEELSE
+                        PRINTFORMDL 无法动弹的桑尼大声喊叫扭动着身体
+				ENDSELECT
+			ENDIF
+
+
+		;逃走成功
+		CASE 55
+			;拘束中、丧失中は静かにね
+			IF CFLAG:20 || CFLAG:21 || CFLAG:29
+				;
+			;发情
+			ELSEIF CFLAG:28
+                PRINTFORML 「哈啊哈啊…跑起来总觉得兴奋起来了……」
+			;MP1/4以下またはHP0
+			ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「太、太好了……逃掉了……」
+					CASE 1
+                        PRINTFORML 「哈啊…哈啊…这次真是吓了一跳…」
+					CASEELSE
+                        PRINTFORML 「没、没事吧？」
+				ENDSELECT
+			;其他
+			ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「好！不会再追来了吧！」
+				CASE 1
+                    PRINTFORML 「哼哼，论逃跑没有人能比得过我」
+				CASEELSE
+                    PRINTFORML 「呼呼，简单简单」
+			ENDSELECT
+			ENDIF
+		;!!! v0.05.3で逃走口上の仕様が変わったため、勝手に改変
+		CASE 62
+            PRINTFORML 「趁这边没看的时候就是机会！撤退撤退！」
+		CASE 63
+			IF TARGET == 1
+				IF CFLAG:21
+                    PRINTFORMDL 吵闹的外面突然安静了下来
+                    PRINTFORMDL 战斗结束了吗？
+                    PRINTFORMDL 不，揉捏桑尼全身的肉壁的势头丝毫未减……
+                    PRINTFORML 「呜呜…这得靠自己的力量解决不然就糟了呢…」
+					IF BASE:CP
+						IF FLAG:AUTOMODE
+                            PRINTFORMDL 桑尼拼命挣扎但每次肉壁与衣服摩擦的部分融化肌肤暴露出来……
+							TWAIT FLAG:AUTOMODE * 400, 0
+						ELSE
+                            PRINTFORMDW 桑尼拼命挣扎但每次肉壁与衣服摩擦的部分融化肌肤暴露出来……
+						ENDIF
+					ENDIF
+                    PRINTFORML 「放开我—！喂—！要咬了哦—！要抓了哦—！」
+                    PRINTFORMDL 在肉壁中蠢动的几根触手像是嫌吵般塞进了桑尼的口中
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「呜—！呜呜咕—嗯咕咕—！？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「呜—！呜呜咕—嗯咕咕—！？」
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 泪眼汪汪摇着头的桑尼的全身被触手依次缠绕…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 泪眼汪汪摇着头的桑尼的全身被触手依次缠绕…
+					ENDIF
+				ELSE
+                    PRINTFORML 「等等—！丢下我什么的太过分了吧！？」
+                    PRINTFORML 「看！再努力一下就能得救的！」
+                    PRINTFORML 「喂—！听着—！救我—！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 察觉到妨碍玩弄桑尼的人已经消失的触手以比以往更猛烈的势头逼近桑尼的身体…
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 察觉到妨碍玩弄桑尼的人已经消失的触手以比以往更猛烈的势头逼近桑尼的身体…
+					ENDIF
+                    PRINTFORML 「咿咿！等、等等真的不妙了！」
+					IF FLAG:AUTOMODE
+                        PRINTFORMDL 数根触手缠住桑尼的手脚完全封住自由后剩下的触手为吞噬桑尼一齐袭去！
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMDW 数根触手缠住桑尼的手脚完全封住自由后剩下的触手为吞噬桑尼一齐袭去！
+					ENDIF
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咪呀啊啊啊啊啊……！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咪呀啊啊啊啊啊……！」
+					ENDIF
+				ENDIF
+			ELSE
+				IF CFLAG:21
+                    PRINTFORMDL 放弃营救被吞噬的桑尼的%CALLNAME:1%决定离开这里…
+                    PRINTFORMDL 桑尼感到生命危险在怪物内部开始激烈地暴乱！
+                    PRINTFORMDL 将不知何处传来的热闹闷声留在背后%CALLNAME:1%决定逃跑
+				ELSE
+                    PRINTFORML 「等等—！丢下我什么的太过分了吧！？」
+                    PRINTFORML 「看！再努力一下就能得救的！」
+                    PRINTFORML 「喂—！听着—！救我—！」
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「咪呀啊啊啊啊啊……！」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「咪呀啊啊啊啊啊……！」
+					ENDIF
+				ENDIF
+			ENDIF
+
+		;战斗勝利
+		CASE 57
+			;丧失中は静かにしようねえ
+			IF CFLAG:29 || CFLAG:25
+			;战斗が終わったみたいだけどもうどうでもいいや早く帰りたいこれ以上動けない的な気持ち
+			ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「哼哼！就这种程度吗？」
+				CASE 1
+                    PRINTFORML 「这就是妖精的底力哦！」
+				CASEELSE
+                    PRINTFORML 「好，完成♪」
+			ENDSELECT
+			ENDIF
+		;誰かに会う
+		CASE 101
+			IF ARG:2
+                PRINTFORMDL …？
+                PRINTFORMDL 似乎听到了谁微弱的呼吸声。
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嗯？有人在吗？」
+					CASE 1
+                        PRINTFORML （是敌人吗？是人吗？）
+					CASEELSE
+                        PRINTFORML （哇哇哇！有人在！？）
+				ENDSELECT
+			ENDIF
+
+		;別れる
+		CASE 102
+			;丧失キャラ
+			IF ARG:2
+				SELECTCASE NO:(ARG:1)
+				CASE 46
+                    PRINTFORML 「在这种地方睡觉露娜在搞什么呢…」
+				CASE 47
+                    PRINTFORML 「睁着眼睛睡觉星星真是粗心呢…」
+				CASEELSE
+                    PRINTFORML 「恢复精神的话请自己逃走吧？」
+				ENDSELECT
+			ELSE
+                PRINTFORML (可不是悠闲聊天的时候呢)
+			ENDIF
+		;雑談
+		CASE 103
+				SELECTCASE NO:(ARG:1)
+					;爱丽丝
+					CASE 14
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「爱丽丝小姐在的话我就安心了」
+							CASE 1
+                                PRINTFORML 「出去之后作为庆祝能请我饼干和红茶吗…不行吗？」
+						ENDSELECT
+					;ルナ
+					CASE 46
+						SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「变得相当憔悴了呢」
+						CASE 1
+                            PRINTFORML 「这个捉迷藏确实太刺激了呢」
+						ENDSELECT
+					;スター
+					CASE 47
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「星星，总觉得你是不是在享受？」
+							CASE 1
+                                PRINTFORML 「被不知道妖怪还是什么的东西追着跑还是不习惯呢」
+						ENDSELECT
+					CASEELSE
+						SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORML 「墙壁长出的触手偶尔有看起来好吃形状的东西呢。是陷阱吗」
+						CASE 1
+                            PRINTFORML 「我们妖精不吃也没关系但其他人会饿吧」
+						CASE 2
+                            PRINTFORML 「就算是我这也享受不起来啊—！」
+						ENDSELECT
+				ENDSELECT
+		;パーティ加入
+		CASE 109
+			IF CFLAG:29
+                PRINTFORMDL 无法放着眼神空洞横躺着的桑尼不管
+                PRINTFORMDL 这样想的%CALLNAME:1%决定带上桑尼一起走
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「光的折射就交给我吧！」
+                        PRINTFORML 「虽说这么昏暗呢—…」
+					CASE 1
+                        PRINTFORML 「请多关照—！有我在就是百人之力！」
+					CASEELSE
+                        PRINTFORML 「好了快点走吧—！」
+                        PRINTFORML 「太阳在呼唤我们呢！」
+				ENDSELECT
+			ENDIF
+		CASE 110
+			;队伍成员ーと別れる
+			IF ARG:2
+				IF TARGET == 1
+					;主人公として表示する場合、ARG:1のキャラを見送る
+                    PRINTFORML 「在这里兵分两路吧！」
+				ELSE
+					;それ以外の場合、自分が抜ける
+					;丧失中
+					IF CFLAG:29
+                        PRINTFORMDL 带着瘫软无力躺在地上的桑尼不能再继续了
+                        PRINTFORMDL 这样判断的%CALLNAME:1%决定丢下桑尼
+					ELSE
+                        PRINTFORML 「诶—，分开行动？没办法呢……」
+                        PRINTFORML 「如果有什么事要救我哦？再见！」
+					ENDIF
+				ENDIF
+			ENDIF
+
+		;道具発見
+		CASE 113
+		IF CFLAG:29
+		;
+		ELSE
+			;ARG:1に道具ID
+			SELECTCASE ARG:1
+				;十字弓、魔法弓、十字弓的子弹、魔法弓の弾、マジミサ、ミサ弾
+				CASE 1, 2, 4, 81, 82, 84,
+					IF RAND:2 == 0
+                        PRINTFORML 「这个弹幕会自动出来呢！好厉害—！」
+					ELSE
+                        PRINTFORML 「和我的弹幕哪个更强呢？」
+					ENDIF
+				;木棍、长刀、白狼刀
+				CASE 10, 11 , 12
+					IF RAND:2 == 0
+                        PRINTFORML 「拿着长棒就总想挥舞呢！看招！嘿呀！」
+					ELSE
+                        PRINTFORML 「呵呵呵，总觉得突然变强了！」
+					ENDIF
+				;火炎放射器
+				CASE 3, 83
+					IF FLAG:10 == 4 || FLAG:10 == 5 || FLAG:11 == 4 || FLAG:11 == 5
+                        PRINTFORML 「有这个喷火的机器的话琪露诺也能瞬间变成水…开玩笑开玩笑！」
+					ELSEIF RAND:2 == 0
+                        PRINTFORML 「哇，是喷火的道具呢！料理的话…好像有点难用」
+					ELSE
+                        PRINTFORML 「露娜捡来的书上有这个！是消毒污物的机器吧？」
+					ENDIF
+				;草莓十字
+				CASE 5, 85
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯…不太清楚怎么用呢这个」
+					ELSE
+                        PRINTFORML 「总之全力向对方扔过去就行了吧…」
+					ENDIF
+				;博丽的御札
+				CASE 6, 86
+					IF RAND:2 == 0
+                        PRINTFORML 「这个确实是灵梦小姐经常用的那个吧？」
+					ELSE
+                        PRINTFORML 「收集很多这个带回去的话用这个我也能解决异变…呵呵呵…」
+					ENDIF
+				;符卡
+				CASE 7, 87
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯，这是谁的卡片呢？」
+					ELSE
+                        PRINTFORML 「相当强力的符卡呢。一定是厉害的人掉的」
+					ENDIF
+				;魔法棒
+				CASE 13
+					IF RAND:2 == 0
+                        PRINTFORML 「哇！好可爱—！」
+					ELSE
+                        PRINTFORML 「好厉害！按这个开关会发出声音发光！出去后要放进宝物箱！」
+					ENDIF
+				;ドリル
+				CASE 14
+					IF RAND:2 == 0
+                        PRINTFORML 「…诶？这是什么？」
+					ELSE
+                        PRINTFORML 「触、触手！？好像在转来转去…」
+					ENDIF
+				;阴阳玉
+				CASE 15
+					IF RAND:2 == 0
+                        PRINTFORML 「这个我记得是御神体预备军来着？」
+					ELSE
+                        PRINTFORML 「退治妖怪的御神体候补都这么强的话那面镜子什么的就更厉害了呢」
+					ENDIF
+				;绯绯色金之剑
+				CASE 16
+					IF RAND:2 == 0
+                        PRINTFORML 「哇哇哇哇哇！？发现了什么厉害的东西！」
+					ELSE
+                        PRINTFORML 「如果是寻宝的话毫无疑问是我赢呢！」
+					ENDIF
+				;魔导触媒
+				CASE 20
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯…？总之像护身符一样带着就行了吗这个？」
+					ELSE
+                        PRINTFORML 「…嗯，不太清楚但带着应该没坏处」
+					ENDIF
+				;简易魔法阵
+				CASE 21
+					IF RAND:2 == 0
+                        PRINTFORML 「哦，这就是那个有名的魔法阵呢！」
+                        PRINTFORML 「话说要怎么用呢？」
+					ELSE
+                        PRINTFORML 「用得好应该能强化…但不知道怎么用」
+					ENDIF
+				;使魔
+				CASE 22
+					IF RAND:2 == 0
+                        PRINTFORML 「呀！？敌、敌人！？…不是吗？」
+					ELSE
+                        PRINTFORML 「哇—！这个有趣！能自由操控呢！」
+					ENDIF
+				;贤者之石头
+				CASE 23
+					IF RAND:2 == 0
+                        PRINTFORML 「哇…漂亮的宝石…带回去装饰房间吧♪」
+					ELSE
+                        PRINTFORML 「漂亮的宝石呢…这个的话看几个小时也不会腻」
+					ENDIF
+				;飞翼鞋
+				CASE 24
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯，松松垮垮…」
+					ELSE
+                        PRINTFORML 「哇哇，不可思议！这双鞋浮着！」
+					ENDIF
+				;替身
+				CASE 25
+					IF RAND:2 == 0
+                        PRINTFORML 「好可爱—！这是爱丽丝小姐的人偶吧！」
+					ELSE
+                        PRINTFORML 「…虽然觉得是爱丽丝小姐的人偶，但长得像我」
+                        PRINTFORML 「让我自己当自己的替身吗？」
+					ENDIF
+				;森罗结界
+				CASE 28
+					IF RAND:2 == 0
+                        PRINTFORML 「什、什么啊…不知为何想起了和莉莉白的那件事…」
+					ELSE
+                        PRINTFORML 「呼啊啊…不知为何困起来了呢」
+					ENDIF
+				;棕精灵
+				CASE 35
+					IF RAND:2 == 0
+                        PRINTFORML 「这也是爱丽丝小姐的人偶吗？」
+					ELSE
+                        PRINTFORML 「相当勤劳呢…不会累吗？」
+					ENDIF
+				;幸运护符
+				CASE 36
+					IF RAND:2 == 0
+                        PRINTFORML 「护身符啊，不太可爱呢」
+					ELSE
+                        PRINTFORML 「嗯，说有什么功德也不太明白」
+					ENDIF
+				;黑咖啡
+				CASE 37
+					IF RAND:2 == 0
+                        PRINTFORML 「牛奶！没有牛奶和糖吗！？这样下去苦得根本没法喝！」
+					ELSE
+                        PRINTFORML 「呜诶…这样下去好苦…。茶的话苦点也没关系…」
+					ENDIF
+				;护目镜
+				CASE 38
+					IF RAND:2 == 0
+                        PRINTFORML 「嗯…眼镜的强化版？」
+					ELSE
+                        PRINTFORML 「奇怪的形状…感觉有点像煮饭用的东西」
+					ENDIF
+				;日本酒、神酒
+				CASE 52, 53
+					IF RAND:3 == 0
+                        PRINTFORML 「呀—！是酒啊酒！」
+					ELSEIF RAND:2 == 0
+                        PRINTFORML 「无论何时何地酒的味道都不会变呢！呜呼呼♪」
+					ELSE
+                        PRINTFORML 「这酒是什么味道呢？一定很好喝吧！」
+					ENDIF
+				;绿茶、玉露
+				CASE 50, 51
+					IF RAND:2 == 0
+                        PRINTFORML 「为什么热茶会在这种地方…」
+					ELSE
+                        PRINTFORML 「茶点在哪里…果然服务没那么周到呢」
+					ENDIF
+				;替换的衣物
+				CASE 54
+				;全裸
+					IF BASE:3 == 0
+						IF RAND:2 == 0
+                            PRINTFORML 「太、太好了！是换洗衣服！」
+						ELSE
+                            PRINTFORML 「哈啊…没想到会有觉得衣服如此珍贵的一天」
+						ENDIF
+					ELSE
+						IF RAND:2 == 0
+                            PRINTFORML 「这真是太感谢了」
+						ELSE
+                            PRINTFORML 「有换洗衣物的库存就安心了呢—」
+						ENDIF
+					ENDIF
+				CASEELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「哦，有什么发现！」
+						CASE 1
+                            PRINTFORML 「嗯？这是什么？」
+						CASEELSE
+                            PRINTFORML 「太好了！是我发现的哦！」
+					ENDSELECT
+				ENDSELECT
+			ENDIF
+
+		CASE 125
+		;丧失中
+		IF CFLAG:29
+			;寄生が進行
+			IF ARG:1 == 8
+                PRINTFORMDL 桑尼的身体时不时不自然地痉挛
+			ELSEIF ARG:1 == 4
+                PRINTFORML 「啊—…啊—…」
+                PRINTFORMDL 桑尼很在意腹部
+			ELSEIF ARG:1 == 1
+                PRINTFORMDL 桑尼突然发出叫声捂着腹部开始在地上打滚！
+                PRINTFORMDL 捂着腹部蜷缩起来的桑尼激烈地持续痉挛着…
+                PRINTFORMDL 痉挛平息时她的意识已经完全飞走了…
+			ENDIF
+		ELSE
+			;寄生が進行
+			IF ARG:1 == 8
+                PRINTFORML (总觉得肚子里面很难受…)
+			ELSEIF ARG:1 == 4
+                PRINTFORML 「咿！？」
+                PRINTFORML 「啊、嗯。好像是错觉」
+                PRINTFORML (肚子里面有什么在动…！？)
+			ELSEIF ARG:1 == 1
+                PRINTFORMDL 桑尼突然扑通一声坐在地上
+                PRINTFORML 「抽泣…怎么办……肚子好奇怪……」
+                PRINTFORML 「谁来帮我拿掉…呐…谁……」
+			ENDIF
+		ENDIF
+
+		;妊娠が進行
+		CASE 126
+			;丧失中
+			IF CFLAG:29
+				IF ARG:1 == 11
+                    PRINTFORML 「……想…吐」
+				ELSEIF ARG:1 == 8
+                    PRINTFORML 「啊哈哈……」
+                    PRINTFORMDL 桑尼用浑浊的眼神茫然地注视着肚子
+				ELSEIF ARG:1 == 3
+                    PRINTFORML 「已经……要生了吗…」
+				ELSEIF ARG:1 == 1
+                    PRINTFORMDL 桑尼一边嘟囔着什么一边一直抚摸着膨胀的腹部…
+				ENDIF
+			;平常時
+			ELSE
+				IF ARG:1 == 11
+                    PRINTFORML 「……吃了什么奇怪的东西吗？好恶心」
+                    PRINTFORML 「因为身体里面被塞了很多奇怪的东西吧…」
+				ELSEIF ARG:1 == 8
+						;セーフ
+						IF CFLAG:36 == 1
+                            PRINTFORML 「嗯—！即使没有太阳也完全复活了—！」
+						;ﾃﾞﾃﾞｰﾝｱｳﾄｰ
+						ELSE
+                            PRINTFORML 「呜咕咕……肚子好重行动困难……」
+                            PRINTFORML 「到底是什么啊！真是的！」
+                            PRINTFORMDL 桑尼定期地抚摸着膨胀的肚子
+						ENDIF
+				ELSEIF ARG:1 == 3
+                    PRINTFORML 「呜呜，感觉肚子里面有很大的生物时不时闹腾…」
+                    PRINTFORML 「明明是妖精却怀孕了……怀孕了！？」
+                    PRINTFORML 「不、不行啊那种事！对方是怪物！」
+                    PRINTFORMDL 桑尼试图捶打肚子但过了一会儿不情愿地放下了手
+                    PRINTFORML 「…真是的，满足了就快点出去吧」
+				ELSEIF ARG:1 == 1
+                    PRINTFORML 「好痛—…擅自用别人的身体至少给我老实点—！」
+                    PRINTFORML 「是小孩就要听父母的话！虽然不太清楚」
+                    PRINTFORML 「呜呜呜……想快点生下来轻松一下」
+				ENDIF
+			ENDIF
+
+		CASE 127
+			;寄生出产
+			SELECTCASE ARG:1
+				CASE 0
+                    PRINTFORML 「好痛好痛好痛好痛好痛好痛！！」
+                    PRINTFORML 「肚子！要破了！不要闹腾啊！」
+                    PRINTFORMDL 桑尼一边用拳头胡乱敲打自己的腹部一边喊痛！
+                    PRINTFORMDL 那样的桑尼异形生物毫不在意以跳舞般的节奏扩张小穴口试图爬出
+				CASE 1
+					;
+				CASE 2
+					;
+				ENDSELECT
+
+		CASE 129
+			;妊娠出产
+			SELECTCASE ARG:1
+				CASE 0
+					;
+				CASE 1
+					;
+				CASE 2
+					;
+				ENDSELECT
+
+
+		CASE 132
+			;房间を移動（突撃）
+			IF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「总之到安全的地方……」
+						CASE 1
+                            PRINTFORML (想快点到外面去……)
+						CASEELSE
+                            PRINTFORML (想再见到太阳……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「突入—！」
+						CASE 1
+                            PRINTFORML 「拜托了—！」
+						CASEELSE
+							;今最高の　奇跡に
+                            PRINTFORML 「冲进去—！」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 133
+			;房间を移動（慎重）
+			IF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「总之到安全的地方……」
+						CASE 1
+                            PRINTFORML (想快点到外面去……)
+						CASEELSE
+                            PRINTFORML (想再见到太阳……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「打扰了……」
+						CASE 1
+                            PRINTFORML 「悄悄地悄悄地……」
+						CASEELSE
+                            PRINTFORML (蹑手蹑脚……)
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 134
+			;房间を移動（埋伏）
+			IF TARGET == 1
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「总之到安全的地方……」
+						CASE 1
+                            PRINTFORML (想快点到外面去……)
+						CASEELSE
+                            PRINTFORML (想再见到太阳……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「来来来—！要来就来吧—！」
+						CASE 1
+                            PRINTFORML 「这边迎击的准备已经完美了！」
+						CASEELSE
+                            PRINTFORMDL 桑尼开心地挥舞着不知在哪里捡到的棒状东西。
+					ENDSELECT
+				ENDIF
+			ENDIF
+		CASE 135
+			;房间を移動（探索）
+			IF TARGET == 1
+			;MP1/4以下またはHP0
+				IF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「有什么…有什么能改善状况的东西吗……」
+						CASE 1
+                            PRINTFORML (哪怕稍微有帮助的东西也……)
+						CASEELSE
+                            PRINTFORML (希望不要遇到陷阱……)
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「有什么吗？」
+						CASE 1
+                            PRINTFORML 「这边好像有什么的预感！」
+						CASEELSE
+                            PRINTFORML 「这种时候探险也很开心呢♪」
+					ENDSELECT
+				ENDIF
+			ENDIF
+		;处女丧失
+		CASE 136
+			SELECTCASE ARG:1
+				CASE 0
+					SELECTCASE ARG:3
+						CASE 1
+							SELECTCASE RAND:5
+								CASE 0
+                                    PRINTFORML 「咿！？那、那里只有」
+								CASE 1
+                                    PRINTFORML 「！？！？」
+								CASE 2
+                                    PRINTFORML 「瞄准什么地方啊！」
+								CASE 3
+                                    PRINTFORML 「只有那里请饶了我—！」
+								CASEELSE
+                                    PRINTFORML 「绝对只有那个不行—！」
+							ENDSELECT
+						CASE 2
+							SELECTCASE RAND:3
+								CASE 0
+                                    PRINTFORML 「啊、好险…」
+								CASE 1
+                                    PRINTFORML 「只有尖端所以安全吧，嗯！」
+								CASEELSE
+                                    PRINTFORML (再稍微深一点的话…)
+							ENDSELECT
+						CASEELSE
+                            PRINTFORML 「诶……」
+                            PRINTFORML 「诶…？」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 桑尼对自己下半身被强行扩张的异物感脸色一下子变得铁青
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 桑尼对自己下半身被强行扩张的异物感脸色一下子变得铁青
+							ENDIF
+                            PRINTFORML 「骗人…骗人的吧…？」
+                            PRINTFORMDL 桑尼的表情转眼间像孩子一样皱成一团哭脸。
+                            PRINTFORMDL 但是，在她哭出来之前，刺入的触手已经毫不留情地开始蹂躏她滴血的小穴…
+                            PRINTFORML 「好痛好痛好痛！拔出去！快把那东西拔出去！」
+							IF FLAG:AUTOMODE
+                                PRINTFORMDL 像是在为比以往更激烈的抵抗感到有趣般触手持续凌辱着桑尼…
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMDW 像是在为比以往更激烈的抵抗感到有趣般触手持续凌辱着桑尼…
+							ENDIF
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「不要！不要！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「不要！不要！」
+							ENDIF
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「才不要怪物的宝宝！」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「才不要怪物的宝宝！」
+							ENDIF
+							IF FLAG:AUTOMODE
+                                PRINTFORML 「谁来…救救我……」
+								TWAIT FLAG:AUTOMODE * 400, 0
+							ELSE
+                                PRINTFORMW 「谁来…救救我……」
+							ENDIF
+							IF CFLAG:29
+								IF FLAG:AUTOMODE
+                                    PRINTFORMDL 眼中光芒消失的桑尼的抵抗眼看着变得微弱最终一动不动了……
+									TWAIT FLAG:AUTOMODE * 400, 0
+								ELSE
+                                    PRINTFORMDW 眼中光芒消失的桑尼的抵抗眼看着变得微弱最终一动不动了……
+								ENDIF
+							ENDIF
+					ENDSELECT
+			ENDSELECT
+
+		;桑尼酱とお温泉入りたい
+		;小さくて柔らかい背中をタオルでゴシゴシしたり髪の毛をシャンプーでわしゃわしゃしたり
+		;ゆっくりじっくり丁寧にトリートメントして湯船では抱きしめたままのんびり浸かって…ふふ…ふふふふふへへへほへあへ…
+		CASE 149
+		;桑尼酱の死に温泉
+		IF CFLAG:29
+		;
+		ELSE
+			SELECTCASE RAND:5
+				CASE 0
+                    PRINTFORML 「哈啊啊啊…复活了—…」
+				CASE 1
+                    PRINTFORML 「呼啊啊…想就这样泡一辈子」
+				CASE 2
+                    PRINTFORML 「清爽多了—！」
+				CASE 3
+                    PRINTFORML 「哈啊…不黏糊糊的真棒呢！」
+				CASEELSE
+                    PRINTFORMDL 桑尼游着泳沉下去悠闲地全力享受着入浴
+			ENDSELECT
+		ENDIF
+
+		;完全捕食
+		;あー…主人公だと相手に関わらず強制的に捕食か…
+		CASE 152
+			SELECTCASE ARG:1
+			CASE 1, 2, 3, 4
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「咿……！？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「咿……！？」
+				ENDIF
+                PRINTFORMDL 桑尼一直瘫软着任由触手摆布，
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 突然，面对像是要包裹全身般改变动作的一群触手发出抽搐的悲鸣。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 突然，面对像是要包裹全身般改变动作的一群触手发出抽搐的悲鸣。
+				ENDIF
+                PRINTFORMDL 触手的团块将桑尼的脚、手腕、脖子、身体、脸依次发出黏糊糊的水声依次缠绕，
+                PRINTFORMDL 转眼间桑尼的肌肤就被完全覆盖尽管如此涌来的触手势头仍未停止。
+                PRINTFORMDL 高亢的长悲鸣反复多次但逐渐被触手之壁阻挡变得细弱闷沉…
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 然后最终桑尼身体所在之处只剩下脉动的触手之茧般的东西。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 然后最终桑尼身体所在之处只剩下脉动的触手之茧般的东西。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 从茧的缝隙中微微窥见的她的羽毛也，慢慢地被拉入茧中，看不见了…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 从茧的缝隙中微微窥见的她的羽毛也，慢慢地被拉入茧中，看不见了…
+				ENDIF
+                PRINTFORMD 
+			CASEELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORML (意识…远去……)
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW (意识…远去……)
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML (是休息…对吧？)
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW (是休息…对吧？)
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「好可怕…啊……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「好可怕…啊……」
+				ENDIF
+                PRINTFORMD 
+			ENDSELECT
+
+		;一回休み
+		CASE 154
+			IF FLAG:AUTOMODE
+                PRINTFORML 「呜呜…这是休息呢……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「呜呜…这是休息呢……」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「呜呜…为什么会变成这样…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「呜呜…为什么会变成这样…」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML (如果是梦就醒来…)
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW (如果是梦就醒来…)
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML (已经…想离开这种地方了……）
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW (已经…想离开这种地方了……）
+			ENDIF
+
+		;復活！
+		CASE 158
+			SELECTCASE ARG:1
+				;助けてもらった
+				CASE 0
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「…得救了吗？」
+                            PRINTFORML 「呜呜，结果还是看不到太阳的地方呢」
+						CASE 1
+                            PRINTFORMDL 桑尼摇摇晃晃地站起来还在发呆
+						CASE 2
+                            PRINTFORML 「啊、咦……我为什么在这种地方？」
+						CASE 3
+                            PRINTFORML 「啊啊真是的，就算得救也没有活着的实感」
+						CASEELSE
+                            PRINTFORML 「总觉得全身还有什么缠着的感觉……」
+					ENDSELECT
+				;捨てられた
+				CASE 1
+					SELECTCASE RAND:5
+						CASE 0
+                            PRINTFORML 「咿、咿咿！」
+                            PRINTFORML 「趁现在……！」
+						CASE 1
+                            PRINTFORMDL 桑尼迈着摇晃的脚步拼命逃跑了……
+						CASE 2
+                            PRINTFORML (必须逃…快逃…)
+						CASE 3
+                            PRINTFORML 「呜呜……在还能动的时候快逃啊桑尼…」
+						CASEELSE
+                            PRINTFORML 「救命—！谁来救救我—！」
+					ENDSELECT
+			ENDSELECT
+
+	;MAP表示時に一言
+	CASE 160
+		;開始時
+		IF DAY == 1 && TIME:0 == 0
+            PRINTFORML 「总之先探索收集信息才是聪明的方法呢」
+
+		;睡眠中は静かにしようね
+		ELSEIF CFLAG:25
+		;
+		ELSEIF CFLAG:29
+		;丧失時
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「……呜呜…呜啊」
+				CASE 1
+                    PRINTFORML 「………………」
+				CASE 2
+                    PRINTFORMDL 桑尼凝视着虚空…
+			ENDSELECT
+		;MPが1/4以下またはHP0
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || BASE:HP == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「已经不要了…」
+				CASE 1
+                    PRINTFORML 「呜咽…为什么要遭遇这种事……」
+				CASE 2
+                    PRINTFORML 「想回去…想念太阳…」
+			ENDSELECT
+
+		;元気取り戻した
+		;トラウマから復帰
+		ELSEIF CFLAG:802 == 1 && CFLAG:800 < 20
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「好！不能太消沉呢！」
+				CASE 1
+                    PRINTFORML 「我桑尼大人居然有点没精神了！」
+				CASE 2
+                    PRINTFORML 「打起精神了！绝对要从这种地方出去！」
+			ENDSELECT
+            PRINTFORMDL 看来桑尼恢复了精神
+			CFLAG:802 = 0
+
+		;汎用信息、元気があればあれこれ喋るよ！
+		ELSEIF RAND:3 == 0 && (MAXBASE:MP/4 < BASE:MP || BASE:HP != 0)
+			SELECTCASE RAND:11
+				CASE 0
+                    PRINTFORML 「想快点在向阳好的地方午睡—」
+				CASE 1
+                    PRINTFORML 「到底是谁造了这种洞穴呢—」
+				CASE 2
+                    PRINTFORML 「更安全的探险就好了」
+				CASE 3
+                    PRINTFORML 「！？…是错觉呢」
+				CASE 4
+                    PRINTFORML 「墙壁上有蠕动障手碍脚，走路的样子像触手」
+				CASE 5
+                    PRINTFORML 「简直就像这里是个惊吓箱」
+				CASE 6
+                    PRINTFORML 「像有自然又像没有的奇怪地方」
+				CASE 7
+                    PRINTFORML 「已经在这里待了多少天了呢…」
+				CASE 8
+                    PRINTFORML 「想回去啊」
+				CASE 9
+                    PRINTFORML 「祭典—祭典♪想再去庙会—♪」
+				CASEELSE
+                    PRINTFORML 「尽是图鉴上都没见过的生物」
+			ENDSELECT
+
+		;朦胧
+		ELSEIF FLAG:7 >= 11
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「啊…咦…？天旋地转……」
+				CASE 1
+                    PRINTFORML 「感觉像在天上飞…」
+				CASE 2
+                    PRINTFORML 「呼噜……！？没、没睡着哦」
+			ENDSELECT
+		;要睡觉
+		;桑尼酱はおねむの時間です
+		ELSEIF FLAG:7 >= 7
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呼啊啊啊啊啊…困……」
+				CASE 1
+                    PRINTFORML 「差不多想睡了…」
+				CASE 2
+                    PRINTFORML 「床在哪里—？」
+			ENDSELECT
+
+		ELSEIF CFLAG:22
+		;寄生時
+			IF CFLAG:23 == 12
+                PRINTFORML (肚子里面痒痒的…)
+			ELSEIF CFLAG:23 == 8
+                PRINTFORML 「感觉肚子胀胀的…讨厌的感觉」
+			ELSEIF CFLAG:23 == 4
+                PRINTFORML (呜呜，难受…)
+			ELSEIF CFLAG:23 == 2
+                PRINTFORML 「哈啊……哈啊……想休息…」
+			ELSE
+                PRINTFORML 「？」
+			ENDIF
+		ELSEIF CFLAG:36
+		;妊娠時
+			IF CFLAG:23 == 11
+                PRINTFORML 「总觉得好累呢…是年纪吗？那不可能呢」
+			ELSEIF CFLAG:23 == 9
+                PRINTFORML (想躺下啊…)
+			ELSEIF CFLAG:23 == 5
+                PRINTFORML 「不是错觉身体很重…」
+			ELSEIF CFLAG:23 == 3
+                PRINTFORML 「到底是什么啊真是的—」
+			ELSEIF CFLAG:23 == 1
+                PRINTFORML 「痛痛痛痛痛痛！好痛！好痛！！」
+			ENDIF
+		ELSEIF BASE:EP <= 1000 || CFLAG:28
+		;絶頂間際or发情
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML (脑袋里面天旋地转…)
+				CASE 1
+                    PRINTFORML (已经满脑子都是色色的事了…)
+				CASE 2
+                    PRINTFORML 「哈啊…哈啊……」
+			ENDSELECT
+		ELSEIF BASE:CP <= 0
+		;全裸
+			IF ITEM:54
+			;替换的衣物所持
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「必须快点换衣服」
+					CASE 1
+                        PRINTFORML 「好羞耻…这副样子没必要走路吧…」
+					CASE 2
+                        PRINTFORML 「记得好像带着换洗衣服」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「换洗衣服在哪里啊—！」
+					CASE 1
+                        PRINTFORML 「这副样子要持续到什么时候啊…」
+					CASE 2
+                        PRINTFORML 「差不多什么都行给我能遮身体的东西吧…」
+				ENDSELECT
+			ENDIF
+		ELSEIF BASE:CP <= MAXBASE:CP / 3
+		;半裸
+			IF ITEM:54
+			;替换的衣物所持
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「衣服已经破破烂烂。差不多该换衣服了吧？」
+					CASE 1
+                        PRINTFORML 「啊啊，明明很喜欢的」
+					CASE 2
+                        PRINTFORML 「衣服不是用来撕的真是太过分了」
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「只要有换洗衣服马上就能换的」
+					CASE 1
+                        PRINTFORML 「呀！后面不是全看到了！」
+					CASE 2
+                        PRINTFORML 「现在比起武器比起宝物比起酒更需要衣服衣服—！」
+				ENDSELECT
+			ENDIF
+		;きちゃない
+		ELSEIF BASE:DP >= 100
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「头发和肌肤都黏糊糊的好恶心…」
+				CASE 1
+                    PRINTFORML 「呜呜，脏到自己都闻得到味道作为女孩子真是最差劲了…」
+				CASE 2
+                    PRINTFORML 「温泉—！想快点泡温泉—！」
+			ENDSELECT
+		ELSEIF BASE:DP >= 60
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呜诶…这种地方，呀！？这里也沾着黏糊糊的！」
+				CASE 1
+                    PRINTFORML 「…难道这奇怪的味道是从我身上发出的？」
+				CASE 2
+                    PRINTFORML 「差不多想泡温泉清爽一下了」
+			ENDSELECT
+		ELSEIF BASE:DP >= 30
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「感觉到处都黏糊糊的」
+				CASE 1
+                    PRINTFORML 「有点脏了呢」
+				CASE 2
+                    PRINTFORML 「如果不是这种状况想泡温泉或洗澡」
+			ENDSELECT
+		;全部ぬけたら(服着ていて元気があって清潔で眠くない)
+		;汎用一言２
+		ELSE
+			SELECTCASE RAND:7
+				CASE 0
+                    PRINTFORML 「前进前进♪」
+				CASE 1
+                    PRINTFORML 「我要解开这个洞穴的谜题！」
+				CASE 2
+                    PRINTFORML 「有点太刺激了是致命伤呢—」
+				CASE 3
+                    PRINTFORML 「？…是错觉吗」
+				CASE 4
+                    PRINTFORML 「把哪个房间的门堵住据守的话可能安全？」
+				CASE 5
+                    PRINTFORML 「感觉在这里待了很长时间又好像没有」
+				CASE 6
+                    PRINTFORML 「差不多不晒太阳的话要没精神了…」
+				CASEELSE
+                    PRINTFORML 「话题也快用完了…这是切实的问题哦！」
+					;マジで切実
+			ENDSELECT
+		ENDIF
+
+
+
+		;好感度でPT離脱
+		CASE 161
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORMDL 桑尼刚突然消失就听到轻快的脚步声远去
+				CASE 1
+                    PRINTFORML 「使妖精太粗暴了！这样的话一个人更好更好！」
+				CASEELSE
+                    PRINTFORML 「妖精受伤了也没关系不能随便乱用！」
+			ENDSELECT
+
+		;好感度でPT離脱される
+		CASE 162
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「诶—，为什么要走！？」
+				CASE 1
+                    PRINTFORML 「小气！心胸狭窄！」
+				CASEELSE
+                    PRINTFORML 「为什么要走啊—！不管了！」
+			ENDSELECT
+		;各種イベント
+		CASE 200
+			;丧失中はs
+			IF CFLAG:29
+			;
+			ELSE
+			SELECTCASE ARG:1
+				;全快、最大値アップ泉水
+				CASE 130, 132
+					;0飲む？1飲まない？
+					SELECTCASE ARG:2
+						;全回復、最大値＋
+						CASE 0
+                            PRINTFORML 「嗯—！好—好—吃♪」
+						CASE 1
+                            PRINTFORML 「又不渴先不管」
+						ENDSELECT
+				CASE 131, 132
+					;0飲む？1飲まない？
+					SELECTCASE ARG:2
+						;EP1
+						CASE 0
+                            PRINTFORML 「呜诶！？呸呸呸…这是什么水！」
+						CASE 1
+                            PRINTFORML 「又不渴先不管」
+						ENDSELECT
+				;澄清泉水　0で飲む、1で入る、2で無視
+				CASE 133
+					SELECTCASE ARG:2
+						;MP回復
+						CASE 0
+                            PRINTFORML 「这种地方的泉水居然很好喝—♪稍微带点回去吧」
+						;EP回復
+						CASE 1
+                            PRINTFORML 「凉凉的好舒服～♪稍微游一下吧，呼呼♪」
+						;無視
+						CASE 2
+                            PRINTFORML 「虽然我也知道现在不是玩水的时候…蠢蠢欲动」
+						ENDSELECT
+				;不可思议之泉水　0で飲む、1で入る、2で無視
+				CASE 135
+					SELECTCASE ARG:2
+						;HP・MP・EP全快
+						CASE 0, 1
+                            PRINTFORML 「用这个水好像能酿出超好吃的酒！…诶？咦？泉水呢？」
+						;全状态异常治疗
+						CASE 1
+                            PRINTFORML 「呼啊啊…感觉好幸福…」
+						;無視
+						CASE 2
+                            PRINTFORML 「好奇怪的泉水呢～。先不管」
+					ENDSELECT
+				;天井から史莱姆　1で回避失敗、2で回避成功
+				CASE 136
+					SELECTCASE ARG:2
+						CASE 1
+							IF BASE:CP <= 0
+                                PRINTFORML 「即使没有实际危害也不是让人舒服的东西呢」
+							ELSE
+                                PRINTFORML 「呀—！把衣服吐出来—！住手—！听我说—！」
+                                PRINTFORML 「呜呜呜…结果全被吃掉了…」
+							ENDIF
+						CASE 2
+                            PRINTFORML 「嘘嘘！不要再来了！」
+					ENDSELECT
+				;壁から触手　1で回避失敗、2で回避成功
+				CASE 137
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「等等等等！咪呀啊啊！？」
+						CASE 2
+                            PRINTFORML 「真是的，不能大意呢…」
+					ENDSELECT
+				;落穴　1で回避失敗、2で回避成功
+				CASE 138
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「呀！不、不快出去的话咿咿！？住…」
+						CASE 2
+                            PRINTFORML 「呀！？…咿诶诶…掉下去就完蛋了呢」
+					ENDSELECT
+				;桃色气体　1で回避失敗、2で回避成功
+				CASE 139
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「呼啊啊…软绵绵滑溜溜的～…」
+						CASE 2
+                            PRINTFORML (什、什么啊这次—！？忍住呼吸忍住呼吸…)
+					ENDSELECT
+				;蟲
+				;桑尼酱のお腹がパンパンになるまで卵を産み付けたい
+				CASE 146, 147, 148, 149
+                    PRINTFORML 「恶心恶心恶心！像你们这样只有恶心的虫子我才不喜欢！」
+				;落石　1で回避失敗、2で回避成功
+				CASE 150
+					SELECTCASE ARG:2
+						CASE 1
+                            PRINTFORML 「……呜…我还活着吗？」
+						CASE 2
+                            PRINTFORML 「呜哇啊啊！？好危险呢！墙壁给我建结实点！」
+					ENDSELECT
+			ENDSELECT
+			ENDIF
+
+		;ワープ
+		CASE 201
+			SELECTCASE ARG:1
+			;飛ぶ前
+				CASE 0
+                    PRINTFORML 「哇！？什么事！？」
+			;飛ぶ後
+				CASE 1
+                    PRINTFORML 「哎呀？这是哪里？」
+                    PRINTFORML 「好厉害—！瞬间移动了吗！？呐看到了吗？」
+                    PRINTFORML 「咦？大家呢？」
+                    PRINTFORML 「嗯？算了想也没用」
+			ENDSELECT
+
+		;遗物
+		;妖精ズはまず遗物を見つけることがなさそうなのでとりあえずパス
+		CASE 202
+			;丧失中
+			IF CFLAG:29
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORMDL 桑尼用胆怯的眼神看着惨剧的痕迹…
+					CASE 1
+                        PRINTFORML 「不要变成那样……」
+					CASEELSE
+                        PRINTFORML 「…发生了什么…」
+				ENDSELECT
+			ELSE
+			SELECTCASE ARG:1
+				;灵梦
+				CASE 1
+                    PRINTFORML 「这难道是灵梦小姐？」
+                    PRINTFORML 「巫女被打倒的话只能由我们妖精来解决异变了！呼呼呼…」
+
+				;魔理沙
+				CASE 2
+                    PRINTFORML 「感觉像魔理沙小姐拿着的东西难道也被打败了？」
+                    PRINTFORML 「不过魔理沙小姐的话反正还活着吧」
+				;爱丽丝
+				CASE 14
+                    PRINTFORML 「散落在这附近的是爱丽丝小姐的东西吧」
+                    PRINTFORML 「难道爱丽丝小姐也…怎么可能」
+				;阿求
+				CASE 48
+                    PRINTFORML 「在这里被打倒的是写了把妖精当出气筒方法的书的家伙！」
+                    PRINTFORML 「活该！虽然这种状况下不说…」
+                    PRINTFORML 「活该！遭报应了吧！」
+				CASEELSE
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「咿诶诶诶…好惨的状况呢」
+						CASE 1
+                            PRINTFORML 「好可怕好可怕…」
+						CASEELSE
+                            PRINTFORML 「不要不要，不想变成那样」
+					ENDSELECT
+				ENDSELECT
+			ENDIF
+
+		CASEELSE
+			;汎用
+	ENDSELECT
+	ENDIF
+ENDIF
+
+;オープニングとエンディング
+	SELECTCASE ARG:0
+		;オープニング
+		;あるぇ？地の文スキップさせて全部ここに書けばよかったんじゃね？
+		CASE 203
+			IF CHARANUM <= 2
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「嗯…到底是什么啊…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「嗯…到底是什么啊…」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 突然身体被什么东西拉扯，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 突然身体被什么东西拉扯，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 记得每次撞到柔软温热的东西都会发出元气满满的悲鸣…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 记得每次撞到柔软温热的东西都会发出元气满满的悲鸣…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 「这里是哪里啊…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 「这里是哪里啊…」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 抬头看代替天空的是触手翻滚的天花板…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 抬头看代替天空的是触手翻滚的天花板…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 转向旁边是长满寻求猎物蠕动的触手的墙壁…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 转向旁边是长满寻求猎物蠕动的触手的墙壁…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 低头看是满是试图绊倒脚波浪般触手的地板…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 低头看是满是试图绊倒脚波浪般触手的地板…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「这里到底是哪里啊—！！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「这里到底是哪里啊—！！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「露娜——？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「露娜——？」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 露娜…露娜……的声音空虚地回响。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 露娜…露娜……的声音空虚地回响。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「星星？不在吗——？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「星星？不在吗——？」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 依旧只有声音在回响。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 依旧只有声音在回响。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「啊——！我的捕虫网！？虫笼！？去哪里了！？明明抓到锹形虫了！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「啊——！我的捕虫网！？虫笼！？去哪里了！？明明抓到锹形虫了！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 桑尼发现不仅附近没有两人，刚才还在用的爱用道具和打算疼爱的锹形虫也不见了。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 桑尼发现不仅附近没有两人，刚才还在用的爱用道具和打算疼爱的锹形虫也不见了。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 慌忙坐下开始寻找捕虫网和虫笼时触手趁机缠上了她的手脚。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 慌忙坐下开始寻找捕虫网和虫笼时触手趁机缠上了她的手脚。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 发出悲鸣桑尼慌忙甩开它离开现场终于开始理解自己处于危险的状况。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 发出悲鸣桑尼慌忙甩开它离开现场终于开始理解自己处于危险的状况。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「不太清楚但总之继续待在这里好像不太好。看不到太阳」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「不太清楚但总之继续待在这里好像不太好。看不到太阳」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「必须找出口！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「必须找出口！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 就这样最初的牺牲者候补，桑尼米尔克在什么都不明白的情况下开始在阴森的迷宫中彷徨…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 就这样最初的牺牲者候补，桑尼米尔克在什么都不明白的情况下开始在阴森的迷宫中彷徨…
+				ENDIF
+
+				;ソロスタートフラグ
+				CFLAG:801 = 1
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「嗯…到底是什么啊…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「嗯…到底是什么啊…」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 突然身体被什么东西拉扯，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 突然身体被什么东西拉扯，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 记得每次撞到柔软温热的东西都会发出元气满满的悲鸣…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 记得每次撞到柔软温热的东西都会发出元气满满的悲鸣…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 桑尼抱臂一会儿露出复杂的表情思考…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 桑尼抱臂一会儿露出复杂的表情思考…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 思考了约10秒的她像是灵光一闪砰地用手掌拍拳头。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 思考了约10秒的她像是灵光一闪砰地用手掌拍拳头。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「我知道了！这就是神隐的真相！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「我知道了！这就是神隐的真相！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「既然知道了作为证据带一根这墙上长出的蠕动的东西回去…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「既然知道了作为证据带一根这墙上长出的蠕动的东西回去…」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 桑尼刚伸手去抓从墙上伸出的一根巨大的像蚯蚓一样的东西，
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 桑尼刚伸手去抓从墙上伸出的一根巨大的像蚯蚓一样的东西，
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 那个像蚯蚓一样的东西为了抓住她的手臂而绷紧身体桑尼慌忙缩回了手。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 那个像蚯蚓一样的东西为了抓住她的手臂而绷紧身体桑尼慌忙缩回了手。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 不仅如此，从地上长出的滑溜溜的蚯蚓们开始缠上桑尼的脚的感觉让桑尼起鸡皮疙瘩发出抽搐的悲鸣慌忙甩开了它们。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 不仅如此，从地上长出的滑溜溜的蚯蚓们开始缠上桑尼的脚的感觉让桑尼起鸡皮疙瘩发出抽搐的悲鸣慌忙甩开了它们。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「嗯，带回去好像不行。话说…」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「嗯，带回去好像不行。话说…」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 抬头看代替天空的是触手翻滚的天花板…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 抬头看代替天空的是触手翻滚的天花板…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 转向旁边是长满寻求猎物蠕动的触手的墙壁…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 转向旁边是长满寻求猎物蠕动的触手的墙壁…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 低头看是满是试图绊倒脚波浪般触手的地板…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 低头看是满是试图绊倒脚波浪般触手的地板…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「是不是有点危机？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「是不是有点危机？」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 桑尼露出稍微有点严肃的表情，但马上恢复了往常自信满满的笑容。
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 桑尼露出稍微有点严肃的表情，但马上恢复了往常自信满满的笑容。
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「嘛那种事现在无所谓！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「嘛那种事现在无所谓！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「现在重要的是我参与了这个异变！然后」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「现在重要的是我参与了这个异变！然后」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「妖精为解决异变出一把力就能提升妖精的地位！」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「妖精为解决异变出一把力就能提升妖精的地位！」
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 桑尼心情大好地开始朝不知道是迷宫深处还是出口的地方走去…
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 桑尼心情大好地开始朝不知道是迷宫深处还是出口的地方走去…
+				ENDIF
+				IF FLAG:AUTOMODE
+                    PRINTFORML 对自己即将遭遇的事一无所知……
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 对自己即将遭遇的事一无所知……
+				ENDIF
+			ENDIF
+
+		;見捨てて逃げる
+		CASE 204
+		;娘を見捨てて逃げる(ソロスタート時)
+		;って最初からリセットカラーつかえばよかったー！もう今更いいや…
+		IF CFLAG:801 == 1
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 虽然找到了出口，但守护那里的魔物很强，桑尼的力量无能为力
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 虽然找到了出口，但守护那里的魔物很强，桑尼的力量无能为力
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 对咬牙切齿的桑尼，被抓住的姑娘们像是下定了决心般说道
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 对咬牙切齿的桑尼，被抓住的姑娘们像是下定了决心般说道
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——我们当诱饵的时候，至少让妈妈逃出去——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——我们当诱饵的时候，至少让妈妈逃出去——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——我们自己没问题，因为有一半在这边——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——我们自己没问题，因为有一半在这边——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 啊啊，是吗。那就没问题了。谢谢你们！精神饱满地向两人挥手的桑尼
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 啊啊，是吗。那就没问题了。谢谢你们！精神饱满地向两人挥手的桑尼
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 留下说着出去后绝对要去找你们玩的悲鸣混合的回答的两人，桑尼朝出口跑去……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 留下说着出去后绝对要去找你们玩的悲鸣混合的回答的两人，桑尼朝出口跑去……
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 总算逃出来的桑尼，虽然一段时间内还在意女儿的事但几天后完全忘记了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 总算逃出来的桑尼，虽然一段时间内还在意女儿的事但几天后完全忘记了
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 往常的和平日常，热闹的玩耍，神隐的传闻都与她们无关
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 往常的和平日常，热闹的玩耍，神隐的传闻都与她们无关
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 某天，桑尼很晚醒来发现家里异常安静
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 某天，桑尼很晚醒来发现家里异常安静
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 露娜和星星丢下桑尼出门去了吗？
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 露娜和星星丢下桑尼出门去了吗？
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 一边想着真过分桑尼从自己房间出来就被刺鼻的腥臭味弄得皱起眉头
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 一边想着真过分桑尼从自己房间出来就被刺鼻的腥臭味弄得皱起眉头
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 『啊，妈妈早安』
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 『啊，妈妈早安』
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 『我们先吃完早饭了』
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 『我们先吃完早饭了』
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 眼前是怀念的女儿们和沾满大量粘液眼神空洞横躺在地上的露娜和星星…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 眼前是怀念的女儿们和沾满大量粘液眼神空洞横躺在地上的露娜和星星…
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		;ルナとスターを見捨てる
+		ELSEIF (FLAG:10 == 46 && FLAG:11 == 47) || (FLAG:10 == 47 && FLAG:11 == 46)
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 虽然找到了出口，但守护那里的魔物很强，自己无能为力
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 虽然找到了出口，但守护那里的魔物很强，自己无能为力
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 拼命的抵抗也是徒劳，%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%被敌人拘束，遭受激烈的凌辱
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 拼命的抵抗也是徒劳，%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%被敌人拘束，遭受激烈的凌辱
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 其中，%ARGS:0%突然注意到了一件事
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 其中，%ARGS:0%突然注意到了一件事
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——反正两人马上就会复活的放着不管也没关系吧！——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——反正两人马上就会复活的放着不管也没关系吧！——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 确实从刚才开始那个魔物几乎没有对这边出手
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 确实从刚才开始那个魔物几乎没有对这边出手
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 注意到这点的%ARGS:0%，留下要好好回来哦—！的话朝出口跑去……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 注意到这点的%ARGS:0%，留下要好好回来哦—！的话朝出口跑去……
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 在神社的大树下今天光之三妖精也在优雅地享用早餐。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 在神社的大树下今天光之三妖精也在优雅地享用早餐。
+			ENDIF
+			CALL PRINTCOLORW(RGBCOLOR(0, 191, 255), "『はい、今日も章鱼ヤキと蠢く萨拉ダよ』")
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 大冒险后带着大量不太想入口的食材泰然归来的星星
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 大冒险后带着大量不太想入口的食材泰然归来的星星
+			ENDIF
+			CALL PRINTCOLORW(RGBCOLOR(255, 239, 133), "『いい加減にこの料理やめてよよスター！私達があいつらに何されたか忘れちゃったの！？』")
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 经历了10次以上休息完全把迷宫里的事变成心理创伤的露娜
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 经历了10次以上休息完全把迷宫里的事变成心理创伤的露娜
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「料理无罪。来，在凉掉之前吃吧」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「料理无罪。来，在凉掉之前吃吧」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 把章鱼烧塞进嘴里被烫得慌慌张张的桑尼
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 把章鱼烧塞进嘴里被烫得慌慌张张的桑尼
+			ENDIF
+			CALL PRINTCOLORW(RGBCOLOR(255, 239, 133), "『ねえ、二人とも。今回の異変っていつになったら解決するのかしら？』")
+			CALL PRINTCOLORW(RGBCOLOR(0, 191, 255), "『さあ？そのうち灵梦さんが解決するんじゃない？』")
+			CALL PRINTCOLORW(RGBCOLOR(255, 239, 133), "『でもどんどん神隠しの被害者増えてるみたいよ？』")
+			IF FLAG:AUTOMODE
+                PRINTFORML 「好烫、好烫…咕嘟。对了！那我们来解决这个异变吧！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「好烫、好烫…咕嘟。对了！那我们来解决这个异变吧！」
+			ENDIF
+			CALL PRINTCOLORW(RGBCOLOR(0, 191, 255), "『面白そう！それじゃあまずは神隠しが多い場所で調査ね！』")
+			CALL PRINTCOLORW(RGBCOLOR(255, 239, 133), "『待って！同じことやって私達酷い目にあった気がするわ！』")
+			IF FLAG:AUTOMODE
+                PRINTFORML 「是吗？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「是吗？」
+			ENDIF
+			CALL PRINTCOLORW(RGBCOLOR(255, 239, 133), "『…違ったっけ？』")
+			IF FLAG:AUTOMODE
+                PRINTFORML 「不对哦」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「不对哦」
+			ENDIF
+			CALL PRINTCOLORW(RGBCOLOR(255, 239, 133), "『なら違う…のかなぁ…』")
+			CALL PRINTCOLORW(RGBCOLOR(0, 191, 255), "『ねえ、ただ調査するだけじゃつまらないわ』")
+			CALL PRINTCOLORW(RGBCOLOR(0, 191, 255), "『神隠しにあった人を一番多く見つけた人が今日の夕飯のメニューを決められるってどうかしら？』")
+			IF FLAG:AUTOMODE
+                PRINTFORML 「突然有干劲了！吃完饭准备出发！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「突然有干劲了！吃完饭准备出发！」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 以上是她们在昏暗洞穴中后悔的仅仅数分钟前发生的事……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 以上是她们在昏暗洞穴中后悔的仅仅数分钟前发生的事……
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+
+		;仲良しPT
+		ELSEIF (CFLAG:(FLAG:10):5 + CFLAG:(FLAG:11):5) >= 500
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 虽然找到了出口，但守护那里的魔物很强，自己无能为力
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 虽然找到了出口，但守护那里的魔物很强，自己无能为力
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 对咬牙切齿的桑尼，%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%像是下定了决心般说道
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 对咬牙切齿的桑尼，%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%像是下定了决心般说道
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——我们当诱饵的时候，想办法逃出去求救——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——我们当诱饵的时候，想办法逃出去求救——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——现在的话这个魔物应该只能看到我们，只有%ARGS:0%的话应该能逃走——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——现在的话这个魔物应该只能看到我们，只有%ARGS:0%的话应该能逃走——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 那是好主意呢！桑尼爽快地接受了这个提议让两人目瞪口呆
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 那是好主意呢！桑尼爽快地接受了这个提议让两人目瞪口呆
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼丝毫不把背后传来的两人带着些许责备色彩的悲鸣放在心上全力朝出口跑去……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼丝毫不把背后传来的两人带着些许责备色彩的悲鸣放在心上全力朝出口跑去……
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 总算逃出来的桑尼，之后召集了所有能召集的同伴
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 总算逃出来的桑尼，之后召集了所有能召集的同伴
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 因为有拼命的呼吁，像曾经大战争时一样许多同伴半开玩笑地聚集起来了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 因为有拼命的呼吁，像曾经大战争时一样许多同伴半开玩笑地聚集起来了
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 被巧妙隐藏的忌讳迷宫，也根据唯一的生还者桑尼的情报瞬间被发现了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 被巧妙隐藏的忌讳迷宫，也根据唯一的生还者桑尼的情报瞬间被发现了
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样一定能救出%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%桑尼确信着，再次踏入了迷宫…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样一定能救出%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%桑尼确信着，再次踏入了迷宫…
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这次有许多同伴在！妖精的力量弱的话用数量暴力压过去就好了！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这次有许多同伴在！妖精的力量弱的话用数量暴力压过去就好了！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 感觉失去了近半数战力但击破守护者的桑尼照这个势头自己解决异变也不是梦！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 感觉失去了近半数战力但击破守护者的桑尼照这个势头自己解决异变也不是梦！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 为了休息过的同伴们和沾满白浊液躺在地上的不幸的%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%也一定要解决掉！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 为了休息过的同伴们和沾满白浊液躺在地上的不幸的%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%也一定要解决掉！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 拥立桑尼为领袖的妖精一伙发出雄叫一边雪崩般涌入迷宫深处
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 拥立桑尼为领袖的妖精一伙发出雄叫一边雪崩般涌入迷宫深处
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 又一位不幸的牺牲者遭遇了神隐
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 又一位不幸的牺牲者遭遇了神隐
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 她试图理解状况环顾四周时，发出了恐惧的抽搐悲鸣
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 她试图理解状况环顾四周时，发出了恐惧的抽搐悲鸣
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 昏暗房间里到处都是以妖精为核心的生物工厂不是吗…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 昏暗房间里到处都是以妖精为核心的生物工厂不是吗…
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 像是欢迎她一般其中几个生出了带触手的生物，工厂自身也伸出触手…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 像是欢迎她一般其中几个生出了带触手的生物，工厂自身也伸出触手…
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 就这样又一个新的苗床完成了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 就这样又一个新的苗床完成了…
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+
+		;別に仲良くないし
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 虽然找到了出口，但守护那里的魔物很强，自己无能为力
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 虽然找到了出口，但守护那里的魔物很强，自己无能为力
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 拼命的抵抗也是徒劳，%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%被敌人拘束，遭受激烈的凌辱
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 拼命的抵抗也是徒劳，%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%被敌人拘束，遭受激烈的凌辱
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 其中，桑尼突然注意到了一件事
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 其中，桑尼突然注意到了一件事
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ——现在敌人正沉迷于那两人　只有自己的话是不是能逃走——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ——现在敌人正沉迷于那两人　只有自己的话是不是能逃走——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 确实从刚才开始那个魔物几乎没有对这边出手
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 确实从刚才开始那个魔物几乎没有对这边出手
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 注意到这点的桑尼，心中喊着幸运小跳着朝出口跑去……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 注意到这点的桑尼，心中喊着幸运小跳着朝出口跑去……
+			ENDIF
+            PRINTFORMD 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 总算逃出来的桑尼，把自己遭遇的可怕的事、这是异变的原因是自己发现的四处宣扬。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 总算逃出来的桑尼，把自己遭遇的可怕的事、这是异变的原因是自己发现的四处宣扬。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这件事也传到了一部分正义感强的人妖耳中桑尼被拜托为迷宫带路
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这件事也传到了一部分正义感强的人妖耳中桑尼被拜托为迷宫带路
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 妖精的自己能参与解决异变！高兴得不得了的桑尼欢天喜地地带路但在迷宫所在之处不知所措
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 妖精的自己能参与解决异变！高兴得不得了的桑尼欢天喜地地带路但在迷宫所在之处不知所措
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %ARGS:0%应该通过的出入口已经消失，迷宫已经无影无踪了…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %ARGS:0%应该通过的出入口已经消失，迷宫已经无影无踪了…
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 从那以后过了相当长的岁月，但除自己以外的生还者仍未找到
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 从那以后过了相当长的岁月，但除自己以外的生还者仍未找到
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 为了洗刷骗子的污名拼命寻找出入口但连这也找不到
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 为了洗刷骗子的污名拼命寻找出入口但连这也找不到
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼今天也一个人寻找迷宫的出入口四处奔波
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼今天也一个人寻找迷宫的出入口四处奔波
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 迷宫为了不让逃掉的猎物多管闲事而悄悄逼近…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 迷宫为了不让逃掉的猎物多管闲事而悄悄逼近…
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「嗯嗯嗯！这个黏糊糊的莫非是…也就是说这附近…？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「嗯嗯嗯！这个黏糊糊的莫非是…也就是说这附近…？」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORML 「…诶？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「…诶？」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 在连野兽都不通过的荒凉之地，只留下了红色的丝带…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 在连野兽都不通过的荒凉之地，只留下了红色的丝带…
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		ENDIF
+	;守护者撃破
+	CASE 206
+		;一人でスタート
+		IF CFLAG:801 == 1
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼的攻击，终于贯穿了守护者的巨大眼球
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼的攻击，终于贯穿了守护者的巨大眼球
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 倒在地上，发出临终悲鸣挣扎的守护者，终于完全停止了动作
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 倒在地上，发出临终悲鸣挣扎的守护者，终于完全停止了动作
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 不太清楚但总之出口好像找到了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 不太清楚但总之出口好像找到了
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样想的瞬间，就像迷宫本身有意识一般，出口开始发出声音关闭
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样想的瞬间，就像迷宫本身有意识一般，出口开始发出声音关闭
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 再这样下去要被关起来了！桑尼慌忙朝出口跑去……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 再这样下去要被关起来了！桑尼慌忙朝出口跑去……
+			ENDIF
+            PRINTFORMD 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 时隔{DAY}天的外面空气被桑尼深深吸入然后幸福地吐出一口气
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 时隔{DAY}天的外面空气被桑尼深深吸入然后幸福地吐出一口气
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 虽然经历了各种可怕的事色色的事讨厌的事，但那种事不会再发生了吧。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 虽然经历了各种可怕的事色色的事讨厌的事，但那种事不会再发生了吧。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「对了！我的捕虫网和锹形虫！」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「对了！我的捕虫网和锹形虫！」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼虽然半放弃觉得多半找不到了但还是环顾四周，发现了难以置信的事
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼虽然半放弃觉得多半找不到了但还是环顾四周，发现了难以置信的事
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 刚才还在的出入口不仅关闭了，连迷宫存在过的痕迹都没有留下
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 刚才还在的出入口不仅关闭了，连迷宫存在过的痕迹都没有留下
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「咦？确实是从这附近出来的啊…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「咦？确实是从这附近出来的啊…」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「算了。回去吧…锹形虫…」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「算了。回去吧…锹形虫…」
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼垂头丧气地朝怀念的家走去
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼垂头丧气地朝怀念的家走去
+			ENDIF
+            PRINTFORMD 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 过了一段时间，遭遇神隐的人突然增多的事件发生了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 过了一段时间，遭遇神隐的人突然增多的事件发生了
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 受害者中据说也包括妖精
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 受害者中据说也包括妖精
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼不想与这种危险的异变扯上关系今天也开心地和露娜星星玩耍
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼不想与这种危险的异变扯上关系今天也开心地和露娜星星玩耍
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 她做梦也没想到自己就是受害者之一…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 她做梦也没想到自己就是受害者之一…
+			ENDIF
+
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		;ルナとスターがいる
+		ELSEIF (FLAG:10 == 46 && FLAG:11 == 47) || (FLAG:10 == 47 && FLAG:11 == 46)
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 光之三妖精的绝妙配合下，守护者的巨大眼球终于失去了光芒
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 光之三妖精的绝妙配合下，守护者的巨大眼球终于失去了光芒
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 倒在地上，发出临终悲鸣挣扎的守护者，终于完全停止了动作
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 倒在地上，发出临终悲鸣挣扎的守护者，终于完全停止了动作
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 确信自己胜利的三人互相拥抱，小跳着分享喜悦！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 确信自己胜利的三人互相拥抱，小跳着分享喜悦！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 想把这个美妙的胜利传达给其他少女们三人刚举起拳头瞬间
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 想把这个美妙的胜利传达给其他少女们三人刚举起拳头瞬间
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 就像迷宫本身有意识一般，出口开始发出声音关闭
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 就像迷宫本身有意识一般，出口开始发出声音关闭
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 再这样下去自己们就脱不了身了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 再这样下去自己们就脱不了身了
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 不是自夸胜利的时候，三人发出悲鸣热闹地朝出口跑去……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 不是自夸胜利的时候，三人发出悲鸣热闹地朝出口跑去……
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 时隔{DAY}天的外面空气，三人吐出安心的叹息
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 时隔{DAY}天的外面空气，三人吐出安心的叹息
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 出入口好像关闭了，但得出了不会再靠近这里也与自己无关的结论
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 出入口好像关闭了，但得出了不会再靠近这里也与自己无关的结论
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样想着不经意回头时，三人被惊愕包围
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样想着不经意回头时，三人被惊愕包围
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 出入口不仅关闭了，那里只有毫无特色的空间单纯延伸着…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 出入口不仅关闭了，那里只有毫无特色的空间单纯延伸着…
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 至今三人是在做同一个梦吗？
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 至今三人是在做同一个梦吗？
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 三人带着困惑朝家走去
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 三人带着困惑朝家走去
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 过了一段时间，三人完全忘记了迷宫的事今天也沉迷于玩耍。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 过了一段时间，三人完全忘记了迷宫的事今天也沉迷于玩耍。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 像自己们一样打倒守护者逃出来的少女逐渐出现
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 像自己们一样打倒守护者逃出来的少女逐渐出现
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 现在消失的人数不逊色，生还的人数也在增加这也丝毫引不起她们的兴趣
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 现在消失的人数不逊色，生还的人数也在增加这也丝毫引不起她们的兴趣
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 她们下次想起这个迷宫大概是听到异变解决的传闻时吧
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 她们下次想起这个迷宫大概是听到异变解决的传闻时吧
+			ENDIF
+
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		ELSE
+			IF FLAG:AUTOMODE
+                PRINTFORMDL %ARGS:0%%TACHI()%的攻击，终于贯穿了守护者的巨大眼球
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW %ARGS:0%%TACHI()%的攻击，终于贯穿了守护者的巨大眼球
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 倒在地上，发出临终悲鸣挣扎的守护者，终于完全停止了动作
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 倒在地上，发出临终悲鸣挣扎的守护者，终于完全停止了动作
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样出口就确保了。　之后只要赶快逃跑——
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样出口就确保了。　之后只要赶快逃跑——
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样想的瞬间，就像迷宫本身有意识一般，出口开始发出声音关闭
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样想的瞬间，就像迷宫本身有意识一般，出口开始发出声音关闭
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 再这样下去就脱不了身了！
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 再这样下去就脱不了身了！
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼发出吵闹的悲鸣拼命朝出口跑去……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼发出吵闹的悲鸣拼命朝出口跑去……
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ………
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ………
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL …
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW …
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 时隔{DAY}天的外面空气，%ARGS:0%%TACHI()%吐出安心的叹息
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 时隔{DAY}天的外面空气，%ARGS:0%%TACHI()%吐出安心的叹息
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 出入口好像关闭了，但得出了不会再靠近这里也与自己无关的结论
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 出入口好像关闭了，但得出了不会再靠近这里也与自己无关的结论
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样想着不经意回头时，桑尼被惊愕包围
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样想着不经意回头时，桑尼被惊愕包围
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 出入口不仅关闭了，那里只有毫无特色的空间单纯延伸着…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 出入口不仅关闭了，那里只有毫无特色的空间单纯延伸着…
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 至今是在做梦吗？
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 至今是在做梦吗？
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 桑尼歪着头朝家走去，但到家时那种事已经完全忘记了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 桑尼歪着头朝家走去，但到家时那种事已经完全忘记了
+			ENDIF
+            PRINTFORM 
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 过了一段时间，桑尼完全忘记了迷宫的事今天也沉迷于玩耍。
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 过了一段时间，桑尼完全忘记了迷宫的事今天也沉迷于玩耍。
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 像自己一样打倒守护者逃出来的少女逐渐出现
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 像自己一样打倒守护者逃出来的少女逐渐出现
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 现在消失的人数不逊色，生还的人数也在增加这也丝毫引不起桑尼的兴趣
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 现在消失的人数不逊色，生还的人数也在增加这也丝毫引不起桑尼的兴趣
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 大概听到异变解决的传闻时才会想起异变的事
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 大概听到异变解决的传闻时才会想起异变的事
+			ENDIF
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 「我也生还了哦！」大概会喝醉后如此夸耀吧…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 「我也生还了哦！」大概会喝醉后如此夸耀吧…
+			ENDIF
+
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		ENDIF
+	ENDSELECT
+
+	CALL KOJO_45_0_TORAUMA(ARG:0, ARG:1, ARG:2, ARG:3, ARG:4)
+
+RESETCOLOR
+
+;口上記入済み
+RETURN 1
+
+

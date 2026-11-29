@@ -1,0 +1,73 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 9 性複合属性 AV
+;    ARG参照外分岐 汎用口上から直接呼び出されるので注意
+; ------------------------------------------------------------------------------
+
+; ついつい射精された的口上を書きがちだが、情報を得ることが出来ないので書かないこと 書きたいなら寄生攻击で
+@KOJO_27_0_SYSTEM_MESSAGE_14_MULTIPLE_9(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠時, 放弃た
+	SIF CFLAG:25 || TFLAG:16 == 2
+		RETURN 0
+
+	; 战意丧失
+	SIF CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「小穴和…屁股洞… 一起被搅弄…有感觉了……」\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊♥ 啊♥ 啊♥♥ 前后一起被挖弄…啊，在里面摩擦…着♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「小穴也♥ 屁股也♥ 两边都好舒服…被弄着…♥♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「前后…一起什么的…… 不正常啊…哦……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊啊！！ 拔出去、拔出去啊！！ 在里面摩擦，酥酥麻麻的…啊！！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊… 一起摩擦什么的…不要啊…！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「两处同时…什么的…！？ 骗人的吧…！？」\n"
+	ENDSELECT
+
+	; 宠物に身体を捧げているなら追加口上
+	IF TEMP_FLAG:1
+		; [宠物]所持時 追加口上
+		IF TALENT:140 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"「前后同时什么的…♥ 主人的吃法，好厉害♥♥」\n"
+
+		; [花嫁]所持時 追加口上
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「屁股和小穴一起♥ 我能做%PETNAME%大人的新娘太好了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「前后全部都被%PETNAME%大人填满♥ 舒服的感觉，一起来♥♥」\n"
+
+		; [奴隶化]所持時 追加口上
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为了主人♥ 双穴责罚我也接受♥ 把屁股和小穴一起弄坏吧♥♥」\n"
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

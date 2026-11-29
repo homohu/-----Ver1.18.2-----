@@ -1,0 +1,444 @@
+﻿;ARG:0 == 9の管理
+;語尾伸ばし多用して狂ってること表現しようとしたら小恶魔になりかけた
+
+;%ARGS:0%が責められる相手（味方）で%ARGS:1%が責める恶堕キャラの名前（敵でありこの口上を言うキャラ）
+;※注！　ここではTARGET使用禁止！（TARGET=恶堕角色味方だった時のIDなので見ても恐らく意味が無い）
+
+
+@BATTLE_AKUOCHI_KOUDOU_HATUDOU_28_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;てーorれーor娘
+IF NO:(ARG:2) == 27 || NO:(ARG:2) == 55 || CFLAG:(ARG:2):104
+	SELECTCASE ARG:1
+		;发情魔眼、疼く暗示
+		CASE 16, 384
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+					DATAFORM 「これ、今の私の波長なんだよ……♪」
+					DATAFORM 「――――堕ちろ」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+					DATAFORM 「これ、今の私の波長なんだよ……♪」
+					DATAFORM 「――――堕ちろ」
+				ENDDATA
+			ENDIF
+		;昏睡魔眼
+		CASE 17
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+					DATAFORM 「しばらく、寝ててねぇ……」
+					DATAFORM 「――――眠れ」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+					DATAFORM 「しばらく、寝ててねぇ……」
+					DATAFORM 「――――眠れ」
+				ENDDATA
+			ENDIF
+		;フラート
+		CASE 21
+IF FLAG:AUTOMODE
+                PRINTFORML 「好不容易被叫到这种地方，不要抵抗一起享受吧……？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「好不容易被叫到这种地方，不要抵抗一起享受吧……？」
+ENDIF
+
+		;通常弾幕攻击系
+		CASE 173 TO 175
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+					DATAFORM 「ふふ……」
+					DATAFORM 「こういう攻击なら文句はないよね？」
+					DATAFORM 「ほらほら、弾幕勝負しなきゃあ」
+					DATAFORM 「早く、動かなくなってね？」
+					DATAFORM 「ばーん」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+					DATAFORM 「ふふ……」
+					DATAFORM 「こういう攻击なら文句はないよね？」
+					DATAFORM 「ほらほら、弾幕勝負しなきゃあ」
+					DATAFORM 「早く、動かなくなってね？」
+					DATAFORM 「ばーん」
+				ENDDATA
+			ENDIF
+		;物理的に脱がす
+		CASE 259
+			IF BASE:(ARG:2):3 <= 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「漂亮的肌肤……摸着，好舒服……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「漂亮的肌肤……摸着，好舒服……」
+				ENDIF
+
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTDATAL
+						DATAFORM 「えいっ」
+						DATAFORM 「こんなもの、いらないの」
+					ENDDATA
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTDATAW
+						DATAFORM 「えいっ」
+						DATAFORM 「こんなもの、いらないの」
+					ENDDATA
+				ENDIF
+			ENDIF
+		;脱がし弾幕
+		CASE 260
+			IF FLAG:AUTOMODE
+                    PRINTDATAL
+						DATAFORM 「これは避けちゃ駄目だからね……」
+						DATAFORM 「これに当たると、すてきな事になっちゃうの……♪」
+					ENDDATA
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTDATAW
+						DATAFORM 「これは避けちゃ駄目だからね……」
+						DATAFORM 「これに当たると、すてきな事になっちゃうの……♪」
+					ENDDATA
+				ENDIF
+		;捕まえる
+		CASE 568
+IF FLAG:AUTOMODE
+                PRINTFORML 「来……和我一起……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「来……和我一起……」
+ENDIF
+
+		;C
+		CASE 675
+IF FLAG:AUTOMODE
+                PRINTFORML 「喜欢这样的吧？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「喜欢这样的吧？」
+ENDIF
+
+		;逆レ
+		CASE 731
+			IF (CFLAG:(ARG:2):42 || TALENT:(ARG:2):121) && RAND:2
+                PRINTFORM 「漂亮的小鸡鸡……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 用下面的嘴吃掉
+				CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+			ELSE
+                PRINTFORM 「啊哈
+				CALL HEARTCB(0xD02830)
+                PRINTFORM %ARGS:0%勃得好厉害……
+				CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+			ENDIF
+		;亲吻
+		CASE 979
+			SELECTCASE RAND:2
+				CASE 0
+IF FLAG:AUTOMODE
+                PRINTFORML 「我想做的事，明白吧……？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「我想做的事，明白吧……？」
+ENDIF
+
+				CASE 1
+                    PRINTFORM 「变成恋人吧……
+					CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+			ENDSELECT
+		;胸あわせ
+		CASE 1885
+IF FLAG:AUTOMODE
+                PRINTFORML 「分开，不要啊……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「分开，不要啊……」
+ENDIF
+
+		;ＶＣＢ複合拘束　３回攻击
+		CASE 1890
+			SELECTCASE RAND:2
+				CASE 0
+IF FLAG:AUTOMODE
+                PRINTFORML 「很多，摩擦摩擦给你……」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「很多，摩擦摩擦给你……」
+ENDIF
+
+				CASE 1
+                    PRINTFORM 「嗯呼呼……
+					CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 想从哪里开始被欺负……？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 想从哪里开始被欺负……？」
+ENDIF
+
+			ENDSELECT
+		;C
+		CASE 1892
+            PRINTFORM 「呼呼……看到可爱的了……
+			CALL HEARTCB(0xD02830)
+IF FLAG:AUTOMODE
+                PRINTFORML 」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 」
+ENDIF
+
+		;胸
+		CASE 1893
+IF FLAG:AUTOMODE
+                PRINTFORML 「啊……想在那里做呢……？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「啊……想在那里做呢……？」
+ENDIF
+
+
+	ENDSELECT
+ELSE
+	SELECTCASE ARG:1
+		;发情魔眼、疼く暗示
+		CASE 16, 384
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+					DATAFORM 「これ、今の私の波長なんですぅ……♪」
+					DATAFORM 「――――堕ちろ」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+					DATAFORM 「これ、今の私の波長なんですぅ……♪」
+					DATAFORM 「――――堕ちろ」
+				ENDDATA
+			ENDIF
+		;昏睡魔眼
+		CASE 17
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+					DATAFORM 「しばらく、寝ててくださいねぇ……」
+					DATAFORM 「――――眠れ」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+					DATAFORM 「しばらく、寝ててくださいねぇ……」
+					DATAFORM 「――――眠れ」
+				ENDDATA
+			ENDIF
+		;フラート
+		CASE 21
+IF FLAG:AUTOMODE
+                PRINTFORML 「好不容易被叫到这种地方，不要抵抗一起享受吧……？」
+    TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+                PRINTFORMW 「好不容易被叫到这种地方，不要抵抗一起享受吧……？」
+ENDIF
+
+		;通常弾幕攻击系
+		CASE 173 TO 175
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+					DATAFORM 「ふふ……」
+					DATAFORM 「こういう攻击なら文句はありませんよね？」
+					DATAFORM 「ほらほら、弾幕勝負しなきゃあ」
+					DATAFORM 「早く、動かなくなって下さいね？」
+					DATAFORM 「ばーん」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+					DATAFORM 「ふふ……」
+					DATAFORM 「こういう攻击なら文句はありませんよね？」
+					DATAFORM 「ほらほら、弾幕勝負しなきゃあ」
+					DATAFORM 「早く、動かなくなって下さいね？」
+					DATAFORM 「ばーん」
+				ENDDATA
+			ENDIF
+		;物理的に脱がす
+		CASE 259
+			IF BASE:(ARG:2):3 <= 0
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「漂亮的肌肤……摸着，好舒服……」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「漂亮的肌肤……摸着，好舒服……」
+				ENDIF
+
+			ELSE
+				IF FLAG:AUTOMODE
+                    PRINTDATAL
+						DATAFORM 「えいっ」
+						DATAFORM 「こんなもの、いらないんですよ？」
+					ENDDATA
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTDATAW
+						DATAFORM 「えいっ」
+						DATAFORM 「こんなもの、いらないんですよ？」
+					ENDDATA
+				ENDIF
+			ENDIF
+		;脱がし弾幕
+		CASE 260
+			IF FLAG:AUTOMODE
+                PRINTDATAL
+					DATAFORM 「これは避けちゃ駄目ですからね……」
+				DATAFORM 「これに当たると、すてきな事になるんですよぉ……？」
+				ENDDATA
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTDATAW
+					DATAFORM 「これは避けちゃ駄目ですからね……」
+				DATAFORM 「これに当たると、すてきな事になるんですよぉ……？」
+				ENDDATA
+			ENDIF
+		;捕まえる
+		CASE 568
+			IF FLAG:AUTOMODE
+                PRINTFORML 「来……和我一起……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「来……和我一起……」
+			ENDIF
+
+		;C
+		CASE 675
+			IF FLAG:AUTOMODE
+                PRINTFORML 「喜欢这样的吧？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「喜欢这样的吧？」
+			ENDIF
+
+		;逆レ
+		CASE 731
+			IF (CFLAG:(ARG:2):42 || TALENT:(ARG:2):121) && RAND:2
+                PRINTFORM 「漂亮的小鸡鸡……
+				CALL HEARTCB(0xD02830)
+                PRINTFORM 用下面的嘴吃掉
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML 」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 」
+				ENDIF
+
+			ELSE
+                PRINTFORM 「啊哈
+				CALL HEARTCB(0xD02830)
+				IF FLAG:AUTOMODE
+                    PRINTFORML %ARGS:0%勃得好厉害呢……？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW %ARGS:0%勃得好厉害呢……？」
+				ENDIF
+
+			ENDIF
+		;亲吻
+		CASE 979
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「我想做的事，明白吧……？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「我想做的事，明白吧……？」
+					ENDIF
+
+				CASE 1
+                    PRINTFORM 「请变成恋人吧……
+					CALL HEARTCB(0xD02830)
+					IF FLAG:AUTOMODE
+                        PRINTFORML 」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 」
+					ENDIF
+
+			ENDSELECT
+		;胸あわせ
+		CASE 1885
+			IF FLAG:AUTOMODE
+                PRINTFORML 「分开，不要啊……」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「分开，不要啊……」
+			ENDIF
+
+		;ＶＣＢ複合拘束　３回攻击
+		CASE 1890
+			SELECTCASE RAND:2
+				CASE 0
+					IF FLAG:AUTOMODE
+                        PRINTFORML 「很多，摩擦摩擦给你……」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 「很多，摩擦摩擦给你……」
+					ENDIF
+
+				CASE 1
+                    PRINTFORM 「嗯呼呼……
+					CALL HEARTCB(0xD02830)
+					IF FLAG:AUTOMODE
+                        PRINTFORML 想从哪里开始被欺负……？」
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 想从哪里开始被欺负……？」
+					ENDIF
+
+			ENDSELECT
+		;C
+		CASE 1892
+            PRINTFORM 「呼呼……看到可爱的了……
+			CALL HEARTCB(0xD02830)
+			IF FLAG:AUTOMODE
+                PRINTFORML 」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 」
+			ENDIF
+
+		;胸
+		CASE 1893
+			IF FLAG:AUTOMODE
+                PRINTFORML 「啊……想在那里做呢……？」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「啊……想在那里做呢……？」
+			ENDIF
+
+
+	ENDSELECT
+
+ENDIF

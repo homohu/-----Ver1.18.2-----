@@ -1,0 +1,220 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 33 MPが0になった
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_33(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 宠物へ身体を捧げた & 雌犬
+	IF TEMP_FLAG:1 && (TALENT:140 || CFLAG:400 >= 90)
+
+		; 対宠物で丧失はレアケースなので優先口上指定
+		CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+		; [宠物]所持時 追加口上
+		IF TALENT:140 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"（还想……更多，和主人做舒服的事……呢……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（主人……♥　主人……♥♥　主……人……♥♥）\n"
+		; [花嫁]所持時 追加口上
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「到最后都没法一起高潮，真是个没用的妻子对不起呢……♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在我动不了的期间，你可以随意做喜欢的事……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（还想，让你更满足……呢……♥♥）\n"
+		; [奴隶化]所持時 追加口上
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我作为性处理下仆，有好好派上用场吗……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（醒来之后……再，和主人……♥♥）\n"
+		ENDIF
+
+		RETURN 1
+
+	; 宠物へ身体を捧げた
+	ELSEIF TEMP_FLAG:1
+		; 対宠物で丧失はレアケースなので優先口上指定
+		CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「被宠物侵犯……啊♥　高潮输掉了……♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我明明是主人……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（被养的狗咬了手……吗……　大意……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这种东西，不该养的……）\n"
+		ENDSELECT
+
+	; 通常時
+	ELSE
+		; 催眠中
+		IF KOJO_27_0_IS_HYPNO()
+			; 催眠種類で分岐
+			SELECTCASE FLAG:526
+			; 拘束・肉体操作系
+			CASE 0
+
+			; 发情・感情操作系
+			CASE 1
+
+			; 無意識・認識操作系
+			CASE 2
+				; 催眠深度によって変化
+				SELECTCASE CFLAG:43
+				CASE 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（在这种地方倒下的话……　脑子里……会完全，坏掉的……）\n"
+				CASE 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊……啊……　还要……做更多便所交尾……不行……的呢……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（已经……动不了……　至少，作为飞机杯……请使用……我……吧……）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（对不……起……　厕所……故障了……）\n"
+				ENDSELECT
+				RETURN 1
+			ENDSELECT
+		ENDIF
+
+		; 通常時
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行了♥　脑子里……变得……黏糊糊的……　融化了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行了♥　投降♥　投降了……啊♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（已经无法反抗了……　我……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要……　身体，使不上力气……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（糟了……　脑子……　模糊了……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我的幸福……　去哪里……了呢……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不行……　已经，动不了……了……）\n"
+		ENDSELECT
+
+		; まだ行動中の味方がいるなら追加口上
+		IF (TARGET != 1 && CHECK_FINE(1)) || (FLAG:10 && TARGET != FLAG:10 && CHECK_FINE(FLAG:10)) || (FLAG:11 && TARGET != FLAG:11 && CHECK_FINE(FLAG:11))
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我做色色的诱饵，之后加油哦……♥）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（其他人在努力，我只要被做舒服的事……就好……♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（我已经……不行……　之后，拜托……了）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（之后……　交给你了……）\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 前回情報参照
+; ◆ 014 敵の性攻击(命中)
+; ◇ 攻击種類別
+; ● 0713 黑毛猪AV複合
+@KOJO_27_0_SYSTEM_MESSAGE_33_PREV_14_713(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱", "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（我的理性……　输给猪的鸡鸡了♥♥）\n"
+	ENDSELECT
+RETURN 1
+
+
+; 前回情報参照
+; 014 敵の性攻击(命中)
+; ◇ 部位別
+; ● A
+@KOJO_27_0_SYSTEM_MESSAGE_33_PREV_14_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（用屁股……舒服到昏过去♥　我，是变态呢♥♥）\n"
+	ENDSELECT
+RETURN 1
+
+
+; 前回情報参照
+; ◆ 016 敵の寄生攻击(命中)
+@KOJO_27_0_SYSTEM_MESSAGE_33_PREV_16(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 寄生攻击
+	IF KOJO_27_0_GET_PREV_ARG(2) == 0
+
+	; 妊娠攻击
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（脑子里，好像被精液泡透了……一样♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好多……♥　内射……♥　被……了……♥♥」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 前回情報参照
+; ◆ 127 出产イベント(寄生)
+; ◇ 0 出产開始
+@KOJO_27_0_SYSTEM_MESSAGE_33_PREV_127_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; うめき声のみ
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哦ﾞ嘻……啊♥　嘻咿……啊♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊哈……　啊……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 前回情報参照
+; ◆ 129 出产イベント(妊娠)
+; ◇ 0 出产開始
+@KOJO_27_0_SYSTEM_MESSAGE_33_PREV_129_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;127 出产イベント(寄生) - 0 出产開始 におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_33_PREV_127_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT

@@ -1,0 +1,117 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 121 发情がおさまった
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_121(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 地の文書き換え
+	; 絶頂信息→发情がおさまる→次の信息 だとにテンポが悪く感じる事があるので
+	; そういった場合は地の文のみ変更して次の信息へとシームレスで繋ぐ
+
+	; 前のターンにC絶頂 & 扶他で射精待ち
+	IF KOJO_27_0_GET_PREV_PURE_ARG(0) == 120 && KOJO_27_0_GET_PREV_PURE_ARG(1) == 2
+		; 射精前に发情がおさまると微妙な感じがするので地の文&口上スキップ
+		; 发情がおさまった的な地の文は射精側で表示
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m"
+		RETURN 0
+
+	; 各種出产開始
+	ELSEIF GROUPMATCH(KOJO_27_0_GET_PREV_ARG(0), 127, 129, 227, 527, 547)
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%CALLNAME:TARGET%的发情\@(CFLAG:28 == 0) ? 虽已完全 # 稍有\@平息，却被异样的出产快乐所玩弄，根本无暇顾及！\d\n"
+		RETURN 1
+
+	; 各種产卵開始
+	ELSEIF GROUPMATCH(KOJO_27_0_GET_PREV_ARG(0), 223, 523, 543)
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%CALLNAME:TARGET%的发情\@(CFLAG:28 == 0) ? 虽已完全 # 稍有\@平息，却被异样的产卵快乐所玩弄，根本无暇顾及！\d\n"
+		RETURN 1
+
+	; 前のターンに媚药炸弹が発動した
+	ELSEIF KOJO_27_0_GET_PREV_ARG(0) == 517 && KOJO_27_0_GET_PREV_ARG(1) == 0
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\d发情尚未消退，媚药之毒已侵蚀%CALLNAME:TARGET%的全身！\d\n"
+		RETURN 1
+	ENDIF
+
+	; 放弃た or 丧失
+	IF TFLAG:16 == 2 || CFLAG:29
+		; 完全に发情がおさまった
+		IF CFLAG:28 == 0
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（在这种状况下即使冷静下来，也只是徒增痛苦罢了……）\n"
+			ENDSELECT
+		; 少し发情がおさまった(まだ发情中)
+		ELSE
+		ENDIF
+		RETURN 1
+	ENDIF
+
+	; 睡眠中は何もしないで帰る
+	SIF CFLAG:25
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 完全に发情がおさまった
+			IF CFLAG:28 == 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"「脑袋里面… 渐渐平静下来了……」\n"
+			; 少し发情がおさまった(まだ发情中)
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「但身体的燥热还未褪去… 要侵犯的话请趁现在… 请便…」\n"
+			ENDIF
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常処理
+	; 完全に发情がおさまった
+	IF CFLAG:28 == 0
+
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「舒服的感觉，结束了啊… 身体一直酥酥麻麻的明明那么舒服…」\n"
+		CASE "发情"
+			{
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊… 效果明明已经过了… 为什么…！？」\n
+			                              　\d多数の触手に開発された身体は、发情がおさまったにも関わらず疼き続けている…\d\n"
+			}
+
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「终于平息了呢… 真恶心…」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（我一定是哪里不对劲了……我……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「终于… 身体平静下来了…啊…」\n"
+		ENDSELECT
+
+	; 少し发情がおさまった(まだ发情中)
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还… 酥酥麻麻的感觉还在继续呢♥ 现在的话会舒服好几倍呢…♥ 快点…♥♥」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「身体不必要地阵阵发麻，恶心透了\n　能不能快点给我停下来啊」\n"
+		CASEELSE
+
+			; 通常の分岐方法では強制的に发情中が呼び出されてしまうため例外的に『普通』内で分岐する
+			; 发情
+			IF CFLAG:800 <= KOJO_27_0_MIND_BORDER_3
+                CALL KOJO_27_0_ADD_MESSAGE , @"（明明不愿意… 身体却还在渴求着♥）\n"
+
+			; 普通
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（稍微，平息了一些…？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（还… 身体… 好热啊……）\n"
+			ENDIF
+		ENDSELECT
+	ENDIF
+RETURN 1

@@ -1,0 +1,439 @@
+﻿;使う方の战斗行動ファイルの82をキャラのNoに置き換え、使わない战斗行動ファイルを削除する
+;ARG:0 == 1の管理
+@BATTLE_MIKATA_KOUDOU_HATUDOU_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	IF ARG:1 < 10
+		CALL BATTLE_MIKATA_KOUDOU_SONOTA_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 16
+		CALL BATTLE_MIKATA_KOUDOU_DANMAKU_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 26
+		CALL BATTLE_MIKATA_KOUDOU_SYOUMOUBUKI_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 35
+		CALL BATTLE_MIKATA_KOUDOU_NO_SYOUMOUBUKI_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 54
+		CALL BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 59
+		CALL BATTLE_MIKATA_KOUDOU_ONEDARI_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 62
+		CALL BATTLE_MIKATA_KOUDOU_SOUBI_USE_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 90
+		CALL BATTLE_MIKATA_KOUDOU_SAIMIN_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ELSEIF ARG:1 < 100
+		CALL BATTLE_MIKATA_KOUDOU_RAPE_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_SONOTA_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+	SELECTCASE ARG:1
+		;防御
+		CASE 1
+			;身を守る
+			IF ARG:2 == 0
+				IF CFLAG:800 >= 5
+                    PRINTDATAL
+                        DATAFORM 「不行…、攻不进去…！」
+                        DATAFORM 「稍微…冷静一下…」
+                        DATAFORM 「不要、已经…住手吧…！」
+                        DATAFORM 「别过来啊啊…」
+					ENDDATA
+				;拘束中
+				ELSEIF CFLAG:20
+                    PRINTDATAL
+                        DATAFORM 「不是那么容易就能自由的。　现在只能忍耐」
+                        DATAFORM 「乱动的话会被做什么…不寒而栗」
+                        DATAFORM 「呜叽叽、好着急」
+					ENDDATA
+				ELSE
+                        PRINTDATAL
+                            DATAFORM 「忍耐！　给我忍耐住阿燐！」
+                            DATAFORM 「现在是雌伏之时！　为了终将到来的至福(胜利)之时！」
+                        DATAFORM 「我柔韧的身体会准确减轻伤害。　一定会的！」
+                        DATAFORM 「一味防守有点不妙呢」
+                        DATAFORM 「没有反击的余裕…」
+					ENDDATA
+				ENDIF
+				;リロードフラグ洗浄
+				SIF CFLAG:805 == 5
+					CFLAG:805 = 0
+			;リロード
+			ELSEIF ARG:2 == 1
+				;リロード二刀流
+				IF CFLAG:805 == 5
+					CFLAG:805 = 0
+				;一回目
+				ELSE
+
+					CFLAG:805 = 5
+				ENDIF
+
+			ENDIF
+		;道具
+		CASE 2
+		;前進
+		CASE 3
+		;後退
+		CASE 4
+		;逃走
+		CASE 5
+			;この逃走は成功する
+			IF ARG:2 == 1
+				;見捨てそう
+				IF CFLAG:1:20 || CFLAG:(FLAG:10):20 || CFLAG:(FLAG:11):20
+                    PRINTDATAL
+                        DATAFORM 「…………」
+                        DATAFORM 「啊呜…呜…」
+                        DATAFORM (真的可以吗？　但是…但是…)
+					ENDDATA
+				ELSEIF CFLAG:800 >= 5
+                    PRINTDATAL
+                        DATAFORM 「错过这次机会就…！」
+                        DATAFORM 「再这样下去真的不妙…」
+                        DATAFORM 「快逃…磨蹭的话…」
+					ENDDATA
+				ELSE
+                    PRINTDATAL
+                        DATAFORM 「啊—…我突然想起有点事…」
+                        DATAFORM 「就是现在冲刺！」
+                        DATAFORM 「嗖嗖嗖……」
+                        DATAFORM 「！　趁现在的话能行…？」
+                        DATAFORM 「这就是所谓的时机吧…」
+					ENDDATA
+				ENDIF
+			;失敗する
+			ELSE
+				IF CFLAG:800 >= 5
+                    PRINTDATAL
+                        DATAFORM 「这双脚很快就会被追上…」
+                        DATAFORM 「呜呜呜…已经够了啦…」
+                        DATAFORM 「哈啊…呜……事到如今…不打算、放我逃吗…」
+					ENDDATA
+				ELSE
+                    PRINTDATAL
+                        DATAFORM 「太执着的话会被女孩子讨厌的哦！」
+                        DATAFORM 「果然回去…不行？」
+                        DATAFORM 「漂亮防御！　可不是说这种话的时候！」
+                        DATAFORM 「喵—…不会这么简单放我逃吗…」
+                        DATAFORM 「什么嘛、不免费放我过去吗？」
+					ENDDATA
+				ENDIF
+			ENDIF
+	ENDSELECT
+RETURN
+@BATTLE_MIKATA_KOUDOU_DANMAKU_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE ARG:1
+			;弾幕攻击
+			;弱弾幕
+			CASE 10
+				SELECTCASE RAND:5
+				CASE 4
+                    PRINTFORML 「猫猫拳弹幕！　其实挺痛的哦！」
+				CASE 3
+                    PRINTFORML 「积尘成粉尘爆炸。　不浪费的话笨蛋也做不成」
+				CASE 2
+                    PRINTFORML 「呼呼呼—体力确实会被夺走的—」
+				CASE 1
+                    PRINTFORML 「好好瞄准好好撒播！」
+				CASEELSE
+                    PRINTFORML 「好好打中的话迟早会倒的吧？」
+				ENDSELECT
+			;中弾幕
+			CASE 11
+				SELECTCASE RAND:6
+				CASE 5
+                    PRINTFORML 「来吧！　让开那里！」
+				CASE 4
+                    PRINTFORML 「从车轮前端喷出火焰的印象试着做了！」
+				CASE 3
+                    PRINTFORML 「好—了、大幅挥动—…嘿呀！」
+				CASE 2
+                    PRINTFORML 「至少会留下能捡的骨头吧」
+				CASE 1
+                    PRINTFORML 「地狱的针山可不止这样。　这也足够强力了」
+				CASEELSE
+                    PRINTFORML 「稍微烧焦一点还请原谅！」
+				ENDSELECT
+			;強弾幕
+			CASE 12
+				SELECTCASE RAND:6
+				CASE 5
+                    PRINTFORML 「嘿呀—！」
+				CASE 4
+                    PRINTFORML 「满员御礼、怨灵爆裂的话寒气和疼痛会呼啸！」
+				CASE 3
+                    PRINTFORML 「太追求威力的话控制会变难所以有点不安…」
+				CASE 2
+                    PRINTFORML 「对危险的家伙用危险的弹幕！　毫不留情哦！」
+				CASE 1
+                    PRINTFORML 「弹跳旋转寻找空隙攻击！」
+				CASEELSE
+                    PRINTFORML 「祈祷钓出的怨灵中没有我认识的人」
+				ENDSELECT
+			;溜め撃ち
+			CASE 13
+				;溜め
+				IF CFLAG:31 == 2
+					SELECTCASE RAND:4
+					CASE 3
+                        PRINTFORML 「锵锵—！　这里是我隐藏的绝招！」
+					CASE 2
+                        PRINTFORML 「来华丽地上吧」
+					CASE 1
+                        PRINTFORML 「磨磨蹭蹭也没用。　一口气压制！」
+					CASEELSE
+                        PRINTFORML 「那就一发注入力量…」
+					ENDSELECT
+				;発射
+				ELSE
+					SELECTCASE RAND:5
+					CASE 4
+                        PRINTFORML 「在那里趴下！　砸扁你！」
+					CASE 3
+                        PRINTFORML 「身体和灵魂都烤得焦脆！」
+					CASE 2
+                        PRINTFORML 「在地上放个大烟花！」
+					CASE 1
+                        PRINTFORML 「这就是地狱的燐火！」
+					CASEELSE
+                        PRINTFORML 「"妖怪『火焰之车轮』"！　燃烧殆尽吧！」
+					ENDSELECT
+				ENDIF
+			;ばら撒き弾
+			CASE 14
+				SELECTCASE RAND:6
+				CASE 5
+                    PRINTFORML 「不要给反击的间隙—！」
+				CASE 4
+                    PRINTFORML 「喵—」
+				CASE 3
+                    PRINTFORML 「太窜来窜去也很困扰呢」
+				CASE 2
+                    PRINTFORML 「前方是速度限制区域。　超速要扣分哦！」
+				CASE 1
+                    PRINTFORML 「我就是这样靠踏实的努力和策略活下来的！」
+				CASEELSE
+                    PRINTFORML 「狩猎的铁则封锁退路的作战！」
+				ENDSELECT
+			;贯通弹
+			CASE 15
+				SELECTCASE RAND:5
+				CASE 4
+                    PRINTFORML 「用这个让大家一起成佛吧！」
+				CASE 3
+                    PRINTFORML 「贯穿的一发实在不太擅长。　空可能更拿手吧」
+				CASE 2
+                    PRINTFORML 「穿透肉体只削取灵魂的怨灵通道怎么样！」
+				CASE 1
+                    PRINTFORML 「一起吃吧—！」
+				CASEELSE
+                    PRINTFORML 「接连扑向猎物的饥饿灵魂碎片。　这种时候很方便呢」
+				ENDSELECT
+			ENDSELECT
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_SYOUMOUBUKI_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	;消耗武器
+	IF CFLAG:800 >= 5 || CFLAG:28
+        PRINTDATAL
+            DATAFORM 「连瞄准都做不到…！」
+            DATAFORM 「哈啊、哈啊…呜…快、快…让开—！」
+            DATAFORM 「一边摩擦大腿一边有点傻但是…　嘿呀！」
+		ENDDATA
+	ELSE
+		SELECTCASE ARG:1
+		;弱攻击・中攻击
+		CASE 20,21
+            PRINTDATAL
+                DATAFORM 「没有准星但不管了！　嘿—！」
+                DATAFORM 「该射该射！」
+                DATAFORM 「打中就好了打中就好了」
+                DATAFORM 「这里…这样！」
+                DATAFORM 「用法没错吧？　嘿呀！」
+			ENDDATA
+		;強攻击・一点集中
+		CASE 22,25
+            PRINTDATAL
+                DATAFORM 「解决你！」
+                DATAFORM 「那里！」
+                DATAFORM 「打进去—！！」
+			ENDDATA
+		;節約攻击
+		CASE 23
+            PRINTDATAL
+                DATAFORM 「总觉得有点可惜」
+                DATAFORM 「使用时机要好好考虑呢」
+                DATAFORM 「嗯…这里还是克制一下吧」
+			ENDDATA
+		;みだれうち
+		CASE 24
+            PRINTDATAL
+                DATAFORM 「打到谁就好了！」
+                DATAFORM 「压制射击—！　…虽然不太一样」
+                DATAFORM 「反正也不擅长精确瞄准、撒播吧撒播吧！」
+			ENDDATA
+		ENDSELECT
+	ENDIF
+RETURN
+
+@BATTLE_MIKATA_KOUDOU_NO_SYOUMOUBUKI_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	;非消耗武器
+	SELECTCASE ARG:1
+		;弱攻击
+		CASE 30
+		;中攻击
+		CASE 31
+		;強攻击
+		CASE 32
+		;下段狙い
+		CASE 33
+		;急所狙い
+		CASE 34
+	ENDSELECT
+RETURN
+@BATTLE_MIKATA_KOUDOU_KOUSOKU_NOW_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE ARG:1
+
+		;拘束離脱
+		CASE 42
+			;コマンド使用時
+			IF ARG:3 == 0
+
+			ENDIF
+		;蓄力
+		CASE 43
+			;コマンド使用時
+			IF ARG:2 == 0
+
+			ENDIF
+		;放弃
+		CASE 44
+			;コマンド使用時
+			IF ARG:2 == 0
+
+			ENDIF
+		;何もしない
+		CASE 45
+		;强制自慰
+		CASE 46
+		;お尻ガード
+		CASE 50
+		;胸ガード
+		CASE 51
+		;Cガード
+		CASE 52
+		;挿入ガード
+		CASE 53
+	ENDSELECT
+RETURN
+
+
+@BATTLE_MIKATA_KOUDOU_ONEDARI_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;Aおねだり
+		CASE 54
+		;Bおねだり
+		CASE 55
+		;Cおねだり
+		CASE 56
+		;Vおねだり
+		CASE 57
+		;其他おねだり
+		CASE 58
+	ENDSELECT
+RETURN
+
+
+;装備品使用。一応区分しているが恐らく現状ぶっちぎりの死に口上
+@BATTLE_MIKATA_KOUDOU_SOUBI_USE_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+		;ARG:2は道具IDに対応する
+		SELECTCASE ARG:2
+			;ボム
+			CASE 20 TO 23
+
+			;風
+			CASE 25
+
+			;以下、現状では何も起きない
+			CASE 26
+
+			CASE 27
+
+			CASE 32, 36
+
+			CASEELSE
+		ENDSELECT
+RETURN
+
+;催眠系行動。亲吻以降は特定条件で平常でも使用可能。
+@BATTLE_MIKATA_KOUDOU_SAIMIN_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;平常行動
+		CASE 71
+		;72　催眠自慰は46　强制自慰と共用
+		;队友を襲う
+		CASE 73
+		;着替える
+		CASE 74
+		;催眠逃げる
+		CASE 75
+		;安眠
+		CASE 76
+		;踏む
+		CASE 80
+		;ビンタ
+		CASE 81
+		;折る
+		CASE 82
+		;亲吻
+		CASE 83
+		;手淫
+		CASE 84
+		;フェラ
+		CASE 85
+		;パイズリ
+		CASE 86
+
+	ENDSELECT
+RETURN
+
+;战斗時发情して味方を襲うor发情した队友に襲われる
+;NO:(ARG:2)で対象キャラ確認可能
+@BATTLE_MIKATA_KOUDOU_RAPE_82_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE ARG:1
+		;襲われる　この口上を言う角色捕まっている時は口上なしで解除
+		CASE 95
+			SELECTCASE ARG:3
+				;自力脱出
+				CASE 1
+				;襲っている奴が拘束・丸呑・战意丧失・发情したことによる解除
+				CASE 2
+
+				;襲われる
+				CASEELSE
+
+			ENDSELECT
+		;襲う
+		CASE 96
+			SELECTCASE ARG:3
+				;扶他襲撃開始
+				CASE 3
+
+				;百合襲撃開始
+				CASE 2
+
+				;なんか継続系ってぜんぜん出ないんだよな……
+				;襲撃継続（扶他）
+				CASE 1
+
+				;襲撃継続
+				CASEELSE
+
+			ENDSELECT
+
+	ENDSELECT
+
+RETURN

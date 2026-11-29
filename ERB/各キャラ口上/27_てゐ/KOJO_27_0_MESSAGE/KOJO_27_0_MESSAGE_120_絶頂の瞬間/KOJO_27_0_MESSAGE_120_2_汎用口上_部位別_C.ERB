@@ -1,0 +1,122 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 120 絶頂の瞬間 - 2 汎用口上 部位別 C
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_120_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_120_DESCRIPTION_BEFORE")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			; 扶他
+			IF GET_PENIS(TARGET)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「阴……蒂肉……棒……　雌高潮了……　接下来是雄高潮射精……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯……　肉……棒……　高潮了……」\n"
+			; 通常
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嗯嗯……　阴蒂……　高潮了……」\n"
+			ENDIF
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d催眠状态的%CALLNAME:TARGET%，红着脸事务性地报告了高潮\d\n"
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 扶他
+	IF GET_PENIS(TARGET)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊♥　肉棒♥　肉棒要融化了♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经到极限了♥　破裂♥　要破裂了……♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要不要不要♥　用男孩子的方式高潮，会变得奇怪的♥　不想高潮♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不高……潮♥　肉棒……没有……变得舒服……♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行！　肉棒高潮的话……精液会出来……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥　不要♥　肉棒……要高潮了♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不行…！　要射精了！　要射精了！！」\n"
+		ENDSELECT
+
+	; 通常
+	ELSE
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 連続絶頂時 追加口上
+	IF GETBIT(ARG:3, 3)
+
+		; 扶他
+		IF GET_PENIS(TARGET)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「更多…♥　肉棒，更多地撸动…♥\n　我的精液♥　biubiu……榨出来…♥」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d为了稍微延长快感，%CALLNAME:TARGET%在刚刚高潮的扶他肉棒处继续撸动着…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒……抽搐着……　停不下来了……」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「又！？　又要高潮了！？\n　已经不要了！　舒服的事不要！　肉棒……要破裂了！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「嘻……！？　啊……！？　呜啊啊啊！？\n　已经不行了…！　要融化了！　肉棒要融化了！」\n"
+			ENDSELECT
+
+		; 通常
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d为了稍微延长快感，%CALLNAME:TARGET%在刚刚高潮的阴核处继续撸动着…\d\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊……啊……　豆豆……要……变得奇怪了！？」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 多重絶頂時 追加口上
+	IF ARG:3 && !GETBIT(ARG:3, 3)
+
+		; 扶他
+		IF GET_PENIS(TARGET)
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「其他也在高潮♥　连肉棒也高潮了……♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肉棒♥　肉棒也要高潮♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（其他也在高潮，连肉棒也！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥　不要再让我舒服了♥　肉棒……也♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不行！　肉棒也要高潮！　要高潮了！！」\n"
+			ENDSELECT
+
+		; 通常
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「其他也在高潮♥　连阴蒂也高潮了……♥♥」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「阴蒂♥　阴蒂也要高潮♥♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（其他也在高潮，连豆豆也！？）\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要♥　不要再让我舒服了♥　豆豆……也♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不行！　豆豆也要高潮！　要高潮了！！」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+RETURN 1

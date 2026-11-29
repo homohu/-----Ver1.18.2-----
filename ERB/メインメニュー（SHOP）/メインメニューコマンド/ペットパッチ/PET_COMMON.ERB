@@ -1,0 +1,300 @@
+﻿;-------------
+;宠物のステータス用関数
+;-------------
+@SHOW_PET_STATUS
+PRINTFORML %"【"+PETNAME+"】"% 种族:%ENEMY_NAME(PET:0)%  饱腹度:%PET_STARVE_STR()%
+PRINTFORML (阶{PET:1, 2}/等级{PET:2, 4}/战斗{PET:10, 4}/速度{PET:11, 4}/干劲{PET:12, 4}/帅气{PET:13, 4}/养分:{PET:21,4})
+
+
+;-------------
+;PTメンの合計屈服度を計算する式中関数
+;GET_MEMBER_SUMなどと併用するとよい
+;-------------
+@PET_SUBMISSION_PT
+#FUNCTION
+VARSET LOCAL
+LOCAL += CFLAG:1:400
+IF FLAG:10
+	LOCAL += CFLAG:(FLAG:10):400
+ENDIF
+IF FLAG:11
+	LOCAL += CFLAG:(FLAG:11):400
+ENDIF
+RETURNF LOCAL
+
+;-------------
+;屈服度を表す式中関数
+;-------------
+@PET_SUBMISSION_STR(ARG:0)
+#FUNCTIONS
+IF TALENT:(ARG:0):宠物 == 1
+	RETURNF "雌犬"
+ELSEIF TALENT:(ARG:0):宠物 == 2
+	RETURNF "花嫁"
+ELSEIF TALENT:(ARG:0):宠物 == 3
+	RETURNF "奴隶化"
+ENDIF
+SELECTCASE CFLAG:(ARG:0):400
+	CASE IS >= 90
+		RETURNF UNICODE(0x2661)
+	CASE IS >= 70
+		RETURNF "快要堕落"
+	CASE IS >= 50
+		RETURNF "有点中毒"
+	CASE IS >= 30
+		RETURNF "迷上了"
+	CASE IS >= 0
+		RETURNF "清纯"
+ENDSELECT
+
+;-------------
+;屈服度を減らす処理
+;-------------
+@PET_DECREASE_SUBMISSION
+#DIM LCOUNT
+VARSET LOCAL
+FOR LCOUNT, 0, CHARANUM
+	IF TALENT:LCOUNT:宠物
+		CFLAG:LCOUNT:400 -= MAX(RAND:4, 1)
+	ELSE
+		CFLAG:LCOUNT:400 -= MAX(RAND:5 + 1, 3)
+	ENDIF
+NEXT
+CALL LIMIT_PET_STATUS
+
+;-------------
+;宠物のハラヘリ具合を確認する式中関数
+;返り値3,2,1,0でそれぞれ満腹、腹八分、普通、ハラヘリ
+;-------------
+@PET_STARVE
+#FUNCTION
+IF PET:20 >= 85
+	RETURNF 3
+ELSEIF PET:20 >= 70
+	RETURNF 2
+ELSEIF PET:20 >= 30
+	RETURNF 1
+ELSE
+	RETURNF 0
+ENDIF
+
+
+;-------------
+;宠物のハラヘリ具合を確認する式中関数
+;饱腹度はマスクデータにしたいので、ステータス表示などで利用する際はこちらをどうぞ
+;-------------
+@PET_STARVE_STR
+#FUNCTIONS
+SELECTCASE PET:20
+	CASE IS >= 85
+		RETURNF "饱饱的！"
+	CASE IS >= 70
+		RETURNF "马马虎虎"
+	CASE IS >= 30
+		RETURNF "有点饿"
+	CASEELSE
+		RETURNF "饿ーーーーーー"
+ENDSELECT
+
+;-------------
+;宠物が空腹になっていく処理
+;-------------
+@PET_DECREASE_SATIETY
+VARSET LOCAL
+SELECTCASE PET:1
+	CASE 1, 2, 3
+		LOCAL = 5
+	CASE 4, 5
+		LOCAL = 5
+	CASE 6, 7
+		LOCAL = 10
+ENDSELECT
+
+SELECTCASE PET_STARVE()
+	CASE 3
+		LOCAL += RAND:4 + 4
+	CASE 2
+		LOCAL += RAND:3 + 3
+	CASE 1
+		LOCAL += RAND:2 + 2
+	CASE 0
+		LOCAL += 0
+ENDSELECT
+
+PET:20 -= LOCAL
+CALL LIMIT_PET_STATUS
+
+;-------------
+;宠物的好感度を確認する式中関数
+;好感度は完全にマスクデータ
+;-------------
+@PET_LIKE
+#FUNCTION
+IF PET:22 >= 85
+	RETURNF 3
+ELSEIF PET:22 >= 70
+	RETURNF 2
+ELSEIF PET:22 >= 30
+	RETURNF 1
+ELSE
+	RETURNF 0
+ENDIF
+
+;-------------
+;渡された値より经验値が大きいか判断
+;-------------
+@PET_EXP_ENOUGH(ARG:0)
+#FUNCTION
+IF PET:21 > ARG:0
+	RETURNF 1
+ELSE
+	RETURNF 0
+ENDIF
+
+;-------------
+;素質宠物取得処理
+;-------------
+@CHECK_PET_SUBMISSION
+#DIM LCOUNT
+FOR LCOUNT, 0 , CHARANUM
+	IF CFLAG:LCOUNT:400 >= 90 && !TALENT:LCOUNT:宠物
+		IF FLAG:AUTOMODE
+			PRINTFORML %CALLNAME:LCOUNT%身体发热疼痛……
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW %CALLNAME:LCOUNT%身体发热疼痛……
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORML 身体和心灵都服从宠物、立场好像反转了……
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW 身体和心灵都服从宠物、立场好像反转了……
+		ENDIF
+		IF FLAG:AUTOMODE
+			PRINTFORML %CALLNAME:LCOUNT%成为了%PETNAME%的【宠物】……
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+			PRINTFORMW %CALLNAME:LCOUNT%成为了%PETNAME%的【宠物】……
+		ENDIF
+		TALENT:LCOUNT:宠物 = 1
+	ENDIF
+NEXT
+
+;-------------
+;宠物ステータスのカンスト処理用関数（そんな廃人が居るのかはともかく）
+;それぞれにカット処理仕込めば必要ないのだけど、保険
+;-------------
+@LIMIT_PET_STATUS
+PET:1 = LIMIT(PET:1, 1, 7)
+PET:2 = LIMIT(PET:2, 1, 9999)
+PET:10 = LIMIT(PET:10, 1, 9999)
+PET:11 = LIMIT(PET:11, 1, 9999)
+PET:12 = LIMIT(PET:12, 1, 9999)
+PET:13 = LIMIT(PET:13, 1, 9999)
+PET:20 = LIMIT(PET:20, 0, 100)
+PET:21 = LIMIT(PET:21, 0, 9999)
+PET:22 = LIMIT(PET:22, 0, 100)
+FOR LOCAL, 0, CHARANUM
+	IF !TALENT:LOCAL:宠物
+		CFLAG:LOCAL:400 = LIMIT(CFLAG:LOCAL:400, 0, 100)
+	ELSE
+		CFLAG:LOCAL:400 = LIMIT(CFLAG:LOCAL:400, 50, 150)
+	ENDIF
+NEXT
+
+;-------------
+;养分加算用関数
+;ARG:0 渡されたベース养分
+;ARGS:0 何によって养分をもらえるのか（敵触手やキャラの身体など）
+;-------------
+@PET_ADD_EXP(ARG:0, ARGS:0)
+;宠物が居なかったら返す　まぁ保険
+SIF PET:0 == 0
+	RETURN
+SELECTCASE PET_STARVE()
+	CASE 0
+		TIMES ARG:0, 1.5
+ENDSELECT
+
+SELECTCASE PET_LIKE()
+	CASE 0
+		TIMES ARG:0, 1.5
+ENDSELECT
+
+;レベル補正
+ARG:0 = ARG:0 * MAX(100 - PET:2, 50) / 100
+
+;ここまでで1-100に収める
+LOCAL = LIMIT(ARG:0, 1, 100)
+;メッセ
+SETCOLOR 0x10EEEE
+PRINTFORML %PETNAME%通过%ARGS:0%获取了{LOCAL}点养分！
+RESETCOLOR
+IF FLAG:AUTOMODE
+	PRINTFORML 养分:{PET:21} → {PET:21 + LOCAL}
+	TWAIT FLAG:AUTOMODE * 400, 0
+ELSE
+	PRINTFORMW 养分:{PET:21} → {PET:21 + LOCAL}
+ENDIF
+PET:21 += LOCAL
+;9999に抑える
+CALL LIMIT_PET_STATUS
+
+
+;-------------
+;倒した敵を宠物が食べる関数
+;战斗終了時に呼び出し
+;LOCAL　取り込む敵が战斗時の何番目の敵だったか TFLAG:LOCALで取り込む敵のIDが分かる
+;LOCAL:1 养分価計算用
+;-------------
+@ENEMY_TO_PET
+#DIM 計算,10
+VARSET LOCAL
+VARSET 計算
+SIF PET:0 == 0
+	RETURN
+;まず取り込む敵のIDを倒した敵の中から選択（ランダム）
+WHILE 1
+	LOCAL = RAND:10 + 1
+	SIF TFLAG:LOCAL
+		BREAK
+WEND
+
+;彼我のランク差による基礎经验値
+計算 = DA:0:86
+計算:1 = DA:(TFLAG:LOCAL):86
+計算:3 = 計算 - 計算:1
+SELECTCASE 計算:3
+	CASE -6, -5, -4
+		計算:4 = 1
+	CASE -3, -2
+		計算:4 = 7
+	CASE -1, 0, 1
+		計算:4 = 15
+	CASE 2, 3
+		計算:4 = 23
+	CASE 4, 5
+		計算:4 = 30
+	CASE 6
+		計算:4 = 40
+ENDSELECT
+
+;ランクが低いとボーナス
+SELECTCASE PET:1
+	CASE 1, 2, 3
+		計算:4 += 10
+	CASE 4, 5
+		計算:4 += 5
+ENDSELECT
+
+;このままだと低性能ランク7が浮かばれないので、種族能力差に応じたボーナス 1~100まで
+CALLFORM SET_ENEMY_DATA_{PET:0}(0)
+計算:5 = DA:0:2 / 100 + DA:0:5 + DA:0:9
+計算:6 = (DA:(TFLAG:LOCAL):2) / 100 + DA:(TFLAG:LOCAL):5 + DA:(TFLAG:LOCAL):9
+計算:7 = 計算:6 - 計算:5
+計算:7 = LIMIT(計算:7, 1, 100)
+
+;ベース养分算出これをADD_EXPに投げる
+LOCAL:1 = 計算:4 + 計算:7
+
+CALL PET_ADD_EXP(LOCAL:1, SAVESTR:(TFLAG:LOCAL))

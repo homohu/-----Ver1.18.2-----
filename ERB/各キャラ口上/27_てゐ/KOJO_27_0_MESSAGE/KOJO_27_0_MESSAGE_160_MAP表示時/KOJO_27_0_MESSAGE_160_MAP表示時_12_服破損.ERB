@@ -1,0 +1,102 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 12 服破損
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_12(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM PERCENT
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 衣服状态によって分岐
+	; 大破
+	IF BASE:CP <= 0
+		; 替换的衣物のストックあり
+		IF ITEM:(73) >= 1
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「虽然有替换的衣服、再裸一会儿也可以吧♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「虽然有替换的衣服、还是穿着比较好吧……」\n"
+			ENDSELECT
+
+		; 替换的衣物のストックなし
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「没有换的衣服、裸着也是没办法的♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这么赤裸裸地走来走去、像在说请来侵犯我一样……」\n"
+			ENDSELECT
+		ENDIF
+
+	; 濡透
+	ELSEIF BASE:CP - (BASE:5 * 4) <= 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这么透明的衣服、重要的地方全被看见了～♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「透明的衣服、会不会煽动对方的兴奋呢♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（湿衣服贴在身上、身体线条全被看见了……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜恶、衣服黏糊糊的好恶心～」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「穿这种衣服对健康不好～」\n"
+		ENDSELECT
+
+	ELSE
+		PERCENT = BASE:CP * 100 / MAXBASE:CP
+
+		; 新品
+		IF PERCENT >= 100
+		; 通常
+		ELSEIF PERCENT > 66
+		; 損傷
+		ELSEIF PERCENT > 33
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这里的生物、破了的衣服也会从缝隙里钻进来♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「破了的衣服真不安、不知道会从哪里进来」\n"
+			ENDSELECT
+		; 中破
+		ELSE
+			; 替换的衣物のストックなし
+			IF ITEM:(73) == 0
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「『请侵犯我』的打扮、但没有换的衣服也没办法♥」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「只要有替换的衣服、马上就会换的……」\n"
+				ENDSELECT
+
+			; 替换的衣物のストック多い
+			ELSEIF ITEM:(73) == (GET_ITEM_MAX(73) / 2)
+                CALL KOJO_27_0_ADD_MESSAGE , @"「替换的衣服有很多、破破烂烂的衣服不穿也行」\n"
+
+			; 替换的衣物のストック少ない
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「新衣服的话、被色色的事弄破就太可惜了所以先不换♪」\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「这衣服真不安、有很多替换的话马上就会换」\n"
+				ENDSELECT
+
+			ENDIF
+		ENDIF
+	ENDIF
+RETURN 1

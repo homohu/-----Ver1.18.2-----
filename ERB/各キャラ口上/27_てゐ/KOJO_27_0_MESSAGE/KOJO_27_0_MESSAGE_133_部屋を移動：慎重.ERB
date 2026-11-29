@@ -1,0 +1,104 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 133 房间を移動：慎重
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_133(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+#DIM ENEMY_COUNT
+
+	VARSET ENEMY_COUNT
+
+	; 同室に敵がいるかチェック
+	FOR LCOUNT, 1, FLAG:1
+		IF DA:LCOUNT:4 == FLAG:5 && DA:LCOUNT:1 > 0
+			IF DA:LCOUNT:0 == 18 && !DA:LCOUNT:45
+			ELSE
+				ENEMY_COUNT += 1
+			ENDIF
+		ENDIF
+	NEXT
+
+	SELECTCASE KOJO_MODE
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（埋伏…… 陷阱…… 净想些不好的事……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（没事的…… 没事的…… 冷静行动的话，没什么可怕的……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（希望没有奇怪的东西……）\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「战战兢兢的话关键时刻就动不了了\n　像往常一样，像往常一样」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「下一个房间有什么呢」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（注意不要发出声音……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（慢慢走，有什么东西的话立刻躲起来！）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「再怎么侧耳倾听也只有讨厌的声音，自然会变得谨慎……」\n"
+	ENDSELECT
+
+	; 移動前房间の污染度で追加口上
+	; 清浄
+	IF FLAG:(50 + FLAG:5) < 10
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「下一个房间也干净就好了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种干净的房间能一直延续下去就好了」\n"
+		ENDSELECT
+
+	; 通常
+	ELSEIF FLAG:(50 + FLAG:5) < 40
+
+	; 軽度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 70
+
+	; 中度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 100
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（出来之前稍微收拾一下就好了？ 感觉会冒出奇怪的东西）\n"
+		ENDSELECT
+
+	; 重度污染
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不想再来了这个房间……」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「从这种脏房间，赶紧拜拜吧」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不从这种糟糕的房间快点出去会生病的」\n"
+		ENDSELECT
+	ENDIF
+
+	; 疲劳による追加口上
+	IF FLAG:7 <= 3
+
+	ELSEIF FLAG:7 <= 7
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想要谨慎行动的话，首先得解决疲劳问题」\n"
+		ENDSELECT
+
+	ELSEIF FLAG:7 <= 11
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这么困的话，再怎么警戒也会有疏漏……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（再怎么绷紧神经，也战胜不了生理现象…… 好困……）\n"
+		ENDSELECT
+
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「谨慎…… 谨慎…… 好困……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这么疲劳，想谨慎也谨慎不起来啊」\n"
+		ENDSELECT
+	ENDIF
+
+	; 同じ房间に敵が居る
+	IF ENEMY_COUNT >= 1
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这个房间的敌人真迟钝，都没注意到我%TACHI()%）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不被房间里的敌人发现，慢慢……）\n"
+		ENDSELECT
+	ENDIF
+
+RETURN 1

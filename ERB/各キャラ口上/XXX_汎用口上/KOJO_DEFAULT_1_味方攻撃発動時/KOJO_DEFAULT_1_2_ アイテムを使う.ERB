@@ -1,0 +1,26 @@
+﻿
+; ////////////////////////////
+; / ARG:0    1    味方の攻击(発動時)
+; / ARG:1    2    コマンドID(道具)
+; / ARG:2         道具ID
+; / ARG:3         使用対象キャラのID
+; / ARGS:0        自分の名前
+; / ARGS:1        使用道具の名前
+@KOJO_DEFAULT_1_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 自分に対して道具を利用
+        CALL ADD_RAND_MESSAGE, @"「那个……记得在这附近……找到了！」"
+
+	IF TARGET == ARG:3
+	; 他人に対して道具を利用
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「用这个！」"
+        CALL ADD_RAND_MESSAGE, @"「那个……记得在这附近……找到了！」"
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「如、如果可以的话请用」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+

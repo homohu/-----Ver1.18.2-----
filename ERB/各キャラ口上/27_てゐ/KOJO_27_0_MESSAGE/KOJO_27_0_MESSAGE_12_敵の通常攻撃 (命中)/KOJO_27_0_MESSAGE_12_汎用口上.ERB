@@ -1,0 +1,180 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 12 敵の通常攻击 (命中) - 汎用口上
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_12(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠
+	IF CFLAG:25
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊…… 嗯嗯……」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d尽管受到了攻击的疼痛，%CALLNAME:TARGET%仍未醒来…\d\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 丧失、放弃た
+	IF CFLAG:29 || TFLAG:16 == 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经… 不要再打了啊……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不抵抗了，所以请不要再弄疼了……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「对不起…… 对不起…… 请原谅我……」\n\d%CALLNAME:TARGET%对%ARGS:1%做着毫无意义的反复道歉…\d\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"（趁、趁人动不了的时候攻击什么的太过分了……）\n"
+		; 发情・感情操作系
+		CASE 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊……♥ 打我吧……♥ 再多打我吧……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「明明应该很疼的♥ 被打的地方，酥酥麻麻的♥♥」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d因催眠之力而感觉错乱的%CALLNAME:TARGET%，正从被折磨中感受到喜悦…\d\n"
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 多段攻击の攻击を喰らう(前撃は回避)
+	; 発生条件が厳しいので、優先表示
+	IF KOJO_27_0_GET_PREV_ARG(0) == 22 && KOJO_27_0_GET_PREV_ARG(1) == ARG:1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜…！ 还以为能连续躲开的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好疼…！ 连续攻击什么的太难躲了真让人头疼……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜… 我躲开的攻击，原来是诱招啊……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（糟了！ 被预判了躲避的方向……！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕…！ 回避后的姿势太差了！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊呜！ 大意了！」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好喜欢被打♥ 又疼又舒服的♥ 喜欢这个♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「再多… 再多做疼我的事吧……♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好疼ﾞ啊ﾞ啊♥♥ 从头顶到脚尖，都麻酥酥的了啊啊♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好疼呢……♥ 好舒服呢……♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d已被彻底开发的%CALLNAME:TARGET%的身体，似乎连疼痛都能转化为令人融化的快感\d\n"
+
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「竟敢伤害柔弱女孩子的肌肤，不可原谅！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「……嘶！ 差点没躲开！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「给我记住了，绝对要还回去！」\n"
+
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「请不要再弄疼了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜，对柔弱的女孩子……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好… 疼… 啊！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「咕…… 没…能…躲开……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「……嘶！ 还以为能躲开的！」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 残りHPによる追加口上
+	SELECTCASE (BASE:HP - ARG:2)
+	CASE IS >= (MAXBASE:HP / 100 * 75)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种程度的攻击还完全没问题呢！」\n"
+		ENDSELECT
+
+	CASE IS >= (MAXBASE:HP / 100 * 50)
+
+	CASE IS >= (MAXBASE:HP / 100 * 25)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「因为疲劳动作不灵活…… 连这种攻击都躲不开……怎么会……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜… 身体已经破烂不堪了……」\n"
+		ENDSELECT
+
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（疼痛让身体的感觉渐渐麻痹了……）\n"
+		ENDSELECT
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+
+	; HPダメージ量による追加口上(最大HPを基準とした割合で)
+	SELECTCASE ARG:2
+	CASE IS >= (MAXBASE:HP / 100 * 75)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「……！ …………！！！」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+            CALL KOJO_27_0_ADD_MESSAGE , @"\d因冲击过于强烈，%CALLNAME:TARGET%说不出话来，眼冒金星…\d\n"
+		ENDSELECT
+
+	CASE IS >= (MAXBASE:HP / 100 * 50)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咳… 什么啊，那种攻击… 完全不明白什么意思……」\n"
+		ENDSELECT
+
+	CASE IS >= (MAXBASE:HP / 100 * 25)
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「再稍微手下留情点啊，很疼的」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好歹手下留情一点啊……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜… 好疼啊……」\n"
+		ENDSELECT
+
+	CASE IS >= (MAXBASE:HP / 100 * 10)
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好疼啊！ 这个……！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种程度，忍耐——！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「干什么啊，很疼的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这种程度，还能忍耐——）\n"
+		ENDSELECT
+
+	CASEELSE
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那是什么？ 攻击？」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然不怎么疼，但被打到好像会发生奇怪的事，真讨厌啊～」\n"
+		ENDSELECT
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+
+	; 選択コマンド別追加口上
+	SELECTCASE CFLAG:50
+	; 发情抱きつき
+	CASE 96
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我会好好陪你的，稍等一下哦♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「妨碍做爱的什么的，会让人扫兴的吧……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现在正舒服着呢，不要妨碍我……」\n"
+		ENDSELECT
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d一边忍受着%ARGS:1%的攻击，%CALLNAME:TARGET%一边继续侵犯着%CALLNAME:(CFLAG:51)%…\d\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+RETURN 1

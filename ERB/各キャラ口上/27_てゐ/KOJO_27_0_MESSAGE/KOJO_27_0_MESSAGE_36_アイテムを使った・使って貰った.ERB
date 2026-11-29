@@ -1,0 +1,465 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 36 道具を使った・使って貰った
+; ------------------------------------------------------------------------------
+
+; □ 54 替换的衣物
+@KOJO_27_0_SYSTEM_MESSAGE_36_54(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 前の服状态による口上
+	; 裸だった
+	IF PREV_BASE:3 == 0
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊，穿着衣服有种安心感呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「果然全裸不好呢」\n"
+		ENDSELECT
+
+	; 新品だった
+	ELSEIF PREV_BASE:3 == MAXBASE:3
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在资源匮乏的地方奢侈，所以才叫时尚？」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「果然新衣服很好呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「就算说没破，果然还是干净的衣服好呢」\n"
+		ENDSELECT
+
+	; 破れていた
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这样防御就完美了！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哪怕是一点伤口也可能酿成大祸呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哦哦，刚刚好♪」\n"
+		ENDSELECT
+	ENDIF
+
+	; 服装による追加口上
+	SELECTCASE CFLAG:501
+	; 00:いつもの服
+	CASE 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「果然这件衣服最能引出我的魅力呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么我的衣服会掉在这里……　呜呜，怎么想都很可疑呢…」\n"
+		ENDSELECT
+	; 01:普通の服
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种时候长裙就好了呢」\n"
+		ENDSELECT
+	; 02:体操着
+	CASE 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在人里那边的店里见过这件衣服呢…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我穿都嫌小这到底是给谁穿的衣服啊……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「某个鬼穿过这种的呢」\n"
+		ENDSELECT
+	; 03:メイド服
+	CASE 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「吸血鬼家的女仆小姐真辛苦呢……　永远亭可能太轻松了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜哇比想象中更正式呢这件」\n"
+		ENDSELECT
+	; 04:パジャマ
+	CASE 4
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「睡衣虽好但想要被子呢\n　虽然转眼间就会像万年床一样…」\n"
+		ENDSELECT
+	; 05:巫女服
+	CASE 5
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「普通的巫女服真新鲜呢～」\n"
+		ENDSELECT
+	; 06:スクール水着
+	CASE 6
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的，到底要在哪里游泳啊！」\n"
+		ENDSELECT
+	; 07:舞クロビキニ
+	CASE 7
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「几乎全看见了♥　穿成这样被袭击了怎么办♥♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「总比什么都不穿好吧…」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这、这不算衣服吧！？」\n"
+		ENDSELECT
+	; 08:ボディスーツ
+	CASE 8
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「有穿这种的怪盗呢，我虽然不会偷东西…\n　顶多也就偷点橱柜里的零食而已！」\n"
+		ENDSELECT
+	; 09:セーラー服
+	CASE 9
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊，船幽灵装束呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「海在哪里啊？　幻想乡里也没有呢」\n"
+		ENDSELECT
+	; 10:半ズボン
+	CASE 10
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「果然还是喜欢裙子呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯ー，尾巴有点挤呢…」\n"
+		ENDSELECT
+	; 11:妊婦服
+	CASE 11
+		; 妊娠・寄生されている
+		IF CFLAG:36 >= 3 || (CFLAG:22 && CFLAG:36 == 0)
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这衣服什么意思，故意针对我？」\n"
+			ENDSELECT
+
+		; 通常状态
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「功能性是好的，但在这里只会增加弱点呢」\n"
+			ENDSELECT
+		ENDIF
+	; 12:ランジェリードレス
+	CASE 12
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「穿这种衣服，被认为是在诱惑也没办法呢呜呜♥」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊…　这件衣服，太透了……」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在这种地方，要给谁看啊…」\n"
+		ENDSELECT
+	; 13:セーター
+	CASE 13
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽然暖和穿着舒服，但要是被弄得黏糊糊的不好擦呢」\n"
+		ENDSELECT
+	; 14:チャイナドレス
+	CASE 14
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「很可爱，但会不会太暴露了？\n　动作大一点就全走光了」\n"
+		ENDSELECT
+	; 15:貞操帯
+	CASE 15
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呼……　暂时要和舒服的感觉告别了呢…」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜诶～，恶趣味～！\n　要我穿这个在到处都是想侵犯%TACHI()%的家伙的地方保护自己？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没想到会有必须戴这种东西的一天呢…\n　没办法，安全第一吧…」\n"
+		ENDSELECT
+	; 16:ポイントアーマー
+	CASE 16
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「女战士与触手，真是王道呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好、好重……　不过，防御力似乎值得期待呢…」\n"
+		ENDSELECT
+	; 17:園児服
+	CASE 17
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好，怎么看都是幼儿！\n　女性部分是不是小孩就不保证了♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种衣服掉在这里就是说，有喜欢侵犯小孩子的变态呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「就算极端的童装合适，也没那么开心呢…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（什么都不说吧……）\n"
+		ENDSELECT
+	; 18:エプロン
+	CASE 18
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没想到除了做饭还有这么有用的衣服！」\n"
+		ENDSELECT
+	; 19:ローブ
+	CASE 19
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「拿着杖的话会更像吧？　杵也行？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哼哼♪　看起来比平时聪明吧～？」\n"
+		ENDSELECT
+	; 20:ウェディングドレス
+	CASE 20
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「迷路到这里的，全都是触手的新娘呢♥　哼哼，我要骑在你们头上♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「穿这件连衣裙被侵犯呢♥　吃掉我的新郎会是谁呢～♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我还是喜欢白无垢呢～♪　不过西洋风也有西洋风的味道♪」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「那么，谁要和谁结婚？」\n"
+		ENDSELECT
+	; 21:ふんどし
+	CASE 21
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜……　还是像平时那样的内衣好呢…」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这件内衣，尾巴被勒得好紧不喜欢呢～\n　总比不穿好就是了」\n"
+		ENDSELECT
+	; 22:触手服
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜恶……　这，真的是衣服？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜哇……　在动呢，这件衣服……」\n"
+		ENDSELECT
+	; 23:スリングショット
+	CASE 23
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「普通衣服下面穿色色的打扮，有点心跳加速呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这是衣服？　不是绳子吗？」\n"
+		ENDSELECT
+	ENDSELECT
+
+	; 过去に触手スーツを经验済みなら追加口上あり
+	; ただし触手服選択時は除く
+	IF GETBIT(CFLAG:900, 2) && CFLAG:501 != 22
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「稍微期待了一下呢，色色的衣服」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「之前穿的那件舒服的衣服，好厉害呢…♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这件衣服是普通的衣服吗？　还是舒服的衣服呢？」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呼……　这件衣服似乎没问题…）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（希望这次是件正经的衣服……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「太好了，这是件普通的衣服呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「奇怪的衣服已经受够了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这件衣服……　没问题吧…？」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 57 薬酒
+; ◆ 通常口上
+@KOJO_27_0_SYSTEM_MESSAGE_36_57(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 前回情報参照用の空関数
+RETURN 1
+
+
+; 57 薬酒
+; ◆ 前回情報参照 假酒イベント
+; ◇ 強制飲酒(無害)1
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 自分以外のキャラに道具を使って貰った場合は何も喋らずに帰る
+	SIF ARG:2 != 0
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「药酒确实要泡什么东西来制作……　但泡触手就有点…」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「遭遇了不得了的事呢……　效果似乎还是有的…」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊真是的！　到底怎么回事啊！」\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 強制飲酒(無害)2
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 強制飲酒(無害)1におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_1()
+RETURN RESULT
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 強制飲酒(無害)3
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 強制飲酒(無害)1におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_1()
+RETURN RESULT
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 強制飲酒(無害)4
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 強制飲酒(無害)1におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_1()
+RETURN RESULT
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 強制飲酒(無害)5
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 強制飲酒(無害)1におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_1()
+RETURN RESULT
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 強制飲酒(無害)6
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_6(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 強制飲酒(無害)1におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_1()
+RETURN RESULT
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 何も起きなかった
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 自分以外のキャラに道具を使って貰った場合は何も喋らずに帰る
+	SIF ARG:2 != 0
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「这酒好好喝♪　药也好喝的话大欢迎♪」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「呜诶……　好苦……　良药苦口是这么说……」\n\d一边抱怨着，\d"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「！？　啊麻…！？\n　……儿童糖浆，含酒精……这是什么？」\n\d一脸疑惑地，\d"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%喝干了药酒…\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 強制飲酒(V) + 疲劳MAX
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_8(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 自分以外のキャラに道具を使って貰った場合は何も喋らずに帰る
+	SIF ARG:2 != 0
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊……　哈啊……　哈啊……啊……　呜呜……嗯…」\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d沉睡中喘息的%CALLNAME:TARGET%的股间，白浊的酒液缓缓溢出…\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d沉睡中喘息的%CALLNAME:TARGET%的股间，喝不完的酒液噗嗤噗嗤地喷出…\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; 57 薬酒
+; 前回情報参照 假酒イベント
+; ◇ 強制飲酒(A) + 疲劳MAX
+@KOJO_27_0_SYSTEM_MESSAGE_36_57_PREV_502_9(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 自分以外のキャラに道具を使って貰った場合は何も喋らずに帰る
+	SIF ARG:2 != 0
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊……　哈啊……　哈啊……啊……　呜呜……嗯…」\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d沉睡中喘息的%CALLNAME:TARGET%的菊穴，白浊的酒液缓缓溢出…\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d沉睡中喘息的%CALLNAME:TARGET%的菊穴，喝不完的酒液噗嗤噗嗤地喷出…\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文表示
+    CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+RETURN 1
+
+
+; □ 59 烟雾弹
+@KOJO_27_0_SYSTEM_MESSAGE_36_59(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 自分以外のキャラに道具を使って貰った場合は何も喋らずに帰る
+	SIF ARG:2 != 0
+		RETURN 0
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「下次再一起玩吧♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「开溜！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哼哼！　自夸一下但逃跑可是我的强项！」\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%将烟玉掷向地面，周围瞬间被烟雾笼罩！\d\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d趁视野被夺困惑的敌人不备，%CALLNAME:TARGET%%TACHI()%一溜烟地逃走了！\d\n"
+RETURN 1
+
+
+; □ 65 蝴蝶梦丸
+@KOJO_27_0_SYSTEM_MESSAGE_36_65(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 自分以外のキャラに道具を使って貰った場合は何も喋らずに帰る
+	SIF ARG:2 != 0
+		RETURN 0
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊……　真的好可怕的馒头……　好可怕……哦…」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「师师……　那个……　真的……　不要……诶…」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜呜……　呜啊啊啊……　不要……啊…」\n"
+    CALL KOJO_27_0_ADD_MESSAGE , @"「……咕呜呜……　啊啊……　不要啊…」\n"
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+    CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%因药效在噩梦中挣扎…\n"
+RETURN 1
+
+
+; □ 67 绷带
+@KOJO_27_0_SYSTEM_MESSAGE_36_67(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM TEMP
+
+	; 自分以外のキャラに道具を使って貰った場合は何も喋らずに帰る
+	SIF ARG:2 != 0
+		RETURN 0
+
+	; 口上呼び出し前にCP回復が発生するので回復後の数値を考えて
+	TEMP = BASE:CP * 100 / MAXBASE:CP
+
+	; 服:新品
+	IF TEMP >= 100
+	; 服:通常
+	ELSEIF TEMP > 66
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「从衣服破掉的地方被攻击就麻烦了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「应急处理的话，大概就这样吧」\n"
+		ENDSELECT
+
+	; 服:損傷
+	ELSEIF TEMP > 33
+	; 服:中破
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种破布，总比什么都不穿好吧…」\n"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+		ENDSELECT
+	ENDIF
+RETURN 1
+

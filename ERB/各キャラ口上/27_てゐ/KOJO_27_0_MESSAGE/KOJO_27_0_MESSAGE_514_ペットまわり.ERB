@@ -1,0 +1,341 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 514 宠物まわり
+; ------------------------------------------------------------------------------
+
+; □ 1 身体を捧げた
+@KOJO_27_0_SYSTEM_MESSAGE_514_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+			; 雌犬
+			IF TALENT:140 || CFLAG:400 >= 90
+
+				; [宠物]所持時 追加口上
+				IF TALENT:140 == 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「哈♥　哈♥　哈♥　请肆意操控宠物的身体侵犯吧♥♥」\n"
+
+				; [花嫁]所持時 追加口上
+				ELSEIF TALENT:140 == 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊嗯♥　身体，被操控了……♥　比平时更做新娘的工作……♥♥」\n"
+
+				; [奴隶化]所持時 追加口上
+				ELSEIF TALENT:140 == 3
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「请、请便……啊　我的身体，请随意使用……啊」\n"
+				ENDIF
+
+			; 其他
+			ELSE
+				SELECTCASE CFLAG:400
+				; 堕ちかけ
+				CASE IS >= 70
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊……♥　身体被操控着，要被吃掉了……♥♥）\n"
+					ENDSELECT
+
+				; 中毒気味
+				CASE IS >= 50
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（因为身体被操控着，这不是我的本意……♥　喂食很舒服什么的……♥♥）\n"
+					ENDSELECT
+
+				; ハマった
+				CASE IS >= 30
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（这家伙……啊……，吃东西的方式好强硬哦……　夺走了我的自由再吃什么的……）\n"
+					ENDSELECT
+
+				; 清純
+				CASE IS >= 0
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「等、等一下！　把身体的自由还给我！　不给你饭吃了！」\n"
+					ENDSELECT
+				ENDSELECT
+			ENDIF
+
+
+		; 发情・感情操作系
+		CASE 1
+			; 雌犬
+			IF TALENT:140 || CFLAG:400 >= 90
+
+				; [宠物]所持時 追加口上
+				IF TALENT:140 == 1
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「主人……大人……♥　请吃……♥　请吃掉%CALLNAME:TARGET%……♥♥」\n"
+
+				; [花嫁]所持時 追加口上
+				ELSEIF TALENT:140 == 2
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「亲爱的……♥　吃饭的时间♥到了哦……啊♥♥」\n"
+
+				; [奴隶化]所持時 追加口上
+				ELSEIF TALENT:140 == 3
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「仆人……啊♥　让仆人做工作吧……啊♥　生插入便器……♥♥」\n"
+				ENDIF
+
+			; 其他
+			ELSE
+				SELECTCASE CFLAG:400
+				; 堕ちかけ
+				CASE IS >= 70
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（喂食性爱……♥　喂食性爱……啊♥♥）\n"
+					ENDSELECT
+
+				; 中毒気味
+				CASE IS >= 50
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（这只是喂食♥　和宠物的互动……交尾……♥♥）\n"
+					ENDSELECT
+
+				; ハマった
+				CASE IS >= 30
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（给饭吃的话，就会被袭击……好舒服……♥　得，多给点饭才行……♥）\n"
+					ENDSELECT
+
+				; 清純
+				CASE IS >= 0
+					SELECTCASE KOJO_MODE
+					CASEELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「快点吃吧♥　看，我的身体已经烧得滚烫了♥」\n"
+					ENDSELECT
+				ENDSELECT
+			ENDIF
+
+		; 無意識・認識操作系
+		CASE 2
+			SELECTCASE CFLAG:43
+			CASE 1
+				; 雌犬
+				IF TALENT:140 || CFLAG:400 >= 90
+
+					; [宠物]所持時 追加口上
+					IF TALENT:140 == 1
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（就算是我的主人，也不能随便摆弄我的脑袋吧……）\n"
+
+					; [花嫁]所持時 追加口上
+					ELSEIF TALENT:140 == 2
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（真是的，施了奇怪的术♥　就算不做那种事，色情的新娘哪里都不会去哦～♥）\n"
+
+					; [奴隶化]所持時 追加口上
+					ELSEIF TALENT:140 == 3
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（就算不施这种术，反正也反抗不了……）\n"
+					ENDIF
+
+				; 其他
+				ELSE
+					SELECTCASE CFLAG:400
+					; 堕ちかけ
+					CASE IS >= 70
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"（脑袋深处，发麻……　身体，在颤抖……啊……）\n"
+						ENDSELECT
+
+					; 中毒気味
+					CASE IS >= 50
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……啊……、明明只是喂食……有什么奇怪的……哦……」\n"
+						ENDSELECT
+
+					; ハマった
+					CASE IS >= 30
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"（脑袋里面转来转去……　被这家伙做了什么……？）\n"
+						ENDSELECT
+
+					; 清純
+					CASE IS >= 0
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"（什……么，这是……　身体动不……好……）\n"
+						ENDSELECT
+					ENDSELECT
+				ENDIF
+
+			CASE 2
+				; 雌犬
+				IF TALENT:140 || CFLAG:400 >= 90
+
+					; [宠物]所持時 追加口上
+					IF TALENT:140 == 1
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「我是交尾宠物……　不停地高潮，让主人开心就是我的工作……」\n"
+
+					; [花嫁]所持時 追加口上
+					ELSEIF TALENT:140 == 2
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「亲·爱·的♥　新娘的便器♥　好想被使用啊～♥」\n"
+
+					; [奴隶化]所持時 追加口上
+					ELSEIF TALENT:140 == 3
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「请……用……　便器仆人的……身体请……使用……」\n"
+					ENDIF
+
+				; 其他
+				ELSE
+					SELECTCASE CFLAG:400
+					; 堕ちかけ
+					CASE IS >= 70
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"「看……啊……、快点吃吧……　主人的软绵绵小穴……」\n"
+						ENDSELECT
+
+					; 中毒気味
+					CASE IS >= 50
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"（想被侵犯……　被宠物侵犯，不停地高潮……）\n"
+						ENDSELECT
+
+					; ハマった
+					CASE IS >= 30
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"（得振作起来……　我只是被宠物弄到高潮而已，没什么奇怪的……）\n"
+						ENDSELECT
+
+					; 清純
+					CASE IS >= 0
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"（喂食……　喂……食……　强奸……\n　对了！　我只是被宠物强奸而已！　没什么不正常的！）\n"
+						ENDSELECT
+					ENDSELECT
+				ENDIF
+
+			CASEELSE
+				; 雌犬
+				IF TALENT:140 || CFLAG:400 >= 90
+
+					; [宠物]所持時 追加口上
+					IF TALENT:140 == 1
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「请调教宠物♥　淫荡小穴，变态后穴♥　调教我吧♥♥」\n"
+
+					; [花嫁]所持時 追加口上
+					ELSEIF TALENT:140 == 2
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「丈夫的性欲处理是♥　变态便器的♥　新娘的工作♥♥\n　呐～♥　啪啪，啪啪来做吧♥♥」\n"
+
+					; [奴隶化]所持時 追加口上
+					ELSEIF TALENT:140 == 3
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「请……啊♥　请随意使用喜欢的厕所……啊♥♥」\n\d%CALLNAME:TARGET%用双手拨弄着性穴土下座了…\d\n"
+					ENDIF
+
+				; 其他
+				ELSE
+					SELECTCASE CFLAG:400
+					; 堕ちかけ
+					CASE IS >= 70
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"「听好了？　我是被玩弄小穴就会像笨蛋一样高潮的变态便器\n　你就把我的高潮表情当配菜，毫不留情地侵犯个够吧」\n"
+						ENDSELECT
+
+					; 中毒気味
+					CASE IS >= 50
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"「淫荡雌穴，可以肆意侵犯哦……　我是你的便器嘛……」\n"
+						ENDSELECT
+
+					; ハマった
+					CASE IS >= 30
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"（要喂宠物的话……　记得是……\n　把小穴当成飞机杯被玩弄，下流地不停高潮……\n　不，是被挖弄后穴发出羞耻的声音……来着……）\n"
+						ENDSELECT
+
+					; 清純
+					CASE IS >= 0
+						SELECTCASE KOJO_MODE
+						CASEELSE
+                            CALL KOJO_27_0_ADD_MESSAGE , @"「看，要侵犯的吧？　主人给你做交尾肉，你要心怀感激」\n"
+						ENDSELECT
+					ENDSELECT
+				ENDIF
+			ENDSELECT
+			RETURN 1
+		ENDSELECT
+	ENDIF
+
+
+	; 雌犬
+	IF TALENT:140 || CFLAG:400 >= 90
+        CALL KOJO_27_0_ADD_MESSAGE , @"「请吃吧♥　请吃到我像笨蛋一样高潮发狂为止♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「来，请用♥　%PETNAME%大人的专用肉便器哦♥」\n"
+
+		; [宠物]所持時 追加口上
+		IF TALENT:140 == 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"「主人大人♥　请吃掉%CALLNAME:TARGET%……吃得饱饱的吧♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哈～啊♥　哈～啊♥　请多多调教♥　下流的宠物♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「主、主人大人♥　%CALLNAME:TARGET%♥　%CALLNAME:TARGET%已经忍不住了♥」\n"
+
+		; [花嫁]所持時 追加口上
+		ELSEIF TALENT:140 == 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要当饭吃？　还是吃我？　这个做不到呢，选哪个都会被吃掉♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呐，亲爱的♥　我，想做新娘的工作呢♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「来做夫妻之事吧♥　啊，说出来了好兴奋……来了……♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「亲爱的♥　吃饭的时间到了哦♥♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「来♥　%CALLNAME:TARGET%是，%PETNAME%大人的新娘肉便器♥♥」\n"
+
+		; [奴隶化]所持時 追加口上
+		ELSEIF TALENT:140 == 3
+            CALL KOJO_27_0_ADD_MESSAGE , @"（接下来我要被侵犯了……却♥　反抗的力气，涌不出来……♥♥）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「主人，请用餐♥　直到满意为止请把%CALLNAME:TARGET%侵犯殆尽♥♥」\n"
+		ENDIF
+
+	; 其他
+	ELSE
+		SELECTCASE CFLAG:400
+		; 堕ちかけ
+		CASE IS >= 70
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「喂食的时间♥　到了哦♥\n　啊……啊♥　从哪……开始吃呢♥♥」\n"
+			ENDSELECT
+
+		; 中毒気味
+		CASE IS >= 50
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「来当饭……吧♥　我，被吃掉……好像上瘾了……的样子♥♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「肚子饿了吧？　看就知道了\n　才、才不是因为被吃掉很舒服……　才不是那样呢！」\n"
+			ENDSELECT
+
+		; ハマった
+		CASE IS >= 30
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「看♥　主人的身体，可以随便使用哦♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「看、看啊！　不是要吃饭吗？　快点做！」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「快、快点吃吧！　我也很害羞的！」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%低着头不让别人看到自己通红的脸，向%ARGS:1%招了招手\d\n"
+			ENDSELECT
+
+		; 清純
+		CASE IS >= 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「让宠物开心是主人的工作嘛♥　来，过来这边♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜～……　你们的饭，怎么想都是这个吧～……　没办法……」\n\d%CALLNAME:TARGET%下定决心把手放在了自己的衣服上\d\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「你们也需要吃饭嘛\n　虽然有点不愿意，但既然有饲主的责任也没办法…」\n"
+			ENDSELECT
+		ENDSELECT
+	ENDIF
+RETURN 1

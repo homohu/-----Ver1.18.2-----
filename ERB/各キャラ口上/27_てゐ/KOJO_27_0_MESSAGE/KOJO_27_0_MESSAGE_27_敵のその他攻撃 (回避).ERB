@@ -1,0 +1,131 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 27 敵の其他攻击 (回避)
+; ------------------------------------------------------------------------------
+
+; □ 攻击種類別
+; ◆ 0013 发情花粉・単体（眠粉菇用）
+@KOJO_27_0_SYSTEM_MESSAGE_27_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（可能是迟效性毒药，注意不要吸入……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这什么粉末，在耍我吗？」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（虽然不太懂，但对身体不好所以注意不要吸入……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那个，什么都没发生啊？　想干什么？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什么都没发生？　这也是平时行为的报应吗？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 0015 发情花粉・全体（山毛榉用）
+@KOJO_27_0_SYSTEM_MESSAGE_27_15(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 0013 发情花粉・単体（眠粉菇用）におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_27_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+; 攻击種類別
+; ◆ 0016 守护者 凝視(发情+强制自慰)
+@KOJO_27_0_SYSTEM_MESSAGE_27_16(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「别用奇怪的眼神看我，好恶心啊」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵の其他攻击(回避)
+;  攻击種類別
+; ◆ 0950 污染攻击(污垢を追加)
+@KOJO_27_0_SYSTEM_MESSAGE_27_950(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 丧失中
+	IF CFLAG:29
+		; 丧失中は独自地の文を使う
+        CALL KOJO_27_0_ADD_MESSAGE , @"\m\d%ARGS:1%放出的污液，没有命中%ARGS:0%而是渗入地面……\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咦……？」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「干什么啊真是！　沾到了啦！　好脏啊！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 敵の其他攻击(回避)
+; 攻击種類別
+; ◆ 0951 污染攻击(污垢を追加)
+@KOJO_27_0_SYSTEM_MESSAGE_27_951(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 0950 污染攻击(污垢を追加) におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_27_950(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 敵の其他攻击(回避)
+; 攻击種類別
+; ◆ 0952 污染攻击(污垢を追加)
+@KOJO_27_0_SYSTEM_MESSAGE_27_952(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 0950 污染攻击(污垢を追加) におねがい
+	CALL KOJO_27_0_SYSTEM_MESSAGE_27_950(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT

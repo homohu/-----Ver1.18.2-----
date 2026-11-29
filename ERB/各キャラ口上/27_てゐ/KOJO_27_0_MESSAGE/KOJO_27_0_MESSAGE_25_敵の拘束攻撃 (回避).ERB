@@ -1,0 +1,684 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 25 敵の拘束攻击 (回避)
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_25(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM PERCENT
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「身体主导权被夺走了，被抓也是没办法的事」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜、不是会抓动弹不得的地方吗？」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「动弹不得的对手就不用抓了的意思？」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那种攻击打偏的意义我不懂啊？　限制住对手动作再抓住不是必胜吗」\n"
+			ENDSELECT
+			RETURN 1
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想抓住的话，得更缠绵地缠上来才行呢♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那种程度的技术想抓住我是不可能的♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想抓住我的话要更努力哦♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「躲、躲开了……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好、好险……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被那种东西抓住的话……」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d成功回避%ARGS:1%的攻击，%CALLNAME:TARGET%抱着发烫的身体发出安心的叹息…\d\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哼哼♪　那种大动作想抓住我是不可能的哦～♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想抓住我还早数万年呢！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「连一只兔子都抓不住，是不是没才能啊？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「太慢♪　太慢，好～慢♪」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哼哼～♪　华丽回避♪」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「可惜，逃跑可是我的强项」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好险…！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呼，好险好险……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被那种东西抓住，想想就毛骨悚然……」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 速度低下中 追加口上
+	IF CFLAG:300 > 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这边的动作被妨碍了，迟早会被抓住呢♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这边的动作变迟钝了，下次能不能躲开……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「限制住这边的动作，还打不中？」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呼，果然行动不便的话很难躲避呢」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; この战斗中に拘束された事があるなら追加口上
+	IF GETBIT(CFLAG:900, 4)
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「来来，再努力一点♪　逃跑的兔子在这里哦～♪」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（既然被抓过一次了，不好好警惕的话……！）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「怎么可能被抓那么多次呢！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 服を破って拘束を回避時追加口上
+	IF BASE:CP != PREV_BASE:3
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「抓住之前先撕破衣服，好色情啊♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「假装要抓住，其实目的是撕破衣服吧？　好色～呢♪」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果没有衣服的话现在……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「虽、虽然得救了……　但是衣服……」\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真是的！　衣服可是很珍贵的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「撕破我衣服的份，让你吃点苦头吧！」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我的衣服很贵的哦？」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果没有衣服就危险了……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊已经破了……　总比被抓住好吧……」\n"
+		ENDSELECT
+
+		; 破られる前の服破損状态で追加口上
+		PERCENT = PREV_BASE:3 * 100 / MAXBASE:CP
+
+		; 新品
+		IF PERCENT >= 100
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「漂亮的衣服被弄坏，也许会很兴奋呢♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊，新衣服啊」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「应该想因为穿着像样的衣服才能躲开呢」\n"
+			ENDSELECT
+
+		; 通常
+		ELSEIF PERCENT > 66
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「若隐若现的肌肤很色情呢～♪」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「虽然有点破了，但是件好衣服呢～」\n"
+			ENDSELECT
+
+		; 損傷
+		ELSEIF PERCENT > 33
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「越来越难遮住了～♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「本来就是破布一样的衣服，再破一点也不在意」\n"
+			ENDSELECT
+
+		; 中破
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「啊嗯♥　几乎全裸了♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「本来就是破布一样的衣服，能用来躲避攻击就算赚到了」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 攻击種類別
+; ◆ 509 生物工厂 丸呑
+@KOJO_27_0_SYSTEM_MESSAGE_25_509(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好险好险，被抓到的话肯定没好事……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊、啊我也被抓来吃吗！？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 515 蠕虫 丸呑
+@KOJO_27_0_SYSTEM_MESSAGE_25_515(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「大蚯蚓的突进很有压迫感呢」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 519 章鱼 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_519(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「稍、稍微被抓一下也许也不错…也许…♥」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d想象着摇曳的吸盘刺激性敏感带的画面，%CALLNAME:TARGET%屏住了呼吸\d\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嘻呀！？　好、好险！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这章鱼干什么啊！　煮了你哦！」\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d没能抓住%CALLNAME:TARGET%的%ARGS:1%，怨恨地摇曳着吸盘\d\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 527 史莱姆 丸呑
+@KOJO_27_0_SYSTEM_MESSAGE_25_527(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「用那身体设陷阱就好了，不过对笨蛋来说不可能吧」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不定形的家伙动作莫名其妙所以很可怕呢～」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 531 眠粉菇 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_531(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「攻击前大叫，是对对手的威吓吗？　容易躲所以帮大忙了」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「特意大叫的话，攻击不就完全暴露了吗？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「安静攻击的话就能抓住吧～」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 533 山毛榉 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_533(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 531 眠粉菇 拘束 にお願い
+	CALL KOJO_27_0_SYSTEM_MESSAGE_25_531(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+
+; 攻击種類別
+; ◆ 545 妖精吞噬者 丸呑
+; 拘束中の相手に対し、追加拘束で丸呑となる この攻击を受けるのは拘束中のみ
+@KOJO_27_0_SYSTEM_MESSAGE_25_545(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哈，不快逃出去真的会被吃掉～！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「谁会给你这种东西吃掉啊！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 549 拉米亚 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_549(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「蛇会缠绕住，把对手勒死对吧　好可怕好可怕」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 551 沃加诺伊 丸呑
+@KOJO_27_0_SYSTEM_MESSAGE_25_551(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「像普通青蛙一样一瞬间吃掉不是更好？　随便躲哦」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 552 九尾 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_552(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「好险好险，那个毛茸茸的让人有点想被抓呢」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 553 猎犬 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_553(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「真是的从四面八方……　猎犬就是这样……」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 555 水母 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_555(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「呜诶，恶心的动作」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 556 活人偶 全体拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_556(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠・丧失・放弃時
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被那种东西抓住感觉会被捏碎呢」\n"
+	ENDSELECT
+
+	; 队伍成员ー2人以上なら追加口上
+	IF GET_MEMBER_SUM()  >= 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想一网打尽，动作太粗糙了」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 559 哥布林 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_559(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「 unnecessarily 敏捷呢，虽然白费了」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「以为靠人数就能抓住？」\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 560 YM中的你 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_560(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"（这个人类…！　虽然不太懂…　但感觉很糟糕！\n　被抓到的话触手什么的根本不算什么，会被做奇怪的事…）\n"
+	ENDSELECT
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 564 水晶元素 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_25_564(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「用锁链拘束什么的品味不错♥　期待下次哦♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「光之锁链什么的，弹幕对决的话不是挺有看头的吗？　虽然打偏了」\n"
+	ENDSELECT
+RETURN 1
+
+
+
+; 攻击種類別
+; ◆ 566 山毛榉 全体丸呑
+@KOJO_27_0_SYSTEM_MESSAGE_25_566(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+ 	; 服を破って拘束を回避時
+ 	; 落穴攻击で服が破かれる口上が表示されるのは違和感あるので、優先口上として登録
+	IF BASE:CP != PREV_BASE:3
+		CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊～啊，衣服勾到破了」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀，是不是勾到衣服了」\n"
+		ENDSELECT
+		RETURN 1
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「对我设陷阱也没用哦」\n"
+	ENDSELECT
+
+	; 队伍成员ー2人以上なら追加口上
+	IF GET_MEMBER_SUM()  >= 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「对多人设陷阱，想法不错但找错对手了」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; 攻击種類別
+; ◆ 569 触手姫 拘束(高难易度時は全体拘束)
+@KOJO_27_0_SYSTEM_MESSAGE_25_569(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「虽、虽然躲开了但只是运气好……　我对运气很有自信……」\n"
+	ENDSELECT
+RETURN 1
+

@@ -1,0 +1,170 @@
+﻿
+
+; ////////////////////////////
+; / ARG:0   13    敵の衣服攻击(命中)
+; / ARG:1         コマンドID
+; / ARG:2         部位
+; / ARG:3         CPダメージ
+; / ARG:4         EPダメージ
+; / ARGS:0        自分の名前
+; / ARGS:1        敵の名前
+@KOJO_DEFAULT_13(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+
+;●睡眠
+IF CFLAG:25 > 0
+
+	CALL COMMON_KOJO_DEFAULT_SLEEP_TEST(0)
+
+	RETURN 1
+ENDIF
+
+
+;丧失時
+IF CFLAG:29 > 0
+
+	CALL COMMON_KOJO_DEFAULT_RYONA_TEST(0)
+
+    CALL ADD_RAND_MESSAGE, @"「别……别看……」"
+
+	RETURN 1
+ENDIF
+
+
+;●衣服がない時
+IF BASE:3 < 1
+
+    CALL ADD_RAND_MESSAGE, @"「呀、住手！？」"
+    CALL ADD_RAND_MESSAGE, @"「啊、啊啊！？」"
+    CALL ADD_RAND_MESSAGE, @"「什、什么！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「那、那里是！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「就算没穿衣服，也不用这样！？」"
+
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_活泼
+
+            CALL ADD_RAND_MESSAGE, @"「你、这家伙！竟敢！」"
+
+            CALL ADD_RAND_MESSAGE, @"「咕，竟用这种手段！」"
+		CASE 性格_积极
+
+            CALL ADD_RAND_MESSAGE, @"「那、那种！？」"
+            CALL ADD_RAND_MESSAGE, @"「不、不行呜！？」"
+            CALL ADD_RAND_MESSAGE, @"「住、住手」"
+		CASE 性格_聪明
+
+            CALL ADD_RAND_MESSAGE, @"「那、那种！？」"
+            CALL ADD_RAND_MESSAGE, @"「住、住手」"
+		CASE 性格_细心
+
+            CALL ADD_RAND_MESSAGE, @"「那、那种！？」"
+            CALL ADD_RAND_MESSAGE, @"「住、住手」"
+		CASE 性格_热血
+
+            CALL ADD_RAND_MESSAGE, @"「咕，竟用这种手段！」"
+            CALL ADD_RAND_MESSAGE, @"「你、这家伙！竟敢！」"
+
+		CASE 性格_消极
+
+
+            CALL ADD_RAND_MESSAGE, @"「别、别做奇怪的事……」"
+            CALL ADD_RAND_MESSAGE, @"「不、不要呀！？」"
+            CALL ADD_RAND_MESSAGE, @"「不、不行呜！？」"
+            CALL ADD_RAND_MESSAGE, @"「嘻、嘻呀啊！？」"
+            CALL ADD_RAND_MESSAGE, @"「住、住手吧！」"
+		CASE 性格_温柔
+
+            CALL ADD_RAND_MESSAGE, @"「别、别做奇怪的事……」"
+            CALL ADD_RAND_MESSAGE, @"「不、不要呀！？」"
+            CALL ADD_RAND_MESSAGE, @"「不、不行呜！？」"
+            CALL ADD_RAND_MESSAGE, @"「嘻、嘻呀啊！？」"
+            CALL ADD_RAND_MESSAGE, @"「住、住手吧！」"
+		CASE 性格_随性
+
+            CALL ADD_RAND_MESSAGE, @"「那、那种！？」"
+            CALL ADD_RAND_MESSAGE, @"「你、这家伙！竟敢！」"
+
+            CALL ADD_RAND_MESSAGE, @"「开、开什么玩笑！？」"
+            CALL ADD_RAND_MESSAGE, @"「咕，竟用这种手段！」"
+            CALL ADD_RAND_MESSAGE, @"「住、住手」"
+		ENDSELECT
+
+
+	RETURN 1
+
+ENDIF
+
+
+
+
+;触手服
+IF CFLAG:40
+
+    CALL ADD_RAND_MESSAGE, @"「这、这种衣服……！」"
+    CALL ADD_RAND_MESSAGE, @"「连、连衣服里的触手都！」"
+    CALL ADD_RAND_MESSAGE, @"「衣、衣服里的触手在蠕动！」"
+
+    CALL ADD_RAND_MESSAGE, @"「这件衣服也得想办法……！」"
+
+
+	RETURN 1
+ENDIF
+
+
+
+
+    CALL ADD_RAND_MESSAGE, @"「为什么要瞄准衣服呀！？」"
+    CALL ADD_RAND_MESSAGE, @"「衣、衣服！？」"
+    CALL ADD_RAND_MESSAGE, @"「故、故意把衣服……！？」"
+
+    CALL ADD_RAND_MESSAGE, @"「看、看见了！？」"
+    CALL ADD_RAND_MESSAGE, @"「这样皮肤就！？」"
+    CALL ADD_RAND_MESSAGE, @"「刚、刚才衣服！？」"
+    CALL ADD_RAND_MESSAGE, @"「再这样下去，衣服撑不住了！？」"
+
+
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+
+		CASE 性格_老成
+            CALL ADD_RAND_MESSAGE, @"「啊啊啊，得小心点……」"
+            CALL ADD_RAND_MESSAGE, @"「得、得遮住……」"
+            CALL ADD_RAND_MESSAGE, @"「这样，马上就没法战斗了……」"
+            CALL ADD_RAND_MESSAGE, @"「一动就会被看见……」"
+
+		CASE 性格_幸运
+            CALL ADD_RAND_MESSAGE, @"「偏偏在穿得少的时候……」"
+		CASE 性格_细心
+		CASE 性格_热血
+		CASE 性格_悠闲
+            CALL ADD_RAND_MESSAGE, @"「偏偏在穿得少的时候……」"
+
+		CASE 性格_辣妹
+            CALL ADD_RAND_MESSAGE, @"「特意撕破也没必要吧」"
+            CALL ADD_RAND_MESSAGE, @"「就那么想看吗？」"
+            CALL ADD_RAND_MESSAGE, @"「再也穿不了的脱法是不是有点……」"
+            CALL ADD_RAND_MESSAGE, @"「总是这样欺负喜欢的女孩子？」"
+
+
+		CASE 性格_消极
+            CALL ADD_RAND_MESSAGE, @"「不行！！　要破了！！」"
+            CALL ADD_RAND_MESSAGE, @"「不行！！　要被看见了！！」"
+            CALL ADD_RAND_MESSAGE, @"「啊啊啊，得小心点……」"
+            CALL ADD_RAND_MESSAGE, @"「得、得遮住……」"
+            CALL ADD_RAND_MESSAGE, @"「这样，马上就没法战斗了……」"
+            CALL ADD_RAND_MESSAGE, @"「什、什么都不要做呀！」"
+
+		CASE 性格_温柔
+            CALL ADD_RAND_MESSAGE, @"「啊啊啊，得小心点……」"
+            CALL ADD_RAND_MESSAGE, @"「得、得遮住……」"
+            CALL ADD_RAND_MESSAGE, @"「这样，马上就没法战斗了……」"
+            CALL ADD_RAND_MESSAGE, @"「一动就会被看见……」"
+            CALL ADD_RAND_MESSAGE, @"「什、什么都不要做呀！」"
+	ENDSELECT
+RETURN 1
+

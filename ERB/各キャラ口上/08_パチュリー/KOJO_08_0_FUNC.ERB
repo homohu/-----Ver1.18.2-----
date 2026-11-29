@@ -1,0 +1,115 @@
+﻿;サブルーチン
+
+@GET_PT_CHAR_NO_8_0(ARG:0, ARG:1)
+;パーティに指定角色居ればそのキャラワーク番号を取得
+;ARG:0 キャラ種別
+;ARG:1 0:通常、1:健在チェック
+
+	IF NO:1 == ARG:0 && CFLAG:1:104 == 0
+		LOCAL:0 = 1
+	ELSEIF (FLAG:10 != 0) && (NO:(FLAG:10) == ARG:0) && (CFLAG:(FLAG:10):104 == 0)
+		LOCAL:0 = FLAG:10
+	ELSEIF (FLAG:11 != 0) && (NO:(FLAG:11) == ARG:0) && (CFLAG:(FLAG:11):104 == 0)
+		LOCAL:0 = FLAG:11
+	ELSE
+		RETURN 0
+	ENDIF
+
+	;健在チェック
+	IF ARG:1
+		; 拘束か丧失してる
+		IF CFLAG:(LOCAL:0):10 || CFLAG:(LOCAL:0):20 || CFLAG:(LOCAL:0):21 || CFLAG:(LOCAL:0):29
+			LOCAL:0 = 0
+		ENDIF
+	ENDIF
+
+	RETURN LOCAL:0
+
+
+@GET_ID_FROM_NAME_8_0(ARGS:0)
+;指定名称のキャラワーク番号を取得
+;ARGS:0 キャラ名称
+
+	FOR LOCAL:0, 1, CHARANUM
+		IF CFLAG:(LOCAL:0):104 == 0 && CALLNAME:(LOCAL:0) == ARGS:0
+			RETURN LOCAL:0
+		ENDIF
+	NEXT
+
+	RETURN 0
+
+
+@GET_IDX_SAVESTR_8_0(ARGS:0)
+;指定名称の敵名称ワーク番号を取得
+;ARGS:0 キャラ名称
+
+	FOR LOCAL:0, 0, FLAG:1
+		IF SAVESTR:(LOCAL:0) == ARGS:0
+			RETURN LOCAL:0
+		ENDIF
+	NEXT
+
+	RETURN 0
+
+
+
+@SYASEI_SE_8_0(ARG:0)
+;とりあえず射精SE
+
+	SELECTCASE RAND:8
+	CASE 0
+PRINTFORMDL 噗嗤！噗！噗噗———————！！！
+	CASE 1
+PRINTFORMDL 噗嗤！噗噗噗！噗嗤！！噗嗤！！
+	CASE 2
+PRINTFORMDL 噗！噗噜！！噗噜噜噜噜噜！！！
+	CASE 3
+PRINTFORMDL 噗嗤！噗！噗———————！！！
+	CASE 4
+PRINTFORMDL 咚！咚！咚！！
+	CASE 5
+PRINTFORMDL 噗噗噜！！！噗噗！！咚噗噜噜噜噜噜噜！！！！
+	CASE 6
+PRINTFORMDL 噗嗤！噗嗤噜噜！！！噗嗤！噗嗤！！！
+	CASEELSE
+PRINTFORMDL 噗噗！！噗！噗噗呜呜呜呜呜！！！！
+	ENDSELECT
+
+	IF ARG:0 > 0
+PRINTFORMD %CALLNAME:(ARG:0)%
+		SELECTCASE RAND:4
+		CASE 0
+			IF FLAG:AUTOMODE
+PRINTFORMDL 身体颤抖着洒出白色浊液…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMDW 身体颤抖着洒出白色浊液…
+			ENDIF
+		CASE 1
+			IF FLAG:AUTOMODE
+PRINTFORMDL 一次又一次激烈脉动阴茎…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMDW 一次又一次激烈脉动阴茎…
+			ENDIF
+		CASE 2
+			IF FLAG:AUTOMODE
+PRINTFORMDL 流着口水露出恍惚的表情，重复着猛烈势头的射精…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMDW 流着口水露出恍惚的表情，重复着猛烈势头的射精…
+			ENDIF
+		CASEELSE
+			IF FLAG:AUTOMODE
+PRINTFORMDL 激烈地吐出自己的欲望…
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+PRINTFORMDW 激烈地吐出自己的欲望…
+			ENDIF
+		ENDSELECT
+	ENDIF
+
+RETURN
+
+
+

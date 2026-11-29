@@ -1,0 +1,32 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 108 遭遇時会話：勧誘失敗
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_108(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「一个人很危险呢~？　改变主意的话随时跟我说」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啦啊啦，遗憾」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（还以为能稍微轻松一点，落空了……）\n"
+	ENDSELECT
+
+	; このウサギは現金なので相手の強さで追加口上
+	; 相手の初期战斗素质が高い(50以上
+	IF ABL:(ARG:1):98 < ABL:98
+        CALL KOJO_27_0_ADD_MESSAGE , @"「不救助柔弱的小兔子，真是无情~」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（虽然很强的话一个人也行啦）\n"
+	ENDIF
+
+	; キャラクター対応 追加口上
+	SELECTCASE NO:(ARG:1)
+	; 铃仙
+	CASE 28
+        CALL KOJO_27_0_ADD_MESSAGE , @"「没想到会被%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:(ARG:1)))%拒绝……」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「诶~，被同伴抛弃了？」\n"
+	; 永琳
+	CASE 29
+        CALL KOJO_27_0_ADD_MESSAGE , @"「等、等一下啦~！　师父~！」\n"
+	ENDSELECT
+RETURN 1

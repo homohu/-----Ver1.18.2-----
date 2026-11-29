@@ -1,0 +1,811 @@
+﻿;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;设置
+;FLAG:523はビット演算で色々情報が入っています
+;0:全機能OFF　1:たっていると选择がランダム　2:立っていると特殊效果あり　1024以降:立っていると番号に対応した装備选择可能
+
+;関数名とFLAG:523とCFLAG:501を置換すれば別物に応用出来るっぽい
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;=================================================
+;设置取得
+;=================================================
+@GET_CLOTH_CONFIG(項目, 番号 = 0)
+#FUNCTION
+#DIMS 項目
+#DIM 番号
+
+	SELECTCASE 項目
+		CASE "动作"
+			SETBIT FLAG:523, 0
+			RETURNF GETBIT(FLAG:523, 0)
+		CASE "选择"
+			RETURNF GETBIT(FLAG:523, 1)
+		CASE "效果"
+			RETURNF GETBIT(FLAG:523, 2)
+		CASE "服装"
+			IF 番号 < 0
+				RETURNF -1
+			ELSEIF 番号 < 55
+				RETURNF GETBIT(FLAG:523, 10 + 番号-1)
+			ELSEIF 番号 >= 100
+				RETURNF 1
+			ENDIF
+	ENDSELECT
+
+RETURNF -1
+;=================================================
+;设置設定
+;=================================================
+@SET_CLOTH_CONFIG(ARG, 項目, 番号 = 0)
+#DIMS 項目
+#DIM 番号
+
+	SELECTCASE 項目
+		CASE "动作"
+			SIF ARG != GETBIT(FLAG:523, 0)
+				INVERTBIT FLAG:523, 0
+		CASE "选择"
+			SIF ARG != GETBIT(FLAG:523, 1)
+				INVERTBIT FLAG:523, 1
+		CASE "效果"
+			SIF ARG != GETBIT(FLAG:523, 2)
+				INVERTBIT FLAG:523, 2
+		CASE "服装"
+			IF 番号 < 0
+
+			ELSEIF 番号 < 55
+				SIF ARG != GETBIT(FLAG:523, 10 + 番号-1)
+					INVERTBIT FLAG:523, 10 + 番号-1
+			ENDIF
+	ENDSELECT
+
+;=================================================
+;服装設定
+;=================================================
+@CLOTH_CONFIG_CLOTH_LIST
+#DIM LCOUNT,3	;ループ用
+#DIM ACTIVE, 100	;項目の有効記憶用
+#DIM デフォルト
+
+
+	デフォルト = FLAG:523
+
+	WHILE 1
+		;---表示---
+		DRAWLINEFORM -
+		PRINTL 在这里ON OFF可设置其显示顺序
+		PRINTL （不能更改此处未显示的服装、例如在其他修补程序中使用的服装）
+		PRINTL
+
+		VARSET ACTIVE
+		FOR LCOUNT ,0 ,26
+			CALL CLOTH_CONFIG_CLOTH_LIST_ボタン(LCOUNT)
+			SIF RESULT == 1
+				ACTIVE:(LCOUNT) = 1
+
+			CALL CLOTH_CONFIG_CLOTH_LIST_ボタン(LCOUNT+26)
+			SIF RESULT == 1
+				ACTIVE:(LCOUNT+26) = 1
+			PRINTL
+		NEXT
+		PRINTL
+		PRINTFORML [100]決定　[101]全OFF　[102]全ON　[200]返回更改前的样子
+
+		$INPUT_LOOP_CLOTH
+		INPUT
+		LOCAL = RESULT
+
+		;---入力判定---
+		IF LOCAL == 100
+			RETURN
+
+		ELSEIF LOCAL == 101
+			FOR LCOUNT, 0, 56
+				CALL GET_CLOTH_DATA_名前(LCOUNT)
+				IF RESULT == 1
+					CALL SET_CLOTH_CONFIG( 0, "服装", LCOUNT)
+				ENDIF
+			NEXT
+
+		ELSEIF LOCAL == 102
+			FOR LCOUNT, 0, 56
+				CALL GET_CLOTH_DATA_名前(LCOUNT)
+				IF RESULT == 1
+					CALL SET_CLOTH_CONFIG( 1, "服装", LCOUNT)
+				ENDIF
+			NEXT
+
+		ELSEIF LOCAL == 200
+			FLAG:523 = デフォルト
+
+		ELSEIF LOCAL >= 0 && LOCAL < 100 && ACTIVE:(LOCAL) == 1
+			CALL SET_CLOTH_CONFIG(1 - GET_CLOTH_CONFIG("服装",LOCAL),"服装",LOCAL)
+		ELSE
+			CLEARLINE 1
+			REUSELASTLINE 输入的数值不正确 ！
+			GOTO INPUT_LOOP_CLOTH
+		ENDIF
+	WEND
+
+;=================================================
+@CLOTH_CONFIG_CLOTH_LIST_ボタン(服装ID)
+#DIM 服装ID
+
+	CALL GET_CLOTH_DATA_名前(服装ID)
+	IF RESULT == 1
+		LOCALS:0 = [{服装ID, 2}]
+		LOCALS:1 = %RESULTS, 25, LEFT%
+		IF GET_CLOTH_CONFIG("服装",服装ID)
+			LOCALS:2 = %"ON", 4, LEFT%
+		ELSE
+			LOCALS:2 = %"OFF", 4, LEFT%
+		ENDIF
+		PRINTBUTTON @"%LOCALS:0 + LOCALS:1 + LOCALS:2,40,LEFT%", 服装ID
+		RESETCOLOR
+		RETURN 1
+	ELSE
+		LOCALS:0 = [--]
+		LOCALS:1 = %"－－－－－", 25, LEFT%
+		LOCALS:2 = %"--", 4, LEFT%
+		SETCOLOR 0x333333
+		PRINTFORM %LOCALS:0 + LOCALS:1 + LOCALS:2,40,LEFT%
+		RESETCOLOR
+		RETURN -1
+	ENDIF
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;基本処理
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;=================================================
+;服装変更
+;=================================================
+@CLOTH_TYPE_1(角色ID)
+#DIM LCOUNT,3	;ループ用
+#DIM 角色ID
+
+	SIF GET_CLOTH_CONFIG("动作") == 0
+		RETURN -1
+
+	SIF 角色ID < 1 || 角色ID >= CHARANUM
+		RETURN -1
+
+
+	IF GET_CLOTH_CONFIG("选择")
+		CALL CLOTH_TYPE_SELECT_RAND(角色ID)
+	ELSE
+		CALL CLOTH_TYPE_SELECT(角色ID)
+	ENDIF
+	LOCAL = RESULT
+	IF LOCAL >= 0
+		PRINTFORML %CALLNAME:(角色ID)%拿在手中的
+		CALL GET_CLOTH_DATA_选择文(LOCAL, 角色ID)
+		CFLAG:(角色ID):501 = LOCAL
+	ENDIF
+
+;=================================================
+;服装変更（道具譲渡時用）
+;=================================================
+@CLOTH_TYPE_2(角色ID)
+#DIM LCOUNT,3	;ループ用
+#DIM 角色ID
+
+	SIF GET_CLOTH_CONFIG("动作") == 0
+		RETURN -1
+
+	SIF 角色ID < 1 || 角色ID >= CHARANUM
+		RETURN -1
+
+	IF GET_CLOTH_CONFIG("选择")
+
+		CALL CLOTH_TYPE_SELECT_RAND(角色ID)
+		LOCAL = RESULT
+
+		CALL GET_CLOTH_DATA_名前(LOCAL)
+		PRINTFORML 取出%RESULTS%
+	ELSE
+		PRINTFORML %CALLNAME:(角色ID)%交出去了……
+
+		CALL CLOTH_TYPE_SELECT(角色ID)
+		LOCAL = RESULT
+
+	ENDIF
+
+
+	IF LOCAL >= 0
+		CFLAG:(角色ID):501 = LOCAL
+	ENDIF
+
+;=================================================
+;着せ替え选择
+;RESULT:0 服装ID（0:いつもの　1:・・・）
+;=================================================
+@CLOTH_TYPE_SELECT(角色ID)
+#DIM LCOUNT,3	;ループ用
+#DIM 角色ID
+#DIM ACTIVE, 100	;項目の有効記憶用
+
+	SIF GET_CLOTH_CONFIG("动作") == 0
+		RETURN -1
+
+	SIF 角色ID < 1 || 角色ID >= CHARANUM
+		RETURN -1
+
+	VARSET ACTIVE
+	FOR LCOUNT, 0, 100
+		CALL GET_CLOTH_DATA_可不可(LCOUNT, 角色ID)
+		IF RESULT == 1
+
+			ACTIVE:(LCOUNT) = 1
+			PRINTFORM [{LCOUNT,2}]
+
+			CALL GET_CLOTH_DATA_名前(LCOUNT)
+			PRINTFORM %RESULTS, 17, LEFT%　
+
+			CALL GET_CLOTH_DATA_説明(LCOUNT)
+			PRINTFORM %RESULTS%
+
+			PRINTL
+			;全部OFFのチェック用
+			LOCAL:1 += 1
+		ENDIF
+	NEXT
+	IF LOCAL:1 > 0
+		$INPUT_LOOP_CLOTH
+		INPUT
+
+		IF RESULT >= 0 && RESULT <= 99 && ACTIVE:(RESULT) == 1
+			RETURN RESULT
+		ELSE
+			GOTO INPUT_LOOP_CLOTH
+		ENDIF
+	ELSE
+	;全OFFなら信息のみ
+		PRINTFORML 这是随处可见的普通衣服
+	ENDIF
+
+;=================================================
+;着せ替えランダム选择
+;RESULT:0 服装ID（0:いつもの　1:・・・）
+;=================================================
+@CLOTH_TYPE_SELECT_RAND(角色ID)
+#DIM LCOUNT,3	;ループ用
+#DIM 角色ID
+#DIM ACTIVE, 100	;項目の有効記憶用
+;LOCAL:1 全OFFかのチェック
+
+	SIF GET_CLOTH_CONFIG("动作") == 0
+		RETURN -1
+
+	VARSET ACTIVE
+	LOCAL = 0
+	FOR LCOUNT, 0, 100
+		CALL GET_CLOTH_DATA_可不可(LCOUNT, 角色ID)
+		IF RESULT == 1
+			ACTIVE:(LCOUNT) = 1
+			LOCAL ++
+			LOCAL:1 += 1
+		ENDIF
+	NEXT
+
+	IF LOCAL:1 > 0
+		FOR LCOUNT, 0, 100
+			IF ACTIVE:(LCOUNT) == 1
+				IF RAND:LOCAL == 0
+					RETURN LCOUNT
+				ENDIF
+				LOCAL --
+			ENDIF
+		NEXT
+	ELSEIF FLAG:5 == CFLAG:(角色ID):4 && (CFLAG:(角色ID):502 & 2) == 0 && FLAG:997 != 81
+	;全OFFなら信息のみ
+		PRINTFORML 这是随处可见的普通衣服
+	ENDIF
+
+;=================================================
+;ステータス上の服装表示
+;=================================================
+@PRINT_CLOTH_TYPE(角色ID)
+#DIM 角色ID
+
+	IF BASE:(角色ID):CP > 0 || CFLAG:(角色ID):500
+		CALL GET_CLOTH_DATA_服装表示(CFLAG:(角色ID):501,角色ID)
+		IF RESULT == 1
+			PRINTFORM %RESULTS%
+		ELSE
+			PRINTFORM 平常的衣服
+		ENDIF
+	ELSE
+		SETCOLOR 0xEE1010
+		PRINTFORM 全裸
+	ENDIF
+	RESETCOLOR
+
+;=================================================
+;遭遇時の服装表現表示
+;=================================================
+@PRINT_SHOW_CLOTH(角色ID)
+#DIM 角色ID
+
+	SIF GET_CLOTH_CONFIG("动作") == 0
+		RETURN -1
+
+	SIF 角色ID < 1 || 角色ID >= CHARANUM
+		RETURN -1
+
+	IF BASE:(角色ID):CP > 0
+		CALL GET_CLOTH_DATA_服装表現(CFLAG:(角色ID):501,角色ID)
+		IF RESULT == 1
+			PRINTFORM %RESULTS%
+		ENDIF
+	ENDIF
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;效果
+;各服装データの效果を呼び出し
+;処理結果が適正かチェックしたり調整したりする
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;=================================================
+;服装效果用服装IDチェック
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 服装ID
+;=================================================
+@CHECK_CLOTH_EFFECT(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+	SIF GET_CLOTH_CONFIG("动作") == 0
+		RETURN -1
+
+	SIF GET_CLOTH_CONFIG("效果") == 0
+		RETURN -1
+
+	SIF 角色ID < 1 || 角色ID >= CHARANUM
+		RETURN -1
+
+	服装ID = CFLAG:(角色ID):501
+	SIF 服装ID < 0
+		RETURN -1
+
+	CALL GET_CLOTH_DATA_有効(服装ID)
+	SIF RESULT != 1
+		RETURN -1
+
+RETURN 1, 服装ID
+;=================================================
+;服装效果：战斗ファイナライズ
+;RESULT:0 結果(1:成功 -1:失敗)
+;=================================================
+@CLOTH_TYPE_EFFECT_1(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+	CALL CHECK_CLOTH_EFFECT(角色ID)
+	SIF RESULT == -1
+		RETURN -1
+	服装ID = RESULT:1
+
+	CALLFORM CLOTH_DATA_{服装ID}(101,角色ID)
+
+	CALL CLOTH_TYPE_キャラチェック(角色ID)
+
+RETURN 1
+;=================================================
+;服装效果：真空
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 真空の取得(0:許可 1:拒否)
+;=================================================
+@CLOTH_TYPE_EFFECT_2(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+	CALL CHECK_CLOTH_EFFECT(角色ID)
+	SIF RESULT == -1
+		RETURN -1
+	服装ID = RESULT:1
+
+	CALLFORM CLOTH_DATA_{服装ID}(102,角色ID)
+
+	CALL CLOTH_TYPE_キャラチェック(角色ID)
+
+RETURN 1
+;=================================================
+;服装效果：遭遇時
+;RESULT:0 結果(1:成功 -1:失敗)
+;=================================================
+@CLOTH_TYPE_EFFECT_3(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+	CALL CHECK_CLOTH_EFFECT(角色ID)
+	SIF RESULT == -1
+		RETURN -1
+	服装ID = RESULT:1
+
+	CALLFORM CLOTH_DATA_{服装ID}(103,角色ID)
+
+	CALL CLOTH_TYPE_キャラチェック(角色ID)
+
+RETURN 1
+;=================================================
+;服装效果：ダメ補正値を返す
+;ARG	ダメ種類
+;ARG:1	部位(EPダメ時)
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 補正値
+;=================================================
+@CLOTH_TYPE_EFFECT_ダメ補正(角色ID, ARG, ARG:1)
+#DIM 角色ID
+#DIM 服装ID
+
+
+;---エラーチェック---
+CALL CHECK_CLOTH_EFFECT(角色ID)
+SIF RESULT == -1
+	RETURN -1
+服装ID = RESULT:1
+
+;---補正値取得---
+SELECTCASE ARG
+	CASE 0
+		;HP
+		CALLFORM CLOTH_DATA_{服装ID}(1000, 角色ID)
+		LOCAL = LIMIT(RESULT, -100, 100)
+
+	CASE 1
+		;MP
+		CALLFORM CLOTH_DATA_{服装ID}(1001, 角色ID)
+		LOCAL = LIMIT(RESULT, -100, 100)
+
+	CASE 2
+		;EP
+		SELECTCASE ARG:1
+			CASE 0
+				CALLFORM CLOTH_DATA_{服装ID}(1050, 角色ID)
+				LOCAL = RESULT
+			CASE 1
+				CALLFORM CLOTH_DATA_{服装ID}(1051, 角色ID)
+				LOCAL = RESULT
+			CASE 2
+				CALLFORM CLOTH_DATA_{服装ID}(1052, 角色ID)
+				LOCAL = RESULT
+			CASE 3
+				CALLFORM CLOTH_DATA_{服装ID}(1053, 角色ID)
+				LOCAL = RESULT
+			CASEELSE
+				RETURN -1
+		ENDSELECT
+		LOCAL = LIMIT(LOCAL, -100, 100)
+
+	CASE 3
+		;CP
+		CALLFORM CLOTH_DATA_{服装ID}(1003)
+		LOCAL = LIMIT(RESULT, -100, 100)
+	CASEELSE
+		RETURN -1
+ENDSELECT
+
+RETURN 1, LOCAL
+;=================================================
+;服装效果：攻击補正値を返す
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 補正値
+;=================================================
+@CLOTH_TYPE_EFFECT_攻击補正(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+;---エラーチェック---
+CALL CHECK_CLOTH_EFFECT(角色ID)
+SIF RESULT == -1
+	RETURN -1
+服装ID = RESULT:1
+
+;---補正値取得---
+RESULT = 0
+CALLFORM CLOTH_DATA_{服装ID}(1100, 角色ID)
+LOCAL = LIMIT(RESULT, -100, 100)
+
+RETURN 1, LOCAL
+;=================================================
+;服装效果：速度補正値を返す
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 補正値
+;=================================================
+@CLOTH_TYPE_EFFECT_速度補正(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+;---エラーチェック---
+CALL CHECK_CLOTH_EFFECT(角色ID)
+SIF RESULT == -1
+	RETURN -1
+服装ID = RESULT:1
+
+;---補正値取得---
+RESULT = 0
+CALLFORM CLOTH_DATA_{服装ID}(1103, 角色ID)
+LOCAL = LIMIT(RESULT, -100, 100)
+
+RETURN 1, LOCAL
+;=================================================
+;服装效果：命中補正値を返す
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 補正値
+;=================================================
+@CLOTH_TYPE_EFFECT_命中補正(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+;---エラーチェック---
+CALL CHECK_CLOTH_EFFECT(角色ID)
+SIF RESULT == -1
+	RETURN -1
+服装ID = RESULT:1
+
+;---補正値取得---
+RESULT = 0
+CALLFORM CLOTH_DATA_{服装ID}(1104, 角色ID)
+LOCAL = LIMIT(RESULT, -100, 100)
+
+RETURN 1, LOCAL
+;=================================================
+;服装效果：魅力補正値を返す
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 補正値
+;=================================================
+@CLOTH_TYPE_EFFECT_魅力補正(角色ID)
+#DIM 角色ID
+#DIM 服装ID
+
+;---エラーチェック---
+CALL CHECK_CLOTH_EFFECT(角色ID)
+SIF RESULT == -1
+	RETURN -1
+服装ID = RESULT:1
+
+;---補正値取得---
+RESULT = 0
+CALLFORM CLOTH_DATA_{服装ID}(1106, 角色ID)
+LOCAL = LIMIT(RESULT, 0, 999)
+
+RETURN 1, LOCAL
+;=================================================
+;服装效果：リジェネ
+;ARG	BASEの種類
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULT:1 回復量
+;=================================================
+@CLOTH_TYPE_EFFECT_リジェネ(角色ID, ARG)
+#DIM 角色ID
+#DIM 服装ID
+
+;---エラーチェック---
+CALL CHECK_CLOTH_EFFECT(角色ID)
+SIF RESULT == -1
+	RETURN -1
+服装ID = RESULT:1
+
+;---回復値取得---
+RESULT = 0
+
+SELECTCASE ARG
+	CASE 0
+		;HP
+		CALLFORM CLOTH_DATA_{服装ID}(1200, 角色ID)
+	CASE 1
+		;MP
+		CALLFORM CLOTH_DATA_{服装ID}(1201, 角色ID)
+	CASE 2
+		;EP
+		CALLFORM CLOTH_DATA_{服装ID}(1202, 角色ID)
+	CASE 3
+		;CP
+		CALLFORM CLOTH_DATA_{服装ID}(1203, 角色ID)
+	CASE 4
+		;TP
+		CALLFORM CLOTH_DATA_{服装ID}(1204, 角色ID)
+	CASE 5
+		;DP
+		CALLFORM CLOTH_DATA_{服装ID}(1205, 角色ID)
+	CASEELSE
+		RETURN -1
+ENDSELECT
+LOCAL = LIMIT(RESULT, -1000, 1000)
+
+RETURN 1, LOCAL
+;=================================================
+;キャラデータ簡易チェック
+;RESULT:0 結果(1:成功 -1:失敗)
+;=================================================
+@CLOTH_TYPE_キャラチェック(角色ID)
+#DIM 角色ID
+
+	SIF 角色ID < 1 || 角色ID >= CHARANUM
+		RETURN -1
+
+	BASE:(角色ID):HP = LIMIT(BASE:(角色ID):HP,0,MAXBASE:(角色ID):HP)
+
+	IF CFLAG:(角色ID):29
+		BASE:(角色ID):MP = 0
+	ELSE
+		BASE:(角色ID):MP = LIMIT(BASE:(角色ID):MP,1,MAXBASE:(角色ID):MP)
+	ENDIF
+
+	BASE:(角色ID):EP = LIMIT(BASE:(角色ID):EP,0,MAXBASE:(角色ID):EP)
+
+	BASE:(角色ID):CP = LIMIT(BASE:(角色ID):CP,0,MAXBASE:(角色ID):CP)
+	IF BASE:(角色ID):CP <= 0
+		CFLAG:(角色ID):40 = 0
+		CFLAG:(角色ID):44 = 0
+		IF CFLAG:(角色ID):500 == 0
+			CFLAG:(角色ID):501 = 0
+		ELSE
+			CFLAG:(角色ID):501 = 101
+		ENDIF
+	ENDIF
+
+	RETURN 1
+
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;服装データ取得
+;≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡
+;=================================================
+;服装データ:有効
+;RESULT:0 結果(1:有効 -1:無効)
+;=================================================
+@GET_CLOTH_DATA_有効(服装ID)
+#DIM 服装ID
+
+	IF GET_CLOTH_CONFIG("服装",服装ID)
+		CALL GET_CLOTH_DATA_名前(服装ID)
+		IF RESULT == 1
+			RETURN 1
+		ELSE
+			RETURN -1
+		ENDIF
+	ELSE
+		RETURN -1
+	ENDIF
+
+;=================================================
+;服装データ:名前
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULTS:0 名前
+;=================================================
+@GET_CLOTH_DATA_名前(服装ID)
+#DIM 服装ID
+
+	RESULTS = %""%
+	TRYCCALLFORM CLOTH_DATA_{服装ID}(0)
+		IF RESULTS == ""
+			RETURN -1
+		ELSE
+			RETURN 1
+		ENDIF
+	CATCH
+		RETURN -1
+	ENDCATCH
+
+;=================================================
+;服装データ:説明
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULTS:0 説明
+;=================================================
+@GET_CLOTH_DATA_説明(服装ID)
+#DIM 服装ID
+
+
+	CALL GET_CLOTH_DATA_有効(服装ID)
+	IF RESULT == 1
+		RESULTS = %""%
+		CALLFORM CLOTH_DATA_{服装ID}(1)
+		RETURN 1
+	ELSE
+		RESULTS = %""%
+		RETURN -1
+	ENDIF
+
+;=================================================
+;服装データ:选择可不可
+;RESULT:0 結果(1:可 -1:不可)
+;=================================================
+@GET_CLOTH_DATA_可不可(服装ID, 角色ID)
+#DIM 服装ID
+#DIM 角色ID
+
+
+	CALL GET_CLOTH_DATA_有効(服装ID)
+	IF RESULT == 1
+		CALLFORM CLOTH_DATA_{服装ID}(2,角色ID)
+		IF RESULT == 0
+			RETURN 1
+		ELSE
+			RETURN -1
+		ENDIF
+	ELSE
+		RETURN -1
+	ENDIF
+
+;=================================================
+;服装データ:服装选择時地の文
+;RESULT:0 結果(1:成功 -1:失敗)
+;=================================================
+@GET_CLOTH_DATA_选择文(服装ID, 角色ID)
+#DIM 服装ID
+#DIM 角色ID
+
+	CALL GET_CLOTH_DATA_有効(服装ID)
+	IF RESULT == 1
+		CALLFORM CLOTH_DATA_{服装ID}(5,角色ID)
+		RETURN 1
+	ELSE
+		RETURN -1
+	ENDIF
+
+;=================================================
+;服装データ:ステータス服装表示
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULTS:0 表示
+;=================================================
+@GET_CLOTH_DATA_服装表示(服装ID, 角色ID)
+#DIM 服装ID
+#DIM 角色ID
+#DIM CP率
+
+	CALL GET_CLOTH_DATA_有効(服装ID)
+	IF RESULT == 1
+		CP率 = BASE:(角色ID):CP * 100 / MAXBASE:(角色ID):CP
+		IF CP率 > 66
+			LOCAL = 10
+		ELSEIF CP率 > 33
+			LOCAL = 11
+		ELSEIF CP率 > 0
+			LOCAL = 12
+		;脚部的装备が残っている時はここで変更
+		ELSEIF CFLAG:(角色ID):500
+			CFLAG:(角色ID):501 = 101
+			LOCAL = 12
+		ENDIF
+		RESULTS = %""%
+		CALLFORM CLOTH_DATA_{服装ID}(LOCAL,角色ID)
+		IF RESULTS == ""
+			CALL GET_CLOTH_DATA_名前(服装ID)
+		ENDIF
+		RETURN 1
+	ELSE
+		RESULTS = %""%
+		RETURN -1
+	ENDIF
+
+;=================================================
+;服装データ:遭遇時服装表現
+;RESULT:0 結果(1:成功 -1:失敗)
+;RESULTS:0 表現
+;=================================================
+@GET_CLOTH_DATA_服装表現(服装ID, 角色ID)
+#DIM 服装ID
+#DIM 角色ID
+#DIM CP率
+
+	CALL GET_CLOTH_DATA_有効(服装ID)
+	IF RESULT == 1
+		CP率 = BASE:(角色ID):CP * 100 / MAXBASE:(角色ID):CP
+		IF CP率 > 66
+			LOCAL = 20
+		ELSEIF CP率 > 33
+			LOCAL = 21
+		ELSEIF CP率 > 0
+			LOCAL = 22
+		;脚部的装备が残っている時はここで変更
+		ELSEIF CFLAG:(角色ID):500
+			CFLAG:(角色ID):501 = 101
+			LOCAL = 22
+		ENDIF
+		RESULTS = %""%
+		CALLFORM CLOTH_DATA_{服装ID}(LOCAL,角色ID)
+		RETURN 1
+	ELSE
+		RESULTS = %""%
+		RETURN -1
+	ENDIF
+
+;=================================================

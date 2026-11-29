@@ -1,0 +1,86 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 200 ランダムイベント発生 - 136 史莱姆
+; ------------------------------------------------------------------------------
+
+; □ 1 服を溶かされた
+@KOJO_27_0_SYSTEM_MESSAGE_200_136_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; もともと全裸
+	IF BASE:CP == 0
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d但、本来就没穿衣服…\d\n"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 队伍成员ーにいる
+		IF NO:1 == 27 || NO:(FLAG:10) == 27 || NO:(FLAG:11) == 27
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这家伙……软软的可能很舒服……」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「只是黏糊糊恶心，应该没什么害处吧？」\n"
+			ENDSELECT
+
+		; 同室に居て巻き込まれた
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「感觉被顺便袭击了……本来就什么都没穿……」\n"
+			ENDSELECT
+		ENDIF
+
+	; 通常
+	ELSE
+		; 队伍成员ーにいる
+		IF NO:1 == 27 || NO:(FLAG:10) == 27 || NO:(FLAG:11) == 27
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哇哇！？这是什么！？对我的衣服做什么啊！」\n"
+			ENDSELECT
+
+		; 同室に居て巻き込まれた
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「等等！！和我没关系吧！？」\n"
+			ENDSELECT
+		ENDIF
+
+		; 触装中なら追加口上
+		IF CFLAG:40
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「诶诶？色情衣服也溶解？\n　如果舒服的话，色情衣服和滑溜溜两者都有就好了～♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「诶诶！？衣服在溶解！？…这衣服不是你们的同族吗！？\n　我溶解了反而更好！」\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; □ 2 回避した
+@KOJO_27_0_SYSTEM_MESSAGE_200_136_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啦，不小心躲开了真可惜♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「发、发现真好……」\n"
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「想偷袭的话，再注意一下周围呢」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「时机太嫩了！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哇！好险！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这种家伙很可怕呢～从只溶解衣服到吃掉对方的都有」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 全裸なら追加口上
+	IF BASE:CP == 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「大概是溶解衣服的家伙，但我什么都没穿呢～♪」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「溶解衣服的生物，对现在的我毫无意义吧\n　那么想溶解的话，先给我能溶解的衣服啊」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

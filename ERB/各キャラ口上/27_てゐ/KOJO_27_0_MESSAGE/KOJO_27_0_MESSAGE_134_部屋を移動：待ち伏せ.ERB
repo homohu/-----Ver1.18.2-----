@@ -1,0 +1,108 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 134 房间を移動：埋伏
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_134(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+#DIM ENEMY_COUNT
+
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「费洛蒙四溢的兔子，躲起来也没用吧♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「那么～，谁会来吃色色的兔子呢～♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被发现的话我就主动袭击♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（有没有人能来帮帮我呢……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（比起乱动，还是先观察一下周围的情况……）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「比起奇怪的生物，还是熟人出现更让人开心」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「躲在阴影里……嘿」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「埋伏的时候从后面……希望不要这样」\n"
+	ENDSELECT
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 移動前房间の污染度で追加口上
+	; 清浄
+	IF FLAG:(50 + FLAG:5) < 10
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「干净的房间，是不是不能期待色色的敌人呢？」\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这么干净的地方，应该有正常人会路过——）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「太干净的房间敌人可能不靠近呢」\n"
+		ENDSELECT
+
+	; 通常
+	ELSEIF FLAG:(50 + FLAG:5) < 40
+
+	; 軽度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 70
+
+	; 中度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 100
+
+	; 重度污染
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「在这种糟糕的地方埋伏，身体都要沾上淫靡的气味了♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「埋伏之前先把房间打扫干净就好了」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 同室の敵数カウント
+	; 正体未看破ドッペルは敵に見えないので除外
+	VARSET ENEMY_COUNT
+	FOR LCOUNT, 1, FLAG:1
+		IF DA:LCOUNT:4 == FLAG:5 && DA:LCOUNT:1 > 0
+			IF DA:LCOUNT:0 == 18 && !DA:LCOUNT:45
+			ELSE
+				ENEMY_COUNT += 1
+			ENDIF
+		ENDIF
+	NEXT
+
+	; 同室に敵は居ないなら追加口上
+	IF ENEMY_COUNT == 0
+		SELECTCASE KOJO_MODE
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（埋伏虽好，但也许应该在房间安全的时候行动）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「没有敌人的房间，顺便休息一下」\n"
+		ENDSELECT
+
+	; 同室に敵が居るなら追加口上
+	ELSEIF ENEMY_COUNT > 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（附近有色色的兔子哦～♥）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜…… 敌人就在旁边……）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜…… 躲这么近可能也没用……）\n"
+		CASE "強気"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（躲在敌人旁边这种事，敌人也想不到吧）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不让附近的敌人发现，藏好——）\n"
+		ENDSELECT
+
+		; ちょっと同室に敵が多すぎる
+		IF ENEMY_COUNT > 3
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（周围全是敌人♥ 运气不好被抓到的话，肯定——♥♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（埋伏……什么的，敌人太多动不了…… 现在动的话绝对在到达出口前就被袭击了……）\n"
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（啊啊真是全是敌人！ 好啊，来陪你们！ 倒是给我露出破绽啊！）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（在全是敌人的地方埋伏，是不是自杀行为……）\n"
+			ENDSELECT
+		ENDIF
+	ENDIF
+	CALL KOJO_27_0_FIX_MESSAGE
+
+RETURN 1

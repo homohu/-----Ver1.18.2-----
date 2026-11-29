@@ -1,0 +1,53 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0691 沃加诺伊 三段A
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_691(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 拘束中の攻击なので、それを意識した口上もあり
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「屁股洞、进进出出……♥ 嗯啊啊♥ 翻出来了♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「被抓住、屁股看不见的状态下…… 好厉害、被欺负着♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（屁股被弄得乱七八糟……♥ 被抓住逃不掉、没办法呢♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（骗人♥ 这些全部是我屁股被挖弄的声音♥♥）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被舔来舔去……♥ 用淫荡的声音舔屁股洞……♥♥）\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯哦……！？ 顶到屁股深处……！？ 嘻啊啊、拔出去！？ 不要反复！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊啊！？ 对我的屁股在做什么！？ 好可怕！ 看不见好可怕！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（屁股被弄得乱七八糟……却…… 被抓住逃不掉……）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（骗人！？ 这些全部是我屁股被挖弄的声音！？）\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被舔来舔去……！ 用淫荡的声音舔屁股洞……！！）\n"
+	ENDSELECT
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

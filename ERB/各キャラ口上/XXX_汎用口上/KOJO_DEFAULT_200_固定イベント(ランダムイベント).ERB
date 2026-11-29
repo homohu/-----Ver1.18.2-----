@@ -1,0 +1,491 @@
+﻿
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  130    発生イベント:痊愈泉水
+; / ARG:2    0    0:飲んだ 1:飲まない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_130_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「呼，活过来了……」"
+    CALL ADD_RAND_MESSAGE, @"「噗哈……这是什么好好喝……！」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_活泼
+        CALL ADD_RAND_MESSAGE, @"「好喝——！　感觉元气百倍！」"
+	ENDSELECT
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  131    発生イベント:发情泉水
+; / ARG:2    0    0:飲んだ 1:飲まない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_131_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"（突然身体……　好热♥　好热……呜♥）"
+    CALL ADD_RAND_MESSAGE, @"「不、不妙……♥　这个喝了是不是不该喝的……♥♥」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  132    発生イベント:能力提升泉水
+; / ARG:2    0    0:飲んだ 1:飲まない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_132_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「不可思议的水呢，力量涌上来想跳舞」"
+    CALL ADD_RAND_MESSAGE, @"「好厉害！　现在感觉什么都能做！」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  133    発生イベント:澄清泉水
+; / ARG:2    0    0:飲んだ
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_133_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「能弄到干净的水真是帮大忙了」"
+    CALL ADD_RAND_MESSAGE, @"「确保水源很重要呢」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  133    発生イベント:澄清泉水
+; / ARG:2    1    1:泉に入った
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_133_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「冰凉的好舒服……」"
+    CALL ADD_RAND_MESSAGE, @"「呀……虽然冷……但莫名平静……」"
+    CALL ADD_RAND_MESSAGE, @"「呼啊～好舒服～」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  133    発生イベント:澄清泉水
+; / ARG:2    5    5:草药取得
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_133_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 草药のストック十分、もう持てない
+	IF ITEM:(73) == GET_ITEM_MAX(73)
+        CALL ADD_RAND_MESSAGE, @"「这些草够了吧」"
+        CALL ADD_RAND_MESSAGE, @"「不要全拿走留一些」"
+
+	; まだ持てる
+	ELSE
+        CALL ADD_RAND_MESSAGE, @"「似乎能用呢，这个」"
+        CALL ADD_RAND_MESSAGE, @"「这草是……！」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+		CASE 性格_细心
+            CALL ADD_RAND_MESSAGE, @"「有能用的东西呢」"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  134    発生イベント:白浊泉水
+; / ARG:2    3    3:水に入った（速度アップ）
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_134_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「啊，虽然有点滑滑的但温暖」"
+    CALL ADD_RAND_MESSAGE, @"「外表看起来感觉不错」"
+
+
+    CALL ADD_RAND_MESSAGE, @"「哎呀，意外。是让人peace的东西？」"
+    CALL ADD_RAND_MESSAGE, @"「下次喝喝看？」"
+    CALL ADD_RAND_MESSAGE, @"「嘛，牛奶也是白的」"
+
+    CALL ADD_RAND_MESSAGE, @"「这个液体，为什么是白色的呢？」"
+    CALL ADD_RAND_MESSAGE, @"「总觉得心情爽快呢」"
+    CALL ADD_RAND_MESSAGE, @"「清爽舒畅，high tension的感觉？」"
+    CALL ADD_RAND_MESSAGE, @"「干劲涌上来了呢」"
+
+		; 性格別 追加口上
+		SELECTCASE CFLAG:100
+			CASE 性格_活泼
+                CALL ADD_RAND_MESSAGE, @"「元气流进来了～」"
+                CALL ADD_RAND_MESSAGE, @"「清爽，滑溜溜～」"
+
+			CASE 性格_聪明
+                CALL ADD_RAND_MESSAGE, @"「预料总是被鲜艳地背叛呢。总是这样就好了」"
+
+			CASE 性格_幸运
+
+                CALL ADD_RAND_MESSAGE, @"「清爽，滑溜溜～」"
+                CALL ADD_RAND_MESSAGE, @"「复活吧～，复活吧～，肌力～」"
+			CASE 性格_辣妹
+                CALL ADD_RAND_MESSAGE, @"「复活吧～，复活吧～，肌力～」"
+			CASE 性格_悠闲
+                CALL ADD_RAND_MESSAGE, @"「复活吧～，复活吧～，肌力～」"
+
+			CASE 性格_随性
+
+                CALL ADD_RAND_MESSAGE, @"「变成了奢侈的时光呢」"
+
+		ENDSELECT
+
+
+
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  135    発生イベント:不可思议之泉水
+; / ARG:2    0    0:水を飲んだ(HP・MP・EP全回復)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_135_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「好厉害的酒……　稍微带点回去……　咦？」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  137    発生イベント:壁触手
+; / ARG:2    2    1:触手に捕まった 2:回避した
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_137_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「真是，大意和疏忽都要不得」"
+    CALL ADD_RAND_MESSAGE, @"「连墙壁和地板都得注意」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「遗憾，那种程度已经预料到了」"
+	CASE 性格_细心
+        CALL ADD_RAND_MESSAGE, @"「趁虚而入的动作不错，但仅此而已」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  138    発生イベント:落穴
+; / ARG:2    1    1:穴に落ちた
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_138_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「不、不会吧！？　落穴！？」"
+    CALL ADD_RAND_MESSAGE, @"「呜、地板突然……！」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  138    発生イベント:落穴
+; / ARG:2    2    2:回避した
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_138_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「好险，差点就掉下去了」"
+    CALL ADD_RAND_MESSAGE, @"「吓死我了……」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  140    発生イベント:行李袋
+; / ARG:2    0    0:開けた 1:開けない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_140_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「是谁掉的吗？」"
+    CALL ADD_RAND_MESSAGE, @"「这种地方有行李袋……？」"
+    CALL ADD_RAND_MESSAGE, @"「主人不在的话……就是那样吧……借用了」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「不知道是谁掉的，有效利用吧」"
+	CASE 性格_幸运
+        CALL ADD_RAND_MESSAGE, @"「这种地方掉着道具，一定是平时行善呢」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「不知道是谁掉的，收下也没问题吧」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  140    発生イベント:行李袋
+; / ARG:2    1    0:開けた 1:開けない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_140_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「算了吧，有奇怪的东西就可怕了」"
+    CALL ADD_RAND_MESSAGE, @"「刚才动了……」"
+    CALL ADD_RAND_MESSAGE, @"「再怎么也太可疑了……」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  141    発生イベント:行李袋陷阱
+; / ARG:2    0    0:開けた 1:開けない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_141_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「敌、敌人！？　是陷阱吗！？」"
+    CALL ADD_RAND_MESSAGE, @"「怎么会！？　骗人的吧……！」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  141    発生イベント:行李袋陷阱
+; / ARG:2    1    0:開けた 1:開けない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_141_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 発生イベント:行李袋で処理
+	CALL KOJO_DEFAULT_200_140_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  143    発生イベント:不可思议的气体
+; / ARG:2    5    5:テンションが下がった(TP=0)
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_143_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「突然……　情绪低落……」"
+    CALL ADD_RAND_MESSAGE, @"「咦……怎么了……突然没干劲了……」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  151    発生イベント:偷袭
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_151(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「什、什么！？」"
+    CALL ADD_RAND_MESSAGE, @"「偷袭！？」"
+    CALL ADD_RAND_MESSAGE, @"「从、从哪里！？」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  152    発生イベント:C寄生淫虫
+; / ARG:2    1    1:扶他化 2:既に扶他 3:淫虫を回避
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_152_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「不、不要！？　放开我……呜！？」"
+    CALL ADD_RAND_MESSAGE, @"「等一下……！　为什么会在那种地方……！？　放开我！」"
+
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  153    発生イベント:淫虫肌
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_153(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「这些家伙……　缠在皮肤上……」"
+    CALL ADD_RAND_MESSAGE, @"「不要……！　好恶心……」"
+RETURN 1
+
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  170    黄瓜田
+; / ARG:2    3    食べさせられた
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_170(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「这里的植物怎么了……」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「以为是普通植物大意了……」"
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「真是♪　积极的黄瓜先生呢♪」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「以为是普通黄瓜……」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  171    発生イベント:行李袋陷阱催眠兽
+; / ARG:2    0    0:開けた 1:開けない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_171_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「什、什么这家伙！？　怎么进来的！？」"
+    CALL ADD_RAND_MESSAGE, @"「没听说过这种！」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_沉默
+        CALL ADD_RAND_MESSAGE, @"「可恶，狡猾！」"
+	CASE 性格_积极
+        CALL ADD_RAND_MESSAGE, @"「诶！？　诶诶诶！？」"
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「这个生物，没人打开的话打算怎么办？」"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「糟了，是陷阱！」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「再睡一会，来来回到袋子里」"
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「呜……　骗人的……！？」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「再回袋子里！　啊别出来！」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  171    発生イベント:行李袋陷阱催眠兽
+; / ARG:2    1    0:開けた 1:開けない
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_171_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 発生イベント:行李袋で処理
+	CALL KOJO_DEFAULT_200_140_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN RESULT
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  173    発生イベント:动物耳朵
+; / ARG:2    2    2:动物耳朵取得
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_173_2(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「诶，等一下这是什么！？　耳朵！？」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「长出了可爱的耳朵！？」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  173    発生イベント:动物耳朵
+; / ARG:2    3    3:食べずに立ち去った
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_173_3(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「有点不想吃呢」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  173    発生イベント:动物耳朵
+; / ARG:2    4    4:动物耳朵丧失
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_173_4(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「呼，恢复原样了呢」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「耳朵消失了，明明很可爱的」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  173    発生イベント:动物耳朵
+; / ARG:2    5    5:HP回復
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_173_5(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「哎呀，比想象中好吃」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  173    発生イベント:动物耳朵
+; / ARG:2    6    6:动物耳朵と尾巴取得
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_173_6(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「诶，等一下这是什么！？　耳朵！？连尾巴都！？」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「长出了可爱的耳朵！？」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「啊，这个耳朵和尾巴，能动」（扑哧扑哧）"
+	CASE 性格_热血
+        CALL ADD_RAND_MESSAGE, @"「这是龙的尾巴吗？」"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「更想要毛茸茸的狐狸什么的……」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  173    発生イベント:动物耳朵
+; / ARG:2    7    7:动物耳朵と毛绒尾巴取得
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_173_7(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「诶，等一下这是什么！？　耳朵！？连尾巴都！？啊，软绵绵的」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_辣妹
+        CALL ADD_RAND_MESSAGE, @"「长出了可爱的耳朵！？」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「啊，这个耳朵和尾巴，能动」（扑哧扑哧）"
+	CASE 性格_随性
+        CALL ADD_RAND_MESSAGE, @"「现在是猫的心情……。打理好像很麻烦……」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  174    発生イベント:媚药温泉
+; / ARG:2    1    1:落下した
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_174_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「呜啊啊！？　好热！？　这水好热！？」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_消极
+        CALL ADD_RAND_MESSAGE, @"「不……不要……！？　这水，渗进来了……呜！？」"
+	ENDSELECT
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  175    発生イベント:白浊温泉
+; / ARG:2    1    1:落下した
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_175_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「放开我！　呜啊！？　做什么呀！？」"
+    CALL ADD_RAND_MESSAGE, @"「呜……噗啊……呜！　住手……呜……！　咕呜……呜……！」"
+    CALL ADD_RAND_MESSAGE, @"「不要！　什么呀这个，好脏！」"
+    CALL ADD_RAND_MESSAGE, @"「咳哈。呜呜……喝下去了……」"
+RETURN 1
+
+; ////////////////////////////
+; / ARG:0  200    ランダムイベント発生
+; / ARG:1  201    発生イベント:石碑
+; / ARG:2    0    0:読むことが出来なかった 1:読めた
+; / ARGS:0        自分の名前
+@KOJO_DEFAULT_200_201_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+    CALL ADD_RAND_MESSAGE, @"「这是文字吗？」"
+    CALL ADD_RAND_MESSAGE, @"「那个……　写了什么呢？」"
+
+	; 性格別 追加口上
+	SELECTCASE CFLAG:100
+	CASE 性格_聪明
+        CALL ADD_RAND_MESSAGE, @"「完全看不懂，但可能是关于这个地方的线索呢」"
+	CASE 性格_悠闲
+        CALL ADD_RAND_MESSAGE, @"「想了也看不懂，嘛算了」"
+	ENDSELECT
+RETURN 1
+
+

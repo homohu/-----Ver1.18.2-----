@@ -1,0 +1,63 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 139 遭遇時会話：道具を強請られた
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_139(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 道具強請り失敗は別関数で処理
+	SIF ARG:1 == 0
+		RETURN 0
+
+	; 蝴蝶梦丸を盛られた酒を飲んで睡眠中に抜き取られる
+	IF CFLAG:25
+        CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%没注意到翻找行李的%ARGS:0%，沉沉地睡着…\n"
+
+	; 丧失中に抜き取られる
+	ELSEIF CFLAG:29
+
+	; 魔法拘束具で拘束中
+	ELSEIF CFLAG:504
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「当着本人的面堂堂正正地偷东西什么的可没有哦——」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「等等！ 不要随便拿走啊！」\n"
+		ENDSELECT
+
+	; 普通に渡す
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「真没办法……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我的好意可是很贵的哦？」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1
+
+
+; □ 0 何も渡さなかった
+; 丧失中に「渡さない」は発生しないので分岐なし
+@KOJO_27_0_SYSTEM_MESSAGE_139_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 魔法拘束具で拘束中
+	IF CFLAG:504
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「从动不了的人那里偷东西，真过分呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊是嘛，就跟路边捡到的道具袋一个待遇呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我没有什么能给妳的东西」\n"
+		ENDSELECT
+
+	; 通常行動中
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「遗憾手头没有呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「我倒是想要点什么」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

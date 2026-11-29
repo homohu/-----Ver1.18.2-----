@@ -1,0 +1,40 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 12 敵の通常攻击 (命中) - 攻击種類別 0999 生物工厂 喉
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_12_999(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; イラマチオ状态で喋れないので睡眠時・丧失時・放弃での分岐いらないかも
+
+	; 優先口上指定
+	CALL KOJO_27_0_SET_IMPORTANT_FLAG()
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呼～♥ 嗯ﾞ布呜ﾞ～♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯布……♥ 嗯布……♥ 嗯布呜呜……♥♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「哦布……！？ 噗噗噗……♥ 哦布噗呜……♥♥」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「什、干什么…哦…哦布！？ 噗噗……！？ 哦布啊啊……啊啊……！！」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「咕…噗咕咕…… 噗噗… 哦布呜……！？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「噗布……！？ 嗯咕哦！？ 嗯噗哦哦哦！？」\n"
+	ENDSELECT
+RETURN 1

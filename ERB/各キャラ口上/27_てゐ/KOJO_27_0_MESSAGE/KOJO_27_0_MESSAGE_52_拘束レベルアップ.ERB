@@ -1,0 +1,171 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 52 拘束レベルアップ
+;
+;   拘束レベルは1～5まで
+;   レベル5で一度だけ拘束MAX信息を表示
+;   それ以降は 53 拘束レベルMAX継続が呼び出される
+; ------------------------------------------------------------------------------
+
+; □ 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_52(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠か丧失なら何もしないで返回
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	SELECTCASE KOJO_MODE
+	CASE "淫乱"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「这样的话……　就逃不掉了呢……♥」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「再稍微，温柔一点……♥」\n"
+	CASE "发情"
+        CALL KOJO_27_0_ADD_MESSAGE , @"（被紧紧勒住……　明明应该……痛的，却有种奇怪的感觉……！？）"
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 发情状态なら地の文追加
+		IF CFLAG:28
+            CALL KOJO_27_0_ADD_MESSAGE , @"\n\d被强制发情的%CALLNAME:TARGET%，对疼痛以外的奇妙感觉感到困惑\d"
+			CALL KOJO_27_0_PARAGRAPH_MESSAGE
+		ENDIF
+        CALL KOJO_27_0_ADD_MESSAGE , @"\n"
+	CASEELSE
+		IF BASE:MP >= (MAXBASE:MP / 100 * 66)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「住手—！　不要拉我—！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「等一下……　勒得太紧了……啊」\n"
+		ELSEIF BASE:MP >= (MAXBASE:MP / 100 * 33)
+            CALL KOJO_27_0_ADD_MESSAGE , @"「咕……！　放开……啊！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「放开我！　求你了！」\n"
+		ELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「原谅我吧……　求你了，原谅我吧…………」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「求求您……　放开……　我……」\n"
+		ENDIF
+	ENDSELECT
+RETURN 1
+
+
+; □ 拘束状态分岐
+; ◆ 0 拘束
+@KOJO_27_0_SYSTEM_MESSAGE_52_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠か丧失なら何もしないで返回
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 拘束レベルによる分岐
+	SELECTCASE ARG:1
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这种程度，马上就能挣脱的！」\n"
+		ENDSELECT
+	CASE 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「还以为能轻易挣脱，比想象中更强……！」\n"
+		ENDSELECT
+	CASE 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（几乎被吊在半空，没法好好抵抗……！）\n"
+		ENDSELECT
+	CASE 4
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（怎么办……　手也，脚也几乎动不了……）\n"
+		ENDSELECT
+	CASE 5
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「已经不行了，动不了……」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1
+
+
+;  拘束状态分岐
+; ◆ 1 丸呑
+@KOJO_27_0_SYSTEM_MESSAGE_52_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 睡眠か丧失なら何もしないで返回
+	SIF CFLAG:25 || CFLAG:29
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 拘束レベルによる分岐
+	SELECTCASE ARG:1
+	CASE 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不、不要吃我～！」\n"
+		ENDSELECT
+	CASE 2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不要啊！　越来越往里面了！」\n"
+		ENDSELECT
+	CASE 3
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（要被吃掉了……啊！　真的要被吃掉了……啊！）\n"
+		ENDSELECT
+	CASE 4
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（手脚的自由……　几乎动不了……）\n"
+		ENDSELECT
+	CASE 5
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要……　这样下去，我……）\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1
+

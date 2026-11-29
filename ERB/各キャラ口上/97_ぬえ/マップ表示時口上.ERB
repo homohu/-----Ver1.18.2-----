@@ -1,0 +1,385 @@
+﻿
+;※書き足しやすいように一時的に分割中
+;　必ず後でまとめること！
+;外れたらもう一回抽選
+
+;マップ表示
+	;蕾米莉亚口上を全面的に参考、あとはYMのひとこと口上とか
+@KOJO_97_MAPTALK
+
+
+
+
+		;初日、一番最初の信息
+		IF DAY:0 == 1 && TIME:0 == 0
+            CALL SPLIT_HEARTL_K97("「弹幕似乎勉强能打出来呢。不过打在墙上也没什么反应，吗。」")
+            CALL SPLIT_HEARTL_K97("「总之先探探周围的情况吧」")
+		;優先度最高のグループ
+		;臨月、疲労限界、尿意限界。間もなくなんらかのイベントが起こる
+		;と思ったけど疲労、寄生進行は別口で口上出るからオミット
+		;ELSEIF (CFLAG:23  && CFLAG:23 >= 3) || FLAG:7 >= 7
+
+		;尿意80以上で最優先表示
+		;尿意［決壊］
+		ELSEIF FLAG:522 == 1 && BASE:TARGET:6 >= 90
+			;嗜酒癖
+			;嗜酒癖持ちでここまで貯まるのだろうか
+			IF TALENT:57
+                CALL SPLIT_HEARTL_K97("（已经不行了，不行了啊啊啊！好想尿尿，好想哗啦啦地尿出来♥，好想漏出来啊啊啊！！）")
+			;普通の膀胱
+			ELSE
+                CALL SPLIT_HEARTL_K97("「呜呜尿尿～！就在这里解决也没问题吧，对吧？再走一步就要漏出来了啦！」")
+			ENDIF
+		;尿意[限界]
+		ELSEIF FLAG:522 == 1 && BASE:TARGET:6 >= 80
+			;嗜酒癖
+			IF TALENT:57
+                CALL SPLIT_HEARTL_K97("（膀胱涨得鼓鼓的好舒服……♥　一定会尿出好多好多吧）")
+			;普通の膀胱
+			ELSE
+                CALL SPLIT_HEARTL_K97("「要、要漏出来了……呜、咕、唔咿咿咿」")
+                CALL SPLIT_HEARTL_K97("鵺双腿交叉，拼命忍耐着尿意……")
+			ENDIF
+		;喪失で苗床じゃない
+		ELSEIF CFLAG:29 && CFLAG:801 == 0
+            PRINTDATAL
+                DATAFORM 「已经不想再战斗了…。要是再被那些家伙发现的话……」
+                DATAFORM 「就这样，回不去的话就一直待在这里…？那样的话……」
+                DATAFORM 「糟了…，脑子转不动了……」
+                DATAFORM 「腿好重，已经不想走路了。就算被袭击也无所谓了……」
+                DATAFORM 「反正大概也出不去了吧。那样的话，干脆，成为苗床也……」
+                DATAFORM 「与其在幻想乡孤身一人，不如在这里被弄得舒服……」
+                DATAFORM 「哈哈…，连这种来历不明的怪物都打不过，看来我也该告老还乡了……」
+                DATAFORM （脑袋昏昏沉沉的……。又要被侵犯了吗。反正多少次都一样了）
+			ENDDATA
+		ELSE
+			;優先度高のグループ
+			;发情、衣服、尿意等一時的な状态について
+			;エロイのはきもち確率高めに
+			SELECTCASE RAND:5
+				;发情
+				CASE 1
+					;苗床で发情しまくり
+					IF CFLAG:801 && CFLAG:28 >= 9
+						SELECTCASE RAND:6
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("（子宫一直扑通扑通地跳个不停……♥　想要被播种、想要啊♥）")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「嗯♥　哈啊♥　身体发情得太厉害了……已经穿不住衣服了啦！」")
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「呜……啊啊啊♥　性爱、满脑子都是性爱的事情……♥」")
+							CASE 3
+                                CALL SPLIT_HEARTL_K97("「现在不马上把肉棒插进来的话就要变得奇怪了♥　但是自己弄又觉得太浪费了……啊—怎么办啊！」")
+							CASE 4
+                                CALL SPLIT_HEARTL_K97("（呜呜……啊啊……♥　小穴的口水停不下来啊♥♥）")
+							CASE 5
+                                CALL SPLIT_HEARTL_K97("「肉棒大人♥　想要能来开垦我这湿漉漉小穴的肉棒啊♥」")
+						ENDSELECT
+					;发情値高
+					ELSEIF CFLAG:28 >= 5
+						SELECTCASE RAND:4
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「……哈啊、身体、好热……。不管被做什么都要高潮了♥」")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("（好痒……。小穴发情了啊啊♥）")
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("（下次会怎么让我高潮呢……糟糕、现在就开始期待得快要高潮了♥）")
+							CASE 3
+                                CALL SPLIT_HEARTL_K97("「呜呜、呜呜……痒得受不了了。自慰……来做一下吧……♥」")
+						ENDSELECT
+					;それなりに发情
+					ELSEIF CFLAG:28
+						SELECTCASE RAND:3
+							CASE 0
+                                CALL SPLIT_HEARTL_K97("「呜呜—、到处都变得敏感起来了」")
+							CASE 1
+                                CALL SPLIT_HEARTL_K97("「哈啊、哈啊♥　痒起来了、都没法好好走路……」")
+							CASE 2
+                                CALL SPLIT_HEARTL_K97("「呜、啊啊、满脑子想的都是色情的事情……♥　在这种地方……！」")
+						ENDSELECT
+					;はずれ
+					ELSE
+                        CALL KOJO_97_MAPTALK
+					ENDIF
+				;触手服
+				CASE 2
+					IF CFLAG:40
+						;苗床か触手中毒2Lv以上
+						IF CFLAG:801 || ABL:11 >=2
+							SELECTCASE RAND:10
+								CASE 0
+                                    CALL SPLIT_HEARTL_K97("「暖暖的又会让我舒服、就算从这里出去也穿着这件衣服也不错呢」")
+								CASE 1
+                                    CALL SPLIT_HEARTL_K97("「啊…嗯呀啊♥　不要突然动起来啦♥」")
+								CASE 2
+                                    CALL SPLIT_HEARTL_K97("「嗯……♥　在衣服里面被玩弄比想象中还要……♥」")
+								CASE 3
+                                    PRINTFORMDL 被触手服刺激着的鵺发出了撒娇般的甜美声音……
+								CASE 4
+                                    CALL SPLIT_HEARTL_K97("「衣服里面…闷得都是淫靡的气味♥」")
+								CASE 5
+                                    CALL SPLIT_HEARTL_K97("「嗯♥　呼啊♥　呀♥　衣服里面……一直被玩弄着……轻飘飘地高潮个不停♥」")
+								CASE 6
+                                    CALL SPLIT_HEARTL_K97("「呀呼♥　小穴被浅浅地掏弄着……　啊嘻♥　子宫、好难受啊！」")
+								CASE 7
+                                    CALL SPLIT_HEARTL_K97("「触手……聚集在乳头上、啊—♥  啊啊—♥　要融化了呜♥」")
+								CASE 8
+                                    CALL SPLIT_HEARTL_K97("「嗯喵啊！哦嘻♥　肛门……入口好痒♥　啊嘻嘻—♥」")
+								CASE 9
+                                    CALL SPLIT_HEARTL_K97("「呀啊♥　不要啊！　不要弹弄阴蒂啊啊啊！！　腰要弹起来了呜♥」")
+							ENDSELECT
+						;触手スーツによる性感開発をされたことがある
+							;ELSEIF
+						;其他
+						ELSE
+							SELECTCASE RAND:7
+								CASE 0
+                                    CALL SPLIT_HEARTL_K97("「一直穿着这个的话……。我才不会被这种东西给堕落了呢！」")
+								CASE 1
+                                    CALL SPLIT_HEARTL_K97("「呀啊啊……♥　不要突然动起来啊！！」")
+								CASE 2
+                                    CALL SPLIT_HEARTL_K97("「嗯……里面有奇怪的汁液渗出来了……」")
+								CASE 3
+                                    CALL SPLIT_HEARTL_K97("「这件奇怪的衣服迟早也会习惯的吧。反过来把它给吸收了」")
+								CASE 4
+                                    CALL SPLIT_HEARTL_K97("「至少穿着这件衣服有什么好处的话……」")
+								CASE 5
+                                    CALL SPLIT_HEARTL_K97("「呜呜、衣服里面好闷～！这个气味、头晕目眩的……」")
+								CASE 6
+                                    CALL SPLIT_HEARTL_K97("「呀……！不要突然撑开啊～！呜呜、只有那里凉飕飕的感觉好奇怪」")
+							ENDSELECT
+						ENDIF
+					;はずれ
+					ELSE
+                        CALL KOJO_97_MAPTALK
+					ENDIF
+				;浅い尿意
+				CASE 3
+					IF BASE:6 >= 60
+						;嗜酒癖
+						;嗜酒癖だとここから漏らし得る
+						IF TALENT:57
+							SELECTCASE RAND:3
+								CASE 0
+                                    CALL SPLIT_HEARTL_K97("「呜啊、已经、想要尿尿了……」")
+								CASE 1
+                                    CALL SPLIT_HEARTL_K97("（站着漏尿意外地很舒服呢……）")
+								CASE 2
+                                    CALL SPLIT_HEARTL_K97("「！！　好像漏出来了一点……也许」")
+							ENDSELECT
+						;其他
+						ELSE
+							SELECTCASE RAND:3
+								CASE 0
+                                    CALL SPLIT_HEARTL_K97("「稍微去摘个花……、虽然、这里只有恶心的花」")
+								CASE 1
+                                    CALL SPLIT_HEARTL_K97("「呜～厕所厕所、得找个能方便的地方……」")
+								CASE 2
+                                    PRINTFORMDL 鵺开始有些坐立不安了……
+							ENDSELECT
+						ENDIF
+					;実はそれほど尿意たまってない
+					ELSE
+                        CALL KOJO_97_MAPTALK
+					ENDIF
+				;裸
+				CASE 4
+					IF BASE:3 == 0
+						;苗床
+						IF CFLAG:801
+							SELECTCASE RAND:4
+								CASE 0
+                                    CALL SPLIT_HEARTL_K97("「哎呀～、在这种地方全裸的话马上就会被袭击了呢♥　偷瞄」")
+								CASE 1
+                                    CALL SPLIT_HEARTL_K97("（被看到了……、我羞耻的身体、从各个地方……♥）")
+								CASE 2
+                                    CALL SPLIT_HEARTL_K97("「裸体的话随时都欢迎肉棒的感觉呢。嘛也没说错就是了♥」")
+								CASE 3
+                                    CALL SPLIT_HEARTL_K97("「在这么多强奸魔中裸着走路什么的……好兴奋♥」")
+							ENDSELECT
+						;其他
+						ELSE
+							SELECTCASE RAND:4
+								CASE 0
+                                    CALL SPLIT_HEARTL_K97("「得快点去找换的衣服才行」")
+								CASE 1
+                                    CALL SPLIT_HEARTL_K97("「要是能用正体不明的种子的话裸体也能想办法应付呢～。但是对付这里的家伙们大概没效果吧」")
+								CASE 2
+                                    CALL SPLIT_HEARTL_K97("「有带替换的衣服吗」")
+								CASE 3
+                                    CALL SPLIT_HEARTL_K97("「在这里裸着游荡怎么想都很不妙吧……。得快点找到换的衣服才行」")
+							ENDSELECT
+						ENDIF
+					;はずれ
+					ELSE
+                        CALL KOJO_97_MAPTALK
+					ENDIF
+				CASE 0
+					;優先度中のグループ
+					;素質や经验済みイベントについて。永続的な状況変化
+					SELECTCASE RAND:5
+						;苗床
+						CASE 1
+							IF CFLAG:801
+								SELECTCASE RAND:5
+									CASE 0
+                                        CALL SPLIT_HEARTL_K97("「我生下的孩子们也在这里呢。会被自己的孩子给强奸吗♥」")
+									CASE 1
+                                        CALL SPLIT_HEARTL_K97("「小穴的痒痒停不下来啊♥」")
+									CASE 2
+                                        CALL SPLIT_HEARTL_K97("「能让我怀孕、让我舒服的帅气雄性爱在哪里呢♥」")
+									CASE 3
+                                        CALL SPLIT_HEARTL_K97("（触手精液……小穴在渴望着♥）")
+									CASE 4
+                                        CALL SPLIT_HEARTL_K97("「和正体不明的怪物做爱然后生下正体不明的怪物、这大概就是我的本分吧♥」")
+								ENDSELECT
+							;はずれ
+							ELSE
+                                CALL KOJO_97_MAPTALK
+							ENDIF
+						;ABLについて
+						CASE 2
+							;母乳体质
+							IF TALENT:130
+								SELECTCASE TALENT:130
+									;母乳体质
+									CASE 1
+										;裸
+										IF BASE:3 == 0
+                                            PRINTFORMDL 毫无遮掩的鵺的乳头仔细看去有母乳渗了出来……
+											;发情またはB感觉Lv2以上
+											IF CFLAG:28 || ABL:7 >= 2
+                                                CALL SPLIT_HEARTL_K97("「乳房里积满了奶水……有没有人来帮我吸一吸啊♥」")
+											;其他
+											ELSE
+                                                CALL SPLIT_HEARTL_K97("「为什么、会流出母乳……」")
+											ENDIF
+										;服を着ている
+										ELSE
+											;发情またはB感觉Lv2以上
+											IF CFLAG:28 || ABL:7 >= 2
+                                                CALL SPLIT_HEARTL_K97("「衣服摩擦着乳房……啊呜、奶渍都渗出来了……」")
+											;其他
+											ELSE
+                                                CALL SPLIT_HEARTL_K97("「胸口……乳头发痒、可恶、那些家伙、把别人的身体肆意玩弄」")
+											ENDIF
+										ENDIF
+									;母乳分泌异常
+									CASE 2
+										;裸
+										IF BASE:3 == 0
+                                            PRINTFORMDL 从鵺的胸口溢出的奶水向四周散发着香甜的气息……
+											;发情またはB感觉Lv2以上
+											IF CFLAG:28 || ABL:7 >= 2
+                                                CALL SPLIT_HEARTL_K97("「呀啊♥　乳房的奶水都流出来了啊♥」")
+											;其他
+											ELSE
+                                                CALL SPLIT_HEARTL_K97("「比起鸽子奶不如说是未确认奶呢。呜呜、可是从哪里涌出这么多……」")
+											ENDIF
+										ELSE
+                                            PRINTFORMDL 不断涌出的母乳浸湿了鵺的衣服，留下了香甜气息的污渍……
+											;发情またはB感觉Lv2以上
+											IF CFLAG:28 || ABL:7 >= 2
+                                                CALL SPLIT_HEARTL_K97("「啊呜呜、积满了……。要是能噗咻地喷出来一定很舒服吧♥」")
+											;其他
+											ELSE
+                                                CALL SPLIT_HEARTL_K97("「明明是自己的母乳、闻着却有种奇怪的感觉……」")
+											ENDIF
+										ENDIF
+									;母乳制造装置
+									CASEELSE
+										;裸
+										IF BASE:3 == 0
+                                            PRINTFORMDL 没有衣服遮挡流淌的母乳，以鵺为中心弥漫着甜腻的气味……
+											;发情またはB感觉Lv2以上
+											IF CFLAG:28 || ABL:7 >= 2
+                                                CALL SPLIT_HEARTL_K97("「哈啊♥　乳房好难受、好想被挤得奶水噗咻噗咻地喷出来啊♥」")
+											;其他
+											ELSE
+                                                CALL SPLIT_HEARTL_K97("「被弄成这种怪物乳房还裸着到处走、都能成为新的都市传说了呢」")
+											ENDIF
+										;服を着ている
+										ELSE
+                                            PRINTFORMDL 鵺的衣服胸口因流淌的母乳而湿透，勃起的乳头浮现了出来……
+											;发情またはB感觉Lv2以上
+											IF CFLAG:28 || ABL:7 >= 2
+                                                CALL SPLIT_HEARTL_K97("「啊呜呜～♥　乳房好难受、好想脱掉衣服尽情地被挤奶啊♥」")
+											;其他
+											ELSE
+                                                CALL SPLIT_HEARTL_K97("「到底在哪里积了这么多量啊、绝对很奇怪啊……」")
+											ENDIF
+										ENDIF
+								ENDSELECT
+							;母乳体质ではない
+							ELSE
+                                CALL KOJO_97_MAPTALK
+							ENDIF
+						;衣服
+						CASE 3
+							;裸か触手服か苗床だったらもう一回
+							IF BASE:3 == 0 || CFLAG:37 || CFLAG:801
+                                CALL KOJO_97_MAPTALK
+							ELSE
+								;新品
+								IF BASE:3 == MAXBASE:3
+									SELECTCASE RAND:3
+										CASE 0
+                                            CALL SPLIT_HEARTL_K97("「得好好确认一下换洗衣服的数量呢」")
+										CASE 1
+                                            CALL SPLIT_HEARTL_K97("「这里是哪里呢。地底？魔界？还是异次元？」")
+										CASE 2
+                                            CALL SPLIT_HEARTL_K97("「要是防御力更高一点的衣服就好了呢。星的服装就挺花里胡哨的」")
+									ENDSELECT
+								;ちょっと傷、[通常]
+								ELSEIF BASE:CP * 100 / MAXBASE:CP > 66
+									SELECTCASE RAND:2
+										CASE 0
+                                            CALL SPLIT_HEARTL_K97("「这里的家伙们、总是想要撕破衣服呢」")
+										CASE 1
+                                            CALL SPLIT_HEARTL_K97("「啊、这里脱线了」")
+									ENDSELECT
+
+								;[損傷]
+								ELSEIF BASE:CP * 100 / MAXBASE:CP > 33
+									SELECTCASE RAND:2
+										CASE 0
+                                            CALL SPLIT_HEARTL_K97("「布料剩下的不多了……不想在这种地方露出肌肤啊」")
+										CASE 1
+                                            CALL SPLIT_HEARTL_K97("「本来就短的裙摆已经……。内裤都要被看到了」")
+									ENDSELECT
+								;[中破]
+								ELSE
+									SELECTCASE RAND:2
+										CASE 0
+                                            CALL SPLIT_HEARTL_K97("「勉强还能遮住、但得去找换的衣服了」")
+										CASE 1
+                                            CALL SPLIT_HEARTL_K97("「糟了、胸部露出来了对吧……。」")
+									ENDSELECT
+								ENDIF
+							ENDIF
+
+						;雑談
+						CASEELSE
+                            PRINTDATAL
+                                DATAFORM 「能引发这种异变的家伙、要是能出去的话真想好好亲近亲近呢」
+                                DATAFORM 「那个风祝说的地球外生命体什么的、是它们干的吗」
+                                DATAFORM 「刚从地底出来就被关在这种地方、唉～」
+                                DATAFORM 「试着放出正体不明的种子结果全都变成触手了。相当强的妖力呢」
+                                DATAFORM 「嗯—、作为正体不明者在正体不明的迷宫里被夺走身份～」
+                                DATAFORM 「把妖怪关起来让它们互相竞争……、难道、是蛊术？让我当诱饵？」
+                                DATAFORM 「唉、出口在哪里呢—」
+                                DATAFORM 「这附近的怪物、和至今见过的任何妖怪都不一样呢」
+							ENDDATA
+					ENDSELECT
+			ENDSELECT
+		ENDIF
+
+;選択肢3つテンプレ
+;SELECTCASE RAND:3
+;	CASE 0
+;		CALL SPLIT_HEARTL_K97("「」")
+;	CASE 1
+;		CALL SPLIT_HEARTL_K97("「」")
+;	CASE 2
+;		CALL SPLIT_HEARTL_K97("「」")
+;ENDSELECT

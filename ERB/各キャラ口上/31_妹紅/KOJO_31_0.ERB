@@ -1,0 +1,3584 @@
+﻿[SKIPSTART]
+東方触手宮　エロ妹红口上
+
+口上基礎知识
+口上を書く時は基本的に ARG:0 と ARG:1 の中に「シチュエーション」が入っているので、
+それに応じて分岐を行い、適切な信息を表示する……というのが基本方針になります
+　
+なお、TARGET に口上を表示する角色指定された状态になっているので、
+自分の名前や自分のCFLAGを見たい時などは CALLNAME:TARGET とか CFLAG:1 とかで参照できます
+===========================================================================================================
+31をキャラNOに置き換えることで使用できます
+战斗行動（別ファイル）のほうも置き換えましょう
+RGBCOLOR(0, 0, 0)もキャラにあった色を指定しておきましょう
+すべてを書く必要がありませんが、まだ書いていない部分のPRINTFORMW は「;」を左につけるか消すかしたほうがよいでしょう
+逆に口上を書いたPRINTFORMW はその行の左にある「;」を消しましょう
+===========================================================================================================
+この口上デフォルトのCFLAG活用
+ビット演算に１が開いてるのは単なる趣味、（テンプレートを作った人が）個人的に２の倍数で觉えたほうがわかりやすいので
+CFLAG:802　ビット演算　2 出产经验　4 娘出产经验　8 幼体出产经验　16 寄生经验
+CFLAG:805　口上非表示管理　1で探索時、2で出产時、3で自慰、4で战斗開始、5でリロード二刀流
+===========================================================================================================
+[SKIPEND]
+
+;口上選択時のタイトル
+@KOJO_TITLE_31_0
+RESULTS = エロ妹红口上
+
+
+;口上選択時の詳細説明
+;フリーフォーマットです。ご自由にどうぞ
+@KOJO_DETAIL_31_0
+PRINTFORML 不适合PT游玩，妹红口上
+PRINTFORML 适合想看妹红被色情地欺负的人
+
+
+;色付け
+@KOJO_DEFAULT_COLOR_31_0
+;名前から紅になるのは確定
+RETURN RGBCOLOR(190,0,63)
+
+;口上本体
+@KOJO_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;子供をさよならする
+IF CFLAG:104 >= 1
+	RESETCOLOR
+	RETURN 0
+ENDIF
+
+;地の文はデフォルトのものを使用します
+CALL SYSTEM_MESSAGE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+;辉夜が队友にいるときの細かい判定
+IF ((NO == 30 && !CFLAG:1:25 && !CFLAG:1:29 && !CFLAG:1:20 && !CFLAG:1:21 && !CFLAG:1:104) || (NO:(FLAG:10) == 30 && !CFLAG:(FLAG:10):20 && !CFLAG:(FLAG:10):21 && !CFLAG:(FLAG:10):25 && !CFLAG:(FLAG:10):29 && !CFLAG:(FLAG:10):104) || (NO:(FLAG:11) == 30 && !CFLAG:(FLAG:11):20 && !CFLAG:(FLAG:11):21 && !CFLAG:(FLAG:11):25 && !CFLAG:(FLAG:11):29 && !CFLAG:(FLAG:11):104))
+	SETBIT CFLAG:800,1
+;慧音がいるときの判定
+ELSEIF ((NO == 26 && !CFLAG:1:25 && !CFLAG:1:29 && !CFLAG:1:20 && !CFLAG:1:21 && !CFLAG:1:104) || (NO:(FLAG:10) == 26 && !CFLAG:(FLAG:10):20 && !CFLAG:(FLAG:10):21 && !CFLAG:(FLAG:10):25 && !CFLAG:(FLAG:10):29 && !CFLAG:(FLAG:10):104) || (NO:(FLAG:11) == 26 && !CFLAG:(FLAG:11):20 && !CFLAG:(FLAG:11):21 && !CFLAG:(FLAG:11):25 && !CFLAG:(FLAG:11):29 && !CFLAG:(FLAG:11):104))
+	SETBIT CFLAG:800,2
+ELSE
+	CFLAG:800 = 0
+ENDIF
+
+;战意丧失は21以上149以下か160以上なら一部を除いて逃がす
+;ここで逃がさないもの（＝除外してRETURN 1させないもの）
+;战斗中（20以下）MP0(33)服が破ける(35)ターン終了時自慰(48)自慰信息(118)自慰で絶頂失敗(119)
+;战意丧失中に絶頂(122)母乳を吸われる(123)出产系イベント(127と129)丧失中に苏醒药を使われた(144)
+;捕食とか復活とかゲームオーバーとかオープニング（150～159)遗物発見(フラグのみ回収する・202)
+;エンディング(204、206、208、210)
+SIF CFLAG:29 && ARG:0 != 33 && ARG:0 != 48 && ARG:0 != 118 && ARG:0 != 119 && ARG:0 != 122 && ARG:0 != 123 && ARG:0 != 127 && ARG:0 != 129 && ARG:0 != 144 && ARG:0 != 202 && ARG:0 != 204 && ARG:0 != 206 && ARG:0 != 208 && ARG:0 != 210 && ((ARG:0 > 20 && ARG:0 < 150) || ARG:0 >= 160)
+	RETURN 1
+
+
+;文字色設定
+SETCOLOR CFLAG:700
+
+;睡眠　ここに来るのはほぼ間違いなく战斗中に何か食らった時だけだろうし……多分
+;叩き起こされたときは除く
+IF CFLAG:25 && ARG:0 != 41
+	SELECTCASE ARG:0
+		CASE 12
+			IF GETBIT (CFLAG:800,1)
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORMDL 对被打也不醒的妹红，辉夜露出困惑
+					CASE 1
+                        PRINTFORMDL 对因疼痛颤抖仍闭着眼睑的妹红，辉夜横目瞪着敌人
+					CASE 2
+                        PRINTFORMDL 对发出小小呻吟也不醒的妹红，辉夜露出不耐烦的表情瞪着
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORMDL 对强烈打击仍委身深眠的妹红，不睁眼
+					CASE 1
+                        PRINTFORMDL 对留下肌肤痕迹的攻击，表情因苦痛扭曲，妹红的眼仍不睁开
+					CASE 2
+                        PRINTFORMDL 陷入睡眠的妹红，因疼痛漏出苦鸣
+				ENDSELECT
+			ENDIF
+		CASE 13,14
+			IF BASE:3 > 0 && ARG:0 == 13
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORMDL 陷入睡眠的妹红，没注意到衣服被撕破
+					CASE 1
+                        PRINTFORMDL 对衣服被削的冲击皱眉，妹红仍继续睡
+				ENDSELECT
+			ELSE
+				SELECTCASE ARG:2
+					CASE 0
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORMDL 对肠内被蹂躏的感触，睡着也妹红也紧紧收缩尻穴
+							CASE 1
+                                PRINTFORMDL 菊座被揉弄，睡着的妹红仍摇腰试图逃脱
+							CASE 2
+                                PRINTFORMDL 睡着的妹红，因激烈肛虐颤抖身体，漏出甘甜吐息
+						ENDSELECT
+					CASE 1
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORMDL 对激烈到变形的揉捏感触，睡着的妹红脸颊染上红色
+							CASE 1
+                                PRINTFORMDL 乳房前端被刺激，睡着的妹红呼吸变得激烈
+							CASE 2
+                                PRINTFORMDL 颤抖身体，从胸爬上的刺激让妹红睡着也放松脸颊
+						ENDSELECT
+					CASE 2
+						IF (CFLAG:42 || TALENT:121)
+						ELSE
+						ENDIF
+							SELECTCASE RAND:3
+								CASE 0
+                                    PRINTFORMDL 秘豆被摩擦，睡着也开始前后摇腰
+								CASE 1
+                                    PRINTFORMDL 阴蒂被玩弄的感触，痉挛大腿内侧品味快感
+								CASE 2
+                                    PRINTFORMDL 被攻击最敏感处，睡着的妹红口中溢出涕泣与涎液
+							ENDSELECT
+					CASE 3
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORMDL 膣内被摩擦，睡着的妹红眉间皱起
+							CASE 1
+                                PRINTFORMDL 最奥被突刺，妹红睡着也喘息粗重
+							CASE 2
+                                PRINTFORMDL 睡着的妹红，对肉隘路被割开的感觉轻轻颤抖
+						ENDSELECT
+				ENDSELECT
+			ENDIF
+		CASE 15
+			IF ARG:2 == 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORMDL 全身缠绕的触手，睡着的妹红仍没注意到
+					CASE 1
+                        PRINTFORMDL 睡着的妹红身上，触手紧紧缠绕
+					CASE 2
+                        PRINTFORMDL 对卷绕全身的触手皱眉，妹红的睡眠仍未破
+				ENDSELECT
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORMDL 陷入睡眠的妹红身体，慢慢被吞入
+					CASE 1
+                        PRINTFORMDL 对被滑腻之物吞没的感触，睡着也发出痛苦声音
+					CASE 2
+                        PRINTFORMDL 从足尖被生暖湿气吞没，睡着的妹红浮现苦闷表情
+				ENDSELECT
+			ENDIF
+		CASE 16
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORMDL 对胎内直接注入黏物的感觉，睡着的妹红口中漏出甘甜啼声
+				CASE 1
+                    PRINTFORMDL 对体内注入到极限之物，睡着也浮现苦闷吐出粗息
+				CASE 2
+                    PRINTFORMDL 对瑟瑟发抖的触手感，闭着眼睑的妹红全身痉挛
+			ENDSELECT
+		CASE 17
+			SELECTCASE ARG:1
+				CASE 13,15,16,20,21
+                    PRINTFORMDL 热情让脸颊放松，睡着的妹红激烈全身痉挛
+				CASEELSE
+                    PRINTFORMDL 对睡着的妹红，没有从这攻击中守护自己的术
+			ENDSELECT
+		CASE 32
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORMDL 睡着的妹红脸上，苦闷浓重浮现
+				CASE 1
+                    PRINTFORMDL 妹红的睡颜，因苦痛苍白
+				CASE 2
+                    PRINTFORMDL 比之前，妹红的身体更加脱力
+			ENDSELECT
+		CASE 33
+            PRINTFORMDL 睡着的妹红脸上，苦闷表情也消失了
+		CASE 34
+            PRINTFORMDL 睡着的妹红，脸颊潮红全身痉挛
+		CASE 35
+			SELECTCASE ARG:1
+				CASE 2
+                    PRINTFORMDL 睡着的妹红，伸手试图遮住衣服破洞
+				CASE 1
+                    PRINTFORMDL 妹红睡着，试图遮住露出的素肌
+				CASE 0
+                    PRINTFORMDL 妹红的手，像在寻找缠绕物般动着
+			ENDSELECT
+		CASE 40
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORMDL 胎内进入纵横暴走的幼体，睡着的妹红苦闷
+				CASE 1
+                    PRINTFORMDL 睡着的妹红胎被蹂躏，化为幼体苗床
+				CASE 2
+                    PRINTFORMDL 因小穴被使用，似在做噩梦的妹红口中漏出悲鸣
+			ENDSELECT
+		CASE 47,116
+			SELECTCASE ARG:1
+				CASE 0
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 对菊座被侵犯的感觉，妹红睡着也紧紧收缩臀部
+						CASE 1
+                            PRINTFORMDL 时而急促呼吸，妹红对肛虐也没有睁眼的样子
+					ENDSELECT
+				CASE 1
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 两膨胀被揉回，睡着的妹红口边漏出甘甜吐息
+						CASE 1
+                            PRINTFORMDL 乳房顶端被玩弄，妹红口端溢出示悦唾液
+					ENDSELECT
+				CASE 2
+					IF (CFLAG:42 || TALENT:121)
+					ELSE
+					ENDIF
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 硬挺淫豆被摩擦，大腿内侧震动，妹红仍不醒
+						CASE 1
+                            PRINTFORMDL 每次阴蒂受刺激，浸淫梦的妹红痉挛发出甘甜啼声
+					ENDSELECT
+				CASE 3
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 对膣口被玩弄的感触，妹红皱眉根
+						CASE 1
+                            PRINTFORMDL 膣内被摸索，睡着也浮现不快表情
+					ENDSELECT
+			ENDSELECT
+		CASE 53
+			IF ARG:2 != 0
+                PRINTFORMDL 睡着的妹红身体被触手五花大绑
+			ELSE
+                PRINTFORMDL 深睡的妹红，完全被吞没了
+			ENDIF
+		CASE 117
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORMDL 似在做淫梦，妹红睡着开始自我安慰
+				CASE 1
+                    PRINTFORMDL 睡着的妹红手，自然伸向自身敏感处
+			ENDSELECT
+		CASE 120
+			SELECTCASE ARG:1
+				CASE 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORMDL 睡着也左右摇臀，紧收缩尻穴妹红达到高潮
+						CASE 1
+                            PRINTFORMDL 直肠被玩弄的感触，流着涎液，紧收缩臀肉妹红达到高潮
+						CASE 2
+                            PRINTFORMDL 强烈肛虐，全身颤抖，妹红被推上绝顶
+					ENDSELECT
+				CASE 1
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORMDL 从根到顶乳房被完全覆盖蹂躏，妹红就那样绝顶
+						CASE 1
+                            PRINTFORMDL 自行突出乳房感受，睡着的妹红颤抖达到高潮
+						CASE 2
+                            PRINTFORMDL 似感疼痛的强烈刺激，流着涎液与涕泣妹红高潮了
+					ENDSELECT
+				CASE 2
+					IF (CFLAG:42 || TALENT:121)
+					ELSE
+					ENDIF
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORMDL 猛地，大幅全身痉挛，妹红腰前后咔咔摇动
+                            PRINTFORMDL 然后，睡着也发出大声，妹红潮吹绝顶
+						CASE 1
+                            PRINTFORMDL 触手蠢动每次，大腿瑟瑟发抖，自行突出腰的妹红
+                            PRINTFORMDL 阴核被紧缩的感触，妹红伸出舌头被推上绝顶
+						CASE 2
+                            PRINTFORMDL 左右摇腰，妹红拼命按压秘豆
+                            PRINTFORMDL 停一拍，全身痉挛的妹红，口端流涎伸出舌头达到高潮
+					ENDSELECT
+				CASE 3
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORMDL 膣被挖弄玩弄的感触，妹红颤抖高潮
+						CASE 1
+                            PRINTFORMDL 膣口被摩擦，妹红达到高潮
+						CASE 2
+                            PRINTFORMDL 膣奥被叩击的感觉，妹红发出悦楽悲鸣达到高潮
+					ENDSELECT
+			ENDSELECT
+	ENDSELECT
+	;口上記入済み
+	IF FLAG:AUTOMODE
+        PRINTFORM 
+		TWAIT FLAG:AUTOMODE * 400, 0
+	ELSE
+        PRINTFORM 
+	ENDIF
+	RESETCOLOR
+	RETURN 1
+;放弃か战意丧失
+ELSEIF CFLAG:29 || TFLAG:16 == 2
+	IF GETBIT (CFLAG:800,1)
+		SELECTCASE ARG:0
+			CASE 12,13,14,47,116
+				IF (BASE:3 > 0 && ARG:0 == 13) || ARG:0 == 12
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「……痛……」
+                            PRINTFORMDL 接受辉夜担心的视线，妹红移开目光
+						CASE 1
+                            PRINTFORML 「——呜——」
+                            PRINTFORMDL 辉夜投来质问表情，妹红浮现放弃不动
+						CASE 2
+                            PRINTFORML 「啊……嗯——」
+                            PRINTFORMDL 对因疼痛颤抖仍不自动的妹红，苛责的辉夜注视着
+					ENDSELECT
+				ELSE
+					SELECTCASE ARG:2
+						CASE 0
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORMDL 从瞪视的辉夜移开视线，妹红自己掰开臀肉
+								CASE 1
+                                    PRINTFORMDL 装作没注意到悔恨的辉夜表情，妹红对尻穴被玩弄的感触发出悦楽悲鸣
+							ENDSELECT
+						CASE 1
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORMDL 自行突出乳房，被触手喘息的妹红，为不让辉夜进入视野背过脸
+								CASE 1
+                                    PRINTFORMDL 乳头被玩弄，发出涕泣的妹红，辉夜浮现沉痛表情
+							ENDSELECT
+						CASE 2
+							;扶他
+							IF (CFLAG:42 || TALENT:121)
+								SELECTCASE RAND:2
+									CASE 0
+                                        PRINTFORMDL 触手拟态的男性器被玩弄，伸出舌头喘息的妹红
+                                        PRINTFORMDL 浮现呆然表情，辉夜注视着那样子
+									CASE 1
+                                        PRINTFORMDL 妹红自行摇腰，将拟肉棒突入触手
+                                        PRINTFORMDL ……想象自己被做，辉夜脸颊染红
+								ENDSELECT
+							ELSE
+								SELECTCASE RAND:2
+									CASE 0
+                                        PRINTFORMDL 自行剥开肉莢露出秘豆的妹红，辉夜浮现似要咬人的表情
+                                        PRINTFORMDL 装作没注意到那样子，妹红摇腰摩擦秘豆
+									CASE 1
+                                        PRINTFORMDL 秘豆被吸住，妹红发出甘甜啼声
+                                        PRINTFORMDL 没注意到辉夜含怒的视线，妹红一味沉溺快感
+								ENDSELECT
+							ENDIF
+						CASE 3
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORMDL 膣腔被挖弄表示不快的妹红，辉夜开始说反击
+								CASE 1
+                                    PRINTFORMDL 膣奥被叩击的感触，颤抖身体的妹红，辉夜怒身颤抖注视
+							ENDSELECT
+					ENDSELECT
+				ENDIF
+		ENDSELECT
+	ELSE
+		SELECTCASE ARG:0
+			CASE 13 TO 14
+				IF BASE:3 > 0 && ARG:0 == 13
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORMDL 以无生气的瞳注视衣服被剥取
+						CASE 1
+                            PRINTFORMDL 衣服弹飞，也不动一下
+						CASE 2
+                            PRINTFORMDL 肌肤被晒妹红也完全无反应
+					ENDSELECT
+				ELSE
+					SELECTCASE ARG:2
+						CASE 0
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORMDL 放弃表情的妹红，自己掰开臀肉，尻穴接受触手
+								CASE 1
+                                    PRINTFORMDL 对完全不抵抗的妹红，攻击菊座的触手喜々贯入
+							ENDSELECT
+						CASE 1
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORMDL 妹红自己突出胸部，任触手所为
+								CASE 1
+                                    PRINTFORMDL 对完全不见抵抗意志的妹红，触手激烈加剧玩弄乳房
+							ENDSELECT
+						CASE 2
+							IF (CFLAG:42 || TALENT:121)
+								SELECTCASE RAND:2
+									CASE 0
+                                        PRINTFORMDL 以恍惚表情，妹红在触手间突入拟根摇腰
+                                        PRINTFORMDL 从根到顶端缠绕的触手动每次，妹红发出甘甜啼声
+									CASE 1
+                                        PRINTFORMDL 对缠绕拟根的触手，妹红爱怜地手指爬动
+                                        PRINTFORMDL 注意到那事，触手拟根的动作变得激烈
+								ENDSELECT
+							ELSE
+								SELECTCASE RAND:2
+									CASE 0
+                                        PRINTFORMDL 脸颊放松，自行摇腰对触手摩擦秘豆的妹红
+                                        PRINTFORMDL 察觉到那，触手激烈玩弄秘豆
+									CASE 1
+                                        PRINTFORMDL 无表情张口，妹红流着涎液接受秘豆爱抚
+                                        PRINTFORMDL 触手激烈动每次，自行摇腰妹红漏出悦楽悲鸣
+								ENDSELECT
+							ENDIF
+						CASE 3
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORMDL 无表情自行拨开阴唇，妹红体内接受触手
+								CASE 1
+                                    PRINTFORMDL 触手挖弄膣内每次，摇腰妹红沉溺快感
+							ENDSELECT
+					ENDSELECT
+				ENDIF
+			CASEELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「…………」
+					CASE 1
+                        PRINTFORML 「————」
+					CASE 2
+                    PRINTFORML 「啊…………嗯……」
+				ENDSELECT
+		ENDSELECT
+	;口上記入済み
+	IF FLAG:AUTOMODE
+        PRINTFORM 
+		TWAIT FLAG:AUTOMODE * 400, 0
+	ELSE
+        PRINTFORM 
+	ENDIF
+	RESETCOLOR
+	RETURN 1
+	ENDIF
+ENDIF
+
+SELECTCASE ARG:0
+;-------------------------------------------------------------------------------------------------
+;战斗行動
+;-------------------------------------------------------------------------------------------------
+	CASE 1
+		CALL BATTLE_MIKATA_KOUDOU_HATUDOU_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	;ターン終了時自慰
+	CASE 48
+		SELECTCASE RAND:3
+			CASE 0
+				GETFONT
+                PRINTFORM 「……哈啊哈啊
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORM ……好烫，身体，
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORM 好、烫……
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORM 、手指、擅自……
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORML 」
+			CASE 1
+				GETFONT
+                PRINTFORM 「嗯，啊呼，好烫……
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORM 明明，不行，明明，
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORM 手指停不下来……
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORML 」
+			CASE 2
+				GETFONT
+                PRINTFORM 「哈呼，嗯
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORM 舒服，舒服的……
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORM 不行，明明……
+				CALL HEARTCB(0xD02830, , RESULTS:0)
+                PRINTFORML 」
+		ENDSELECT
+;-------------------------------------------------------------------------------------------------
+;敵の攻击
+;-------------------------------------------------------------------------------------------------
+	;HPダメージ
+	CASE 12
+		;味方に辉夜本人が居て、非昏睡かつ非丧失かつ、非捕食＆非拘束
+		IF GETBIT (CFLAG:800,1)
+			;MP1/4以下＆拘束中
+			IF MAXBASE:MP/4 >= BASE:MP && CFLAG:20
+				;异常なし
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住手，住手！　这个放开，放开我」
+                        PRINTFORMDL 对夹杂呜咽的妹红声音，辉夜脸上浮现怒意
+					CASE 1
+                        PRINTFORML 「嗯咕，啊呼……已经，不要了」
+                        PRINTFORMDL 对妹红柔弱样子，辉夜飞来似骂詈杂言的励声
+					CASE 2
+                        PRINTFORML 「好痛，谁，救救我」
+                        PRINTFORMDL 辉夜以痛惜表情，咬着嘴唇
+				ENDSELECT
+			;HP1/4以下orMP1/4以下or拘束中
+			;HPはダメージ後の数値を見る
+			ELSEIF (BASE:HP - ARG:2 < MAXBASE:HP/4) || MAXBASE:MP/4 >= BASE:MP || CFLAG:20
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「好痛……这个……」
+                        PRINTFORMDL 对柔弱妹红声音，辉夜感到讶异
+					CASE 1
+                        PRINTFORML 「这种程度，已经习惯了……」
+                        PRINTFORMDL 对粗重吐息的妹红，担心的辉夜注视
+					CASE 2
+                        PRINTFORML 「咕，这种，程度」
+                        PRINTFORMDL 眼角积泪的妹红，辉夜脸色变了
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「咕，这种程度，不会输的！！」
+                        PRINTFORMDL 对妹红话语，辉夜浮现楽しげ笑み
+					CASE 1
+                        PRINTFORML 「切！　这种程度，习惯了！！」
+                        PRINTFORMDL 对妹红叫喊，浮现纳得表情，辉夜点头
+					CASE 2
+                        PRINTFORML 「痛！！　所以，怎样！」
+                        PRINTFORMDL 辉夜浮现感心表情
+				ENDSELECT
+			ENDIF
+		;异常なし
+		ELSE
+			;MP1/4以下＆拘束中
+			IF MAXBASE:MP/4 >= BASE:MP && CFLAG:20
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「住手，住手！　这个放开，放开我」
+					CASE 1
+                        PRINTFORML 「嗯咕，啊呼……已经，不要了」
+					CASE 2
+                        PRINTFORML 「好痛……、谁，救救我……」
+				ENDSELECT
+			;HP1/4以下orMP1/4以下or拘束中
+			;HPはダメージ後の数値を見る
+			ELSEIF (BASE:HP - ARG:2 < MAXBASE:HP/4) || MAXBASE:MP/4 >= BASE:MP || CFLAG:20
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「好痛……这个……」
+					CASE 1
+                        PRINTFORML 「这种程度，已经习惯了……」
+					CASE 2
+                        PRINTFORML 「咕，这种，程度」
+				ENDSELECT
+			;其他
+			ELSE
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「痛！　但是这种程度，习惯了！」
+					CASE 1
+                        PRINTFORML 「痛什么的，怎样都好！」
+					CASE 2
+                        PRINTFORML 「这种程度的痛，没什么大不了！」
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;敵の衣服攻击（命中）(CP０時はエロモード)（0＝A攻击　1＝B攻击　2＝C攻击　3＝V攻击）
+	CASE 13
+		;味方に辉夜本人が居て、非昏睡かつ非丧失かつ、非捕食＆非拘束
+		IF GETBIT (CFLAG:800,1)
+			;异常なし
+			IF BASE:3 > 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「咕！　撕破衣服，你这恶心怪物！！」
+                        PRINTFORMDL 看到隙间露出的妹红肌肤，辉夜说漂亮这种不知所谓的话
+					CASE 1
+                        PRINTFORML 「这个怪物！！　！？　你也别看这边！！」
+                        PRINTFORMDL 注意到浮起薄笑的辉夜，从缝隙窥视柔肌隐藏的妹红
+				ENDSELECT
+			ELSE
+				SELECTCASE ARG:2
+					CASE 0
+						;MP1/4以下or发情中
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「呼啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 呀，屁股被玩弄，好舒服
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 像给辉夜看般，沉浸于尻穴被贯的愉悦
+								CASE 1
+									GETFONT
+                                    PRINTFORM 「啊呼
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 呜啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 变笨蛋，屁股变笨蛋了
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 」
+                                    PRINTFORMDL 装作没注意到痛心的辉夜，妹红对肛虐浮现喜悦
+							ENDSELECT
+						;EPダメージ4500以上ランダム
+						ELSEIF (RAND:2 == 0 && ARG:3 >= 4500) || ARG:3 > BASE:EP
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「嗯呜
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 不行
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 屁股坏掉
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 坏掉了
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 对无表情贪悦的妹红，辉夜浮现悲哀表情
+								CASE 1
+									GETFONT
+                                    PRINTFORM 
+                                    PRINTFORM 「咕呜
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 呼啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 辉夜，别看
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 呼啊啊啊啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 想恳求辉夜别看的妹红，被从菊座爬上的刺激发出悦楽悲鸣
+							ENDSELECT
+						;EPダメージ1500以上or残りEP3000未満
+						ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORML 「啊呼！　嗯呜，呀，在这种地方，变得舒服」
+                                    PRINTFORMDL 咬紧从菊座爬上的悦楽，妹红从辉夜移开视线
+								CASE 1
+                                    PRINTFORML 「不对，不是的，别看，辉夜别看……」
+                                    PRINTFORMD 
+							ENDSELECT
+						;其他
+						ELSE
+							SELECTCASE RAND:2
+								CASE 0
+                                    PRINTFORML 「！　啊呼！！　咕，别看，辉夜！　别看，呼啊啊！！」
+                                    PRINTFORMDL 尻穴被玩弄，染于快楽也，妹红试图从辉夜隐藏身体
+								CASE 1
+                                    PRINTFORML 「呜呀！　不行，屁股不要！　别看，呜！　嗯咕！」
+                                    PRINTFORMDL 想恳求辉夜别看的妹红，被从菊座爬上的刺激发出悦楽悲鸣
+							ENDSELECT
+						ENDIF
+					CASE 1
+						;MP1/4以下or发情中or战意丧失or放弃
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+							IF RAND:2 == 0
+							;	PRINTFORMW
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						;EPダメージ4500以上ランダム
+						ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+						;	PRINTFORMW
+						;EPダメージ＞残りEP
+						ELSEIF ARG:3 > BASE:EP
+						;	PRINTFORMW
+						;EPダメージ1500以上or残りEP3000未満
+						ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+						;	PRINTFORMW
+						;其他
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「啊呼！　嗯咕！　这个，只碰胸！　咕，别看这笨蛋！！」
+                                PRINTFORMDL 胸被揉捏，悲鸣也妹红试图从辉夜视野逃脱
+							CASE 1
+                                PRINTFORML 「呼啊！　呜！　这个！　只前端！　！　笨蛋别看！」
+                                PRINTFORMDL 乳头被刺激发出涕泣的妹红，瞪视浮起笑み的辉夜
+						ENDSELECT
+					CASE 2
+							;MP1/4以下or发情中or战意丧失or放弃
+							IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+								IF RAND:2 == 0
+								;	PRINTFORMW
+								ELSE
+								;	PRINTFORMW
+								ENDIF
+							;EPダメージ4500以上ランダム
+							ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+							;	PRINTFORMW
+							;EPダメージ＞残りEP
+							ELSEIF ARG:3 > BASE:EP
+							;	PRINTFORMW
+							;EPダメージ1500以上or残りEP3000未満
+							ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+							;	PRINTFORMW
+							;其他
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						;扶他
+						IF (CFLAG:42 || TALENT:121)
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「呜啊啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 不行
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 这样变奇怪了
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 拟肉棒被摩擦的感触，发出悦楽悲鸣的妹红
+                                    PRINTFORMDL 对红着脸注视的辉夜，无余裕在意继续发出涕泣
+								CASE 1
+									GETFONT
+                                    PRINTFORML 「嗯呜
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORML 呀啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORML 阴蒂不行小鸡鸡不行
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 哭喊的妹红，自行摇腰贪享快楽
+                                    PRINTFORMDL 想象被贯的事，辉夜染红脸颊，静静注视
+							ENDSELECT
+						ELSE
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「呀啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 住手
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 那里，那里
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 敏感阴核被攻，哭喊的妹红
+                                    PRINTFORMDL 完全不被理会的辉夜，浮现呆然表情
+								CASE 1
+									GETFONT
+                                    PRINTFORM 「嗯呜
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 不、不要，不要
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 弱点，弱点要
+									CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 从秘豆跑上的过强快感，妹红流着涎液哭喊
+                                    PRINTFORMDL 咽唾沫，辉夜静静注视那样子
+							ENDSELECT
+						ENDIF
+					CASE 3
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「咕，这个！　里面别动！」
+                                PRINTFORMDL 对肩颤抖也表情不变的妹红，辉夜羡慕地注视
+							CASE 1
+                                PRINTFORML 「嗯咕！　啊呼！　切！　烦人！！」
+                                PRINTFORMDL 辉夜的眼，紧紧钉在深深含住触手的膣口
+						ENDSELECT
+				ENDSELECT
+			ENDIF
+		ELSE
+			IF BASE:3 > 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「这个！　撕破衣服想怎样！」
+					CASE 1
+                        PRINTFORML 「咕！　这个怪物！！」
+				ENDSELECT
+			ELSE
+				SELECTCASE ARG:2
+					CASE 0
+						;MP1/4以下or发情中or战意丧失or放弃
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+							IF RAND:2 == 0
+							;	PRINTFORMW
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						;EPダメージ4500以上ランダム
+						ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+						;	PRINTFORMW
+						;EPダメージ＞残りEP
+						ELSEIF ARG:3 > BASE:EP
+						;	PRINTFORMW
+						;EPダメージ1500以上or残りEP3000未満
+						ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+						;	PRINTFORMW
+						;其他
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「呜！？　呀，屁股进来了！？　啊呼！　嗯咕！　住手，这个！！」
+							CASE 1
+                                PRINTFORML 「啊呼！？　那里，不对！　住手，嗯呜！！」
+							CASE 2
+                                PRINTFORML 「呀，屁股！？　嗯咕！　为什么这种，呜啊呼啊啊啊！！
+						ENDSELECT
+					CASE 1
+						;MP1/4以下or发情中or战意丧失or放弃
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+							IF RAND:2 == 0
+							;	PRINTFORMW
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						;EPダメージ4500以上ランダム
+						ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+						;	PRINTFORMW
+						;EPダメージ＞残りEP
+						ELSEIF ARG:3 > BASE:EP
+						;	PRINTFORMW
+						;EPダメージ1500以上or残りEP3000未満
+						ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+						;	PRINTFORMW
+						;其他
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「啊呼，嗯咕胸别碰！　呜啊！　呀，前端住、手」
+							CASE 1
+                                PRINTFORML 「呜！　恶心！　放开，放开我！！」
+							CASE 2
+                                PRINTFORML 「咕！　这个，那种地方，别碰！　住手，住手，呜啊！」
+						ENDSELECT
+					CASE 2
+						;MP1/4以下or发情中or战意丧失or放弃
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+							IF RAND:2 == 0
+							;	PRINTFORMW
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						;EPダメージ4500以上ランダム
+						ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+						;	PRINTFORMW
+						;EPダメージ＞残りEP
+						ELSEIF ARG:3 > BASE:EP
+						;	PRINTFORMW
+						;EPダメージ1500以上or残りEP3000未満
+						ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+						;	PRINTFORMW
+						;其他
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+						SELECTCASE RAND:3
+							CASE 0
+								GETFONT
+                                PRINTFORM 「呜啊
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 嗯咕
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 呜啊啊
+								CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                PRINTFORM 呀，那里不要啊啊
+								CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                                PRINTFORML 」
+							CASE 1
+								GETFONT
+                                PRINTFORM 「呀，那里弱点
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 拜托住手住手住，嗯啊啊啊啊
+								CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                                PRINTFORML 」
+							CASE 2
+								GETFONT
+                                PRINTFORM 「呼呀
+								CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                PRINTFORM 呜
+								CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                PRINTFORM 住手，强，太、太强，嗯呜
+								CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                                PRINTFORML 」
+						ENDSELECT
+					CASE 3
+						;MP1/4以下or发情中or战意丧失or放弃
+						IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+							IF RAND:2 == 0
+							;	PRINTFORMW
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						;EPダメージ4500以上ランダム
+						ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+						;	PRINTFORMW
+						;EPダメージ＞残りEP
+						ELSEIF ARG:3 > BASE:EP
+						;	PRINTFORMW
+						;EPダメージ1500以上or残りEP3000未満
+						ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+						;	PRINTFORMW
+						;其他
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+						SELECTCASE RAND:3
+							CASE 0
+                                PRINTFORML 「咕！　里面，别摩擦……、这个……」
+							CASE 1
+                                PRINTFORML 「切！　这个，那种地方，玩弄，想怎样！！」
+							CASE 2
+                                PRINTFORML 「这种程度，不会认输！」
+						ENDSELECT
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;EPダメージ
+	CASE 14
+		IF ARG:2 == 0
+			;MP1/4以下or发情中or战意丧失or放弃
+			IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;EPダメージ4500以上ランダム
+			ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+			;	PRINTFORMW
+			;EPダメージ＞残りEP
+			ELSEIF ARG:3 > BASE:EP
+			;	PRINTFORMW
+			;EPダメージ1500以上or残りEP3000未満
+			ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+			;	PRINTFORMW
+			;其他
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「呜！？　呀，屁股进来了！？　啊呼！　嗯咕！　住手，这个！！」
+				CASE 1
+                    PRINTFORML 「啊呼！？　那里，不对！　住手，嗯呜！！」
+				CASE 2
+                    PRINTFORML 「呀，屁股！？　嗯咕！　为什么这种，呜啊呼啊啊啊！！
+			ENDSELECT
+		ELSEIF ARG:2 == 1
+			;MP1/4以下or发情中or战意丧失or放弃
+			IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;EPダメージ4500以上ランダム
+			ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+			;	PRINTFORMW
+			;EPダメージ＞残りEP
+			ELSEIF ARG:3 > BASE:EP
+			;	PRINTFORMW
+			;EPダメージ1500以上or残りEP3000未満
+			ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+			;	PRINTFORMW
+			;其他
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「啊呼，嗯咕胸别碰！　呜啊！　呀，前端住、手」
+				CASE 1
+                    PRINTFORML 「呜！　恶心！　放开，放开我！！」
+				CASE 2
+                    PRINTFORML 「咕！　这个，那种地方，别碰！　住手，住手，呜啊！」
+			ENDSELECT
+		ELSEIF ARG:2 == 2
+			;MP1/4以下or发情中or战意丧失or放弃
+			IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;EPダメージ4500以上ランダム
+			ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+			;	PRINTFORMW
+			;EPダメージ＞残りEP
+			ELSEIF ARG:3 > BASE:EP
+			;	PRINTFORMW
+			;EPダメージ1500以上or残りEP3000未満
+			ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+			;	PRINTFORMW
+			;其他
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+			SELECTCASE RAND:3
+				CASE 0
+					GETFONT
+                    PRINTFORM 「呜啊
+					CALL HEARTCB(0xD02830, , RESULTS:0)
+                    PRINTFORM 嗯咕
+					CALL HEARTCB(0xD02830, , RESULTS:0)
+                    PRINTFORM 呜啊啊
+					CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                    PRINTFORM 呀，那里不要啊啊
+					CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                    PRINTFORML 」
+				CASE 1
+					GETFONT
+                    PRINTFORM 「呀，那里弱点
+					CALL HEARTCB(0xD02830, , RESULTS:0)
+                    PRINTFORM 拜托住手住手住，嗯啊啊啊啊
+					CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                    PRINTFORML 」
+				CASE 2
+					GETFONT
+                    PRINTFORM 「呼呀
+					CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                    PRINTFORM 呜
+					CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                    PRINTFORM 住手，强，太、太强，嗯呜
+					CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                    PRINTFORML 」
+			ENDSELECT
+		ELSE
+			;MP1/4以下or发情中or战意丧失or放弃
+			IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;EPダメージ4500以上ランダム
+			ELSEIF RAND:2 == 0 && ARG:3 >= 4500
+			;	PRINTFORMW
+			;EPダメージ＞残りEP
+			ELSEIF ARG:3 > BASE:EP
+			;	PRINTFORMW
+			;EPダメージ1500以上or残りEP3000未満
+			ELSEIF ARG:3 >= 1500 || BASE:EP < 3000
+			;	PRINTFORMW
+			;其他
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「咕！　里面，别摩擦……、这个……」
+				CASE 1
+                    PRINTFORML 「切！　这个，那种地方，玩弄，想怎样！！」
+				CASE 2
+                    PRINTFORML 「这种程度，不会认输！」
+			ENDSELECT
+		ENDIF
+	;拘束攻击
+	CASE 15
+		;ARG:1にコマンドID　ARG:2に丸呑フラグ
+		;蔦章鱼イカ木娘変化●
+		IF ARG:2 == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「！？　这个，放开！　放开我！！」
+				CASE 1
+                    PRINTFORML 「呀，缠住了！？　住手，嗯咕！　这个！！」
+				CASE 2
+                    PRINTFORML 「切，卷住，这个！　咕！！」
+			ENDSELECT
+		;それ以外（ドッペル含む）
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「！？　想吃！？　这个，住手，住手！！」
+				CASE 1
+                    PRINTFORML 「住手！　吃我也不会不老不死的！！」
+				CASE 2
+                    PRINTFORML 「这个！　放开，放开放开放啊啊啊！！」
+			ENDSELECT
+		;发情中
+		;ELSEIF CFLAG:28
+		;	PRINTFORMW
+		;ELSE
+		;	PRINTFORMW
+		ENDIF
+	;寄生攻击
+	CASE 16
+		IF CFLAG:29 != 0 || TFLAG:16 == 2
+            PRINTFORMDL 在最奥放精，肩膀颤抖的妹红，浮现放弃的笑み
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「！？　里面震动……开玩笑！？　呜啊！　嗯，咕啊啊！！」
+				CASE 1
+                    PRINTFORML 「里面变大！？　住手，住手，里面不要，呜！　嗯，咕啊啊！！」
+				CASE 2
+                    PRINTFORML 「咕！　里面，想射！？　不，这种东西的不要啊啊啊啊！！」
+			ENDSELECT
+		ENDIF
+		;战意丧失or放弃でランダムか、おねだり（ランダムではない）
+		IF (RAND:2 == 0 && (CFLAG:29 || TFLAG:16 == 2)) || (CFLAG:50 >= 54 && CFLAG:50 <= 58)
+		;	PRINTFORMW 　
+		;发情中or战意丧失or放弃
+		ELSEIF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+		;	PRINTFORMW
+		ELSE
+			IF RAND:2 == 0
+			;	PRINTFORMW
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+		ENDIF
+	;敵の其他攻击（命中）
+	CASE 17
+		;其他攻击の種類
+		SELECTCASE ARG:1
+			CASE 1
+                PRINTFORML 「……哈啊……哈啊…………嗯…………」
+			CASE 10
+                PRINTFORML 「沙烟！？　咕，前面看不见」
+			CASE 11
+                PRINTFORML 「烟幕！？　这个！　看不见也！」
+			CASE 12,14
+                PRINTFORML 「咕……、为什么这种，困、倦……」
+			CASE 13,15
+                PRINTFORML 「哈，嗯！　呀，好烫，身体，好烫，嗯呜……」
+			CASE 16,20
+                PRINTFORML 「呜！？　呀，好烫好烫好烫！！　身体好烫，停不下来！！」
+			CASE 17
+                PRINTFORML 「……诶？　什么，视野，扭曲…………嗯呜」
+			CASE 18
+                PRINTFORML 「什么这个，力量……流失……」
+			CASE 19
+                PRINTFORML 「呀！？　力量，流失！！」
+			CASE 21
+                PRINTFORML 「呜！　为、为什么，这种，半吊子的温柔，啊……」
+		ENDSELECT
+	;通常攻击回避
+	CASE 22
+		;MP1/4以下or发情中
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+		;	PRINTFORMW
+		ELSE
+		;	PRINTFORMW
+		ENDIF
+	;衣服攻击回避
+	CASE 23
+		;MP1/4以下or发情中
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+		;	PRINTFORMW
+		ELSE
+		;	PRINTFORMW
+		ENDIF
+	;性攻击回避
+	CASE 24
+		;MP1/4以下or发情中
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+		;	PRINTFORMW
+		ELSE
+		;	PRINTFORMW
+		ENDIF
+	;拘束・寄生・其他攻击回避
+	CASE 25 TO 27
+		;MP1/4以下or发情中
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+		;	PRINTFORMW
+		ELSE
+		;	PRINTFORMW
+		ENDIF
+	;HPが0になった
+	CASE 32
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「咕……、身体……但是，还早」
+			CASE 1
+                PRINTFORML 「咳咳……咕，还，还能走……」
+			CASE 2
+                PRINTFORML 「……还，这种程度，不会输……」
+		ENDSELECT
+	;战意丧失
+	CASE 33
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「……啊……、赢、不、了……已经，不行…………」
+			CASE 1
+                PRINTFORML 「这种……、怎么办……说呢……」
+			CASE 2
+                PRINTFORML 「已经，不要了……」
+		ENDSELECT
+	;EPが0になった
+	;ARG:1に絶頂部位　ARG:2で細かい状況を分岐させる予定　※絶頂の瞬間とはまた別 絶頂信息は120
+	CASE 34
+        PRINTFORML 「……哈啊哈啊……咕……哈……嗯……、咕，这种」
+	;服が破ける
+	CASE 35
+		SELECTCASE ARG:1
+			CASE 2
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「咕！　把人的衣服当玩具！」
+					CASE 1
+                        PRINTFORML 「！　这种！」
+				ENDSELECT
+			CASE 1
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「！　这个！！」
+					CASE 1
+                        PRINTFORML 「我的肌肤很贵的！」
+				ENDSELECT
+			CASE 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「呀！　！！　这个！！」
+					CASE 1
+                        PRINTFORML 「这个，怪物的分际！！」
+				ENDSELECT
+		ENDSELECT
+		;全裸
+		IF ARG:1 == 0
+		;	PRINTFORMW
+		;半裸
+		ELSEIF ARG:1 == 1
+		;	PRINTFORMW 「
+		;破れ始めた
+		ELSEIF ARG:1 == 2
+		;	PRINTFORMW 「
+		ENDIF
+	CASE 40
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「呜！？　什、什么进来了！？」
+			CASE 1
+                PRINTFORML 「咕！　呀，里面暴走了！？」
+			CASE 2
+                PRINTFORML 「不要！　里面别动！！」
+		ENDSELECT
+	;攻击されて起きた
+	CASE 41
+		SELECTCASE ARG:3
+			CASE 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「……嗯，屁股，痒痒的……！？　为、为什么这种！」
+					CASE 1
+                        PRINTFORML 「呀，不要……屁股，……舒服？　！？　在做什么！！」
+				ENDSELECT
+			CASE 1
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「咕，嗯……、哈！　呀，住手，在做什么！！」
+					CASE 1
+                        PRINTFORML 「胸，不要……说，！？　这、这个！！」
+				ENDSELECT
+			CASE 2
+				SELECTCASE RAND:2
+					CASE 0
+						GETFONT
+                        PRINTFORM 「呀，嗯，呼啊，嗯呜，呜啊
+						CALL HEARTCB(0xD02830, , RESULTS:0)
+                        PRINTFORM 哪里碰了
+						CALL HEARTCB(0xD02830, , RESULTS:0)
+                        PRINTFORM 呼啊啊
+						CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                        PRINTFORML 」
+					CASE 1
+						GETFONT
+                        PRINTFORM 「呜
+						CALL HEARTCB(0xD02830, , RESULTS:0)
+                        PRINTFORM 那、那里舒服
+						CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                        PRINTFORM 呀，住手呜啊
+						CALL HEARTCB(0xD02830, , RESULTS:0)
+                        PRINTFORM 呜啊
+						CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                        PRINTFORML 」
+				ENDSELECT
+			CASE 3
+				SELECTCASE RAND:2
+					CASE 0
+                    PRINTFORML 「嗯，呀……那里，呀……嗯……、！？　咕，别开玩笑」
+					CASE 1
+                        PRINTFORML 「咕……、里面舒服……！？　这、这个！　放开离开！！」
+				ENDSELECT
+		ENDSELECT
+	;裸で時間経过
+	;ARG:1に羞恥フラグ（ARG:1が　0：脸皮薄　1：通常　2：害羞）　ARG:2にMPダメージ
+	CASE 46
+		SELECTCASE RAND:3
+			CASE 0
+                PRINTFORML 「咕……、有替换衣服的话……」
+			CASE 1
+                PRINTFORML 「……空气，黏糊糊，……恶心」
+			CASE 2
+                PRINTFORML 「这种打扮……、不想的，却……」
+		ENDSELECT
+	;重度污染房间で時間経过
+	;ARG:1に部位(0＝A　1＝B　2＝C　3＝V)　ARG:2にEPダメージ
+	CASE 47
+		SELECTCASE ARG:1
+			CASE 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「咕！　这个烦人恶心」
+					CASE 1
+                        PRINTFORML 「这个，那里住手」
+				ENDSELECT
+			CASE 1
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「呜！　胸，别碰！！」
+					CASE 1
+                        PRINTFORML 「嗯，住手，说」
+				ENDSELECT
+			CASE 2
+				SELECTCASE RAND:2
+					CASE 0
+						GETFONT
+                        PRINTFORM 「呜
+						CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                        PRINTFORM 呀，那里，紧紧，呼呀
+						CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                        PRINTFORM 住手说
+						CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                        PRINTFORML 」
+					CASE 1
+						GETFONT
+                        PRINTFORM 「呀，那里，不行
+						CALL HEARTCB(0xD02830, , RESULTS:0)
+                        PRINTFORM 呜，嗯咕
+						CALL HEARTCB(0xD02830, , RESULTS:0)
+                        PRINTFORM 别、别碰
+						CALL HEARTCB(0xD02830, , RESULTS:0)
+                        PRINTFORML 」
+				ENDSELECT
+			CASE 3
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORML 「切，那种地方，别碰……」
+					CASE 1
+                        PRINTFORML 「咕，入口，别摩擦」
+				ENDSELECT
+		ENDSELECT
+	;拘束レベルアップ
+	;ARG:1に拘束レベル　ARG:2に丸呑フラグ
+	CASE 52
+		IF ARG:2 != 0
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 「咕！　放开！　放开我！！　呀，动不了」
+				CASE 1
+                    PRINTFORML 「咕，这种，这种事」
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORML 「呀，住手！　这个！　还往里面！？」
+				CASE 1
+                    PRINTFORML 「呜！　咕！　被吃，能忍吗！？」
+			ENDSELECT
+		ENDIF
+	;拘束レベルMAX継続　ARG:2に丸呑フラグ
+	CASE 53
+		IF ARG:2 != 0
+                PRINTFORML 「咕……、这个……、放、开……」
+		ELSE
+                PRINTFORML 「咕……这种，的……、咕……外面……」
+		ENDIF
+;-------------------------------------------------------------------------------------------------
+;战斗開始or終了
+;-------------------------------------------------------------------------------------------------
+	;战斗開始
+	CASE 54
+		;睡眠
+		IF TFLAG:14 == 3
+		;	PRINTFORMW
+		;娘との初遭遇時、口上スキップ
+		ELSEIF CFLAG:805 == 4
+			CFLAG:805 = 0
+		;MP1/4以下or发情中or要睡觉以上or妊娠中
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || FLAG:7 >= 7 || CFLAG:36 >= 3
+			;敵先制
+			IF TFLAG:14 == 2
+			;	PRINTFORMW
+			;ボス
+			ELSEIF ARG:1
+			;	PRINTFORMW
+			;味方先制
+			ELSEIF TFLAG:14 == 1
+			;	PRINTFORMW
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+		ELSE
+			;敵先制
+			IF TFLAG:14 == 2
+			;	PRINTFORMW
+			;ボス
+			ELSEIF ARG:1
+				;一人PTか战斗技能1以下か战意丧失が二人いる
+				IF FLAG:10 == 0 || (ABL:3 < 2 && ABL:4 < 2) || (CFLAG:1:29 && CFLAG:(FLAG:10):29) || (CFLAG:1:29 && CFLAG:(FLAG:11):29) || (CFLAG:(FLAG:10):29 && CFLAG:(FLAG:11):29)
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;味方先制でランダム
+			ELSEIF RAND:2 == 0 && TFLAG:14 == 1
+			;	PRINTFORMW 「
+			ELSE
+			;	PRINTFORMW 「
+			ENDIF
+		ENDIF
+	;ARG:1 の種族と初遭遇
+	CASE 61
+		;娘
+		IF ARG:1 == 19 && TFLAG:14 != 3
+			;自分の子（パッチなしだと無効）
+			IF ARG:2 == TARGET
+			;	PRINTFORMW 「
+			;其他
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+			CFLAG:805 = 4
+		ENDIF
+;	;战斗敗北　なんか战意丧失とかぶってしっくり来ない
+;	CASE 56
+;		;味方か帮助的人がいる
+;		SIF FLAG:10 || FLAG:15
+;		;	PRINTFORMW
+	;战斗勝利
+	CASE 57
+		;MP1/4以下or发情中か要睡觉以上か妊娠中
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || FLAG:7 >= 7 || CFLAG:36 >= 3
+		;	PRINTFORMW
+		ELSE
+			;HP最大・MP最大・EP半分以上・CP半分以上
+			IF BASE:MP >= MAXBASE:MP && BASE:HP >= MAXBASE:HP && BASE:EP >= MAXBASE:EP/2 && BASE:CP >= MAXBASE:CP/2
+			;	PRINTFORMW 「
+			ELSE
+			;	PRINTFORMW 「
+			ENDIF
+		ENDIF
+;-------------------------------------------------------------------------------------------------
+;逃亡成功後
+;-------------------------------------------------------------------------------------------------
+	;普通に成功
+	CASE 55
+        PRINTFORML 「到这里的话，没问题吧」
+		;发情
+		IF CFLAG:28
+		;	PRINTFORMW 「
+		;	PRINTFORMW 　
+		;MP1/4以下かHP1/4以下か妊娠中か要睡觉以上
+		ELSEIF MAXBASE:MP/4 >= BASE:MP || MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3 || FLAG:7 >= 7
+			;	PRINTFORMW 「
+		ELSE
+		;	PRINTFORMW 「
+		ENDIF
+	CASE 56
+        PRINTFORML 「……嗯……还……行……吗」
+	;見捨てて逃げた
+	CASE 62
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML 「对不起……、救、不了」
+			CASE 1
+                PRINTFORML 「绝对，会来救的……」
+		ENDSELECT
+	;見捨てられた
+	CASE 63
+		SELECTCASE RAND:2
+			CASE 0
+                PRINTFORML 「……我的事没关系，走……」
+			CASE 1
+                PRINTFORML 「咕……、快逃」
+		ENDSELECT
+
+
+;-------------------------------------------------------------------------------------------------
+;エロス
+;-------------------------------------------------------------------------------------------------
+	CASE 114
+		IF CFLAG:29 == 0
+			SELECTCASE ARG:1
+				CASE 0
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「……呼……嗯。不睡不行……」
+						CASE 1
+                            PRINTFORML 「……啊呼，差不多该睡了吧」
+						CASE 2
+                            PRINTFORML 「睡着比较好，呢」
+					ENDSELECT
+				CASE 1
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「在这里，睡一下比较好吧？」
+						CASE 1
+                            PRINTFORML 「紧急时刻，不睡会辛苦」
+						CASE 2
+                            PRINTFORML 「那么，在这附近睡吧」
+					ENDSELECT
+				CASE 2
+					SELECTCASE RAND:3
+						CASE 0
+                            PRINTFORML 「……对不起，说任性话」
+						CASE 1
+                            PRINTFORML 「你想睡的时候，这边看着」
+						CASE 2
+                            PRINTFORML 「总说任性话抱歉」
+					ENDSELECT
+			ENDSELECT
+		ENDIF
+	;重度污染房间で睡眠開始　主人公のみ口上発生
+	CASE 115
+		IF CFLAG:29 == 0
+			SELECTCASE RAND:3
+				CASE 0
+                    PRINTFORML 「……这种，恶心的东西在，能睡吗」
+				CASE 1
+                    PRINTFORML 「这个，烧掉，大概也没用」
+				CASE 2
+                    PRINTFORML 「……在这种地方睡，没问题吗……」
+			ENDSELECT
+		ENDIF
+	;睡眠時自慰
+	CASE 117
+		;ランダムで队友がいる
+		IF RAND:2 == 0 && FLAG:10
+		;	PRINTFORMW
+		ELSE
+		;	PRINTFORMW
+		ENDIF
+	;自慰発生時　フラグだけ回収するので战意丧失でも来る
+	;いろんな自慰からここに来るのでフラグ関係はここだけ書いておけば大丈夫
+	;もしここの口上を書くときは色んな自慰から飛んでくるのを考慮して書かないといけない
+	CASE 118
+		IF CFLAG:29 != 0
+			SELECTCASE ARG:1
+				CASE 0
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 眼神空洞的妹红，对自身菊座突入手指
+						CASE 1
+                            PRINTFORMDL 以消失感情的表情，开始玩弄后穴
+					ENDSELECT
+				CASE 1
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 呆然样子的妹红，即便如此仍在揉自身乳房
+						CASE 1
+                            PRINTFORMDL 硬挺乳头轻指夹住，妹红以空洞表情颤抖身体
+					ENDSELECT
+				CASE 2
+					IF (CFLAG:42 || TALENT:121)
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORMDL 视线投向别处，拟根沙沙摩擦的妹红
+							CASE 1
+                                PRINTFORMDL 恍惚表情，妹红静静摩擦紧绷拟根
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORMDL 手伸向秘处，开始揉弄的妹红，看不见表情
+							CASE 1
+                                PRINTFORMDL 硬秘豆指擦，妹红无表情时而粗重吐息
+						ENDSELECT
+					ENDIF
+				CASE 3
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 对自身秘处差入手指，妹红机械地动着手指
+						CASE 1
+                            PRINTFORMDL 妹红视线投向虚空，以自身指侵犯膣腔
+					ENDSELECT
+			ENDSELECT
+		ELSEIF CFLAG:25 == 0
+			SELECTCASE ARG:1
+				CASE 0
+					IF ARG:2
+						SELECTCASE RAND:2
+							CASE 0
+								GETFONT
+                                PRINTFORM 「……这么大的，能进去，么……呼啊
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 嗯咕
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORML 」
+                                PRINTFORMDL 深深吞入菊穴的振动棒开始运作
+								IF ABL:10 >= 2
+									GETFONT
+                                    PRINTFORM 「哈啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 不、麻、麻掉了
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 啊嗯、不、嗯咕
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 淫荡地扭动着腰肢，妹红贪婪地沉溺于后穴的愉悦
+								ENDIF
+							CASE 1
+								GETFONT
+                                PRINTFORM 「嗯……屁股张开了
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 、……嗯咕、竟然、啊呼……
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 用玩具、什么的……哈啊
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORML 」
+                                PRINTFORMDL 抽插着震颤的振动棒，刺激着菊穴的妹红
+								IF ABL:10 >= 2
+									GETFONT
+                                    PRINTFORM 「嗯嗯嗯呜……
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 这个、好厉、害……
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 被快乐所吞没，流着涎水与爱液，妹红只顾一味地刺激着后穴
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								GETFONT
+                                PRINTFORM 「不行的……
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 屁股什么的……哈啊……
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 嗯、不、手指、好舒、服……
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORML 」
+                                PRINTFORMDL 用沾满自身唾液的手指，咕啾咕啾地玩弄着自己菊穴的妹红
+								IF ABL:10 >= 2
+                                    PRINTFORM 「呼啊嗯
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 不、不行、不行、明明……
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 嗯咕、啊呼嗯
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 噗地一下将手指刺入肛腔，一边搅动一边发出愉悦悲鸣的妹红
+								ENDIF
+							CASE 1
+								GETFONT
+                                PRINTFORM 「不进去、只是……挠挠、而已、啊嗯
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 嗯
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORML 嗯咕、要忍、住才行」
+                                PRINTFORMDL 每当手指在后穴里咕啾咕啾地挠动时，妹红就浑身颤抖
+								IF ABL:10 >= 2
+									GETFONT
+                                    PRINTFORM 「……忍、不住了……
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 呼呜
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 嗯咕、啊呼、哈啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 呀嗯
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 噗地一下将手指刺入后穴，妹红贪婪地追求着快乐
+								ENDIF
+						ENDSELECT
+					ENDIF
+				CASE 1
+					IF ARG:2
+						SELECTCASE RAND:2
+							CASE 0
+								GETFONT
+                                PRINTFORM 「不、浑身颤抖、嗯咕
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 嗯！　乳头好舒服
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 啊嗯！　嗯咕
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORML 」
+                                PRINTFORMDL 被贴在乳头上跳蛋的振动刺激，不禁漏出悲鸣
+								IF ABL:10 >= 2
+									GETFONT
+                                    PRINTFORM 「不行、这样的、明明不行的
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 哈啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 呼啊嗯
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 啊嗯
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 妹红用被愉悦染浑浊的眼眸，揉捏着敏感的前端与柔软的隆起
+								ENDIF
+							CASE 1
+								GETFONT
+                                PRINTFORM 「嗯咕
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 啊呼
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 嗯
+								CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                PRINTFORML 」
+                                PRINTFORMDL 被跳蛋压在乳头上传来的快感，与自身手指从乳房纺出的愉悦所喘息的妹红
+								IF ABL:10 >= 2
+									GETFONT
+                                    PRINTFORM 「啊呼
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 嗯咕
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 更多、更多
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 哈啊啊啊啊
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 将手指伸向跳蛋，深深用力按压的妹红，吐出舌头发出悲鸣
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+								GETFONT
+                                PRINTFORM 「……嗯
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 这种事、嗯咕
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 明明不是、做这种事的时候
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORML 」
+                                PRINTFORMDL 一边这样低语，妹红的手开始揉捏起自己的乳房
+								IF ABL:10 >= 2
+									GETFONT
+                                    PRINTFORM 「哈啊……
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 嗯……啊呼、嗯咕
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM ……好舒、服
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 眼含情欲地湿润着，一边揉捏着胸部，一边让眼神变得迷离
+								ENDIF
+							CASE 1
+								GETFONT
+                                PRINTFORM 「啊呼、嗯呜……
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 不停止、的话……
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORM 嗯咕、哈啊
+								CALL HEARTCB(0xD02830, , RESULTS:0)
+                                PRINTFORML 」
+                                PRINTFORMDL 与话语相反，妹红手的动作越来越快
+								IF ABL:10 >= 2
+									GETFONT
+                                    PRINTFORM 「不行、嗯、啊呼、哈啊
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 啊嗯、啊呼
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 捏住挺立变硬的乳头，漏出甜美的啼声
+								ENDIF
+						ENDSELECT
+					ENDIF
+				CASE 2
+					IF ARG:2
+						IF (CFLAG:42 || TALENT:121)
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「呀！　腰、腰自己
+									CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                    PRINTFORM 明明不行、这样的
+									CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                    PRINTFORM 哈啊啊！！　要变得奇怪了
+									CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 吐出舌头流着涎水，妹红激烈地扭动着腰
+									IF ABL:10 >= 2
+                                        PRINTFORM 「不、要来了
+										CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                        PRINTFORM 有什么上来了
+										CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                        PRINTFORM 呼呜
+										CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                        PRINTFORM 哈啊
+										CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                        PRINTFORM 嗯呜
+										CALL HEARTCB(0xD02830,3 , RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 满脸通红，妹红只顾用假阳具摩擦着
+									ENDIF
+								CASE 1
+									GETFONT
+                                    PRINTFORM 「不行
+									CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                    PRINTFORM 这个、不行
+									CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                    PRINTFORM 脑袋、要变傻了
+									CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 被快乐彻底融化了的妹红，只顾将假阳具捅入飞机杯中喘息着
+									IF ABL:10 >= 2
+                                        PRINTFORM 「嗯啾
+										CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                        PRINTFORM 呼啊
+										CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                        PRINTFORM 嗯
+										CALL HEARTCB(0xD02830,2 , RESULTS:0)
+                                        PRINTFORM 、哈啊不、不要
+										CALL HEARTCB(0xD02830,3 , RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 发出甜美的啼声，浑身颤抖的妹红因快感而发出声音
+									ENDIF
+							ENDSELECT
+						ELSE
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「啊嗯
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 嗯啾
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 不行这个、哈啊啊啊啊
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 跳蛋触碰到阴核的同时，妹红发出了忘我的悲鸣
+									IF ABL:10 >= 2
+                                        PRINTFORM 「震动的不行
+										CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                                        PRINTFORM 这样的、要变得奇怪了
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 吐出舌头飞溅着涎水与爱液，全身痉挛着
+									ENDIF
+								CASE 1
+									GETFONT
+                                    PRINTFORM 「不、不行
+									CALL HEARTCB(0xD02830, , RESULTS:0)
+                                    PRINTFORM 这样的
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 好舒服
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 好舒服的……
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 被给予秘豆的振动，妹红用蒙上雾气的眼眸发出愉悦之声
+									IF ABL:10 >= 2
+                                        PRINTFORM 「不行的、要变得奇怪了……
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 啊嗯……
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 嗯呜、哈啊嗯
+										CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 浑身颤抖着，表情甜美地融化着，妹红进一步将跳蛋压在秘豆上
+									ENDIF
+							ENDSELECT
+						ENDIF
+					ELSE
+						IF (CFLAG:42 || TALENT:121)
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「小鸡鸡、小鸡鸡
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 好舒服
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 好舒服的
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 用自身的手咕啾咕啾地摩擦着肉竿的妹红
+									IF ABL:10 >= 2
+                                        PRINTFORM 「呀啊
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 脑袋
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 要坏
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 哈啊啊啊啊
+										CALL HEARTCB(0xD02830, 3, RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 妹红紧握着的假阳具，硬挺紧绷着微微颤抖
+									ENDIF
+								CASE 1
+									GETFONT
+                                    PRINTFORM 「这个不行
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 这个不行
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 这个不行
+									CALL HEARTCB(0xD02830, 4, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 发出甜美的啼声，妹红拼命地撸动着假阳具
+									IF ABL:10 >= 2
+                                        PRINTFORM 「太舒服了
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 这样的、这样的
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 要坏掉了
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 要坏掉
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 流着涎水与先走液，妹红露出喜悦的表情
+									ENDIF
+							ENDSELECT
+						ELSE
+							SELECTCASE RAND:2
+								CASE 0
+									GETFONT
+                                    PRINTFORM 「……哈啊、这、样……嗯
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 啊呼
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 哈啊
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 轻轻擦过从肉荚中露出的秘豆的瞬间，妹红浑身剧烈颤抖
+									IF ABL:10 >= 2
+                                        PRINTFORM 「嗯啾、不、啾
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 要变奇怪、了……
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 因快乐到连话都说不清的程度，妹红持续地扭动着身体
+									ENDIF
+								CASE 1
+									GETFONT
+                                    PRINTFORM 「呼
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 嗯啾
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORM 那里、不行、明明不行
+									CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                    PRINTFORML 」
+                                    PRINTFORMDL 摩擦着阴核的妹红，因过强的快感从嘴角流着涎水
+									IF ABL:10 >= 2
+                                        PRINTFORM 「好舒服
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORM 要变傻了
+										CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                                        PRINTFORML 」
+                                        PRINTFORMDL 脸颊放松，紧紧捏住阴核的妹红浑身颤抖着
+									ENDIF
+							ENDSELECT
+						ENDIF
+					ENDIF
+				CASE 3
+					IF ARG:2
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「……嗯、哈啊……、在里面、震动着」
+                                PRINTFORMDL 将振动的假阳具含入秘处，妹红皱着眉头
+								IF ABL:10 >= 2
+                                    PRINTFORML 「舒服、吗……大概」
+                                    PRINTFORMDL 一边咕啾咕啾地抽插着，妹红漏出快乐的吐息
+								ENDIF
+							CASE 1
+                                PRINTFORML 「嗯、这个、不错、也许」
+                                PRINTFORMDL 一边低语着，对被振动棒挖掘膣腔的感触，妹红微微红了脸颊
+								IF ABL:10 >= 2
+                                    PRINTFORML 「嗯呜、好舒服……、但是……」
+                                    PRINTFORMDL 动着振动棒的妹红，总觉得有些不满足的样子
+								ENDIF
+						ENDSELECT
+					ELSE
+						SELECTCASE RAND:2
+							CASE 0
+                                PRINTFORML 「哈啊……、嗯咕……嗯、呼」
+                                PRINTFORMDL 用白鱼般的手指咕啾咕啾地玩弄着膣口的妹红
+								IF ABL:10 >= 2
+                                    PRINTFORML 「哈、嗯！　呼、呼……嗯咕」
+                                    PRINTFORMDL 持续动着手指，妹红沉溺于如温水般的快乐
+								ENDIF
+							CASE 1
+                                PRINTFORML 「嗯、哈啊……、哈啊、嗯咕」
+                                PRINTFORMDL 咕啾地摩擦着膣内，妹红漏出吐息
+								IF ABL:10 >= 2
+                                    PRINTFORML 「哈啊哈啊、嗯……啊呼、嗯咕……哈啊」
+                                    PRINTFORMDL 动着手指的妹红，微微地颤抖着身体
+								ENDIF
+						ENDSELECT
+					ENDIF
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:2
+				CASE 0
+                    PRINTFORMDL 仿佛做着淫梦一般，睡着的妹红开始自慰起来
+				CASE 1
+                    PRINTFORMDL 睡着的妹红的手，自然地伸向自己的敏感处
+			ENDSELECT
+		ENDIF
+		CFLAG:805 = 3
+		RESETCOLOR
+		;口上記入済み
+		RETURN 1
+	;自慰で絶頂失敗　フラグだけ消去するので战意丧失でも来る
+	CASE 119
+		CFLAG:805 = 0
+		RESETCOLOR
+		;口上記入済み
+		RETURN 1
+	;絶頂
+	CASE 120
+		SELECTCASE ARG:1
+			CASE 0
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「！！？　不、用屁股！　用屁股去了！！　去了！！」
+					CASE 1
+                        PRINTFORML 「不对、不是那里！　为什么、这样的、哈啊啊啊啊啊啊啊啊！！」
+					CASE 2
+                        PRINTFORML 「不行！　不行不行不行！　用屁股什么的！　不行！！」
+				ENDSELECT
+			CASE 1
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嗯！！　去了！　这个、用胸部什么的、啊！！」
+					CASE 1
+                        PRINTFORML 「嗯咕！　好舒服！！　乳头前端、啊呼！！　哈啊啊！！」
+					CASE 2
+                        PRINTFORML 「啊嗯！　嗯咕！！　不行、不行不行不行、要去了、要去了」
+				ENDSELECT
+			CASE 2
+				IF (CFLAG:42 || TALENT:121)
+					SELECTCASE RAND:3
+						CASE 0
+							GETFONT
+                            PRINTFORM 「呀！　小鸡鸡、小鸡鸡
+							CALL HEARTCB(0xD02830, , RESULTS:0)
+                            PRINTFORM 要出来了
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 精液要出来了
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORML 」
+						CASE 1
+							GETFONT
+                            PRINTFORM 「停下！　小鸡鸡好弱的
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 哈啊、嗯啾
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 不、要出来了！　用小鸡鸡去了
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORML 」
+						CASE 2
+							GETFONT
+                            PRINTFORM 「呼啊嗯
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 不行、小鸡鸡不行
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 要出来、要出来了、用小鸡鸡去了
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORML 」
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:3
+						CASE 0
+							GETFONT
+                            PRINTFORM 「嗯啾
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 呼
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 不、不要、那里、呀啊啊啊啊
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORML 」
+						CASE 1
+							GETFONT
+                            PRINTFORM 「不行、那里不行
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 不、要来了、要来了
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 嗯呀啊啊啊啊
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORML 」
+						CASE 2
+							GETFONT
+                            PRINTFORM 「不行的
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 那里、那里
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORM 呀、要去了、要去了
+							CALL HEARTCB(0xD02830, 2, RESULTS:0)
+                            PRINTFORML 」
+					ENDSELECT
+				ENDIF
+			CASE 3
+				SELECTCASE RAND:3
+					CASE 0
+                        PRINTFORML 「嗯咕、哈啊！　咕、住、住手。那里不行！　嗯呜！！」
+					CASE 1
+                        PRINTFORML 「呼啊！　啊呼！　嗯呜！！　咕、要去了！！」
+					CASE 2
+                        PRINTFORML 「啊！　嗯！　呜、要去了……！！」
+				ENDSELECT
+		ENDSELECT
+		;出产絶頂は出さない
+		IF CFLAG:805 == 2
+			CFLAG:805 = 0
+		;放弃時orMP1/4以下or发情中
+		ELSEIF TFLAG:16 == 2 || MAXBASE:MP/4 >= BASE:MP || CFLAG:28
+			;放弃時専用で自慰でない　自慰するかどうかはともかく……
+			IF RAND:3 == 0 && TFLAG:16 == 2 && CFLAG:805 != 3
+			;	PRINTFORMW
+			ELSEIF RAND:2 == 0
+			;	PRINTFORMW
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+		ELSE
+			;ランダムか自慰で絶頂した時
+			IF RAND:3 == 0 || CFLAG:805 == 3
+			;	PRINTFORMW
+			ELSEIF RAND:2 == 0
+			;	PRINTFORMW
+			ELSE
+			;	PRINTFORMW
+			ENDIF
+		ENDIF
+		;自慰絶頂管理
+		IF CFLAG:805 == 3
+			CFLAG:805 = 0
+		ENDIF
+	;丧失中絶頂
+	CASE 122
+		SELECTCASE ARG:1
+			CASE 0
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORMDL 被挖掘尻穴的感觉所刺激，浑身颤抖着，妹红达到了高潮
+					CASE 1
+                        PRINTFORMDL 浑身颤抖着，用菊穴达到高潮的妹红脸颊上有一行泪水滑落
+				ENDSELECT
+			CASE 1
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORMDL 被揉捏着双乳，眼神空洞的妹红浑身颤抖着
+					CASE 1
+                        PRINTFORMDL 被刺激着挺立的乳头，妹红达到了高潮
+				ENDSELECT
+			CASE 2
+				IF (CFLAG:42 || TALENT:121)
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 向触手造出的穴中，自己扭动着腰将肉棒插入的妹红
+                            PRINTFORMDL 然后，腰剧烈颤抖着，释放了精液
+						CASE 1
+                            PRINTFORMDL 被触手从竿到龟头全部同时玩弄，妹红流着涎水扭动着腰
+                            PRINTFORMDL 被紧紧勒住，痉挛着射精了
+					ENDSELECT
+				ELSE
+					SELECTCASE RAND:2
+						CASE 0
+                            PRINTFORMDL 染上放弃神色的妹红，自己扭动着腰摩擦着秘豆
+                            PRINTFORMDL 停顿一拍，全身痉挛着妹红达到了高潮
+						CASE 1
+                            PRINTFORMDL 被玩弄阴核的感觉，妹红的嘴角流着涎水
+                            PRINTFORMDL 被紧紧勒住，妹红无声地达到了高潮
+					ENDSELECT
+				ENDIF
+			CASE 3
+				SELECTCASE RAND:2
+					CASE 0
+                        PRINTFORMDL 膣腔被挖掘，妹红浑身颤抖
+					CASE 1
+                        PRINTFORMDL 膣内被摩擦，妹红达到了高潮
+				ENDSELECT
+		ENDSELECT
+		;出ない時
+		IF CFLAG:805 == 2
+			CFLAG:805 = 0
+		;自慰のときはこっちでない
+		ELSEIF RAND:2 == 0 && CFLAG:805 != 3
+
+		ELSE
+		;	PRINTFORMW
+			IF CFLAG:805 == 3
+				CFLAG:805 = 0
+			ENDIF
+		ENDIF
+	;母乳を吸われる　战意丧失でも来る
+	CASE 123
+		SELECTCASE ARG:1
+			;娘
+			CASE 19
+				;发情時・战意丧失時・放弃時
+				IF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			CASEELSE
+				;发情時・战意丧失時・放弃時・MP1/4以下でランダム
+				IF CFLAG:28 || CFLAG:29 || TFLAG:16 == 2 || (RAND:3 == 0 && MAXBASE:MP/4 >= BASE:MP)
+					;放弃時か战意丧失時専用
+					IF RAND:2 == 0 && (TFLAG:16 == 2 || CFLAG:29)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ELSE
+					IF RAND:2 == 0
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ENDIF
+			ENDSELECT
+	;处女丧失
+	CASE 136
+		SELECTCASE ARG:1
+			;敵の攻击で
+			CASE 0
+				SELECTCASE ARG:3
+				;丧失直前
+				CASE 1
+
+
+				;守れた
+				CASE 2
+
+				CASEELSE
+
+				ENDSELECT
+			;自慰で　確か絶頂しないと处女破らない……はず
+			CASE 1
+
+			;出产
+			CASE 2
+
+		ENDSELECT
+;----------------------------------------------------------------------------------------------
+;キャラに遭遇
+;---------------------------------------------------------------------------------------------
+	;誰かに会う
+	CASE 101
+		;丧失キャラ
+		IF ARG:2
+			SELECTCASE NO:(ARG:1)
+				;YYの角色相手
+				;CASE YY
+
+				CASEELSE
+
+			ENDSELECT
+		ELSE
+			SELECTCASE NO:(ARG:1)
+				;YYの角色相手
+				;CASE YY
+
+				CASEELSE
+
+			ENDSELECT
+		ENDIF
+	;別れる
+	CASE 102
+		;丧失キャラ
+		IF ARG:2
+			SELECTCASE NO:(ARG:1)
+				;YYの角色相手
+				;CASE YY
+
+				CASEELSE
+
+			ENDSELECT
+		ELSE
+			SELECTCASE NO:(ARG:1)
+				;YYの角色相手
+				;CASE YY
+
+				CASEELSE
+
+			ENDSELECT
+		ENDIF
+	;雑談
+	CASE 103
+			;HP1/2以下でMP1/8以下で味方がいないか味方が战意丧失　たぶん救出されたて
+			IF MAXBASE:HP/2 > BASE:HP && MAXBASE:MP/8 >= BASE:MP && (FLAG:10 == 0 || CFLAG:(FLAG:10):29)
+
+			;妊娠時
+			ELSEIF CFLAG:22 && (CFLAG:36 == 0 || CFLAG:36 >= 3)
+				SELECTCASE NO:(ARG:1)
+					;YYの角色相手
+					;CASE YY
+
+					CASEELSE
+
+				ENDSELECT
+			ELSE
+				SELECTCASE NO:(ARG:1)
+					;YYの角色相手
+					;CASE YY
+
+					CASEELSE
+
+				ENDSELECT
+			ENDIF
+	;情報交換
+	CASE 104
+			IF ARG:2 == 0
+				;HP1/2以下でMP1/8以下で味方がいないか味方が战意丧失　たぶん救出されたて
+				IF MAXBASE:HP/2 > BASE:HP && MAXBASE:MP/8 >= BASE:MP && (FLAG:10 == 0 || CFLAG:(FLAG:10):29)
+				;	PRINTFORMW 「
+				ELSE
+				SELECTCASE NO:(ARG:1)
+					;YYの角色相手
+					;CASE YY
+
+					CASEELSE
+
+				ENDSELECT
+				ENDIF
+			ENDIF
+	;道具強請り成功
+	CASE 105
+		;相手が丧失
+		IF ARG:3
+
+		ELSE
+			;HP1/2以下でMP1/8以下で味方がいないか味方が战意丧失　たぶん救出されたて
+			IF MAXBASE:HP/2 > BASE:HP && MAXBASE:MP/8 >= BASE:MP && (FLAG:10 == 0 || CFLAG:(FLAG:10):29)
+			;	PRINTFORMW
+			ELSE
+				SELECTCASE NO:(ARG:1)
+					;YYの角色相手
+					;CASE YY
+
+					CASEELSE
+
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;勧誘成功
+	CASE 107
+		;相手が丧失
+		IF ARG:2
+			SELECTCASE NO:(ARG:1)
+				;YYの角色相手
+				;CASE YY
+
+				CASEELSE
+
+			ENDSELECT
+		ELSE
+			;HP1/2以下でMP1/8以下で味方がいないか味方が战意丧失　たぶん救出されたて
+			IF MAXBASE:HP/2 > BASE:HP && MAXBASE:MP/8 >= BASE:MP && (FLAG:10 == 0 || CFLAG:(FLAG:10):29)
+			;	PRINTFORMW
+			ELSE
+				SELECTCASE NO:(ARG:1)
+					;YYの角色相手
+					;CASE YY
+
+					CASEELSE
+
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;遭遇時逆襲
+	CASE 112, 111
+	;	PRINTFORMW
+	;PTに勧誘された
+	CASE 140
+		;成功
+		IF ARG:2 == 1
+			;通常
+			IF ARG:1 == 0
+
+			;共闘
+			ELSE
+
+			ENDIF
+		;失敗
+		ELSE
+			;主人公が捕まってる＝助けを求めた
+			IF CFLAG:1:10
+
+			ELSE
+
+			ENDIF
+		ENDIF
+	;丧失キャラに苏醒药を使った
+	CASE 143
+		;使った時
+		IF ARG:2 == 0
+
+		ENDIF
+
+;-------------------------------------------------------------------------------------------------
+;寄生・妊娠
+;-------------------------------------------------------------------------------------------------
+	;寄生が進行 802の16で寄生经验があるかどうか確認する
+	;ARG;1は残り期間
+	CASE 125
+		;寄生出产经验済み
+		IF (CFLAG:802 & 16)
+			IF ARG:1 >= 8
+				IF RAND:3 == 0
+				;	PRINTFORMW
+				ELSEIF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 4
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 2
+			;	PRINTFORMW
+			ELSEIF ARG:1 >= 1
+			;	PRINTFORMW
+			ENDIF
+		ELSE
+			IF ARG:1 >= 8
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+					;妊娠经验済み
+					IF (CFLAG:802 & 2)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ENDIF
+			ELSEIF ARG:1 >= 4
+			;	PRINTFORMW
+			ELSEIF ARG:1 >= 2
+					;妊娠经验済み
+					IF (CFLAG:802 & 2)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+			ELSEIF ARG:1 >= 1
+			;	PRINTFORMW
+			ENDIF
+		ENDIF
+;	;妊娠が進行
+	CASE 126
+		;妊娠出产经验済み　4で娘经验、8で幼体经验
+		IF (CFLAG:802 & 2)
+			IF ARG:1 >= 11
+				IF RAND:3 == 0
+				;	PRINTFORMW
+				ELSEIF RAND:2 == 0
+					;战意丧失じゃない味方がいる
+					IF (TARGET == 1 && FLAG:10 && CFLAG:(FLAG:10):29 == 0) || (TARGET == 1 && FLAG:11 && CFLAG:(FLAG:11):29 == 0) || (TARGET != 1 && CFLAG:1:29 == 0)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 9
+				IF RAND:3 == 0
+				;	PRINTFORMW
+				ELSEIF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 8
+				;実らず
+				IF CFLAG:36 == 1
+				;	PRINTFORMW
+				;妊娠進行
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 5
+				IF RAND:3 == 0
+				;	PRINTFORMW
+				ELSEIF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 3
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 1
+				IF RAND:2 == 0
+					;战意丧失じゃない味方がいる
+					IF (TARGET == 1 && FLAG:10 && CFLAG:(FLAG:10):29 == 0) || (TARGET == 1 && FLAG:11 && CFLAG:(FLAG:11):29 == 0) || (TARGET != 1 && CFLAG:1:29 == 0)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ENDIF
+		;妊娠出产经验なし
+		ELSE
+			IF ARG:1 >= 11
+				IF RAND:2 == 0
+					;战意丧失じゃない味方がいる
+					IF (TARGET == 1 && FLAG:10 && CFLAG:(FLAG:10):29 == 0) || (TARGET == 1 && FLAG:11 && CFLAG:(FLAG:11):29 == 0) || (TARGET != 1 && CFLAG:1:29 == 0)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 9
+				IF RAND:2 == 0
+					;战意丧失じゃない味方がいる
+					IF (TARGET == 1 && FLAG:10 && CFLAG:(FLAG:10):29 == 0) || (TARGET == 1 && FLAG:11 && CFLAG:(FLAG:11):29 == 0) || (TARGET != 1 && CFLAG:1:29 == 0)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 8
+				;実らず
+				IF CFLAG:36 == 1
+				;	PRINTFORMW 「
+				;妊娠進行
+				ELSE
+				;	PRINTFORMW
+					;战意丧失じゃない味方がいる
+					IF (TARGET == 1 && FLAG:10 && CFLAG:(FLAG:10):29 == 0) || (TARGET == 1 && FLAG:11 && CFLAG:(FLAG:11):29 == 0) || (TARGET != 1 && CFLAG:1:29 == 0)
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+				ENDIF
+			ELSEIF ARG:1 >= 5
+				IF RAND:2 == 0
+                    PRINTFORM 
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSEIF ARG:1 >= 3
+			;	PRINTFORMW
+			ELSEIF ARG:1 >= 1
+				;母乳体质取得済み
+				IF TALENT:130
+				;	PRINTFORMW
+				;母乳体质取得
+				ELSE
+				;	PRINTFORMW
+				;	PRINTFORMW
+				ENDIF
+			ENDIF
+		ENDIF
+	;寄生・出产イベント　丧失中も出る
+	;ARG:1はイベント進行
+	CASE 127
+		;絶頂口上を出ないように管理する
+		CFLAG:805 = 2
+		;寄生出产经验済み
+		IF (CFLAG:802 & 16)
+			;生まれ始める
+			IF ARG:1  == 0
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;生んだ後胸吸われる
+			ELSEIF ARG:1 == 1
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			ELSE
+			;	PRINTFORMW
+				;ここからは絶頂に行かないので
+				CFLAG:805 = 0
+			ENDIF
+		ELSE
+			;生まれ始める
+			IF ARG:1  == 0
+			;	PRINTFORMW
+			;生んだ後胸吸われる
+			ELSEIF ARG:1 == 1
+				;母乳体质習得
+				IF TALENT:130 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;寄生体が去る
+			ELSE
+			;	PRINTFORMW
+				;寄生出产经验
+				CFLAG:802 |= 16
+				;ここからは絶頂に行かないので
+				CFLAG:805 = 0
+			ENDIF
+		ENDIF
+	;妊娠・出产イベント 丧失中でも出る
+	CASE 129
+		;絶頂口上を出ないように管理する
+		CFLAG:805 = 2
+		;妊娠出产经验済み　4で娘出产经验、8で幼体出产经验
+		IF (CFLAG:802 & 2)
+			;生まれ始める
+			IF ARG:1  == 0
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;生んだ後胸吸われる
+			ELSEIF ARG:1 == 1
+				IF RAND:2 == 0
+				;	PRINTFORMW
+				ELSE
+				;	PRINTFORMW
+				ENDIF
+			;子が去る
+			ELSEIF ARG:1 == 2
+			;	PRINTFORMW
+				;ここからは絶頂に行かないので
+				CFLAG:805 = 0
+				;幼体出产经验
+				IF ARG:2 == 0 && (CFLAG:802 & 8) == 0
+					CFLAG:802 |= 8
+				;娘出产经验
+				ELSEIF ARG:2 == 1 && (CFLAG:802 & 4) == 0
+					CFLAG:802 |= 4
+				ENDIF
+			ENDIF
+		ELSE
+			;生まれ始める
+			IF ARG:1  == 0
+			;	PRINTFORMW
+			;生んだ後胸吸われる
+			ELSEIF ARG:1 == 1
+			;	PRINTFORMW
+			;子が去る
+			ELSEIF ARG:1 == 2
+			;	PRINTFORMW
+				;ここからは絶頂に行かないので
+				CFLAG:805 = 0
+				;出产经验
+				CFLAG:802 |= 2
+				IF ARG:2 == 0 && (CFLAG:802 & 8) == 0
+					CFLAG:802 |= 8
+				ELSEIF ARG:2 == 1 && (CFLAG:802 & 4) == 0
+					CFLAG:802 |= 4
+				ENDIF
+			ENDIF
+		ENDIF
+;-------------------------------------------------------------------------------------------------
+;マップ行動
+;-------------------------------------------------------------------------------------------------
+	;睡眠開始
+	CASE 114
+		IF TARGET == 1
+			SELECTCASE ARG:1
+				;見張りなし
+				CASE 0
+					;朦胧
+					IF FLAG:7 >= 11
+					;	PRINTFORMW
+					;妊娠中
+					ELSEIF CFLAG:36 >= 3
+						IF RAND:2 == 0
+						;	PRINTFORMW
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+					;要睡觉
+					ELSEIF FLAG:7 >= 7
+						IF RAND:2 == 0
+						;	PRINTFORMW
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+					;睡眠可
+					ELSE
+						IF RAND:2 == 0
+						;	PRINTFORMW
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+					ENDIF
+				;PTで見張り
+				CASE 1
+					;朦胧
+					IF FLAG:7 >= 11
+                        PRINTFORM 
+					;	PRINTFORMW
+					;妊娠中
+					ELSEIF CFLAG:36 >= 3
+						IF RAND:2 == 0
+						;	PRINTFORMW
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+					;要睡觉
+					ELSEIF FLAG:7 >= 7
+						IF RAND:2 == 0
+                            PRINTFORM 
+						;	PRINTFORMW
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+					;睡眠可
+					ELSE
+						IF RAND:2 == 0
+						;	PRINTFORMW
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+					ENDIF
+				;NPCに見張り ARG:2で見張りキャラ
+				CASE 2
+					;朦胧
+					IF FLAG:7 >= 11
+					;	PRINTFORMW
+					;妊娠中
+					ELSEIF CFLAG:36 >= 3
+					;	PRINTFORMW
+					ELSE
+					;	PRINTFORMW
+					ENDIF
+			ENDSELECT
+		ENDIF
+	;浄化開始
+	CASE 130
+		;MPが1/4以下か发情中か朦胧
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || FLAG:7 >= 11
+			SELECTCASE RAND:2
+				CASE 0
+				;	PRINTFORMW
+				CASEELSE
+				;	PRINTFORMW
+			ENDSELECT
+		;HPが1/4以下か妊娠中か要睡觉
+		ELSEIF MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3 || FLAG:7 >= 7
+			SELECTCASE RAND:2
+				CASE 0
+				;	PRINTFORMW
+				CASEELSE
+				;	PRINTFORMW
+			ENDSELECT
+		ELSE
+			SELECTCASE RAND:3
+				CASE 0
+				;	PRINTFORMW
+				CASE 1
+				;	PRINTFORMW
+				CASEELSE
+				;	PRINTFORMW
+			ENDSELECT
+		ENDIF
+	;房间を移動（突撃）
+	CASE 132
+		;ランダム
+		IF RAND:2 == 0
+			;MPが1/4以下か朦胧　ここだけ移動系の中では条件違う
+			IF MAXBASE:MP/4 >= BASE:MP || FLAG:7 >= 11
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;HPが1/4以下か妊娠中か发情中
+			ELSEIF MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3 || CFLAG:28
+				SELECTCASE RAND:2
+					CASE 0
+						;战意丧失じゃない味方がいる
+						IF (TARGET == 1 && FLAG:10 && CFLAG:(FLAG:10):29 == 0) || (TARGET == 1 && FLAG:11 && CFLAG:(FLAG:11):29 == 0) || (TARGET != 1 && CFLAG:1:29 == 0)
+						;	PRINTFORMW
+						ELSE
+						;	PRINTFORMW
+						ENDIF
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;要睡觉
+			ELSEIF FLAG:7 >= 7
+			;	PRINTFORMW
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;房间を移動（慎重）
+	CASE 133
+		IF RAND:2 == 0
+			;MPが1/4以下か发情中か朦胧
+			IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || FLAG:7 >= 11
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;HPが1/4以下か妊娠中
+			ELSEIF MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;要睡觉
+			ELSEIF FLAG:7 >= 7
+			;	PRINTFORMW
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;房间を移動（埋伏）
+	CASE 134
+		IF RAND:2 == 0
+			;MPが1/4以下か发情中か朦胧
+			IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || FLAG:7 >= 11
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;HPが1/4以下か妊娠中
+			ELSEIF MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;要睡觉
+			ELSEIF FLAG:7 >= 7
+			;	PRINTFORMW
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;探索開始
+	CASE 135
+		IF RAND:2 == 0
+			;MPが1/4以下か发情中か朦胧
+			IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || FLAG:7 >= 11
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;HPが1/4以下か妊娠中
+			ELSEIF MAXBASE:HP/4 >= BASE:HP || CFLAG:36 >= 3
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			;要睡觉
+			ELSEIF FLAG:7 >= 7
+			;	PRINTFORMW
+			ELSE
+				SELECTCASE RAND:2
+					CASE 0
+					;	PRINTFORMW
+					CASEELSE
+					;	PRINTFORMW
+				ENDSELECT
+			ENDIF
+		ENDIF
+	;结界とお温泉
+	CASE 149
+		;MPが1/4以下か发情中か妊娠か朦胧
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3 || FLAG:7 >= 11
+		;	PRINTFORMW 「
+		ELSE
+			;战意丧失じゃない味方がいる
+			IF (TARGET == 1 && FLAG:10 && CFLAG:(FLAG:10):29 == 0) || (TARGET == 1 && FLAG:11 && CFLAG:(FLAG:11):29 == 0) || (TARGET != 1 && CFLAG:1:29 == 0)
+			;	PRINTFORMW 「
+			;味方はいるが壊滅状态
+			ELSEIF FLAG:10
+			;	PRINTFORMW 「
+			ELSE
+			;	PRINTFORMW 「
+			ENDIF
+		ENDIF
+;-------------------------------------------------------------------------------------------------
+;其他マップ
+;-------------------------------------------------------------------------------------------------
+	;離脱時
+	CASE 110
+		;この角色主人公でない＝別れる方
+		IF TARGET != 1
+			;離脱後
+			IF ARG:2 == 1
+				;好感度200以上
+				IF CFLAG:5 >= 200
+                    PRINTFORM 
+				;	PRINTFORMW 　
+				;MP1/4以下か妊娠中かHPとCPが0
+				ELSEIF MAXBASE:MP/4 >= BASE:MP || CFLAG:36 >= 3 || (BASE:HP <= 0 && BASE:CP <= 0)
+                    PRINTFORM 
+				ELSE
+                    PRINTFORM 
+				ENDIF
+			ENDIF
+		ENDIF
+	;完全捕食
+	CASE 152
+	;	PRINTFORMW
+	;	PRINTFORMW
+	;主人公復活
+	CASE 158
+		;助けてもらって復活
+		IF ARG:1 == 0
+		;	PRINTFORMW
+		;	PRINTFORMW
+		ENDIF
+	;PT離脱　この角色抜ける
+	CASE 161
+	;	PRINTFORMW
+	;PT離脱　この角色残る
+	CASE 162
+	;	PRINTFORMW
+;-------------------------------------------------------------------------------------------------
+;ランダムイベント
+;-------------------------------------------------------------------------------------------------
+
+	;ランダムイベント発生
+	CASE 200
+		;MPが1/4以下か发情中か妊娠か朦胧
+		IF MAXBASE:MP/4 >= BASE:MP || CFLAG:28 || CFLAG:36 >= 3 || FLAG:7 >= 11
+			SELECTCASE ARG:1
+				;澄清泉水　0で飲む、1で入る、2で無視
+				CASE 133
+					SELECTCASE ARG:2
+						;MP回復
+						CASE 0
+						;	PRINTFORMW 「
+						;EP回復
+						CASE 1
+						;	PRINTFORMW 「」
+						;無視
+						CASE 2
+						;	PRINTFORMW 「
+						ENDSELECT
+				;不可思议之泉水　0で飲む、1で入る、2で無視
+				CASE 135
+					SELECTCASE ARG:2
+						;HP・MP・EP全快	;全状态异常治疗
+						CASE 0, 1
+						;	PRINTFORMW 「
+						;無視
+						CASE 2
+						;	PRINTFORMW 「
+						ENDSELECT
+				;天井から史莱姆　1で回避失敗、2で回避成功
+				CASE 136
+					SELECTCASE ARG:2
+						CASE 1
+							IF BASE:CP <= 0
+							;	PRINTFORMW 「
+							ELSE
+							;	PRINTFORMW 「
+							ENDIF
+						CASE 2
+						;	PRINTFORMW 「
+					ENDSELECT
+				;壁から触手　1で回避失敗、2で回避成功
+				CASE 137
+					SELECTCASE ARG:2
+						CASE 1
+						;	PRINTFORMW 「
+						CASE 2
+						;	PRINTFORMW 「
+					ENDSELECT
+				;桃色气体　1で回避失敗、2で回避成功
+				CASE 139
+					SELECTCASE ARG:2
+						CASE 1
+							;自慰中毒2以上
+							IF ABL:10 > 1
+							;	PRINTFORMW
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						CASE 2
+						;	PRINTFORMW
+					ENDSELECT
+				;誰かの荷物
+				CASE 140
+				;	PRINTFORMW
+				;喋れる触手
+				CASE 142
+					SELECTCASE ARG:2
+						;犯される
+						CASE 0, 1, 2, 3
+						;	PRINTFORMW 「
+						;絶対にノゥ！
+						CASE 4
+						;	PRINTFORMW 「
+					ENDSELECT
+				;落石　1で回避失敗、2で回避成功
+				CASE 150
+					SELECTCASE ARG:2
+						CASE 1
+						;	PRINTFORMW
+						CASE 2
+						;	PRINTFORMW
+					ENDSELECT
+			ENDSELECT
+		ELSE
+			SELECTCASE ARG:1
+				;澄清泉水　0で飲む、1で入る、2で無視
+				CASE 133
+					SELECTCASE ARG:2
+						;MP回復
+						CASE 0
+						;	PRINTFORMW 「
+						;EP回復
+						CASE 1
+						;	PRINTFORMW 「」
+						;無視
+						CASE 2
+						;	PRINTFORMW 「
+						ENDSELECT
+				;不可思议之泉水　0で飲む、1で入る、2で無視
+				CASE 135
+					SELECTCASE ARG:2
+						;HP・MP・EP全快	;全状态异常治疗
+						CASE 0, 1
+						;	PRINTFORMW 「
+						;無視
+						CASE 2
+						;	PRINTFORMW 「
+						ENDSELECT
+				;天井から史莱姆　1で回避失敗、2で回避成功
+				CASE 136
+					SELECTCASE ARG:2
+						CASE 1
+							IF BASE:CP <= 0
+							;	PRINTFORMW 「
+							ELSE
+							;	PRINTFORMW 「
+							ENDIF
+						CASE 2
+						;	PRINTFORMW 「
+					ENDSELECT
+				;壁から触手　1で回避失敗、2で回避成功
+				CASE 137
+					SELECTCASE ARG:2
+						CASE 1
+						;	PRINTFORMW 「
+						CASE 2
+						;	PRINTFORMW 「
+					ENDSELECT
+				;桃色气体　1で回避失敗、2で回避成功
+				CASE 139
+					SELECTCASE ARG:2
+						CASE 1
+							;自慰中毒2以上
+							IF ABL:10 > 1
+							;	PRINTFORMW
+							ELSE
+							;	PRINTFORMW
+							ENDIF
+						CASE 2
+						;	PRINTFORMW
+					ENDSELECT
+				;誰かの荷物
+				CASE 140
+				;	PRINTFORMW
+				;喋れる触手
+				CASE 142
+					SELECTCASE ARG:2
+						CASE 0, 1, 2, 3
+						;	PRINTFORMW 「
+						CASE 4
+						;	PRINTFORMW 「
+					ENDSELECT
+				;落石　1で回避失敗、2で回避成功
+				CASE 150
+					SELECTCASE ARG:2
+						CASE 1
+						;	PRINTFORMW
+						CASE 2
+						;	PRINTFORMW
+					ENDSELECT
+			ENDSELECT
+		ENDIF
+;-------------------------------------------------------------------------------------------------
+;遗物　YYのキャラの遗物を発見した
+;-------------------------------------------------------------------------------------------------
+	;遗物回収
+	CASE 202
+		SELECTCASE NO:(ARG:1)
+			;CASE YY
+
+
+			ENDSELECT
+;-------------------------------------------------------------------------------------------------
+;オープニング＆エンディング
+;-------------------------------------------------------------------------------------------------
+	;オープニング
+	CASE 203
+        PRINTFORML 「切、真是个麻烦的地方」
+        PRINTFORMDL 喃喃自语，妹红将视线投向四周。
+        PRINTFORMDL 全力卷起的火焰，不过是弹幕游戏程度的威力
+        PRINTFORMDL 一瞬间，以为是辉夜所为，立刻就否定了
+        PRINTFORMDL 如果是辉夜做的，应该会派使者来大肆宣扬
+        PRINTFORMDL 或者本人出现来捣乱才对
+        PRINTFORML 「……看来不会无聊了，嘛算了」
+        PRINTFORMDL 这样低语着，妹红踏出了一步
+		IF FLAG:AUTOMODE
+            PRINTFORM 
+			TWAIT FLAG:AUTOMODE * 400, 0
+		ELSE
+            PRINTFORM 
+		ENDIF
+	;エンディング１・队友を囮にして逃げる　※主人公側
+	CASE 204
+		IF NO:(FLAG:10) == 30 || NO:(FLAG:11) == 30
+			IF (CFLAG:(FLAG:10):5 + CFLAG:(FLAG:11):5) >= 500
+                PRINTFORML 「……哈」
+                PRINTFORMDL 看着\@ NO:(FLAG:10) != 30 ? %CALLNAME:(FLAG:10)% # %CALLNAME:(FLAG:11)% \@的身旁，同伴奔跑过来的样子，妹红缓缓地向辉夜身旁走去
+                PRINTFORMDL 眼神空洞地卧在地上的辉夜……、轻轻踢了踢她的头
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「喂，你在干什么？」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「喂，你在干什么？」
+				ENDIF
+                PRINTFORMDL 同伴们，瞥了一眼这边后，稍微远离了
+                PRINTFORML 「喂，为什么在这种地方，以这种样子睡着啊？」
+                PRINTFORMDL 再次踢了踢头，即便如此也纹丝不动的辉夜身旁坐下
+				IF FLAG:AUTOMODE
+                    PRINTFORML 「你，不是蓬莱人吗？　这种程度的事，为什么这么容易就坏掉了啊」
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMW 「你，不是蓬莱人吗？　这种程度的事，为什么这么容易就坏掉了啊」
+				ENDIF
+                PRINTFORMDL 一边喃喃自语，妹红将手放在辉夜的肩上
+                PRINTFORMDL 然后，强行让她坐起身
+                PRINTFORML 「你是……、杀你的应该是我吧……、你不也是想杀我的吗」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 可是，为什么
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 可是，为什么
+				ENDIF
+                PRINTFORMDL 无法继续说出更多的话语
+                PRINTFORML 「为什么，放我逃走，可是，你……你！！」
+                PRINTFORMDL 感受着热热的东西从脸颊滑落，妹红抱紧了辉夜
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+                PRINTFORMDL ……从那之后，永远亭增加了新的住人
+                PRINTFORMDL 为了拯救坏掉的少女
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 为了赎自身的罪
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 为了赎自身的罪
+				ENDIF
+                PRINTFORMDL 只是拼命地
+                PRINTFORMDL 只是拼命地
+                PRINTFORMDL 妹红一直陪在辉夜身边
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+                PRINTFORM 
+			ELSE
+                PRINTFORML 「切」
+                PRINTFORMDL ……从那异变经过数十年
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 即便如此辉夜仍未归来
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 即便如此辉夜仍未归来
+				ENDIF
+                PRINTFORMDL 因那份焦躁妹红咂了咂舌
+                PRINTFORMDL 越来越寂寞的幻想乡，住人也没有多少的状况
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 那是因为，那异变，从未结束一直持续着
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 那是因为，那异变，从未结束一直持续着
+				ENDIF
+                PRINTFORML 「为什么、啊」
+                PRINTFORMDL 辉夜不在，本该感到轻松
+                PRINTFORMDL 明明这样想着，等待辉夜归来的自己，妹红独自一人嘲笑着
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+                PRINTFORM 
+                PRINTFORM 
+                PRINTFORM 
+			ENDIF
+		ELSE
+			IF (CFLAG:(FLAG:10):5 + CFLAG:(FLAG:11):5) >= 500
+                PRINTFORML 「……为什么，放我逃走啊」
+                PRINTFORMDL 靠近疲惫不堪的%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%的身旁，妹红叹了口气
+                PRINTFORMDL 那时，确实妹红是按自己的意志逃走的
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 但是，本来身为蓬莱人的自己留下才更好
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 但是，本来身为蓬莱人的自己留下才更好
+				ENDIF
+                PRINTFORMDL 同伴们，向深处前进
+                PRINTFORMDL 现状，在这个迷宫中有经验的重要战力的自己，不能停下脚步
+                PRINTFORML 「直到最后……」
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 喃喃自语，拜托将她们运到外面后，妹红与同伴们向迷宫深处前进
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 喃喃自语，拜托将她们运到外面后，妹红与同伴们向迷宫深处前进
+				ENDIF
+                PRINTFORM 
+                PRINTFORMDL 那异变宣告结束后，
+                PRINTFORMDL 深夜，来到迷途竹林的人们，
+                PRINTFORMDL 将没有生气的两位少女放在身旁，温柔地搭话的妹红，据说经常能看到
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+                PRINTFORM 
+                PRINTFORM 
+                PRINTFORM 
+			ELSE
+                PRINTFORMDL 妹红独自一人站在妖怪的山顶
+                PRINTFORMDL 以前连靠近都会忌惮的地方，然而已经没有什么会阻止了
+                PRINTFORMDL 能阻止的人已经不在了，妹红轻轻叹了口气
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+                PRINTFORMDL ……谁也救不了
+                PRINTFORMDL 明明已经习惯了，却被至今未曾感受过的深深悔恨所折磨，妹红痛苦着
+                PRINTFORMDL 消失的迷宫，然而无数次被卷入、消失的少女们
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL ……有一次，在面前消失，没能救到
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW ……有一次，在面前消失，没能救到
+				ENDIF
+                PRINTFORML 「已经、够了……」
+                PRINTFORMDL 喃喃自语的妹红闭上了眼睛
+                PRINTFORMDL 连自己也没想到，竟如此深爱着这个幻想乡
+				IF FLAG:AUTOMODE
+                    PRINTFORMDL 事到如今才意识到这件事，然而，已经没有拯救它的方法
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORMDW 事到如今才意识到这件事，然而，已经没有拯救它的方法
+				ENDIF
+                PRINTFORMDL 俯视着升起无尽烟雾的火山口
+                PRINTFORMDL 如果能将「蓬莱之药」烧尽，一定也能将蓬莱人焚烧毁灭
+                PRINTFORMDL 将这一缕希望寄托于这份思念，妹红投身火口
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+                PRINTFORM 
+                PRINTFORM 
+                PRINTFORM 
+			ENDIF
+		ENDIF
+	;エンディング１・队友を囮にして逃げる　※队友側の口上
+	CASE 205
+		IF NO:1 == 30
+			IF (CFLAG:(FLAG:10):5 + CFLAG:(FLAG:11):5) >= 500
+                PRINTFORML 「……」
+				SETCOLOR 229,152,197
+					IF FLAG:AUTOMODE
+                        PRINTFORML 『妹红，看月亮好美哦』
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 『妹红，看月亮好美哦』
+					ENDIF
+				RESETCOLOR
+                PRINTFORML 「……」
+				SETCOLOR 229,152,197
+					IF FLAG:AUTOMODE
+                        PRINTFORML 『呵呵，今天换个花样，想做这样的事』
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 『呵呵，今天换个花样，想做这样的事』
+					ENDIF
+				RESETCOLOR
+                PRINTFORML 「…………」
+				SETCOLOR 229,152,197
+					IF FLAG:AUTOMODE
+                        PRINTFORML 『很适合你哦。现代风格的衣服也挺适合你的呢』
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 『很适合你哦。现代风格的衣服也挺适合你的呢』
+					ENDIF
+				RESETCOLOR
+                PRINTFORML 「…………」
+				SETCOLOR 229,152,197
+					IF FLAG:AUTOMODE
+                        PRINTFORML 『呵呵、呵、……咕、呜……、笨蛋妹红—，不要、一直、睡、了』
+						TWAIT FLAG:AUTOMODE * 400, 0
+					ELSE
+                        PRINTFORMW 『呵呵、呵、……咕、呜……、笨蛋妹红—，不要、一直、睡、了』
+					ENDIF
+				RESETCOLOR
+                PRINTFORML 「……」
+				IF FLAG:AUTOMODE
+                    PRINTFORM 
+					TWAIT FLAG:AUTOMODE * 400, 0
+				ELSE
+                    PRINTFORM 
+				ENDIF
+                PRINTFORM 
+                PRINTFORM 
+                PRINTFORM 
+			ENDIF
+		ENDIF
+	;エンディング２・守护者撃破　※主人公側
+	CASE 206
+		IF NO:(FLAG:10) == 30 || NO:(FLAG:11) == 30
+            PRINTFORMDL 永远亭中的一个房间
+            PRINTFORMDL 「话说，为什么会变成这样？」
+			SETCOLOR 229,152,197
+                PRINTFORML 『哎呀，在那个地方不是被你玩弄得很惨吗』
+			RESETCOLOR
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 月光下露出裸身的辉夜的身影，让妹红深深叹了口气
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 月光下露出裸身的辉夜的身影，让妹红深深叹了口气
+			ENDIF
+            PRINTFORMDL 在那个迷宫里，只是精神状态不正常罢了
+            PRINTFORMDL 虽然想这么说，但被用眼神说着不许反驳的辉夜所压制，妹红移开了视线
+            PRINTFORMDL 同样被暴露的裸身——只是被辉夜剥去了衣服而已——的下腹部
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 男人的东西，成形了
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 男人的东西，成形了
+			ENDIF
+			SETCOLOR 229,152,197
+                PRINTFORML 『呐，厮杀的事之后会好好陪你做的』
+			RESETCOLOR
+            PRINTFORMDL 一边说着，用双手张开自己阴唇的辉夜
+            PRINTFORML 「是是、知道了、做就行了吧做就行了吧」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 嘴上抱怨着，将辉夜抱近
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 嘴上抱怨着，将辉夜抱近
+			ENDIF
+            PRINTFORMDL 然后，开始只是为了发泄彼此情欲的行为
+			IF FLAG:AUTOMODE
+                PRINTFORMDL ……最近，辉夜的眼神中浮现出媚态，但妹红认定那绝不可能是爱慕之情
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW ……最近，辉夜的眼神中浮现出媚态，但妹红认定那绝不可能是爱慕之情
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		ELSE
+            PRINTFORMDL 在自己的庵中看着报纸，叹了口气
+            PRINTFORMDL 今天又有，从那迷宫归来的人
+            PRINTFORML 「……照这个势头，也许所有人都能回来呢」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 对那句话，已经习惯待在庵中的%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%同时点了点头
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 对那句话，已经习惯待在庵中的%CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%同时点了点头
+			ENDIF
+            PRINTFORML 「……话说，你们也，特意赖在这种地方，到底有什么好玩的」
+            PRINTFORMDL 对那句话，两人窃窃笑着，突然像展示一般开始亲吻
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 深深叹了口气的妹红，即便如此也任由抱过来的两人摆布
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 深深叹了口气的妹红，即便如此也任由抱过来的两人摆布
+			ENDIF
+            PRINTFORML 「真是的，无聊也该有个限度吧」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样低语的妹红嘴角浮现出欣喜的微笑
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样低语的妹红嘴角浮现出欣喜的微笑
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		ENDIF
+	;エンディング４・女王撃破　※主人公側
+	CASE 210
+		IF NO:(FLAG:10) == 30 || NO:(FLAG:11) == 30
+            PRINTFORMDL 「哈—，喝了喝了」
+			SETCOLOR 229,152,197
+                PRINTFORML 『是啊』
+			RESETCOLOR
+            PRINTFORMDL 结束了热闹非凡的宴会，向庵走去的归途
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 不知为何辉夜在身边
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 不知为何辉夜在身边
+			ENDIF
+            PRINTFORMDL 而且，还挽着手臂，意义不明又烦人
+            PRINTFORML 「……所以，打算跟到什么时候？」
+			SETCOLOR 229,152,197
+                PRINTFORML 『今天要在妹红酱家里住—』
+			RESETCOLOR
+			IF FLAG:AUTOMODE
+                PRINTFORML 「住手，恶心死了」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「住手，恶心死了」
+			ENDIF
+            PRINTFORMDL 对幼儿般的声音和话语提出异议，想强行甩开手臂，却发现了异常
+            PRINTFORML 「辉夜？」
+			SETCOLOR 229,152,197
+                PRINTFORML 『呵呵，今天就好嘛。继续在那里的玩耍也可以哦』
+			RESETCOLOR
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 这样低语的辉夜的手臂，像粘了胶水一样缠在这边的手臂上甩不掉
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 这样低语的辉夜的手臂，像粘了胶水一样缠在这边的手臂上甩不掉
+			ENDIF
+            PRINTFORML 「呼啊嗯！　等！　住手你这混蛋！！」
+            PRINTFORMDL 而且，为了阻止妹红的抵抗，辉夜的手抚摸起秘处
+            PRINTFORMDL 不禁想后退，却发现身体动不了
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 恐怕，是被辉夜的力量让身体周围的时间变慢了吧
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 恐怕，是被辉夜的力量让身体周围的时间变慢了吧
+			ENDIF
+			SETCOLOR 229,152,197
+                PRINTFORML 『呵呵，真可爱呢妹红。学学这种乐趣如何？』
+			RESETCOLOR
+            PRINTFORML 「……哈啊」
+            PRINTFORMDL 深深叹了口气，妹红瞪着辉夜，
+            PRINTFORML 「只有今天、哦」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 喃喃自语道
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 喃喃自语道
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		ELSE
+            PRINTFORMDL ……搞不明白
+            PRINTFORMDL 只能说这些的妹红，呆然地停止了思考
+            PRINTFORMDL %CALLNAME:(FLAG:10)%和%CALLNAME:(FLAG:11)%，在妹红左右排开，从斟酒到伺候无微不至
+			IF FLAG:AUTOMODE
+                PRINTFORML 「那个啊」
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMW 「那个啊」
+			ENDIF
+            PRINTFORMDL 想说自己能做的妹红，被两人用快要哭出来的眼神注视着
+            PRINTFORML 「……请多关照」
+            PRINTFORMDL 看来，反驳和抵抗的余地一丝都没有
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 立刻开心地笑着，从左右靠了过来
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 立刻开心地笑着，从左右靠了过来
+			ENDIF
+            PRINTFORML 「哈啊……」
+			IF FLAG:AUTOMODE
+                PRINTFORMDL 深深、只能叹气
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORMDW 深深、只能叹气
+			ENDIF
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+            PRINTFORM 
+		ENDIF
+	;エンディング５・女王ソロ撃破　※主人公
+	CASE 212
+		IF CHARANUM <= 2
+            PRINTFORML 「嘿嘿、燃起来了吧」
+            PRINTFORMDL 甩掉手中残留的火焰余烬，
+            PRINTFORMDL 咧嘴笑着的妹红离开了迷宫
+			IF FLAG:AUTOMODE
+                PRINTFORM 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORM 
+			ENDIF
+		ELSE
+            PRINTFORMDL 摇摇晃晃地，妹红站起身
+            PRINTFORMDL 没能拯救、没能守护
+            PRINTFORMDL 只是不甘心，然而，无计可施，
+            PRINTFORMDL 面无表情地，妹红迈出了脚步
+			IF FLAG:AUTOMODE
+                PRINTFORM 
+				TWAIT FLAG:AUTOMODE * 400, 0
+			ELSE
+                PRINTFORM 
+			ENDIF
+		ENDIF
+;-------------------------------------------------------------------------------------------------
+;扶他　別に飛ぶ
+;-------------------------------------------------------------------------------------------------
+	CASE 451, 452, 453, 454, 455, 456, 457
+		CALL FUTANARI_31_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CASEELSE
+		;汎用　行あけ区分のためこっちから戻す
+		RESETCOLOR
+		;口上記入済み
+		RETURN 1
+ENDSELECT
+
+RESETCOLOR
+
+;行あけ
+PRINTFORM 
+
+;口上記入済み
+RETURN 1
+

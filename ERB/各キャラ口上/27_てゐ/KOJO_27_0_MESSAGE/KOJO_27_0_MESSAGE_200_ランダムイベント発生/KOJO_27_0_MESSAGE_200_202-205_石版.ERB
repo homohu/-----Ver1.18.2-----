@@ -1,0 +1,90 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 200 ランダムイベント発生 - 202～205 石版
+; ------------------------------------------------------------------------------
+
+; □ 202 石版红
+; ◆ 0 読めなかった
+@KOJO_27_0_SYSTEM_MESSAGE_200_202_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+#DIM LCOUNT
+
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「虽然是很重要的东西，但看不懂的话也没办法…不是没办法就能解决的\n　为了从这里出去，必须想办法能看懂才行！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「虽然是很重要的东西，但看不懂的话也没办法呢…」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「嗯～，连类似的东西都没有记忆呢　这个地方到底有多古老啊」\n"
+	ENDSELECT
+
+	; キャラクター対応 追加口上
+	FOR LCOUNT, 1, CHARANUM
+		; 自分と娘は除外
+		IF !(NO:LCOUNT == NO:(TARGET) || CFLAG:LCOUNT:104 != 0)
+
+			; PTに居る
+			IF IN_PT(NO:LCOUNT)
+
+				SELECTCASE NO:LCOUNT
+				; 帕秋莉
+				CASE 8
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「能看懂这种的魔法师，现在这副样子也不行啊…」\n"
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「魔法师看不懂这个吗？　总觉得平时就会读的氛围？」\n"
+					ENDIF
+
+				; 永琳
+				CASE 29
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「能看懂这种的月之头脑，偏偏在这种时候倒下了呢……」\n"
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「想着师父大人也许能看懂，果然不行吗？」\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「连师父大人都看不懂吗？　难道这不是这个世界的文字？」\n"
+					ENDIF
+
+				; 小铃
+				CASE 107
+					; 丧失中
+					IF CFLAG:(GET_ID_FROM_NO(NO:LCOUNT)):29
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「有个什么书都能读的孩子，但现在时机不好呢」\n"
+					; 通常
+					ELSE
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「怎么样%KOJO_27_0_CALLNAME_FROM_ID(GET_ID_FROM_NO(NO:LCOUNT))%，能看懂吗？　果然不是书就读不了？」\n"
+					ENDIF
+				ENDSELECT
+
+			; PTに居ない
+			ELSE
+
+			ENDIF
+		ENDIF
+	NEXT
+RETURN 1
+
+
+; □ 203 石版青
+; ◆ 0 読めなかった
+@KOJO_27_0_SYSTEM_MESSAGE_200_203_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 石版関連の口上は 202 石版红 で統一
+	CALL KOJO_27_0_SYSTEM_MESSAGE_200_202_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN 1
+
+
+; □ 204 石版黄
+; ◆ 0 読めなかった
+@KOJO_27_0_SYSTEM_MESSAGE_200_204_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 石版関連の口上は 202 石版红 で統一
+	CALL KOJO_27_0_SYSTEM_MESSAGE_200_202_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN 1
+
+
+; □ 205 石版绿
+; ◆ 0 読めなかった
+@KOJO_27_0_SYSTEM_MESSAGE_200_205_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 石版関連の口上は 202 石版红 で統一
+	CALL KOJO_27_0_SYSTEM_MESSAGE_200_202_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+RETURN 1

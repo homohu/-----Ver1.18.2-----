@@ -1,0 +1,155 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 1 味方の攻击 (発動時) - 30～34 非消耗武器攻击
+; ------------------------------------------------------------------------------
+
+; □ 30 非消耗武器攻击 弱攻击
+@KOJO_27_0_SYSTEM_MESSAGE_1_30(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 汎用口上を読み込む
+	CALL KOJO_27_0_SYSTEM_MESSAGE_1_DIRECT_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「尽量打带跑」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「轻轻攻击，马上离开！」\n"
+	ENDSELECT
+RETURN RESULT
+
+
+; □ 31 非消耗武器攻击 中攻击
+@KOJO_27_0_SYSTEM_MESSAGE_1_31(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 汎用口上を読み込む
+	CALL KOJO_27_0_SYSTEM_MESSAGE_1_DIRECT_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE
+RETURN RESULT
+
+
+; □ 32 非消耗武器攻击 強攻击
+@KOJO_27_0_SYSTEM_MESSAGE_1_32(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 汎用口上を読み込む
+	CALL KOJO_27_0_SYSTEM_MESSAGE_1_DIRECT_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「大动作的近距离攻击跟性格不合呢～」\n"
+	ENDSELECT
+RETURN RESULT
+
+
+; □ 33 非消耗武器攻击 下段狙い
+@KOJO_27_0_SYSTEM_MESSAGE_1_33(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「也不是不能理解特意破坏使魔的人的心情」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ 34 非消耗武器攻击 急所狙い
+@KOJO_27_0_SYSTEM_MESSAGE_1_34(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	SELECTCASE KOJO_MODE
+	CASE "強気"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「有破绽！」\n"
+	CASEELSE
+        CALL KOJO_27_0_ADD_MESSAGE , @"「然后，趁大意的时候解决掉」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「就是那里！」\n"
+	ENDSELECT
+RETURN 1
+
+
+; □ XX 非消耗武器攻击 汎用口上
+@KOJO_27_0_SYSTEM_MESSAGE_1_DIRECT_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 汎用攻击口上を読み込む
+	CALL KOJO_27_0_SYSTEM_MESSAGE_1_VERSATILE_ATTACK(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	CALL KOJO_27_0_FIX_MESSAGE
+
+	; 残りMP 33%以上
+	IF BASE:1 >= (MAXBASE:1 / 100 * 33)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「击打，击倒！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「每次攻击都靠近太危险了，真是的！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想要更远的攻击呢～」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「攻击完马上离开！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「如果能再远一点攻击就好了呢」\n"
+		ENDSELECT
+
+	; 残りMP 0%以上
+	ELSEIF BASE:1 >= (MAXBASE:1 / 100 * 0)
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜呜……　武器好重……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这么摇摇晃晃的状态还要直接攻击……）\n"
+		ENDSELECT
+	ENDIF
+
+	; 1人で行動中なら追加口上
+	IF GET_MEMBER_SUM() == 1
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「一个人战斗的时候，不太想靠近敌人呢」\n"
+		ENDSELECT
+	ENDIF
+
+	; 2人以上のPTで行動中、他角色行動可能なら追加口上
+	IF GET_MEMBER_SUM() > 1 && ((TARGET != 1 && CHECK_FINE(TARGET)) || (FLAG:10 && FLAG:10 != TARGET && CHECK_FINE(FLAG:10)) || (FLAG:11 && FLAG:11 != TARGET && CHECK_FINE(FLAG:11)))
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「力量不太够，直接攻击什么的想交给别人呢」\n"
+		ENDSELECT
+	ENDIF
+
+	; 武器別追加口上
+	SELECTCASE TFLAG:67
+	; 木棍
+	CASE 10
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「想要更强一点的武器呢～」\n"
+		ENDSELECT
+
+	; 长刀
+	CASE 11
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「用长武器直接攻击什么的，不符合我的角色呢\n　如果是杵的话就很合适……」\n"
+		ENDSELECT
+
+		; 2人以上の队伍なら追加口上
+		IF GET_MEMBER_SUM() > 1
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「不要卷入周围的同伴……长武器就是这点麻烦」\n"
+			ENDSELECT
+		ENDIF
+
+	; 白狼刀
+	CASE 12
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜……好重啊，这把刀……」\n"
+		ENDSELECT
+
+	; 魔法棒
+	CASE 13
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「强大的魔法杖用来殴打是约定俗成的呢」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「强大是很好，但星星啊爱心啊飞出来什么的有点羞耻呢……」\n"
+		ENDSELECT
+
+	; 绯绯色金之剑
+	CASE 16
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嘿！　让你变成剑锈！　虽然不会生锈！」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「过于锋利的剑，那也挺可怕的」\n"
+		ENDSELECT
+	ENDSELECT
+RETURN 1
+

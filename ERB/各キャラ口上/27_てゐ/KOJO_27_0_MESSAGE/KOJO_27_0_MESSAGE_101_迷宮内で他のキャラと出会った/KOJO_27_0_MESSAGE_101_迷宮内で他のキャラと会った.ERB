@@ -1,0 +1,295 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 101 迷宮内で他のキャラと会った
+; ------------------------------------------------------------------------------
+
+; □ 0 通常
+@KOJO_27_0_SYSTEM_MESSAGE_101_X_0(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; キャラクター別口上呼び出し
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_101_X_0_CHARA_{NO:(ARG:1)}")
+	SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+		RETURN 1
+
+	; 遭遇キャラは拘束されている
+	IF CFLAG:(ARG:1):504
+		; 出会った角色そこそこ強い(初期战斗素质50以上)
+		IF ABL:(ARG:1):98 >= 50
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（不管多强，变成这样也只是个肉洞而已♥）\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（得、得去救她……但是，凭我的力量能行吗……？）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（救了的话会帮我吗…？）\n"
+			ENDSELECT
+
+		; 出会ったキャラはそんなに強くない
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀？在这种地方被抓到了？\n　性欲处理的肉便器？还是繁殖用的苗床呢♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「在这种地方动弹不得，在怪物眼里可是个好玩具呢」\n"
+			ENDSELECT
+		ENDIF
+
+		; レイプ可能 + ((发情 + 射精中毒Lv2以上) or(射精中毒Lv3))で追加口上
+		IF ((GET_PENIS(1)) && (FLAG:520 == 2 || (FLAG:10 == 0 || (FLAG:11 == 0 && (CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10))) || ((CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10)) && (CFLAG:(FLAG:11):29 || GET_PENIS(FLAG:11))))) && ((ABL:12 == 2 && CFLAG:28) || ABL:12 >= 3))
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%…无法抵抗对吧…我做什么都逃不掉对吧…）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%喘着粗气，无言地凝视着动弹不得的%ARGS:1%…\n"
+			ENDSELECT
+		ENDIF
+
+		; PT人数限界
+		IF GET_MEMBER_SUM()  == 3
+			SELECTCASE KOJO_MODE
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（抱歉，但让你在这里当诱饵吸引敌人会更好……）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（想救你，但再多人一起行动太危险了）\n"
+			ENDSELECT
+		ENDIF
+
+	; 催眠行动中
+	ELSEIF CFLAG:(ARG:1):43 == 1
+		; 汎用口上
+        CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%，是不是有点摇摇晃晃的？没事吧？」\n"
+        CALL KOJO_27_0_ADD_MESSAGE , @"「咦？难道%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%被催眠了？」\n"
+
+		; 催眠種類で分岐 追加口上
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现、现在的%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%…会照我说的做对吧…？」\n"
+		; 发情・感情操作系
+		CASE 1
+            CALL KOJO_27_0_ADD_MESSAGE , @"（那个%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%居然…一脸『我最喜欢色色的事了』的表情发情着…）\n（看着都觉得心跳加速…催眠术，好厉害啊…）\n"
+		; 無意識・認識操作系
+		CASE 2
+            CALL KOJO_27_0_ADD_MESSAGE , @"「现、现在的%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%…让做什么都不会有疑问对吧…性欲处理…之类的…也会做…」\n"
+		ENDSELECT
+
+	; 遭遇キャラと寸前まで共闘していた
+	ELSEIF ARG:1 == PARTY_NO:1 || ARG:1 == PARTY_NO:2
+		; このウサギは現金なので相手の強さで行動を変えます
+		; 出会った角色そこそこ強い(初期战斗素质50以上)
+		IF ABL:(ARG:1):98 >= 50
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「刚才多谢协助，托您的福得救了」\n\d察觉到对方的强大，%CALLNAME:TARGET%表现得很谦卑…\d\n"
+			ENDSELECT
+
+		; 出会ったキャラはそんなに強くない
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「刚才谢谢啦，帮大忙了」\n"
+			ENDSELECT
+		ENDIF
+
+	; 通常行動中
+	ELSE
+		; 対象のキャラとは初遭遇
+		IF KOJO_27_0_GET_ENCOUNTER_COUNT(ARG:1) == 0
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「发现迷途者！」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好像在哪见过这张脸呢」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「没想到会在这里遇到意想不到的人呢」\n"
+			ENDSELECT
+
+		; 二度目以降の遭遇
+		ELSE
+			; このウサギは現金なので相手の強さで行動を変えます
+			; 出会った角色そこそこ強い(初期战斗素质50以上)
+			IF ABL:(ARG:1):98 >= 50
+				SELECTCASE KOJO_MODE
+				CASEELSE
+					; 冷めた目でこちらを見ている
+					IF CFLAG:(ARG:1):5 < 0
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（呜呜…视线好刺眼…）\n"
+					; こちらを警戒している
+					ELSEIF CFLAG:(ARG:1):5 < 50
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（好强的警戒心…好像想到了什么又好像没有…）\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（咦？怎么被这么警惕地盯着？）\n"
+					; 通常
+					ELSEIF CFLAG:(ARG:1):5 < 200
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（如果能好好谈的话，情况或许能好转！）\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（那么，该怎么交涉呢……）\n"
+					; 笑顔で近づいてきた
+					ELSEIF CFLAG:(ARG:1):5 >= 200
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「哎呀，在好地方遇到你了」\n"
+					ENDIF
+				ENDSELECT
+
+			; 出会ったキャラはそんなに強くない
+			ELSE
+				SELECTCASE KOJO_MODE
+				CASEELSE
+					; 冷めた目でこちらを見ている
+					IF CFLAG:(ARG:1):5 < 0
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（呜，气氛好沉重…）\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（视、视线好刺眼…）\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（用什么眼神看我啊…）\n"
+					; こちらを警戒している
+					ELSEIF CFLAG:(ARG:1):5 < 50
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（那么战战兢兢的，把我当成什么了）\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（不用那么戒备嘛…）\n"
+					; 通常
+					ELSEIF CFLAG:(ARG:1):5 < 200
+                        CALL KOJO_27_0_ADD_MESSAGE , @"（怎么骗她呢……现在不是想这个的时候）\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「看到正常的生物就安心了」\n"
+					; 笑顔で近づいてきた
+					ELSEIF CFLAG:(ARG:1):5 >= 200
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「状态如何？有好情报的话欢迎哦」\n"
+                        CALL KOJO_27_0_ADD_MESSAGE , @"「呀吼～还好吗？」\n"
+					ENDIF
+				ENDSELECT
+			ENDIF
+
+			; 相手が扶他 & 射精中毒LV3以上なら追加口上
+			; 射精中毒LV3以上に設定したのは、これ以上なら確実に出会い頭治疗が発生する為
+			; それ以下のLVでもランダムで発生するが確実ではない為回避
+			IF GET_PENIS(ARG:1) && ABL:(ARG:1):12 >= 3
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（呵呵……♥　一脸肉棒很难受的表情♥）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「被装上肉棒后兴奋得停不下来？真辛苦呢♪」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（总觉得……有种危险的感觉……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（总觉得……用危险的眼神看着我……）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「别、别靠那么近啊……」\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+	ENDIF
+RETURN 1
+
+
+; 他のキャラ相遇了
+; □ 1 丧失中
+@KOJO_27_0_SYSTEM_MESSAGE_101_X_1(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; キャラクター別口上呼び出し
+	CALL KOJO_27_0_DEPLOY_MESSAGE_SINGLE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6, @"KOJO_27_0_SYSTEM_MESSAGE_101_X_1_CHARA_{NO:(ARG:1)}")
+	SIF KOJO_27_0_GET_IMPORTANT_FLAG()
+		RETURN 1
+
+	; 遭遇キャラは拘束されている
+	IF CFLAG:(ARG:1):504 == 1
+		; 出会った角色そこそこ強い(初期战斗素质50以上)
+		IF ABL:(ARG:1):98 >= 50
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（力竭带不走，就拘束起来放在触手巢穴里了！）\n（…虽然暴露了会被狠狠教训，但这是事实）\n"
+			ENDSELECT
+
+		; 出会ったキャラはそんなに強くない
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好厉害啊，这个拘束具\n　普通情况下，大概…早就死了…」\n"
+			ENDSELECT
+		ENDIF
+
+		; レイプ可能 + ((发情 + 射精中毒Lv2以上) or(射精中毒Lv3))で追加口上
+		IF (GET_PENIS(1) && (FLAG:520 == 2 || (FLAG:10 == 0 || (FLAG:11 == 0 && (CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10))) || ((CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10)) && (CFLAG:(FLAG:11):29 || GET_PENIS(FLAG:11))))) && ((ABL:12 == 2 && CFLAG:28) || ABL:12 >= 3))
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「被绑得动弹不得…偶尔被疼爱一下…简直像宠物一样呢…♥」\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%一边慢慢抚弄着勃起的扶她肉棒，一边陶醉地凝视着%ARGS:1%…\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（熟人倒下了…明明如此…看着…肉棒…却开始…胀痛…）\n"
+				CALL KOJO_27_0_PARAGRAPH_MESSAGE
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d%CALLNAME:TARGET%无意识地抚弄着勃起的扶她肉棒，凝视着力竭的%ARGS:1%…\n"
+			ENDSELECT
+		ENDIF
+
+	; 遭遇キャラと寸前まで共闘していた
+	ELSEIF ARG:1 == PARTY_NO:1 || ARG:1 == PARTY_NO:2
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「来救我是很开心啦……」\n"
+		ENDSELECT
+
+	; 通常
+	ELSE
+		; 出会った角色そこそこ強い(初期战斗素质50以上)
+		IF ABL:(ARG:1):98 >= 50
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「比平时…可爱多了♥\n　不管多强，被做了那么多舒服的事就会变成这样♥」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「这么强的家伙…在这里却无能为力…\n　那…迟早…我也会…」\n"
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「力气再大，变成这样也就完了\n　果然需要的不是力量而是智慧」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「记得%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%…还挺强的…\n　像我这样的人能从这里出去吗…」\n"
+			ENDSELECT
+
+		; 出会ったキャラはそんなに強くない
+		ELSE
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「被侵犯到坏掉是什么感觉呢……\n　呜哇……♥　光是想想就兴奋起来了……♥」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜哇……\n　我得小心别变成这样……」\n"
+			ENDSELECT
+		ENDIF
+
+		; レイプ可能 + ((发情 + 射精中毒Lv2以上) or(射精中毒Lv3))で追加口上
+		IF (GET_PENIS(1) && (FLAG:520 == 2 || (FLAG:10 == 0 || (FLAG:11 == 0 && (CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10))) || ((CFLAG:(FLAG:10):29 || GET_PENIS(FLAG:10)) && (CFLAG:(FLAG:11):29 || GET_PENIS(FLAG:11))))) && ((ABL:12 == 2 && CFLAG:28) || ABL:12 >= 3))
+			SELECTCASE KOJO_MODE
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"（不要……这种时候，肉棒却变大了……）\n（%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%…明明遭遇了那么惨的事……看着却，心跳加速……）\n"
+			ENDSELECT
+		ENDIF
+
+		; 相手が扶他なら追加口上
+		IF GET_PENIS(ARG:1)  & 3
+			SELECTCASE KOJO_MODE
+			CASE "淫乱"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「给力竭的%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%一个忠告♪\n　肉棒挺得那么大，会被坏女人吃掉的哦♪」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「都倒下了下面还挺精神♪　是疲劳肉棒的强者吗♪」\n"
+			CASE "发情"
+                CALL KOJO_27_0_ADD_MESSAGE , @"（明明力竭倒下了……下面却挺得那么直……）\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「呜哇……只有肉棒在抽搐……」\n"
+			ENDSELECT
+
+			; V治疗可能
+			IF ABL:14 > 2
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%身上散发着淫靡的雄性气息呢♥\n　让小穴都变得饥渴起来了♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（用%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%的肉棒来做爱……！？\n　我、我在想什么啊！？）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（不能直视那东西……　下面、开始发疼了……）\n"
+				ENDSELECT
+			ENDIF
+
+			; AB治疗可能
+			IF ABL:14 > 1
+				SELECTCASE KOJO_MODE
+				CASE "淫乱"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「啊，%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%的这个♪　就、是、那、个、硬邦邦的东西对吧♪\n　勃起停不下来很辛苦吧，用胸部让你舒服一下？」\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"「呐呐，%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%♪　变大的那个让我来让你舒服吧？\n　身体好像动不了的样子，用勃起的肉棒来回答我哦♥\n　想用%CALLNAME:TARGET%酱湿润滑溜的后穴做爱，然后biu~biu~地射精吗~♥♥」\n"
+				CASE "发情"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（肉棒……　看、看起来很难受的样子，用胸部摩擦一下的话……）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%的肉棒……　好痛苦的样子……\n　用、用屁股侍奉一下的话就不算交尾……　也许可以……）\n"
+				CASEELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%……　被强行装上的肉棒看起来很痛苦……\n　用我的胸部让它把毒液吐出来的话……）\n"
+                    CALL KOJO_27_0_ADD_MESSAGE , @"（%KOJO_27_0_CALLNAME_FROM_ID(ARG:1)%……　浑身是伤，只有肉棒还在剧烈抽搐……\n　如果用我的后穴的话，会不会轻松一点呢……）\n"
+				ENDSELECT
+			ENDIF
+		ENDIF
+	ENDIF
+RETURN 1

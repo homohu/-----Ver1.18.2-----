@@ -1,0 +1,96 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 160 MAP表示時 - 9 房间污染度
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_160_MAPTALK_9(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 通常時
+	; 房间の污染度で分岐
+	; 清浄
+	IF FLAG:(50 + FLAG:5) < 10
+		SELECTCASE KOJO_MODE
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（现在还是漂亮的房间，但很快就会被触手填满吧……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「要是到处都是这么漂亮的地方就好了呢」\n"
+		ENDSELECT
+
+	; 通常
+	ELSEIF FLAG:(50 + FLAG:5) < 40
+		SELECTCASE KOJO_MODE
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「放眼望去都是普通的房间呢，没有危险是好事」\n"
+		ENDSELECT
+
+	; 軽度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 70
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「嗯呜♥ 这个房间，有淫靡的气味呢♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「不稍微收拾一下垃圾的话，很快就会变脏的 这个房间也让人不安呢……」\n"
+		ENDSELECT
+
+		; 房间の浄化が可能
+		IF FLAG:6 >= 100
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「是个值得打扫的房间呢」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「脏污可是健康的大敌，谁来打扫一下嘛」\n"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「在变得太糟糕之前，把这边收拾干净比较好呢」\n"
+			ENDSELECT
+		ENDIF
+
+	; 中度污染
+	ELSEIF FLAG:(50 + FLAG:5) < 100
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（好糟糕的房间♪ 稍微松懈一下就会被袭击吧？）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（这个房间好讨厌…… 到处都是小小的触手……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「好糟糕的房间…… 考虑今后是稍微打扫一下，还是赶紧换个房间……」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「为什么要弄得这么脏，这样下去会生病的哟」\n"
+		ENDSELECT
+
+		; 房间の浄化が可能
+		IF FLAG:6 >= 100
+			SELECTCASE KOJO_MODE
+			CASE "強気"
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好脏的房间啊，想把周围全都炸飞」\n"
+			CASEELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「好糟糕的房间…… 考虑今后是稍微打扫一下，还是赶紧换个房间……」\n"
+			ENDSELECT
+		ENDIF
+
+	; 重度污染
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「房间里到处都能感受到兴奋雄性的气息呢♥」\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（感觉被整个房间盯上了呢♪ 我随时都准备好了哟♪ ……开玩笑的）\n"
+		CASE "发情"
+            CALL KOJO_27_0_ADD_MESSAGE , @"（得快点去别的房间…… 这个房间的触手，盯上我%TACHI()%了……）\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜诶……好糟糕的房间啊……」\n"
+		ENDSELECT
+	ENDIF
+RETURN 1

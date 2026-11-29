@@ -1,0 +1,64 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 攻击種類別 0352 史莱姆 B
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_352(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+
+	; 追加地の文関数(前)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_BEFORE("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE")
+
+	; 追加地の文関数(後)を登録
+	CALL KOJO_27_0_REGIST_DESCRIPTION_AFTER("KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_AFTER")
+
+	; 睡眠・丧失・放弃
+	SIF CFLAG:25 || CFLAG:29 || TFLAG:16 == 2
+		RETURN 0
+
+	; 催眠中
+	IF KOJO_27_0_IS_HYPNO()
+		; 催眠種類で分岐
+		SELECTCASE FLAG:526
+		; 拘束・肉体操作系
+		CASE 0
+
+		; 发情・感情操作系
+		CASE 1
+
+		; 無意識・認識操作系
+		CASE 2
+			RETURN 0
+		ENDSELECT
+	ENDIF
+
+	; 史莱姆Bの攻击は着衣状态によって地の文が変化 対応した口上を記述
+	; 全裸状态
+	IF BASE:CP <= 0
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「啊啊嗯♥ 好多舌头、像在舔一样♥」\n"
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"（不要……！ 被玩弄的前端一抽一抽的、因为透明的身体看得一清二楚……！）\n"
+            CALL KOJO_27_0_ADD_MESSAGE , @"「呜啊啊……！ 放开！ 不要吸啊啊！」\n"
+		ENDSELECT
+
+	; 着衣状态
+	ELSE
+		SELECTCASE KOJO_MODE
+		CASE "淫乱"
+			; 母乳体质
+			IF TALENT:130
+                CALL KOJO_27_0_ADD_MESSAGE , @"「那样揉的话、奶要出来了♥」\n"
+
+			; 母乳は出ない
+			ELSE
+                CALL KOJO_27_0_ADD_MESSAGE , @"「抱歉、那样做也不会出母乳的♪ 只会变得舒服♪」\n"
+			ENDIF
+		CASEELSE
+            CALL KOJO_27_0_ADD_MESSAGE , @"「这家伙……！ 一直在刺激胸部……！」\n"
+		ENDSELECT
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+	; 地の文側で\nするので口上側は\nで終わること
+RETURN 1

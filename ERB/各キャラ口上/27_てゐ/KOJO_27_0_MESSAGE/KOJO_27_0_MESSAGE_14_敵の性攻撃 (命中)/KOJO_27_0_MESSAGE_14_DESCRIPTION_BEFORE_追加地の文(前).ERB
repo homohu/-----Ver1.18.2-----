@@ -1,0 +1,39 @@
+﻿
+; ------------------------------------------------------------------------------
+; ■ 14 敵の性攻击 (命中) - 追加地の文(前)
+; ------------------------------------------------------------------------------
+
+@KOJO_27_0_SYSTEM_MESSAGE_14_DESCRIPTION_BEFORE(ARG:0, ARG:1, ARGS:0, ARGS:1, ARG:2, ARG:3, ARG:4, ARG:5, ARG:6)
+	; 丝灵に拘束されているなら地の文をカスタ舞ズ
+	IF CFLAG:20 && DA:(CFLAG:20):0 == 37
+		; 前のターンも敵の性攻击 & 攻击部位が一致なら何もしない
+		IF KOJO_27_0_GET_PREV_ARG(0) == 14 && KOJO_27_0_GET_PREV_ARG(2) == ARG:2
+
+		; 其他行動
+		ELSE
+			SELECTCASE ARG:2
+			CASE 0
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被%SAVESTR:(CFLAG:20)%剥夺身体自由的%CALLNAME:TARGET%，被操控着用双手扩张后穴\d\n"
+			CASE 1
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被%SAVESTR:(CFLAG:20)%剥夺身体自由的%CALLNAME:TARGET%，被操控着挺出胸部\d\n"
+			CASE 2
+				; 扶他
+				IF GET_PENIS(TARGET)
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被%SAVESTR:(CFLAG:20)%剥夺身体自由的%CALLNAME:TARGET%的阴茎，无需触碰便被勃起了\d\n"
+				; 通常
+				ELSE
+                    CALL KOJO_27_0_ADD_MESSAGE , @"\d被%SAVESTR:(CFLAG:20)%剥夺身体自由的%CALLNAME:TARGET%，被操控着用双手按住包皮露出阴核\d\n"
+				ENDIF
+			CASE 3
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被%SAVESTR:(CFLAG:20)%剥夺身体自由的%CALLNAME:TARGET%，被操控着用双手扩张女性器\d\n"
+			CASE 9
+                CALL KOJO_27_0_ADD_MESSAGE , @"\d被%SAVESTR:(CFLAG:20)%剥夺身体自由的%CALLNAME:TARGET%，邋遢地张嘴舌头垂下\d\n"
+			ENDSELECT
+		ENDIF
+		CALL KOJO_27_0_PARAGRAPH_MESSAGE
+
+		; 地の文の位置変更
+        CALL KOJO_27_0_ADD_MESSAGE , @"\M"
+	ENDIF
+	CALL KOJO_27_0_PARAGRAPH_MESSAGE
+RETURN 1
